@@ -1,0 +1,2910 @@
+plano;familia;intencion;prioridad;cubierta
+BRI-S-0001;bridas;Ø exterior;P1;sí
+BRI-S-0001;bridas;agujero central H7;P0;sí
+BRI-S-0001;bridas;espesor del disco;P1;sí
+BRI-S-0001;bridas;Ø del cubo;P1;sí
+BRI-S-0001;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0001;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0001;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0001;bridas;chaflán exterior;P1;sí
+BRI-S-0001;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0001;bridas;rugosidad general;P3;sí
+BRI-S-0002;bridas;Ø exterior;P1;sí
+BRI-S-0002;bridas;agujero central H7;P0;sí
+BRI-S-0002;bridas;espesor del disco;P1;sí
+BRI-S-0002;bridas;Ø del cubo;P1;sí
+BRI-S-0002;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0002;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0002;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0002;bridas;chaflán exterior;P1;sí
+BRI-S-0002;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0002;bridas;rugosidad general;P3;sí
+BRI-S-0003;bridas;Ø exterior;P1;sí
+BRI-S-0003;bridas;agujero central H7;P0;sí
+BRI-S-0003;bridas;espesor del disco;P1;sí
+BRI-S-0003;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0003;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0003;bridas;chaflán exterior;P1;sí
+BRI-S-0003;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0003;bridas;rugosidad general;P3;sí
+BRI-S-0004;bridas;Ø exterior;P1;sí
+BRI-S-0004;bridas;agujero central H7;P0;sí
+BRI-S-0004;bridas;espesor del disco;P1;sí
+BRI-S-0004;bridas;Ø del cubo;P1;sí
+BRI-S-0004;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0004;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0004;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0004;bridas;chaflán exterior;P1;sí
+BRI-S-0004;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0004;bridas;rugosidad general;P3;sí
+BRI-S-0005;bridas;Ø exterior;P1;sí
+BRI-S-0005;bridas;agujero central H7;P0;sí
+BRI-S-0005;bridas;espesor del disco;P1;sí
+BRI-S-0005;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0005;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0005;bridas;chaflán exterior;P1;sí
+BRI-S-0005;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0005;bridas;rugosidad general;P3;sí
+BRI-S-0006;bridas;Ø exterior;P1;sí
+BRI-S-0006;bridas;agujero central H7;P0;sí
+BRI-S-0006;bridas;espesor del disco;P1;sí
+BRI-S-0006;bridas;Ø del cubo;P1;sí
+BRI-S-0006;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0006;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0006;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0006;bridas;chaflán exterior;P1;sí
+BRI-S-0006;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0006;bridas;rugosidad general;P3;sí
+BRI-S-0007;bridas;Ø exterior;P1;sí
+BRI-S-0007;bridas;agujero central H7;P0;sí
+BRI-S-0007;bridas;espesor del disco;P1;sí
+BRI-S-0007;bridas;Ø del cubo;P1;sí
+BRI-S-0007;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0007;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0007;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0007;bridas;chaflán exterior;P1;sí
+BRI-S-0007;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0007;bridas;rugosidad general;P3;sí
+BRI-S-0008;bridas;Ø exterior;P1;sí
+BRI-S-0008;bridas;agujero central H7;P0;sí
+BRI-S-0008;bridas;espesor del disco;P1;sí
+BRI-S-0008;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0008;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0008;bridas;chaflán exterior;P1;sí
+BRI-S-0008;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0008;bridas;rugosidad general;P3;sí
+BRI-S-0009;bridas;Ø exterior;P1;sí
+BRI-S-0009;bridas;agujero central H7;P0;sí
+BRI-S-0009;bridas;espesor del disco;P1;sí
+BRI-S-0009;bridas;Ø del cubo;P1;sí
+BRI-S-0009;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0009;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0009;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0009;bridas;chaflán exterior;P1;sí
+BRI-S-0009;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0009;bridas;rugosidad general;P3;sí
+BRI-S-0010;bridas;Ø exterior;P1;sí
+BRI-S-0010;bridas;agujero central H7;P0;sí
+BRI-S-0010;bridas;espesor del disco;P1;sí
+BRI-S-0010;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0010;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0010;bridas;chaflán exterior;P1;sí
+BRI-S-0010;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0010;bridas;rugosidad general;P3;sí
+BRI-S-0011;bridas;Ø exterior;P1;sí
+BRI-S-0011;bridas;agujero central H7;P0;sí
+BRI-S-0011;bridas;espesor del disco;P1;sí
+BRI-S-0011;bridas;Ø del cubo;P1;sí
+BRI-S-0011;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0011;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0011;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0011;bridas;chaflán exterior;P1;sí
+BRI-S-0011;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0011;bridas;rugosidad general;P3;sí
+BRI-S-0012;bridas;Ø exterior;P1;sí
+BRI-S-0012;bridas;agujero central H7;P0;sí
+BRI-S-0012;bridas;espesor del disco;P1;sí
+BRI-S-0012;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0012;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0012;bridas;chaflán exterior;P1;sí
+BRI-S-0012;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0012;bridas;rugosidad general;P3;sí
+BRI-S-0013;bridas;Ø exterior;P1;sí
+BRI-S-0013;bridas;agujero central H7;P0;sí
+BRI-S-0013;bridas;espesor del disco;P1;sí
+BRI-S-0013;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0013;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0013;bridas;chaflán exterior;P1;sí
+BRI-S-0013;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0013;bridas;rugosidad general;P3;sí
+BRI-S-0014;bridas;Ø exterior;P1;sí
+BRI-S-0014;bridas;agujero central H7;P0;sí
+BRI-S-0014;bridas;espesor del disco;P1;sí
+BRI-S-0014;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0014;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0014;bridas;chaflán exterior;P1;sí
+BRI-S-0014;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0014;bridas;rugosidad general;P3;sí
+BRI-S-0015;bridas;Ø exterior;P1;sí
+BRI-S-0015;bridas;agujero central H7;P0;sí
+BRI-S-0015;bridas;espesor del disco;P1;sí
+BRI-S-0015;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0015;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0015;bridas;chaflán exterior;P1;sí
+BRI-S-0015;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0015;bridas;rugosidad general;P3;sí
+BRI-S-0016;bridas;Ø exterior;P1;sí
+BRI-S-0016;bridas;agujero central H7;P0;sí
+BRI-S-0016;bridas;espesor del disco;P1;sí
+BRI-S-0016;bridas;Ø del cubo;P1;sí
+BRI-S-0016;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0016;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0016;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0016;bridas;chaflán exterior;P1;sí
+BRI-S-0016;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0016;bridas;rugosidad general;P3;sí
+BRI-S-0017;bridas;Ø exterior;P1;sí
+BRI-S-0017;bridas;agujero central H7;P0;sí
+BRI-S-0017;bridas;espesor del disco;P1;sí
+BRI-S-0017;bridas;Ø del cubo;P1;sí
+BRI-S-0017;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0017;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0017;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0017;bridas;chaflán exterior;P1;sí
+BRI-S-0017;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0017;bridas;rugosidad general;P3;sí
+BRI-S-0018;bridas;Ø exterior;P1;sí
+BRI-S-0018;bridas;agujero central H7;P0;sí
+BRI-S-0018;bridas;espesor del disco;P1;sí
+BRI-S-0018;bridas;Ø del cubo;P1;sí
+BRI-S-0018;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0018;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0018;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0018;bridas;chaflán exterior;P1;sí
+BRI-S-0018;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0018;bridas;rugosidad general;P3;sí
+BRI-S-0019;bridas;Ø exterior;P1;sí
+BRI-S-0019;bridas;agujero central H7;P0;sí
+BRI-S-0019;bridas;espesor del disco;P1;sí
+BRI-S-0019;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0019;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0019;bridas;chaflán exterior;P1;sí
+BRI-S-0019;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0019;bridas;rugosidad general;P3;sí
+BRI-S-0020;bridas;Ø exterior;P1;sí
+BRI-S-0020;bridas;agujero central H7;P0;sí
+BRI-S-0020;bridas;espesor del disco;P1;sí
+BRI-S-0020;bridas;Ø del cubo;P1;sí
+BRI-S-0020;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0020;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0020;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0020;bridas;chaflán exterior;P1;sí
+BRI-S-0020;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0020;bridas;rugosidad general;P3;sí
+BRI-S-0021;bridas;Ø exterior;P1;sí
+BRI-S-0021;bridas;agujero central H7;P0;sí
+BRI-S-0021;bridas;espesor del disco;P1;sí
+BRI-S-0021;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0021;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0021;bridas;chaflán exterior;P1;sí
+BRI-S-0021;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0021;bridas;rugosidad general;P3;sí
+BRI-S-0022;bridas;Ø exterior;P1;sí
+BRI-S-0022;bridas;agujero central H7;P0;sí
+BRI-S-0022;bridas;espesor del disco;P1;sí
+BRI-S-0022;bridas;Ø del cubo;P1;sí
+BRI-S-0022;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0022;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0022;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0022;bridas;chaflán exterior;P1;sí
+BRI-S-0022;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0022;bridas;rugosidad general;P3;sí
+BRI-S-0023;bridas;Ø exterior;P1;sí
+BRI-S-0023;bridas;agujero central H7;P0;sí
+BRI-S-0023;bridas;espesor del disco;P1;sí
+BRI-S-0023;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0023;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0023;bridas;chaflán exterior;P1;sí
+BRI-S-0023;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0023;bridas;rugosidad general;P3;sí
+BRI-S-0024;bridas;Ø exterior;P1;sí
+BRI-S-0024;bridas;agujero central H7;P0;sí
+BRI-S-0024;bridas;espesor del disco;P1;sí
+BRI-S-0024;bridas;Ø del cubo;P1;sí
+BRI-S-0024;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0024;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0024;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0024;bridas;chaflán exterior;P1;sí
+BRI-S-0024;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0024;bridas;rugosidad general;P3;sí
+BRI-S-0025;bridas;Ø exterior;P1;sí
+BRI-S-0025;bridas;agujero central H7;P0;sí
+BRI-S-0025;bridas;espesor del disco;P1;sí
+BRI-S-0025;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0025;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0025;bridas;chaflán exterior;P1;sí
+BRI-S-0025;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0025;bridas;rugosidad general;P3;sí
+BRI-S-0026;bridas;Ø exterior;P1;sí
+BRI-S-0026;bridas;agujero central H7;P0;sí
+BRI-S-0026;bridas;espesor del disco;P1;sí
+BRI-S-0026;bridas;Ø del cubo;P1;sí
+BRI-S-0026;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0026;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0026;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0026;bridas;chaflán exterior;P1;sí
+BRI-S-0026;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0026;bridas;rugosidad general;P3;sí
+BRI-S-0027;bridas;Ø exterior;P1;sí
+BRI-S-0027;bridas;agujero central H7;P0;sí
+BRI-S-0027;bridas;espesor del disco;P1;sí
+BRI-S-0027;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0027;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0027;bridas;chaflán exterior;P1;sí
+BRI-S-0027;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0027;bridas;rugosidad general;P3;sí
+BRI-S-0028;bridas;Ø exterior;P1;sí
+BRI-S-0028;bridas;agujero central H7;P0;sí
+BRI-S-0028;bridas;espesor del disco;P1;sí
+BRI-S-0028;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0028;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0028;bridas;chaflán exterior;P1;sí
+BRI-S-0028;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0028;bridas;rugosidad general;P3;sí
+BRI-S-0029;bridas;Ø exterior;P1;sí
+BRI-S-0029;bridas;agujero central H7;P0;sí
+BRI-S-0029;bridas;espesor del disco;P1;sí
+BRI-S-0029;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0029;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0029;bridas;chaflán exterior;P1;sí
+BRI-S-0029;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0029;bridas;rugosidad general;P3;sí
+BRI-S-0030;bridas;Ø exterior;P1;sí
+BRI-S-0030;bridas;agujero central H7;P0;sí
+BRI-S-0030;bridas;espesor del disco;P1;sí
+BRI-S-0030;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0030;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0030;bridas;chaflán exterior;P1;sí
+BRI-S-0030;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0030;bridas;rugosidad general;P3;sí
+BRI-S-0031;bridas;Ø exterior;P1;sí
+BRI-S-0031;bridas;agujero central H7;P0;sí
+BRI-S-0031;bridas;espesor del disco;P1;sí
+BRI-S-0031;bridas;Ø del cubo;P1;sí
+BRI-S-0031;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0031;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0031;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0031;bridas;chaflán exterior;P1;sí
+BRI-S-0031;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0031;bridas;rugosidad general;P3;sí
+BRI-S-0032;bridas;Ø exterior;P1;sí
+BRI-S-0032;bridas;agujero central H7;P0;sí
+BRI-S-0032;bridas;espesor del disco;P1;sí
+BRI-S-0032;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0032;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0032;bridas;chaflán exterior;P1;sí
+BRI-S-0032;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0032;bridas;rugosidad general;P3;sí
+BRI-S-0033;bridas;Ø exterior;P1;sí
+BRI-S-0033;bridas;agujero central H7;P0;sí
+BRI-S-0033;bridas;espesor del disco;P1;sí
+BRI-S-0033;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0033;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0033;bridas;chaflán exterior;P1;sí
+BRI-S-0033;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0033;bridas;rugosidad general;P3;sí
+BRI-S-0034;bridas;Ø exterior;P1;sí
+BRI-S-0034;bridas;agujero central H7;P0;sí
+BRI-S-0034;bridas;espesor del disco;P1;sí
+BRI-S-0034;bridas;Ø del cubo;P1;sí
+BRI-S-0034;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0034;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0034;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0034;bridas;chaflán exterior;P1;sí
+BRI-S-0034;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0034;bridas;rugosidad general;P3;sí
+BRI-S-0035;bridas;Ø exterior;P1;sí
+BRI-S-0035;bridas;agujero central H7;P0;sí
+BRI-S-0035;bridas;espesor del disco;P1;sí
+BRI-S-0035;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0035;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0035;bridas;chaflán exterior;P1;sí
+BRI-S-0035;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0035;bridas;rugosidad general;P3;sí
+BRI-S-0036;bridas;Ø exterior;P1;sí
+BRI-S-0036;bridas;agujero central H7;P0;sí
+BRI-S-0036;bridas;espesor del disco;P1;sí
+BRI-S-0036;bridas;Ø del cubo;P1;sí
+BRI-S-0036;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0036;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0036;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0036;bridas;chaflán exterior;P1;sí
+BRI-S-0036;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0036;bridas;rugosidad general;P3;sí
+BRI-S-0037;bridas;Ø exterior;P1;sí
+BRI-S-0037;bridas;agujero central H7;P0;sí
+BRI-S-0037;bridas;espesor del disco;P1;sí
+BRI-S-0037;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0037;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0037;bridas;chaflán exterior;P1;sí
+BRI-S-0037;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0037;bridas;rugosidad general;P3;sí
+BRI-S-0038;bridas;Ø exterior;P1;sí
+BRI-S-0038;bridas;agujero central H7;P0;sí
+BRI-S-0038;bridas;espesor del disco;P1;sí
+BRI-S-0038;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0038;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0038;bridas;chaflán exterior;P1;sí
+BRI-S-0038;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0038;bridas;rugosidad general;P3;sí
+BRI-S-0039;bridas;Ø exterior;P1;sí
+BRI-S-0039;bridas;agujero central H7;P0;sí
+BRI-S-0039;bridas;espesor del disco;P1;sí
+BRI-S-0039;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0039;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0039;bridas;chaflán exterior;P1;sí
+BRI-S-0039;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0039;bridas;rugosidad general;P3;sí
+BRI-S-0040;bridas;Ø exterior;P1;sí
+BRI-S-0040;bridas;agujero central H7;P0;sí
+BRI-S-0040;bridas;espesor del disco;P1;sí
+BRI-S-0040;bridas;Ø del cubo;P1;sí
+BRI-S-0040;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0040;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0040;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0040;bridas;chaflán exterior;P1;sí
+BRI-S-0040;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0040;bridas;rugosidad general;P3;sí
+BRI-S-0041;bridas;Ø exterior;P1;sí
+BRI-S-0041;bridas;agujero central H7;P0;sí
+BRI-S-0041;bridas;espesor del disco;P1;sí
+BRI-S-0041;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0041;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0041;bridas;chaflán exterior;P1;sí
+BRI-S-0041;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0041;bridas;rugosidad general;P3;sí
+BRI-S-0042;bridas;Ø exterior;P1;sí
+BRI-S-0042;bridas;agujero central H7;P0;sí
+BRI-S-0042;bridas;espesor del disco;P1;sí
+BRI-S-0042;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0042;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0042;bridas;chaflán exterior;P1;sí
+BRI-S-0042;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0042;bridas;rugosidad general;P3;sí
+BRI-S-0043;bridas;Ø exterior;P1;sí
+BRI-S-0043;bridas;agujero central H7;P0;sí
+BRI-S-0043;bridas;espesor del disco;P1;sí
+BRI-S-0043;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0043;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0043;bridas;chaflán exterior;P1;sí
+BRI-S-0043;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0043;bridas;rugosidad general;P3;sí
+BRI-S-0044;bridas;Ø exterior;P1;sí
+BRI-S-0044;bridas;agujero central H7;P0;sí
+BRI-S-0044;bridas;espesor del disco;P1;sí
+BRI-S-0044;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0044;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0044;bridas;chaflán exterior;P1;sí
+BRI-S-0044;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0044;bridas;rugosidad general;P3;sí
+BRI-S-0045;bridas;Ø exterior;P1;sí
+BRI-S-0045;bridas;agujero central H7;P0;sí
+BRI-S-0045;bridas;espesor del disco;P1;sí
+BRI-S-0045;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0045;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0045;bridas;chaflán exterior;P1;sí
+BRI-S-0045;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0045;bridas;rugosidad general;P3;sí
+BRI-S-0046;bridas;Ø exterior;P1;sí
+BRI-S-0046;bridas;agujero central H7;P0;sí
+BRI-S-0046;bridas;espesor del disco;P1;sí
+BRI-S-0046;bridas;Ø del cubo;P1;sí
+BRI-S-0046;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0046;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0046;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0046;bridas;chaflán exterior;P1;sí
+BRI-S-0046;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0046;bridas;rugosidad general;P3;sí
+BRI-S-0047;bridas;Ø exterior;P1;sí
+BRI-S-0047;bridas;agujero central H7;P0;sí
+BRI-S-0047;bridas;espesor del disco;P1;sí
+BRI-S-0047;bridas;Ø del cubo;P1;sí
+BRI-S-0047;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0047;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0047;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0047;bridas;chaflán exterior;P1;sí
+BRI-S-0047;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0047;bridas;rugosidad general;P3;sí
+BRI-S-0048;bridas;Ø exterior;P1;sí
+BRI-S-0048;bridas;agujero central H7;P0;sí
+BRI-S-0048;bridas;espesor del disco;P1;sí
+BRI-S-0048;bridas;Ø del cubo;P1;sí
+BRI-S-0048;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0048;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0048;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0048;bridas;chaflán exterior;P1;sí
+BRI-S-0048;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0048;bridas;rugosidad general;P3;sí
+BRI-S-0049;bridas;Ø exterior;P1;sí
+BRI-S-0049;bridas;agujero central H7;P0;sí
+BRI-S-0049;bridas;espesor del disco;P1;sí
+BRI-S-0049;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0049;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0049;bridas;chaflán exterior;P1;sí
+BRI-S-0049;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0049;bridas;rugosidad general;P3;sí
+BRI-S-0050;bridas;Ø exterior;P1;sí
+BRI-S-0050;bridas;agujero central H7;P0;sí
+BRI-S-0050;bridas;espesor del disco;P1;sí
+BRI-S-0050;bridas;Ø del cubo;P1;sí
+BRI-S-0050;bridas;altura total (disco + cubo);P1;sí
+BRI-S-0050;bridas;Ø primitivo del patrón;P0;sí
+BRI-S-0050;bridas;nota de taladros (N× Ø);P0;sí
+BRI-S-0050;bridas;chaflán exterior;P1;sí
+BRI-S-0050;bridas;rugosidad del agujero H7;P0;sí
+BRI-S-0050;bridas;rugosidad general;P3;sí
+CAS-S-0001;casquillos;longitud total;P1;sí
+CAS-S-0001;casquillos;Ø exterior;P1;sí
+CAS-S-0001;casquillos;Ø interior H7;P0;sí
+CAS-S-0001;casquillos;Ø de valona;P1;sí
+CAS-S-0001;casquillos;espesor de valona;P1;sí
+CAS-S-0001;casquillos;chaflanes;P1;sí
+CAS-S-0001;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0001;casquillos;rugosidad general;P3;sí
+CAS-S-0002;casquillos;longitud total;P1;sí
+CAS-S-0002;casquillos;Ø exterior;P1;sí
+CAS-S-0002;casquillos;Ø interior H7;P0;sí
+CAS-S-0002;casquillos;Ø de valona;P1;sí
+CAS-S-0002;casquillos;espesor de valona;P1;sí
+CAS-S-0002;casquillos;chaflanes;P1;sí
+CAS-S-0002;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0002;casquillos;rugosidad general;P3;sí
+CAS-S-0003;casquillos;longitud total;P1;sí
+CAS-S-0003;casquillos;Ø exterior;P1;sí
+CAS-S-0003;casquillos;Ø interior H7;P0;sí
+CAS-S-0003;casquillos;Ø de valona;P1;sí
+CAS-S-0003;casquillos;espesor de valona;P1;sí
+CAS-S-0003;casquillos;chaflanes;P1;sí
+CAS-S-0003;casquillos;taladro de engrase: Ø;P0;sí
+CAS-S-0003;casquillos;taladro de engrase: situación;P0;sí
+CAS-S-0003;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0003;casquillos;rugosidad general;P3;sí
+CAS-S-0004;casquillos;longitud total;P1;sí
+CAS-S-0004;casquillos;Ø exterior;P1;sí
+CAS-S-0004;casquillos;Ø interior H7;P0;sí
+CAS-S-0004;casquillos;Ø de valona;P1;sí
+CAS-S-0004;casquillos;espesor de valona;P1;sí
+CAS-S-0004;casquillos;chaflanes;P1;sí
+CAS-S-0004;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0004;casquillos;rugosidad general;P3;sí
+CAS-S-0005;casquillos;longitud total;P1;sí
+CAS-S-0005;casquillos;Ø exterior;P1;sí
+CAS-S-0005;casquillos;Ø interior H7;P0;sí
+CAS-S-0005;casquillos;chaflanes;P1;sí
+CAS-S-0005;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0005;casquillos;rugosidad general;P3;sí
+CAS-S-0006;casquillos;longitud total;P1;sí
+CAS-S-0006;casquillos;Ø exterior;P1;sí
+CAS-S-0006;casquillos;Ø interior H7;P0;sí
+CAS-S-0006;casquillos;Ø de valona;P1;sí
+CAS-S-0006;casquillos;espesor de valona;P1;sí
+CAS-S-0006;casquillos;chaflanes;P1;sí
+CAS-S-0006;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0006;casquillos;rugosidad general;P3;sí
+CAS-S-0007;casquillos;longitud total;P1;sí
+CAS-S-0007;casquillos;Ø exterior;P1;sí
+CAS-S-0007;casquillos;Ø interior H7;P0;sí
+CAS-S-0007;casquillos;Ø de valona;P1;sí
+CAS-S-0007;casquillos;espesor de valona;P1;sí
+CAS-S-0007;casquillos;chaflanes;P1;sí
+CAS-S-0007;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0007;casquillos;rugosidad general;P3;sí
+CAS-S-0008;casquillos;longitud total;P1;sí
+CAS-S-0008;casquillos;Ø exterior;P1;sí
+CAS-S-0008;casquillos;Ø interior H7;P0;sí
+CAS-S-0008;casquillos;Ø de valona;P1;sí
+CAS-S-0008;casquillos;espesor de valona;P1;sí
+CAS-S-0008;casquillos;chaflanes;P1;sí
+CAS-S-0008;casquillos;taladro de engrase: Ø;P0;sí
+CAS-S-0008;casquillos;taladro de engrase: situación;P0;sí
+CAS-S-0008;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0008;casquillos;rugosidad general;P3;sí
+CAS-S-0009;casquillos;longitud total;P1;sí
+CAS-S-0009;casquillos;Ø exterior;P1;sí
+CAS-S-0009;casquillos;Ø interior H7;P0;sí
+CAS-S-0009;casquillos;Ø de valona;P1;sí
+CAS-S-0009;casquillos;espesor de valona;P1;sí
+CAS-S-0009;casquillos;chaflanes;P1;sí
+CAS-S-0009;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0009;casquillos;rugosidad general;P3;sí
+CAS-S-0010;casquillos;longitud total;P1;sí
+CAS-S-0010;casquillos;Ø exterior;P1;sí
+CAS-S-0010;casquillos;Ø interior H7;P0;sí
+CAS-S-0010;casquillos;chaflanes;P1;sí
+CAS-S-0010;casquillos;taladro de engrase: Ø;P0;sí
+CAS-S-0010;casquillos;taladro de engrase: situación;P0;sí
+CAS-S-0010;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0010;casquillos;rugosidad general;P3;sí
+CAS-S-0011;casquillos;longitud total;P1;sí
+CAS-S-0011;casquillos;Ø exterior;P1;sí
+CAS-S-0011;casquillos;Ø interior H7;P0;sí
+CAS-S-0011;casquillos;Ø de valona;P1;sí
+CAS-S-0011;casquillos;espesor de valona;P1;sí
+CAS-S-0011;casquillos;chaflanes;P1;sí
+CAS-S-0011;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0011;casquillos;rugosidad general;P3;sí
+CAS-S-0012;casquillos;longitud total;P1;sí
+CAS-S-0012;casquillos;Ø exterior;P1;sí
+CAS-S-0012;casquillos;Ø interior H7;P0;sí
+CAS-S-0012;casquillos;Ø de valona;P1;sí
+CAS-S-0012;casquillos;espesor de valona;P1;sí
+CAS-S-0012;casquillos;chaflanes;P1;sí
+CAS-S-0012;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0012;casquillos;rugosidad general;P3;sí
+CAS-S-0013;casquillos;longitud total;P1;sí
+CAS-S-0013;casquillos;Ø exterior;P1;sí
+CAS-S-0013;casquillos;Ø interior H7;P0;sí
+CAS-S-0013;casquillos;Ø de valona;P1;sí
+CAS-S-0013;casquillos;espesor de valona;P1;sí
+CAS-S-0013;casquillos;chaflanes;P1;sí
+CAS-S-0013;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0013;casquillos;rugosidad general;P3;sí
+CAS-S-0014;casquillos;longitud total;P1;sí
+CAS-S-0014;casquillos;Ø exterior;P1;sí
+CAS-S-0014;casquillos;Ø interior H7;P0;sí
+CAS-S-0014;casquillos;Ø de valona;P1;sí
+CAS-S-0014;casquillos;espesor de valona;P1;sí
+CAS-S-0014;casquillos;chaflanes;P1;sí
+CAS-S-0014;casquillos;taladro de engrase: Ø;P0;sí
+CAS-S-0014;casquillos;taladro de engrase: situación;P0;sí
+CAS-S-0014;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0014;casquillos;rugosidad general;P3;sí
+CAS-S-0015;casquillos;longitud total;P1;sí
+CAS-S-0015;casquillos;Ø exterior;P1;sí
+CAS-S-0015;casquillos;Ø interior H7;P0;sí
+CAS-S-0015;casquillos;chaflanes;P1;sí
+CAS-S-0015;casquillos;taladro de engrase: Ø;P0;sí
+CAS-S-0015;casquillos;taladro de engrase: situación;P0;sí
+CAS-S-0015;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0015;casquillos;rugosidad general;P3;sí
+CAS-S-0016;casquillos;longitud total;P1;sí
+CAS-S-0016;casquillos;Ø exterior;P1;sí
+CAS-S-0016;casquillos;Ø interior H7;P0;sí
+CAS-S-0016;casquillos;chaflanes;P1;sí
+CAS-S-0016;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0016;casquillos;rugosidad general;P3;sí
+CAS-S-0017;casquillos;longitud total;P1;sí
+CAS-S-0017;casquillos;Ø exterior;P1;sí
+CAS-S-0017;casquillos;Ø interior H7;P0;sí
+CAS-S-0017;casquillos;chaflanes;P1;sí
+CAS-S-0017;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0017;casquillos;rugosidad general;P3;sí
+CAS-S-0018;casquillos;longitud total;P1;sí
+CAS-S-0018;casquillos;Ø exterior;P1;sí
+CAS-S-0018;casquillos;Ø interior H7;P0;sí
+CAS-S-0018;casquillos;Ø de valona;P1;sí
+CAS-S-0018;casquillos;espesor de valona;P1;sí
+CAS-S-0018;casquillos;chaflanes;P1;sí
+CAS-S-0018;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0018;casquillos;rugosidad general;P3;sí
+CAS-S-0019;casquillos;longitud total;P1;sí
+CAS-S-0019;casquillos;Ø exterior;P1;sí
+CAS-S-0019;casquillos;Ø interior H7;P0;sí
+CAS-S-0019;casquillos;Ø de valona;P1;sí
+CAS-S-0019;casquillos;espesor de valona;P1;sí
+CAS-S-0019;casquillos;chaflanes;P1;sí
+CAS-S-0019;casquillos;taladro de engrase: Ø;P0;sí
+CAS-S-0019;casquillos;taladro de engrase: situación;P0;sí
+CAS-S-0019;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0019;casquillos;rugosidad general;P3;sí
+CAS-S-0020;casquillos;longitud total;P1;sí
+CAS-S-0020;casquillos;Ø exterior;P1;sí
+CAS-S-0020;casquillos;Ø interior H7;P0;sí
+CAS-S-0020;casquillos;Ø de valona;P1;sí
+CAS-S-0020;casquillos;espesor de valona;P1;sí
+CAS-S-0020;casquillos;chaflanes;P1;sí
+CAS-S-0020;casquillos;taladro de engrase: Ø;P0;sí
+CAS-S-0020;casquillos;taladro de engrase: situación;P0;sí
+CAS-S-0020;casquillos;rugosidad del agujero;P0;sí
+CAS-S-0020;casquillos;rugosidad general;P3;sí
+EJE-S-0001;ejes;tramo 1: Ø20;P1;sí
+EJE-S-0001;ejes;tramo 1: situación del extremo x=55;P1;sí
+EJE-S-0001;ejes;tramo 2: Ø30;P1;sí
+EJE-S-0001;ejes;tramo 2: situación del extremo x=120;P1;sí
+EJE-S-0001;ejes;tramo 3: Ø20;P0;sí
+EJE-S-0001;ejes;tramo 3: situación del extremo x=175;P1;sí
+EJE-S-0001;ejes;tramo 4: Ø15;P1;sí
+EJE-S-0001;ejes;tramo 4: situación del extremo x=255;P1;sí
+EJE-S-0001;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0001;ejes;radios de acuerdo;P1;sí
+EJE-S-0001;ejes;chavetero: longitud;P0;sí
+EJE-S-0001;ejes;chavetero: ancho b;P0;sí
+EJE-S-0001;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0001;ejes;chavetero: situación;P0;sí
+EJE-S-0001;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0001;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0001;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0001;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0001;ejes;rugosidad general;P3;sí
+EJE-S-0002;ejes;tramo 1: Ø12;P1;sí
+EJE-S-0002;ejes;tramo 1: situación del extremo x=70;P1;sí
+EJE-S-0002;ejes;tramo 2: Ø17;P1;sí
+EJE-S-0002;ejes;tramo 2: situación del extremo x=140;P1;sí
+EJE-S-0002;ejes;tramo 3: Ø15;P1;sí
+EJE-S-0002;ejes;tramo 3: situación del extremo x=205;P1;sí
+EJE-S-0002;ejes;tramo 4: Ø12;P0;sí
+EJE-S-0002;ejes;tramo 4: situación del extremo x=280;P1;sí
+EJE-S-0002;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0002;ejes;radios de acuerdo;P1;sí
+EJE-S-0002;ejes;chavetero: longitud;P0;sí
+EJE-S-0002;ejes;chavetero: ancho b;P0;sí
+EJE-S-0002;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0002;ejes;chavetero: situación;P0;sí
+EJE-S-0002;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0002;ejes;rugosidad general;P3;sí
+EJE-S-0003;ejes;tramo 1: Ø20;P1;sí
+EJE-S-0003;ejes;tramo 1: situación del extremo x=55;P1;sí
+EJE-S-0003;ejes;tramo 2: Ø30;P1;sí
+EJE-S-0003;ejes;tramo 2: situación del extremo x=100;P1;sí
+EJE-S-0003;ejes;tramo 3: Ø40;P0;sí
+EJE-S-0003;ejes;tramo 3: situación del extremo x=160;P1;sí
+EJE-S-0003;ejes;tramo 4: Ø30;P1;sí
+EJE-S-0003;ejes;tramo 4: situación del extremo x=210;P1;sí
+EJE-S-0003;ejes;tramo 5: Ø25;P1;sí
+EJE-S-0003;ejes;tramo 5: situación del extremo x=250;P1;sí
+EJE-S-0003;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0003;ejes;radios de acuerdo;P1;sí
+EJE-S-0003;ejes;chavetero: longitud;P0;sí
+EJE-S-0003;ejes;chavetero: ancho b;P0;sí
+EJE-S-0003;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0003;ejes;chavetero: situación;P0;sí
+EJE-S-0003;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0003;ejes;rugosidad general;P3;sí
+EJE-S-0004;ejes;tramo 1: Ø17;P1;sí
+EJE-S-0004;ejes;tramo 1: situación del extremo x=60;P1;sí
+EJE-S-0004;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0004;ejes;tramo 2: situación del extremo x=100;P1;sí
+EJE-S-0004;ejes;tramo 3: Ø35;P1;sí
+EJE-S-0004;ejes;tramo 3: situación del extremo x=180;P1;sí
+EJE-S-0004;ejes;tramo 4: Ø25;P0;sí
+EJE-S-0004;ejes;tramo 4: situación del extremo x=235;P1;sí
+EJE-S-0004;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0004;ejes;radios de acuerdo;P1;sí
+EJE-S-0004;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0004;ejes;rugosidad general;P3;sí
+EJE-S-0005;ejes;tramo 1: Ø20;P1;sí
+EJE-S-0005;ejes;tramo 1: situación del extremo x=70;P1;sí
+EJE-S-0005;ejes;tramo 2: Ø30;P1;sí
+EJE-S-0005;ejes;tramo 2: situación del extremo x=120;P1;sí
+EJE-S-0005;ejes;tramo 3: Ø35;P1;sí
+EJE-S-0005;ejes;tramo 3: situación del extremo x=185;P1;sí
+EJE-S-0005;ejes;tramo 4: Ø30;P0;sí
+EJE-S-0005;ejes;tramo 4: situación del extremo x=265;P1;sí
+EJE-S-0005;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0005;ejes;radios de acuerdo;P1;sí
+EJE-S-0005;ejes;chavetero: longitud;P0;sí
+EJE-S-0005;ejes;chavetero: ancho b;P0;sí
+EJE-S-0005;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0005;ejes;chavetero: situación;P0;sí
+EJE-S-0005;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0005;ejes;rugosidad general;P3;sí
+EJE-S-0006;ejes;tramo 1: Ø17;P0;sí
+EJE-S-0006;ejes;tramo 1: situación del extremo x=25;P1;sí
+EJE-S-0006;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0006;ejes;tramo 2: situación del extremo x=70;P1;sí
+EJE-S-0006;ejes;tramo 3: Ø20;P1;sí
+EJE-S-0006;ejes;tramo 3: situación del extremo x=105;P1;sí
+EJE-S-0006;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0006;ejes;radios de acuerdo;P1;sí
+EJE-S-0006;ejes;chavetero: longitud;P0;sí
+EJE-S-0006;ejes;chavetero: ancho b;P0;sí
+EJE-S-0006;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0006;ejes;chavetero: situación;P0;sí
+EJE-S-0006;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0006;ejes;rugosidad general;P3;sí
+EJE-S-0007;ejes;tramo 1: Ø15;P0;sí
+EJE-S-0007;ejes;tramo 1: situación del extremo x=75;P1;sí
+EJE-S-0007;ejes;tramo 2: Ø20;P1;sí
+EJE-S-0007;ejes;tramo 2: situación del extremo x=150;P1;sí
+EJE-S-0007;ejes;tramo 3: Ø30;P1;sí
+EJE-S-0007;ejes;tramo 3: situación del extremo x=210;P1;sí
+EJE-S-0007;ejes;tramo 4: Ø25;P1;sí
+EJE-S-0007;ejes;tramo 4: situación del extremo x=240;P1;sí
+EJE-S-0007;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0007;ejes;radios de acuerdo;P1;sí
+EJE-S-0007;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0007;ejes;rugosidad general;P3;sí
+EJE-S-0008;ejes;tramo 1: Ø20;P0;sí
+EJE-S-0008;ejes;tramo 1: situación del extremo x=30;P1;sí
+EJE-S-0008;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0008;ejes;tramo 2: situación del extremo x=110;P1;sí
+EJE-S-0008;ejes;tramo 3: Ø30;P1;sí
+EJE-S-0008;ejes;tramo 3: situación del extremo x=165;P1;sí
+EJE-S-0008;ejes;tramo 4: rosca20;P0;sí
+EJE-S-0008;ejes;tramo 4: situación del extremo x=215;P1;sí
+EJE-S-0008;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0008;ejes;radios de acuerdo;P1;sí
+EJE-S-0008;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0008;ejes;rugosidad general;P3;sí
+EJE-S-0009;ejes;tramo 1: Ø20;P0;sí
+EJE-S-0009;ejes;tramo 1: situación del extremo x=25;P1;sí
+EJE-S-0009;ejes;tramo 2: Ø30;P1;sí
+EJE-S-0009;ejes;tramo 2: situación del extremo x=90;P1;sí
+EJE-S-0009;ejes;tramo 3: rosca20;P0;sí
+EJE-S-0009;ejes;tramo 3: situación del extremo x=135;P1;sí
+EJE-S-0009;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0009;ejes;radios de acuerdo;P1;sí
+EJE-S-0009;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0009;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0009;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0009;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0009;ejes;rugosidad general;P3;sí
+EJE-S-0010;ejes;tramo 1: Ø20;P1;sí
+EJE-S-0010;ejes;tramo 1: situación del extremo x=35;P1;sí
+EJE-S-0010;ejes;tramo 2: Ø30;P1;sí
+EJE-S-0010;ejes;tramo 2: situación del extremo x=75;P1;sí
+EJE-S-0010;ejes;tramo 3: Ø20;P1;sí
+EJE-S-0010;ejes;tramo 3: situación del extremo x=95;P1;sí
+EJE-S-0010;ejes;tramo 4: Ø15;P0;sí
+EJE-S-0010;ejes;tramo 4: situación del extremo x=145;P1;sí
+EJE-S-0010;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0010;ejes;radios de acuerdo;P1;sí
+EJE-S-0010;ejes;chavetero: longitud;P0;sí
+EJE-S-0010;ejes;chavetero: ancho b;P0;sí
+EJE-S-0010;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0010;ejes;chavetero: situación;P0;sí
+EJE-S-0010;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0010;ejes;rugosidad general;P3;sí
+EJE-S-0011;ejes;tramo 1: Ø12;P1;sí
+EJE-S-0011;ejes;tramo 1: situación del extremo x=80;P1;sí
+EJE-S-0011;ejes;tramo 2: Ø17;P1;sí
+EJE-S-0011;ejes;tramo 2: situación del extremo x=100;P1;sí
+EJE-S-0011;ejes;tramo 3: Ø25;P1;sí
+EJE-S-0011;ejes;tramo 3: situación del extremo x=170;P1;sí
+EJE-S-0011;ejes;tramo 4: Ø17;P0;sí
+EJE-S-0011;ejes;tramo 4: situación del extremo x=215;P1;sí
+EJE-S-0011;ejes;tramo 5: rosca12;P0;sí
+EJE-S-0011;ejes;tramo 5: situación del extremo x=235;P1;sí
+EJE-S-0011;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0011;ejes;radios de acuerdo;P1;sí
+EJE-S-0011;ejes;chavetero: longitud;P0;sí
+EJE-S-0011;ejes;chavetero: ancho b;P0;sí
+EJE-S-0011;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0011;ejes;chavetero: situación;P0;sí
+EJE-S-0011;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0011;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0011;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0011;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0011;ejes;rugosidad general;P3;sí
+EJE-S-0012;ejes;tramo 1: Ø15;P1;sí
+EJE-S-0012;ejes;tramo 1: situación del extremo x=35;P1;sí
+EJE-S-0012;ejes;tramo 2: Ø17;P1;sí
+EJE-S-0012;ejes;tramo 2: situación del extremo x=85;P1;sí
+EJE-S-0012;ejes;tramo 3: Ø15;P0;sí
+EJE-S-0012;ejes;tramo 3: situación del extremo x=145;P1;sí
+EJE-S-0012;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0012;ejes;radios de acuerdo;P1;sí
+EJE-S-0012;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0012;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0012;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0012;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0012;ejes;rugosidad general;P3;sí
+EJE-S-0013;ejes;tramo 1: Ø15;P0;sí
+EJE-S-0013;ejes;tramo 1: situación del extremo x=70;P1;sí
+EJE-S-0013;ejes;tramo 2: Ø20;P1;sí
+EJE-S-0013;ejes;tramo 2: situación del extremo x=120;P1;sí
+EJE-S-0013;ejes;tramo 3: Ø15;P1;sí
+EJE-S-0013;ejes;tramo 3: situación del extremo x=195;P1;sí
+EJE-S-0013;ejes;tramo 4: rosca12;P0;sí
+EJE-S-0013;ejes;tramo 4: situación del extremo x=230;P1;sí
+EJE-S-0013;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0013;ejes;radios de acuerdo;P1;sí
+EJE-S-0013;ejes;chavetero: longitud;P0;sí
+EJE-S-0013;ejes;chavetero: ancho b;P0;sí
+EJE-S-0013;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0013;ejes;chavetero: situación;P0;sí
+EJE-S-0013;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0013;ejes;rugosidad general;P3;sí
+EJE-S-0014;ejes;tramo 1: Ø12;P1;sí
+EJE-S-0014;ejes;tramo 1: situación del extremo x=35;P1;sí
+EJE-S-0014;ejes;tramo 2: Ø15;P0;sí
+EJE-S-0014;ejes;tramo 2: situación del extremo x=90;P1;sí
+EJE-S-0014;ejes;tramo 3: Ø12;P1;sí
+EJE-S-0014;ejes;tramo 3: situación del extremo x=185;P1;sí
+EJE-S-0014;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0014;ejes;radios de acuerdo;P1;sí
+EJE-S-0014;ejes;chavetero: longitud;P0;sí
+EJE-S-0014;ejes;chavetero: ancho b;P0;sí
+EJE-S-0014;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0014;ejes;chavetero: situación;P0;sí
+EJE-S-0014;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0014;ejes;rugosidad general;P3;sí
+EJE-S-0015;ejes;tramo 1: Ø17;P1;sí
+EJE-S-0015;ejes;tramo 1: situación del extremo x=40;P1;sí
+EJE-S-0015;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0015;ejes;tramo 2: situación del extremo x=100;P1;sí
+EJE-S-0015;ejes;tramo 3: Ø17;P1;sí
+EJE-S-0015;ejes;tramo 3: situación del extremo x=115;P1;sí
+EJE-S-0015;ejes;tramo 4: Ø12;P0;sí
+EJE-S-0015;ejes;tramo 4: situación del extremo x=185;P1;sí
+EJE-S-0015;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0015;ejes;radios de acuerdo;P1;sí
+EJE-S-0015;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0015;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0015;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0015;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0015;ejes;rugosidad general;P3;sí
+EJE-S-0016;ejes;tramo 1: Ø15;P1;sí
+EJE-S-0016;ejes;tramo 1: situación del extremo x=65;P1;sí
+EJE-S-0016;ejes;tramo 2: Ø17;P1;sí
+EJE-S-0016;ejes;tramo 2: situación del extremo x=145;P1;sí
+EJE-S-0016;ejes;tramo 3: Ø15;P0;sí
+EJE-S-0016;ejes;tramo 3: situación del extremo x=225;P1;sí
+EJE-S-0016;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0016;ejes;radios de acuerdo;P1;sí
+EJE-S-0016;ejes;chavetero: longitud;P0;sí
+EJE-S-0016;ejes;chavetero: ancho b;P0;sí
+EJE-S-0016;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0016;ejes;chavetero: situación;P0;sí
+EJE-S-0016;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0016;ejes;rugosidad general;P3;sí
+EJE-S-0017;ejes;tramo 1: Ø20;P1;sí
+EJE-S-0017;ejes;tramo 1: situación del extremo x=40;P1;sí
+EJE-S-0017;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0017;ejes;tramo 2: situación del extremo x=100;P1;sí
+EJE-S-0017;ejes;tramo 3: Ø20;P0;sí
+EJE-S-0017;ejes;tramo 3: situación del extremo x=120;P1;sí
+EJE-S-0017;ejes;tramo 4: Ø15;P1;sí
+EJE-S-0017;ejes;tramo 4: situación del extremo x=140;P1;sí
+EJE-S-0017;ejes;tramo 5: Ø12;P1;sí
+EJE-S-0017;ejes;tramo 5: situación del extremo x=160;P1;sí
+EJE-S-0017;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0017;ejes;radios de acuerdo;P1;sí
+EJE-S-0017;ejes;chavetero: longitud;P0;sí
+EJE-S-0017;ejes;chavetero: ancho b;P0;sí
+EJE-S-0017;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0017;ejes;chavetero: situación;P0;sí
+EJE-S-0017;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0017;ejes;rugosidad general;P3;sí
+EJE-S-0018;ejes;tramo 1: Ø17;P1;sí
+EJE-S-0018;ejes;tramo 1: situación del extremo x=70;P1;sí
+EJE-S-0018;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0018;ejes;tramo 2: situación del extremo x=135;P1;sí
+EJE-S-0018;ejes;tramo 3: Ø30;P0;sí
+EJE-S-0018;ejes;tramo 3: situación del extremo x=175;P1;sí
+EJE-S-0018;ejes;tramo 4: Ø25;P1;sí
+EJE-S-0018;ejes;tramo 4: situación del extremo x=230;P1;sí
+EJE-S-0018;ejes;tramo 5: rosca20;P0;sí
+EJE-S-0018;ejes;tramo 5: situación del extremo x=250;P1;sí
+EJE-S-0018;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0018;ejes;radios de acuerdo;P1;sí
+EJE-S-0018;ejes;chavetero: longitud;P0;sí
+EJE-S-0018;ejes;chavetero: ancho b;P0;sí
+EJE-S-0018;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0018;ejes;chavetero: situación;P0;sí
+EJE-S-0018;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0018;ejes;rugosidad general;P3;sí
+EJE-S-0019;ejes;tramo 1: Ø17;P1;sí
+EJE-S-0019;ejes;tramo 1: situación del extremo x=80;P1;sí
+EJE-S-0019;ejes;tramo 2: Ø25;P0;sí
+EJE-S-0019;ejes;tramo 2: situación del extremo x=155;P1;sí
+EJE-S-0019;ejes;tramo 3: Ø17;P1;sí
+EJE-S-0019;ejes;tramo 3: situación del extremo x=185;P1;sí
+EJE-S-0019;ejes;tramo 4: rosca12;P0;sí
+EJE-S-0019;ejes;tramo 4: situación del extremo x=200;P1;sí
+EJE-S-0019;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0019;ejes;radios de acuerdo;P1;sí
+EJE-S-0019;ejes;chavetero: longitud;P0;sí
+EJE-S-0019;ejes;chavetero: ancho b;P0;sí
+EJE-S-0019;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0019;ejes;chavetero: situación;P0;sí
+EJE-S-0019;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0019;ejes;rugosidad general;P3;sí
+EJE-S-0020;ejes;tramo 1: Ø12;P0;sí
+EJE-S-0020;ejes;tramo 1: situación del extremo x=55;P1;sí
+EJE-S-0020;ejes;tramo 2: Ø15;P1;sí
+EJE-S-0020;ejes;tramo 2: situación del extremo x=120;P1;sí
+EJE-S-0020;ejes;tramo 3: rosca12;P0;sí
+EJE-S-0020;ejes;tramo 3: situación del extremo x=175;P1;sí
+EJE-S-0020;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0020;ejes;radios de acuerdo;P1;sí
+EJE-S-0020;ejes;chavetero: longitud;P0;sí
+EJE-S-0020;ejes;chavetero: ancho b;P0;sí
+EJE-S-0020;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0020;ejes;chavetero: situación;P0;sí
+EJE-S-0020;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0020;ejes;rugosidad general;P3;sí
+EJE-S-0021;ejes;tramo 1: Ø15;P1;sí
+EJE-S-0021;ejes;tramo 1: situación del extremo x=50;P1;sí
+EJE-S-0021;ejes;tramo 2: Ø17;P1;sí
+EJE-S-0021;ejes;tramo 2: situación del extremo x=75;P1;sí
+EJE-S-0021;ejes;tramo 3: Ø25;P1;sí
+EJE-S-0021;ejes;tramo 3: situación del extremo x=135;P1;sí
+EJE-S-0021;ejes;tramo 4: Ø35;P0;sí
+EJE-S-0021;ejes;tramo 4: situación del extremo x=195;P1;sí
+EJE-S-0021;ejes;tramo 5: Ø25;P1;sí
+EJE-S-0021;ejes;tramo 5: situación del extremo x=235;P1;sí
+EJE-S-0021;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0021;ejes;radios de acuerdo;P1;sí
+EJE-S-0021;ejes;chavetero: longitud;P0;sí
+EJE-S-0021;ejes;chavetero: ancho b;P0;sí
+EJE-S-0021;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0021;ejes;chavetero: situación;P0;sí
+EJE-S-0021;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0021;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0021;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0021;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0021;ejes;rugosidad general;P3;sí
+EJE-S-0022;ejes;tramo 1: Ø15;P0;sí
+EJE-S-0022;ejes;tramo 1: situación del extremo x=55;P1;sí
+EJE-S-0022;ejes;tramo 2: Ø17;P1;sí
+EJE-S-0022;ejes;tramo 2: situación del extremo x=135;P1;sí
+EJE-S-0022;ejes;tramo 3: Ø12;P1;sí
+EJE-S-0022;ejes;tramo 3: situación del extremo x=155;P1;sí
+EJE-S-0022;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0022;ejes;radios de acuerdo;P1;sí
+EJE-S-0022;ejes;chavetero: longitud;P0;sí
+EJE-S-0022;ejes;chavetero: ancho b;P0;sí
+EJE-S-0022;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0022;ejes;chavetero: situación;P0;sí
+EJE-S-0022;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0022;ejes;rugosidad general;P3;sí
+EJE-S-0023;ejes;tramo 1: Ø15;P1;sí
+EJE-S-0023;ejes;tramo 1: situación del extremo x=75;P1;sí
+EJE-S-0023;ejes;tramo 2: Ø20;P1;sí
+EJE-S-0023;ejes;tramo 2: situación del extremo x=95;P1;sí
+EJE-S-0023;ejes;tramo 3: Ø17;P0;sí
+EJE-S-0023;ejes;tramo 3: situación del extremo x=175;P1;sí
+EJE-S-0023;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0023;ejes;radios de acuerdo;P1;sí
+EJE-S-0023;ejes;chavetero: longitud;P0;sí
+EJE-S-0023;ejes;chavetero: ancho b;P0;sí
+EJE-S-0023;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0023;ejes;chavetero: situación;P0;sí
+EJE-S-0023;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0023;ejes;rugosidad general;P3;sí
+EJE-S-0024;ejes;tramo 1: Ø15;P1;sí
+EJE-S-0024;ejes;tramo 1: situación del extremo x=20;P1;sí
+EJE-S-0024;ejes;tramo 2: Ø20;P1;sí
+EJE-S-0024;ejes;tramo 2: situación del extremo x=85;P1;sí
+EJE-S-0024;ejes;tramo 3: Ø30;P1;sí
+EJE-S-0024;ejes;tramo 3: situación del extremo x=135;P1;sí
+EJE-S-0024;ejes;tramo 4: Ø20;P0;sí
+EJE-S-0024;ejes;tramo 4: situación del extremo x=180;P1;sí
+EJE-S-0024;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0024;ejes;radios de acuerdo;P1;sí
+EJE-S-0024;ejes;chavetero: longitud;P0;sí
+EJE-S-0024;ejes;chavetero: ancho b;P0;sí
+EJE-S-0024;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0024;ejes;chavetero: situación;P0;sí
+EJE-S-0024;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0024;ejes;rugosidad general;P3;sí
+EJE-S-0025;ejes;tramo 1: Ø12;P0;sí
+EJE-S-0025;ejes;tramo 1: situación del extremo x=20;P1;sí
+EJE-S-0025;ejes;tramo 2: Ø17;P1;sí
+EJE-S-0025;ejes;tramo 2: situación del extremo x=65;P1;sí
+EJE-S-0025;ejes;tramo 3: rosca12;P0;sí
+EJE-S-0025;ejes;tramo 3: situación del extremo x=110;P1;sí
+EJE-S-0025;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0025;ejes;radios de acuerdo;P1;sí
+EJE-S-0025;ejes;chavetero: longitud;P0;sí
+EJE-S-0025;ejes;chavetero: ancho b;P0;sí
+EJE-S-0025;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0025;ejes;chavetero: situación;P0;sí
+EJE-S-0025;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0025;ejes;rugosidad general;P3;sí
+EJE-S-0026;ejes;tramo 1: Ø15;P1;sí
+EJE-S-0026;ejes;tramo 1: situación del extremo x=30;P1;sí
+EJE-S-0026;ejes;tramo 2: Ø17;P0;sí
+EJE-S-0026;ejes;tramo 2: situación del extremo x=85;P1;sí
+EJE-S-0026;ejes;tramo 3: rosca12;P0;sí
+EJE-S-0026;ejes;tramo 3: situación del extremo x=140;P1;sí
+EJE-S-0026;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0026;ejes;radios de acuerdo;P1;sí
+EJE-S-0026;ejes;chavetero: longitud;P0;sí
+EJE-S-0026;ejes;chavetero: ancho b;P0;sí
+EJE-S-0026;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0026;ejes;chavetero: situación;P0;sí
+EJE-S-0026;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0026;ejes;rugosidad general;P3;sí
+EJE-S-0027;ejes;tramo 1: Ø20;P0;sí
+EJE-S-0027;ejes;tramo 1: situación del extremo x=80;P1;sí
+EJE-S-0027;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0027;ejes;tramo 2: situación del extremo x=155;P1;sí
+EJE-S-0027;ejes;tramo 3: Ø17;P1;sí
+EJE-S-0027;ejes;tramo 3: situación del extremo x=225;P1;sí
+EJE-S-0027;ejes;tramo 4: rosca12;P0;sí
+EJE-S-0027;ejes;tramo 4: situación del extremo x=260;P1;sí
+EJE-S-0027;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0027;ejes;radios de acuerdo;P1;sí
+EJE-S-0027;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0027;ejes;rugosidad general;P3;sí
+EJE-S-0028;ejes;tramo 1: Ø15;P0;sí
+EJE-S-0028;ejes;tramo 1: situación del extremo x=70;P1;sí
+EJE-S-0028;ejes;tramo 2: Ø20;P1;sí
+EJE-S-0028;ejes;tramo 2: situación del extremo x=115;P1;sí
+EJE-S-0028;ejes;tramo 3: Ø17;P1;sí
+EJE-S-0028;ejes;tramo 3: situación del extremo x=175;P1;sí
+EJE-S-0028;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0028;ejes;radios de acuerdo;P1;sí
+EJE-S-0028;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0028;ejes;rugosidad general;P3;sí
+EJE-S-0029;ejes;tramo 1: Ø17;P1;sí
+EJE-S-0029;ejes;tramo 1: situación del extremo x=65;P1;sí
+EJE-S-0029;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0029;ejes;tramo 2: situación del extremo x=100;P1;sí
+EJE-S-0029;ejes;tramo 3: Ø35;P1;sí
+EJE-S-0029;ejes;tramo 3: situación del extremo x=180;P1;sí
+EJE-S-0029;ejes;tramo 4: Ø25;P0;sí
+EJE-S-0029;ejes;tramo 4: situación del extremo x=245;P1;sí
+EJE-S-0029;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0029;ejes;radios de acuerdo;P1;sí
+EJE-S-0029;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0029;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0029;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0029;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0029;ejes;rugosidad general;P3;sí
+EJE-S-0030;ejes;tramo 1: Ø20;P1;sí
+EJE-S-0030;ejes;tramo 1: situación del extremo x=30;P1;sí
+EJE-S-0030;ejes;tramo 2: Ø30;P1;sí
+EJE-S-0030;ejes;tramo 2: situación del extremo x=100;P1;sí
+EJE-S-0030;ejes;tramo 3: Ø35;P1;sí
+EJE-S-0030;ejes;tramo 3: situación del extremo x=170;P1;sí
+EJE-S-0030;ejes;tramo 4: Ø25;P0;sí
+EJE-S-0030;ejes;tramo 4: situación del extremo x=225;P1;sí
+EJE-S-0030;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0030;ejes;radios de acuerdo;P1;sí
+EJE-S-0030;ejes;chavetero: longitud;P0;sí
+EJE-S-0030;ejes;chavetero: ancho b;P0;sí
+EJE-S-0030;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0030;ejes;chavetero: situación;P0;sí
+EJE-S-0030;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0030;ejes;rugosidad general;P3;sí
+EJE-S-0031;ejes;tramo 1: Ø12;P1;sí
+EJE-S-0031;ejes;tramo 1: situación del extremo x=75;P1;sí
+EJE-S-0031;ejes;tramo 2: Ø15;P1;sí
+EJE-S-0031;ejes;tramo 2: situación del extremo x=100;P1;sí
+EJE-S-0031;ejes;tramo 3: Ø12;P0;sí
+EJE-S-0031;ejes;tramo 3: situación del extremo x=115;P1;sí
+EJE-S-0031;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0031;ejes;radios de acuerdo;P1;sí
+EJE-S-0031;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0031;ejes;rugosidad general;P3;sí
+EJE-S-0032;ejes;tramo 1: Ø12;P1;sí
+EJE-S-0032;ejes;tramo 1: situación del extremo x=30;P1;sí
+EJE-S-0032;ejes;tramo 2: Ø17;P1;sí
+EJE-S-0032;ejes;tramo 2: situación del extremo x=95;P1;sí
+EJE-S-0032;ejes;tramo 3: Ø25;P0;sí
+EJE-S-0032;ejes;tramo 3: situación del extremo x=145;P1;sí
+EJE-S-0032;ejes;tramo 4: Ø20;P1;sí
+EJE-S-0032;ejes;tramo 4: situación del extremo x=220;P1;sí
+EJE-S-0032;ejes;tramo 5: Ø15;P1;sí
+EJE-S-0032;ejes;tramo 5: situación del extremo x=275;P1;sí
+EJE-S-0032;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0032;ejes;radios de acuerdo;P1;sí
+EJE-S-0032;ejes;chavetero: longitud;P0;sí
+EJE-S-0032;ejes;chavetero: ancho b;P0;sí
+EJE-S-0032;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0032;ejes;chavetero: situación;P0;sí
+EJE-S-0032;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0032;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0032;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0032;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0032;ejes;rugosidad general;P3;sí
+EJE-S-0033;ejes;tramo 1: Ø17;P1;sí
+EJE-S-0033;ejes;tramo 1: situación del extremo x=55;P1;sí
+EJE-S-0033;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0033;ejes;tramo 2: situación del extremo x=80;P1;sí
+EJE-S-0033;ejes;tramo 3: Ø17;P0;sí
+EJE-S-0033;ejes;tramo 3: situación del extremo x=150;P1;sí
+EJE-S-0033;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0033;ejes;radios de acuerdo;P1;sí
+EJE-S-0033;ejes;chavetero: longitud;P0;sí
+EJE-S-0033;ejes;chavetero: ancho b;P0;sí
+EJE-S-0033;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0033;ejes;chavetero: situación;P0;sí
+EJE-S-0033;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0033;ejes;rugosidad general;P3;sí
+EJE-S-0034;ejes;tramo 1: Ø15;P1;sí
+EJE-S-0034;ejes;tramo 1: situación del extremo x=20;P1;sí
+EJE-S-0034;ejes;tramo 2: Ø20;P1;sí
+EJE-S-0034;ejes;tramo 2: situación del extremo x=90;P1;sí
+EJE-S-0034;ejes;tramo 3: Ø15;P1;sí
+EJE-S-0034;ejes;tramo 3: situación del extremo x=155;P1;sí
+EJE-S-0034;ejes;tramo 4: Ø12;P0;sí
+EJE-S-0034;ejes;tramo 4: situación del extremo x=235;P1;sí
+EJE-S-0034;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0034;ejes;radios de acuerdo;P1;sí
+EJE-S-0034;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0034;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0034;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0034;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0034;ejes;rugosidad general;P3;sí
+EJE-S-0035;ejes;tramo 1: Ø15;P1;sí
+EJE-S-0035;ejes;tramo 1: situación del extremo x=55;P1;sí
+EJE-S-0035;ejes;tramo 2: Ø17;P1;sí
+EJE-S-0035;ejes;tramo 2: situación del extremo x=130;P1;sí
+EJE-S-0035;ejes;tramo 3: Ø12;P0;sí
+EJE-S-0035;ejes;tramo 3: situación del extremo x=185;P1;sí
+EJE-S-0035;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0035;ejes;radios de acuerdo;P1;sí
+EJE-S-0035;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0035;ejes;rugosidad general;P3;sí
+EJE-S-0036;ejes;tramo 1: Ø12;P0;sí
+EJE-S-0036;ejes;tramo 1: situación del extremo x=70;P1;sí
+EJE-S-0036;ejes;tramo 2: Ø17;P1;sí
+EJE-S-0036;ejes;tramo 2: situación del extremo x=145;P1;sí
+EJE-S-0036;ejes;tramo 3: Ø12;P1;sí
+EJE-S-0036;ejes;tramo 3: situación del extremo x=245;P1;sí
+EJE-S-0036;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0036;ejes;radios de acuerdo;P1;sí
+EJE-S-0036;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0036;ejes;rugosidad general;P3;sí
+EJE-S-0037;ejes;tramo 1: Ø12;P1;sí
+EJE-S-0037;ejes;tramo 1: situación del extremo x=45;P1;sí
+EJE-S-0037;ejes;tramo 2: Ø15;P1;sí
+EJE-S-0037;ejes;tramo 2: situación del extremo x=80;P1;sí
+EJE-S-0037;ejes;tramo 3: Ø12;P0;sí
+EJE-S-0037;ejes;tramo 3: situación del extremo x=170;P1;sí
+EJE-S-0037;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0037;ejes;radios de acuerdo;P1;sí
+EJE-S-0037;ejes;chavetero: longitud;P0;sí
+EJE-S-0037;ejes;chavetero: ancho b;P0;sí
+EJE-S-0037;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0037;ejes;chavetero: situación;P0;sí
+EJE-S-0037;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0037;ejes;rugosidad general;P3;sí
+EJE-S-0038;ejes;tramo 1: Ø20;P1;sí
+EJE-S-0038;ejes;tramo 1: situación del extremo x=45;P1;sí
+EJE-S-0038;ejes;tramo 2: Ø30;P1;sí
+EJE-S-0038;ejes;tramo 2: situación del extremo x=80;P1;sí
+EJE-S-0038;ejes;tramo 3: Ø40;P1;sí
+EJE-S-0038;ejes;tramo 3: situación del extremo x=145;P1;sí
+EJE-S-0038;ejes;tramo 4: Ø35;P0;sí
+EJE-S-0038;ejes;tramo 4: situación del extremo x=180;P1;sí
+EJE-S-0038;ejes;tramo 5: rosca30;P0;sí
+EJE-S-0038;ejes;tramo 5: situación del extremo x=255;P1;sí
+EJE-S-0038;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0038;ejes;radios de acuerdo;P1;sí
+EJE-S-0038;ejes;chavetero: longitud;P0;sí
+EJE-S-0038;ejes;chavetero: ancho b;P0;sí
+EJE-S-0038;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0038;ejes;chavetero: situación;P0;sí
+EJE-S-0038;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0038;ejes;rugosidad general;P3;sí
+EJE-S-0039;ejes;tramo 1: Ø15;P1;sí
+EJE-S-0039;ejes;tramo 1: situación del extremo x=65;P1;sí
+EJE-S-0039;ejes;tramo 2: Ø20;P1;sí
+EJE-S-0039;ejes;tramo 2: situación del extremo x=85;P1;sí
+EJE-S-0039;ejes;tramo 3: Ø17;P0;sí
+EJE-S-0039;ejes;tramo 3: situación del extremo x=140;P1;sí
+EJE-S-0039;ejes;tramo 4: Ø15;P1;sí
+EJE-S-0039;ejes;tramo 4: situación del extremo x=165;P1;sí
+EJE-S-0039;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0039;ejes;radios de acuerdo;P1;sí
+EJE-S-0039;ejes;chavetero: longitud;P0;sí
+EJE-S-0039;ejes;chavetero: ancho b;P0;sí
+EJE-S-0039;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0039;ejes;chavetero: situación;P0;sí
+EJE-S-0039;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0039;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0039;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0039;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0039;ejes;rugosidad general;P3;sí
+EJE-S-0040;ejes;tramo 1: Ø17;P1;sí
+EJE-S-0040;ejes;tramo 1: situación del extremo x=40;P1;sí
+EJE-S-0040;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0040;ejes;tramo 2: situación del extremo x=80;P1;sí
+EJE-S-0040;ejes;tramo 3: Ø30;P1;sí
+EJE-S-0040;ejes;tramo 3: situación del extremo x=150;P1;sí
+EJE-S-0040;ejes;tramo 4: Ø20;P1;sí
+EJE-S-0040;ejes;tramo 4: situación del extremo x=200;P1;sí
+EJE-S-0040;ejes;tramo 5: Ø15;P0;sí
+EJE-S-0040;ejes;tramo 5: situación del extremo x=265;P1;sí
+EJE-S-0040;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0040;ejes;radios de acuerdo;P1;sí
+EJE-S-0040;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0040;ejes;rugosidad general;P3;sí
+EJE-S-0041;ejes;tramo 1: Ø20;P1;sí
+EJE-S-0041;ejes;tramo 1: situación del extremo x=25;P1;sí
+EJE-S-0041;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0041;ejes;tramo 2: situación del extremo x=100;P1;sí
+EJE-S-0041;ejes;tramo 3: Ø35;P1;sí
+EJE-S-0041;ejes;tramo 3: situación del extremo x=160;P1;sí
+EJE-S-0041;ejes;tramo 4: Ø25;P1;sí
+EJE-S-0041;ejes;tramo 4: situación del extremo x=225;P1;sí
+EJE-S-0041;ejes;tramo 5: Ø20;P0;sí
+EJE-S-0041;ejes;tramo 5: situación del extremo x=245;P1;sí
+EJE-S-0041;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0041;ejes;radios de acuerdo;P1;sí
+EJE-S-0041;ejes;chavetero: longitud;P0;sí
+EJE-S-0041;ejes;chavetero: ancho b;P0;sí
+EJE-S-0041;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0041;ejes;chavetero: situación;P0;sí
+EJE-S-0041;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0041;ejes;rugosidad general;P3;sí
+EJE-S-0042;ejes;tramo 1: Ø20;P1;sí
+EJE-S-0042;ejes;tramo 1: situación del extremo x=30;P1;sí
+EJE-S-0042;ejes;tramo 2: Ø30;P1;sí
+EJE-S-0042;ejes;tramo 2: situación del extremo x=90;P1;sí
+EJE-S-0042;ejes;tramo 3: Ø20;P0;sí
+EJE-S-0042;ejes;tramo 3: situación del extremo x=155;P1;sí
+EJE-S-0042;ejes;tramo 4: Ø17;P1;sí
+EJE-S-0042;ejes;tramo 4: situación del extremo x=195;P1;sí
+EJE-S-0042;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0042;ejes;radios de acuerdo;P1;sí
+EJE-S-0042;ejes;chavetero: longitud;P0;sí
+EJE-S-0042;ejes;chavetero: ancho b;P0;sí
+EJE-S-0042;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0042;ejes;chavetero: situación;P0;sí
+EJE-S-0042;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0042;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0042;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0042;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0042;ejes;rugosidad general;P3;sí
+EJE-S-0043;ejes;tramo 1: Ø20;P1;sí
+EJE-S-0043;ejes;tramo 1: situación del extremo x=80;P1;sí
+EJE-S-0043;ejes;tramo 2: Ø30;P1;sí
+EJE-S-0043;ejes;tramo 2: situación del extremo x=145;P1;sí
+EJE-S-0043;ejes;tramo 3: Ø25;P0;sí
+EJE-S-0043;ejes;tramo 3: situación del extremo x=205;P1;sí
+EJE-S-0043;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0043;ejes;radios de acuerdo;P1;sí
+EJE-S-0043;ejes;chavetero: longitud;P0;sí
+EJE-S-0043;ejes;chavetero: ancho b;P0;sí
+EJE-S-0043;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0043;ejes;chavetero: situación;P0;sí
+EJE-S-0043;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0043;ejes;rugosidad general;P3;sí
+EJE-S-0044;ejes;tramo 1: Ø20;P1;sí
+EJE-S-0044;ejes;tramo 1: situación del extremo x=80;P1;sí
+EJE-S-0044;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0044;ejes;tramo 2: situación del extremo x=150;P1;sí
+EJE-S-0044;ejes;tramo 3: Ø20;P1;sí
+EJE-S-0044;ejes;tramo 3: situación del extremo x=195;P1;sí
+EJE-S-0044;ejes;tramo 4: Ø17;P0;sí
+EJE-S-0044;ejes;tramo 4: situación del extremo x=260;P1;sí
+EJE-S-0044;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0044;ejes;radios de acuerdo;P1;sí
+EJE-S-0044;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0044;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0044;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0044;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0044;ejes;rugosidad general;P3;sí
+EJE-S-0045;ejes;tramo 1: Ø20;P1;sí
+EJE-S-0045;ejes;tramo 1: situación del extremo x=55;P1;sí
+EJE-S-0045;ejes;tramo 2: Ø25;P0;sí
+EJE-S-0045;ejes;tramo 2: situación del extremo x=115;P1;sí
+EJE-S-0045;ejes;tramo 3: Ø17;P1;sí
+EJE-S-0045;ejes;tramo 3: situación del extremo x=170;P1;sí
+EJE-S-0045;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0045;ejes;radios de acuerdo;P1;sí
+EJE-S-0045;ejes;chavetero: longitud;P0;sí
+EJE-S-0045;ejes;chavetero: ancho b;P0;sí
+EJE-S-0045;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0045;ejes;chavetero: situación;P0;sí
+EJE-S-0045;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0045;ejes;rugosidad general;P3;sí
+EJE-S-0046;ejes;tramo 1: Ø15;P1;sí
+EJE-S-0046;ejes;tramo 1: situación del extremo x=25;P1;sí
+EJE-S-0046;ejes;tramo 2: Ø20;P1;sí
+EJE-S-0046;ejes;tramo 2: situación del extremo x=60;P1;sí
+EJE-S-0046;ejes;tramo 3: Ø17;P0;sí
+EJE-S-0046;ejes;tramo 3: situación del extremo x=100;P1;sí
+EJE-S-0046;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0046;ejes;radios de acuerdo;P1;sí
+EJE-S-0046;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0046;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0046;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0046;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0046;ejes;rugosidad general;P3;sí
+EJE-S-0047;ejes;tramo 1: Ø12;P1;sí
+EJE-S-0047;ejes;tramo 1: situación del extremo x=35;P1;sí
+EJE-S-0047;ejes;tramo 2: Ø15;P1;sí
+EJE-S-0047;ejes;tramo 2: situación del extremo x=90;P1;sí
+EJE-S-0047;ejes;tramo 3: Ø20;P1;sí
+EJE-S-0047;ejes;tramo 3: situación del extremo x=115;P1;sí
+EJE-S-0047;ejes;tramo 4: Ø17;P0;sí
+EJE-S-0047;ejes;tramo 4: situación del extremo x=135;P1;sí
+EJE-S-0047;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0047;ejes;radios de acuerdo;P1;sí
+EJE-S-0047;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0047;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0047;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0047;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0047;ejes;rugosidad general;P3;sí
+EJE-S-0048;ejes;tramo 1: Ø15;P0;sí
+EJE-S-0048;ejes;tramo 1: situación del extremo x=65;P1;sí
+EJE-S-0048;ejes;tramo 2: Ø17;P1;sí
+EJE-S-0048;ejes;tramo 2: situación del extremo x=100;P1;sí
+EJE-S-0048;ejes;tramo 3: Ø12;P1;sí
+EJE-S-0048;ejes;tramo 3: situación del extremo x=210;P1;sí
+EJE-S-0048;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0048;ejes;radios de acuerdo;P1;sí
+EJE-S-0048;ejes;ranura DIN 471: situación;P0;sí
+EJE-S-0048;ejes;ranura DIN 471: ancho m;P0;sí
+EJE-S-0048;ejes;ranura DIN 471: Ø de fondo d2;P0;sí
+EJE-S-0048;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0048;ejes;rugosidad general;P3;sí
+EJE-S-0049;ejes;tramo 1: Ø12;P1;sí
+EJE-S-0049;ejes;tramo 1: situación del extremo x=15;P1;sí
+EJE-S-0049;ejes;tramo 2: Ø17;P1;sí
+EJE-S-0049;ejes;tramo 2: situación del extremo x=40;P1;sí
+EJE-S-0049;ejes;tramo 3: Ø15;P0;sí
+EJE-S-0049;ejes;tramo 3: situación del extremo x=95;P1;sí
+EJE-S-0049;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0049;ejes;radios de acuerdo;P1;sí
+EJE-S-0049;ejes;chavetero: longitud;P0;sí
+EJE-S-0049;ejes;chavetero: ancho b;P0;sí
+EJE-S-0049;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0049;ejes;chavetero: situación;P0;sí
+EJE-S-0049;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0049;ejes;rugosidad general;P3;sí
+EJE-S-0050;ejes;tramo 1: Ø20;P0;sí
+EJE-S-0050;ejes;tramo 1: situación del extremo x=45;P1;sí
+EJE-S-0050;ejes;tramo 2: Ø25;P1;sí
+EJE-S-0050;ejes;tramo 2: situación del extremo x=90;P1;sí
+EJE-S-0050;ejes;tramo 3: Ø17;P1;sí
+EJE-S-0050;ejes;tramo 3: situación del extremo x=130;P1;sí
+EJE-S-0050;ejes;chaflanes de los extremos;P1;sí
+EJE-S-0050;ejes;radios de acuerdo;P1;sí
+EJE-S-0050;ejes;chavetero: longitud;P0;sí
+EJE-S-0050;ejes;chavetero: ancho b;P0;sí
+EJE-S-0050;ejes;chavetero: profundidad (d − t1);P0;sí
+EJE-S-0050;ejes;chavetero: situación;P0;sí
+EJE-S-0050;ejes;rugosidad del asiento h6;P0;sí
+EJE-S-0050;ejes;rugosidad general;P3;sí
+ESC-S-0001;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0001;escuadras;altura del ala vertical;P1;sí
+ESC-S-0001;escuadras;espesor;P1;sí
+ESC-S-0001;escuadras;anchura B;P1;sí
+ESC-S-0001;escuadras;taladro ala horizontal x=20;P0;sí
+ESC-S-0001;escuadras;taladro ala horizontal x=70;P0;sí
+ESC-S-0001;escuadras;taladro ala horizontal x=120;P0;sí
+ESC-S-0001;escuadras;taladro ala vertical y=65;P0;sí
+ESC-S-0001;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0001;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0001;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0001;escuadras;rugosidad general;P3;sí
+ESC-S-0002;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0002;escuadras;altura del ala vertical;P1;sí
+ESC-S-0002;escuadras;espesor;P1;sí
+ESC-S-0002;escuadras;anchura B;P1;sí
+ESC-S-0002;escuadras;taladro ala horizontal x=75;P0;sí
+ESC-S-0002;escuadras;taladro ala vertical y=25;P0;sí
+ESC-S-0002;escuadras;taladro ala vertical y=125;P0;sí
+ESC-S-0002;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0002;escuadras;taladros: situación z=90;P0;sí
+ESC-S-0002;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0002;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0002;escuadras;rugosidad general;P3;sí
+ESC-S-0003;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0003;escuadras;altura del ala vertical;P1;sí
+ESC-S-0003;escuadras;espesor;P1;sí
+ESC-S-0003;escuadras;anchura B;P1;sí
+ESC-S-0003;escuadras;radio interior;P1;sí
+ESC-S-0003;escuadras;taladro ala horizontal x=70;P0;sí
+ESC-S-0003;escuadras;taladro ala vertical y=35;P0;sí
+ESC-S-0003;escuadras;taladro ala vertical y=125;P0;sí
+ESC-S-0003;escuadras;taladros: situación z=55;P0;sí
+ESC-S-0003;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0003;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0003;escuadras;rugosidad general;P3;sí
+ESC-S-0004;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0004;escuadras;altura del ala vertical;P1;sí
+ESC-S-0004;escuadras;espesor;P1;sí
+ESC-S-0004;escuadras;anchura B;P1;sí
+ESC-S-0004;escuadras;taladro ala horizontal x=20;P0;sí
+ESC-S-0004;escuadras;taladro ala horizontal x=40;P0;sí
+ESC-S-0004;escuadras;taladro ala horizontal x=60;P0;sí
+ESC-S-0004;escuadras;taladro ala vertical y=75;P0;sí
+ESC-S-0004;escuadras;taladros: situación z=25;P0;sí
+ESC-S-0004;escuadras;taladros: situación z=75;P0;sí
+ESC-S-0004;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0004;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0004;escuadras;rugosidad general;P3;sí
+ESC-S-0005;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0005;escuadras;altura del ala vertical;P1;sí
+ESC-S-0005;escuadras;espesor;P1;sí
+ESC-S-0005;escuadras;anchura B;P1;sí
+ESC-S-0005;escuadras;radio interior;P1;sí
+ESC-S-0005;escuadras;taladro ala horizontal x=75;P0;sí
+ESC-S-0005;escuadras;taladro ala vertical y=80;P0;sí
+ESC-S-0005;escuadras;taladros: situación z=25;P0;sí
+ESC-S-0005;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0005;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0005;escuadras;rugosidad general;P3;sí
+ESC-S-0006;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0006;escuadras;altura del ala vertical;P1;sí
+ESC-S-0006;escuadras;espesor;P1;sí
+ESC-S-0006;escuadras;anchura B;P1;sí
+ESC-S-0006;escuadras;taladro ala horizontal x=85;P0;sí
+ESC-S-0006;escuadras;taladro ala vertical y=65;P0;sí
+ESC-S-0006;escuadras;taladros: situación z=50;P0;sí
+ESC-S-0006;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0006;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0006;escuadras;rugosidad general;P3;sí
+ESC-S-0007;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0007;escuadras;altura del ala vertical;P1;sí
+ESC-S-0007;escuadras;espesor;P1;sí
+ESC-S-0007;escuadras;anchura B;P1;sí
+ESC-S-0007;escuadras;radio interior;P1;sí
+ESC-S-0007;escuadras;taladro ala horizontal x=30;P0;sí
+ESC-S-0007;escuadras;taladro ala horizontal x=60;P0;sí
+ESC-S-0007;escuadras;taladro ala horizontal x=90;P0;sí
+ESC-S-0007;escuadras;taladro ala vertical y=30;P0;sí
+ESC-S-0007;escuadras;taladro ala vertical y=115;P0;sí
+ESC-S-0007;escuadras;taladros: situación z=35;P0;sí
+ESC-S-0007;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0007;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0007;escuadras;rugosidad general;P3;sí
+ESC-S-0008;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0008;escuadras;altura del ala vertical;P1;sí
+ESC-S-0008;escuadras;espesor;P1;sí
+ESC-S-0008;escuadras;anchura B;P1;sí
+ESC-S-0008;escuadras;radio interior;P1;sí
+ESC-S-0008;escuadras;taladro ala horizontal x=65;P0;sí
+ESC-S-0008;escuadras;taladro ala vertical y=30;P0;sí
+ESC-S-0008;escuadras;taladro ala vertical y=105;P0;sí
+ESC-S-0008;escuadras;taladros: situación z=20;P0;sí
+ESC-S-0008;escuadras;taladros: situación z=50;P0;sí
+ESC-S-0008;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0008;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0008;escuadras;rugosidad general;P3;sí
+ESC-S-0009;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0009;escuadras;altura del ala vertical;P1;sí
+ESC-S-0009;escuadras;espesor;P1;sí
+ESC-S-0009;escuadras;anchura B;P1;sí
+ESC-S-0009;escuadras;radio interior;P1;sí
+ESC-S-0009;escuadras;taladro ala horizontal x=90;P0;sí
+ESC-S-0009;escuadras;taladro ala vertical y=30;P0;sí
+ESC-S-0009;escuadras;taladro ala vertical y=115;P0;sí
+ESC-S-0009;escuadras;taladros: situación z=20;P0;sí
+ESC-S-0009;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0009;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0009;escuadras;rugosidad general;P3;sí
+ESC-S-0010;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0010;escuadras;altura del ala vertical;P1;sí
+ESC-S-0010;escuadras;espesor;P1;sí
+ESC-S-0010;escuadras;anchura B;P1;sí
+ESC-S-0010;escuadras;radio interior;P1;sí
+ESC-S-0010;escuadras;taladro ala horizontal x=30;P0;sí
+ESC-S-0010;escuadras;taladro ala horizontal x=75;P0;sí
+ESC-S-0010;escuadras;taladro ala vertical y=80;P0;sí
+ESC-S-0010;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0010;escuadras;taladros: situación z=80;P0;sí
+ESC-S-0010;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0010;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0010;escuadras;rugosidad general;P3;sí
+ESC-S-0011;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0011;escuadras;altura del ala vertical;P1;sí
+ESC-S-0011;escuadras;espesor;P1;sí
+ESC-S-0011;escuadras;anchura B;P1;sí
+ESC-S-0011;escuadras;radio interior;P1;sí
+ESC-S-0011;escuadras;taladro ala horizontal x=85;P0;sí
+ESC-S-0011;escuadras;taladro ala vertical y=90;P0;sí
+ESC-S-0011;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0011;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0011;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0011;escuadras;rugosidad general;P3;sí
+ESC-S-0012;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0012;escuadras;altura del ala vertical;P1;sí
+ESC-S-0012;escuadras;espesor;P1;sí
+ESC-S-0012;escuadras;anchura B;P1;sí
+ESC-S-0012;escuadras;radio interior;P1;sí
+ESC-S-0012;escuadras;taladro ala horizontal x=35;P0;sí
+ESC-S-0012;escuadras;taladro ala horizontal x=80;P0;sí
+ESC-S-0012;escuadras;taladro ala horizontal x=125;P0;sí
+ESC-S-0012;escuadras;taladro ala vertical y=50;P0;sí
+ESC-S-0012;escuadras;taladros: situación z=50;P0;sí
+ESC-S-0012;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0012;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0012;escuadras;rugosidad general;P3;sí
+ESC-S-0013;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0013;escuadras;altura del ala vertical;P1;sí
+ESC-S-0013;escuadras;espesor;P1;sí
+ESC-S-0013;escuadras;anchura B;P1;sí
+ESC-S-0013;escuadras;radio interior;P1;sí
+ESC-S-0013;escuadras;taladro ala horizontal x=30;P0;sí
+ESC-S-0013;escuadras;taladro ala horizontal x=55;P0;sí
+ESC-S-0013;escuadras;taladro ala vertical y=30;P0;sí
+ESC-S-0013;escuadras;taladro ala vertical y=45;P0;sí
+ESC-S-0013;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0013;escuadras;taladros: situación z=90;P0;sí
+ESC-S-0013;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0013;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0013;escuadras;rugosidad general;P3;sí
+ESC-S-0014;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0014;escuadras;altura del ala vertical;P1;sí
+ESC-S-0014;escuadras;espesor;P1;sí
+ESC-S-0014;escuadras;anchura B;P1;sí
+ESC-S-0014;escuadras;radio interior;P1;sí
+ESC-S-0014;escuadras;taladro ala horizontal x=30;P0;sí
+ESC-S-0014;escuadras;taladro ala horizontal x=55;P0;sí
+ESC-S-0014;escuadras;taladro ala vertical y=80;P0;sí
+ESC-S-0014;escuadras;taladros: situación z=55;P0;sí
+ESC-S-0014;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0014;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0014;escuadras;rugosidad general;P3;sí
+ESC-S-0015;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0015;escuadras;altura del ala vertical;P1;sí
+ESC-S-0015;escuadras;espesor;P1;sí
+ESC-S-0015;escuadras;anchura B;P1;sí
+ESC-S-0015;escuadras;radio interior;P1;sí
+ESC-S-0015;escuadras;taladro ala horizontal x=25;P0;sí
+ESC-S-0015;escuadras;taladro ala horizontal x=85;P0;sí
+ESC-S-0015;escuadras;taladro ala horizontal x=145;P0;sí
+ESC-S-0015;escuadras;taladro ala vertical y=25;P0;sí
+ESC-S-0015;escuadras;taladro ala vertical y=115;P0;sí
+ESC-S-0015;escuadras;taladros: situación z=20;P0;sí
+ESC-S-0015;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0015;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0015;escuadras;rugosidad general;P3;sí
+ESC-S-0016;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0016;escuadras;altura del ala vertical;P1;sí
+ESC-S-0016;escuadras;espesor;P1;sí
+ESC-S-0016;escuadras;anchura B;P1;sí
+ESC-S-0016;escuadras;radio interior;P1;sí
+ESC-S-0016;escuadras;taladro ala horizontal x=25;P0;sí
+ESC-S-0016;escuadras;taladro ala horizontal x=45;P0;sí
+ESC-S-0016;escuadras;taladro ala vertical y=25;P0;sí
+ESC-S-0016;escuadras;taladro ala vertical y=115;P0;sí
+ESC-S-0016;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0016;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0016;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0016;escuadras;rugosidad general;P3;sí
+ESC-S-0017;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0017;escuadras;altura del ala vertical;P1;sí
+ESC-S-0017;escuadras;espesor;P1;sí
+ESC-S-0017;escuadras;anchura B;P1;sí
+ESC-S-0017;escuadras;radio interior;P1;sí
+ESC-S-0017;escuadras;taladro ala horizontal x=75;P0;sí
+ESC-S-0017;escuadras;taladro ala vertical y=30;P0;sí
+ESC-S-0017;escuadras;taladro ala vertical y=105;P0;sí
+ESC-S-0017;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0017;escuadras;taladros: situación z=90;P0;sí
+ESC-S-0017;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0017;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0017;escuadras;rugosidad general;P3;sí
+ESC-S-0018;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0018;escuadras;altura del ala vertical;P1;sí
+ESC-S-0018;escuadras;espesor;P1;sí
+ESC-S-0018;escuadras;anchura B;P1;sí
+ESC-S-0018;escuadras;taladro ala horizontal x=20;P0;sí
+ESC-S-0018;escuadras;taladro ala horizontal x=125;P0;sí
+ESC-S-0018;escuadras;taladro ala vertical y=95;P0;sí
+ESC-S-0018;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0018;escuadras;taladros: situación z=90;P0;sí
+ESC-S-0018;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0018;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0018;escuadras;rugosidad general;P3;sí
+ESC-S-0019;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0019;escuadras;altura del ala vertical;P1;sí
+ESC-S-0019;escuadras;espesor;P1;sí
+ESC-S-0019;escuadras;anchura B;P1;sí
+ESC-S-0019;escuadras;taladro ala horizontal x=60;P0;sí
+ESC-S-0019;escuadras;taladro ala vertical y=40;P0;sí
+ESC-S-0019;escuadras;taladros: situación z=20;P0;sí
+ESC-S-0019;escuadras;taladros: situación z=50;P0;sí
+ESC-S-0019;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0019;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0019;escuadras;rugosidad general;P3;sí
+ESC-S-0020;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0020;escuadras;altura del ala vertical;P1;sí
+ESC-S-0020;escuadras;espesor;P1;sí
+ESC-S-0020;escuadras;anchura B;P1;sí
+ESC-S-0020;escuadras;radio interior;P1;sí
+ESC-S-0020;escuadras;taladro ala horizontal x=115;P0;sí
+ESC-S-0020;escuadras;taladro ala vertical y=35;P0;sí
+ESC-S-0020;escuadras;taladro ala vertical y=135;P0;sí
+ESC-S-0020;escuadras;taladros: situación z=25;P0;sí
+ESC-S-0020;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0020;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0020;escuadras;rugosidad general;P3;sí
+ESC-S-0021;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0021;escuadras;altura del ala vertical;P1;sí
+ESC-S-0021;escuadras;espesor;P1;sí
+ESC-S-0021;escuadras;anchura B;P1;sí
+ESC-S-0021;escuadras;radio interior;P1;sí
+ESC-S-0021;escuadras;taladro ala horizontal x=25;P0;sí
+ESC-S-0021;escuadras;taladro ala horizontal x=125;P0;sí
+ESC-S-0021;escuadras;taladro ala vertical y=40;P0;sí
+ESC-S-0021;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0021;escuadras;taladros: situación z=90;P0;sí
+ESC-S-0021;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0021;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0021;escuadras;rugosidad general;P3;sí
+ESC-S-0022;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0022;escuadras;altura del ala vertical;P1;sí
+ESC-S-0022;escuadras;espesor;P1;sí
+ESC-S-0022;escuadras;anchura B;P1;sí
+ESC-S-0022;escuadras;taladro ala horizontal x=25;P0;sí
+ESC-S-0022;escuadras;taladro ala horizontal x=115;P0;sí
+ESC-S-0022;escuadras;taladro ala vertical y=25;P0;sí
+ESC-S-0022;escuadras;taladro ala vertical y=115;P0;sí
+ESC-S-0022;escuadras;taladros: situación z=25;P0;sí
+ESC-S-0022;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0022;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0022;escuadras;rugosidad general;P3;sí
+ESC-S-0023;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0023;escuadras;altura del ala vertical;P1;sí
+ESC-S-0023;escuadras;espesor;P1;sí
+ESC-S-0023;escuadras;anchura B;P1;sí
+ESC-S-0023;escuadras;radio interior;P1;sí
+ESC-S-0023;escuadras;taladro ala horizontal x=45;P0;sí
+ESC-S-0023;escuadras;taladro ala vertical y=20;P0;sí
+ESC-S-0023;escuadras;taladro ala vertical y=35;P0;sí
+ESC-S-0023;escuadras;taladros: situación z=25;P0;sí
+ESC-S-0023;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0023;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0023;escuadras;rugosidad general;P3;sí
+ESC-S-0024;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0024;escuadras;altura del ala vertical;P1;sí
+ESC-S-0024;escuadras;espesor;P1;sí
+ESC-S-0024;escuadras;anchura B;P1;sí
+ESC-S-0024;escuadras;radio interior;P1;sí
+ESC-S-0024;escuadras;taladro ala horizontal x=30;P0;sí
+ESC-S-0024;escuadras;taladro ala horizontal x=55;P0;sí
+ESC-S-0024;escuadras;taladro ala horizontal x=80;P0;sí
+ESC-S-0024;escuadras;taladro ala vertical y=30;P0;sí
+ESC-S-0024;escuadras;taladro ala vertical y=95;P0;sí
+ESC-S-0024;escuadras;taladros: situación z=25;P0;sí
+ESC-S-0024;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0024;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0024;escuadras;rugosidad general;P3;sí
+ESC-S-0025;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0025;escuadras;altura del ala vertical;P1;sí
+ESC-S-0025;escuadras;espesor;P1;sí
+ESC-S-0025;escuadras;anchura B;P1;sí
+ESC-S-0025;escuadras;taladro ala horizontal x=25;P0;sí
+ESC-S-0025;escuadras;taladro ala horizontal x=95;P0;sí
+ESC-S-0025;escuadras;taladro ala vertical y=45;P0;sí
+ESC-S-0025;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0025;escuadras;taladros: situación z=80;P0;sí
+ESC-S-0025;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0025;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0025;escuadras;rugosidad general;P3;sí
+ESC-S-0026;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0026;escuadras;altura del ala vertical;P1;sí
+ESC-S-0026;escuadras;espesor;P1;sí
+ESC-S-0026;escuadras;anchura B;P1;sí
+ESC-S-0026;escuadras;radio interior;P1;sí
+ESC-S-0026;escuadras;taladro ala horizontal x=65;P0;sí
+ESC-S-0026;escuadras;taladro ala vertical y=30;P0;sí
+ESC-S-0026;escuadras;taladro ala vertical y=45;P0;sí
+ESC-S-0026;escuadras;taladros: situación z=50;P0;sí
+ESC-S-0026;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0026;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0026;escuadras;rugosidad general;P3;sí
+ESC-S-0027;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0027;escuadras;altura del ala vertical;P1;sí
+ESC-S-0027;escuadras;espesor;P1;sí
+ESC-S-0027;escuadras;anchura B;P1;sí
+ESC-S-0027;escuadras;radio interior;P1;sí
+ESC-S-0027;escuadras;taladro ala horizontal x=40;P0;sí
+ESC-S-0027;escuadras;taladro ala horizontal x=105;P0;sí
+ESC-S-0027;escuadras;taladro ala vertical y=70;P0;sí
+ESC-S-0027;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0027;escuadras;taladros: situación z=80;P0;sí
+ESC-S-0027;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0027;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0027;escuadras;rugosidad general;P3;sí
+ESC-S-0028;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0028;escuadras;altura del ala vertical;P1;sí
+ESC-S-0028;escuadras;espesor;P1;sí
+ESC-S-0028;escuadras;anchura B;P1;sí
+ESC-S-0028;escuadras;radio interior;P1;sí
+ESC-S-0028;escuadras;taladro ala horizontal x=80;P0;sí
+ESC-S-0028;escuadras;taladro ala vertical y=65;P0;sí
+ESC-S-0028;escuadras;taladros: situación z=35;P0;sí
+ESC-S-0028;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0028;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0028;escuadras;rugosidad general;P3;sí
+ESC-S-0029;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0029;escuadras;altura del ala vertical;P1;sí
+ESC-S-0029;escuadras;espesor;P1;sí
+ESC-S-0029;escuadras;anchura B;P1;sí
+ESC-S-0029;escuadras;radio interior;P1;sí
+ESC-S-0029;escuadras;taladro ala horizontal x=20;P0;sí
+ESC-S-0029;escuadras;taladro ala horizontal x=85;P0;sí
+ESC-S-0029;escuadras;taladro ala horizontal x=150;P0;sí
+ESC-S-0029;escuadras;taladro ala vertical y=50;P0;sí
+ESC-S-0029;escuadras;taladros: situación z=20;P0;sí
+ESC-S-0029;escuadras;taladros: situación z=60;P0;sí
+ESC-S-0029;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0029;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0029;escuadras;rugosidad general;P3;sí
+ESC-S-0030;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0030;escuadras;altura del ala vertical;P1;sí
+ESC-S-0030;escuadras;espesor;P1;sí
+ESC-S-0030;escuadras;anchura B;P1;sí
+ESC-S-0030;escuadras;radio interior;P1;sí
+ESC-S-0030;escuadras;taladro ala horizontal x=35;P0;sí
+ESC-S-0030;escuadras;taladro ala horizontal x=110;P0;sí
+ESC-S-0030;escuadras;taladro ala horizontal x=185;P0;sí
+ESC-S-0030;escuadras;taladro ala vertical y=35;P0;sí
+ESC-S-0030;escuadras;taladro ala vertical y=135;P0;sí
+ESC-S-0030;escuadras;taladros: situación z=60;P0;sí
+ESC-S-0030;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0030;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0030;escuadras;rugosidad general;P3;sí
+ESC-S-0031;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0031;escuadras;altura del ala vertical;P1;sí
+ESC-S-0031;escuadras;espesor;P1;sí
+ESC-S-0031;escuadras;anchura B;P1;sí
+ESC-S-0031;escuadras;radio interior;P1;sí
+ESC-S-0031;escuadras;taladro ala horizontal x=70;P0;sí
+ESC-S-0031;escuadras;taladro ala vertical y=25;P0;sí
+ESC-S-0031;escuadras;taladro ala vertical y=105;P0;sí
+ESC-S-0031;escuadras;taladros: situación z=20;P0;sí
+ESC-S-0031;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0031;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0031;escuadras;rugosidad general;P3;sí
+ESC-S-0032;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0032;escuadras;altura del ala vertical;P1;sí
+ESC-S-0032;escuadras;espesor;P1;sí
+ESC-S-0032;escuadras;anchura B;P1;sí
+ESC-S-0032;escuadras;radio interior;P1;sí
+ESC-S-0032;escuadras;taladro ala horizontal x=30;P0;sí
+ESC-S-0032;escuadras;taladro ala horizontal x=65;P0;sí
+ESC-S-0032;escuadras;taladro ala vertical y=30;P0;sí
+ESC-S-0032;escuadras;taladro ala vertical y=75;P0;sí
+ESC-S-0032;escuadras;taladros: situación z=15;P0;sí
+ESC-S-0032;escuadras;taladros: situación z=45;P0;sí
+ESC-S-0032;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0032;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0032;escuadras;rugosidad general;P3;sí
+ESC-S-0033;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0033;escuadras;altura del ala vertical;P1;sí
+ESC-S-0033;escuadras;espesor;P1;sí
+ESC-S-0033;escuadras;anchura B;P1;sí
+ESC-S-0033;escuadras;radio interior;P1;sí
+ESC-S-0033;escuadras;taladro ala horizontal x=30;P0;sí
+ESC-S-0033;escuadras;taladro ala horizontal x=50;P0;sí
+ESC-S-0033;escuadras;taladro ala horizontal x=70;P0;sí
+ESC-S-0033;escuadras;taladro ala vertical y=30;P0;sí
+ESC-S-0033;escuadras;taladro ala vertical y=135;P0;sí
+ESC-S-0033;escuadras;taladros: situación z=20;P0;sí
+ESC-S-0033;escuadras;taladros: situación z=60;P0;sí
+ESC-S-0033;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0033;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0033;escuadras;rugosidad general;P3;sí
+ESC-S-0034;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0034;escuadras;altura del ala vertical;P1;sí
+ESC-S-0034;escuadras;espesor;P1;sí
+ESC-S-0034;escuadras;anchura B;P1;sí
+ESC-S-0034;escuadras;taladro ala horizontal x=25;P0;sí
+ESC-S-0034;escuadras;taladro ala horizontal x=95;P0;sí
+ESC-S-0034;escuadras;taladro ala horizontal x=165;P0;sí
+ESC-S-0034;escuadras;taladro ala vertical y=25;P0;sí
+ESC-S-0034;escuadras;taladro ala vertical y=125;P0;sí
+ESC-S-0034;escuadras;taladros: situación z=25;P0;sí
+ESC-S-0034;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0034;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0034;escuadras;rugosidad general;P3;sí
+ESC-S-0035;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0035;escuadras;altura del ala vertical;P1;sí
+ESC-S-0035;escuadras;espesor;P1;sí
+ESC-S-0035;escuadras;anchura B;P1;sí
+ESC-S-0035;escuadras;taladro ala horizontal x=20;P0;sí
+ESC-S-0035;escuadras;taladro ala horizontal x=45;P0;sí
+ESC-S-0035;escuadras;taladro ala vertical y=20;P0;sí
+ESC-S-0035;escuadras;taladro ala vertical y=65;P0;sí
+ESC-S-0035;escuadras;taladros: situación z=20;P0;sí
+ESC-S-0035;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0035;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0035;escuadras;rugosidad general;P3;sí
+ESC-S-0036;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0036;escuadras;altura del ala vertical;P1;sí
+ESC-S-0036;escuadras;espesor;P1;sí
+ESC-S-0036;escuadras;anchura B;P1;sí
+ESC-S-0036;escuadras;radio interior;P1;sí
+ESC-S-0036;escuadras;taladro ala horizontal x=30;P0;sí
+ESC-S-0036;escuadras;taladro ala horizontal x=95;P0;sí
+ESC-S-0036;escuadras;taladro ala horizontal x=160;P0;sí
+ESC-S-0036;escuadras;taladro ala vertical y=30;P0;sí
+ESC-S-0036;escuadras;taladro ala vertical y=135;P0;sí
+ESC-S-0036;escuadras;taladros: situación z=25;P0;sí
+ESC-S-0036;escuadras;taladros: situación z=75;P0;sí
+ESC-S-0036;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0036;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0036;escuadras;rugosidad general;P3;sí
+ESC-S-0037;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0037;escuadras;altura del ala vertical;P1;sí
+ESC-S-0037;escuadras;espesor;P1;sí
+ESC-S-0037;escuadras;anchura B;P1;sí
+ESC-S-0037;escuadras;taladro ala horizontal x=20;P0;sí
+ESC-S-0037;escuadras;taladro ala horizontal x=45;P0;sí
+ESC-S-0037;escuadras;taladro ala vertical y=20;P0;sí
+ESC-S-0037;escuadras;taladro ala vertical y=75;P0;sí
+ESC-S-0037;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0037;escuadras;taladros: situación z=80;P0;sí
+ESC-S-0037;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0037;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0037;escuadras;rugosidad general;P3;sí
+ESC-S-0038;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0038;escuadras;altura del ala vertical;P1;sí
+ESC-S-0038;escuadras;espesor;P1;sí
+ESC-S-0038;escuadras;anchura B;P1;sí
+ESC-S-0038;escuadras;radio interior;P1;sí
+ESC-S-0038;escuadras;taladro ala horizontal x=70;P0;sí
+ESC-S-0038;escuadras;taladro ala vertical y=55;P0;sí
+ESC-S-0038;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0038;escuadras;taladros: situación z=90;P0;sí
+ESC-S-0038;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0038;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0038;escuadras;rugosidad general;P3;sí
+ESC-S-0039;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0039;escuadras;altura del ala vertical;P1;sí
+ESC-S-0039;escuadras;espesor;P1;sí
+ESC-S-0039;escuadras;anchura B;P1;sí
+ESC-S-0039;escuadras;radio interior;P1;sí
+ESC-S-0039;escuadras;taladro ala horizontal x=35;P0;sí
+ESC-S-0039;escuadras;taladro ala horizontal x=100;P0;sí
+ESC-S-0039;escuadras;taladro ala horizontal x=165;P0;sí
+ESC-S-0039;escuadras;taladro ala vertical y=35;P0;sí
+ESC-S-0039;escuadras;taladro ala vertical y=135;P0;sí
+ESC-S-0039;escuadras;taladros: situación z=20;P0;sí
+ESC-S-0039;escuadras;taladros: situación z=70;P0;sí
+ESC-S-0039;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0039;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0039;escuadras;rugosidad general;P3;sí
+ESC-S-0040;escuadras;longitud del ala horizontal;P1;sí
+ESC-S-0040;escuadras;altura del ala vertical;P1;sí
+ESC-S-0040;escuadras;espesor;P1;sí
+ESC-S-0040;escuadras;anchura B;P1;sí
+ESC-S-0040;escuadras;radio interior;P1;sí
+ESC-S-0040;escuadras;taladro ala horizontal x=25;P0;sí
+ESC-S-0040;escuadras;taladro ala horizontal x=60;P0;sí
+ESC-S-0040;escuadras;taladro ala horizontal x=95;P0;sí
+ESC-S-0040;escuadras;taladro ala vertical y=25;P0;sí
+ESC-S-0040;escuadras;taladro ala vertical y=85;P0;sí
+ESC-S-0040;escuadras;taladros: situación z=30;P0;sí
+ESC-S-0040;escuadras;taladros: situación z=90;P0;sí
+ESC-S-0040;escuadras;nota de taladros del ala horizontal;P0;sí
+ESC-S-0040;escuadras;nota de taladros del ala vertical;P0;sí
+ESC-S-0040;escuadras;rugosidad general;P3;sí
+PLA-S-0001;placas;longitud L;P1;sí
+PLA-S-0001;placas;anchura W;P1;sí
+PLA-S-0001;placas;espesor;P1;sí
+PLA-S-0001;placas;columna de taladros x=15;P0;sí
+PLA-S-0001;placas;columna de taladros x=75;P0;sí
+PLA-S-0001;placas;columna de taladros x=135;P0;sí
+PLA-S-0001;placas;fila de taladros y=10;P0;sí
+PLA-S-0001;placas;fila de taladros y=55;P0;sí
+PLA-S-0001;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0001;placas;agujero central: Ø H7;P0;sí
+PLA-S-0001;placas;agujero central: situación X;P0;sí
+PLA-S-0001;placas;agujero central: situación Y;P0;sí
+PLA-S-0001;placas;rugosidad del agujero central;P0;sí
+PLA-S-0001;placas;rugosidad general;P3;sí
+PLA-S-0002;placas;longitud L;P1;sí
+PLA-S-0002;placas;anchura W;P1;sí
+PLA-S-0002;placas;espesor;P1;sí
+PLA-S-0002;placas;columna de taladros x=15;P0;sí
+PLA-S-0002;placas;columna de taladros x=65;P0;sí
+PLA-S-0002;placas;columna de taladros x=115;P0;sí
+PLA-S-0002;placas;columna de taladros x=165;P0;sí
+PLA-S-0002;placas;fila de taladros y=10;P0;sí
+PLA-S-0002;placas;fila de taladros y=70;P0;sí
+PLA-S-0002;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0002;placas;rugosidad general;P3;sí
+PLA-S-0003;placas;longitud L;P1;sí
+PLA-S-0003;placas;anchura W;P1;sí
+PLA-S-0003;placas;espesor;P1;sí
+PLA-S-0003;placas;columna de taladros x=15;P0;sí
+PLA-S-0003;placas;columna de taladros x=75;P0;sí
+PLA-S-0003;placas;columna de taladros x=135;P0;sí
+PLA-S-0003;placas;columna de taladros x=195;P0;sí
+PLA-S-0003;placas;fila de taladros y=20;P0;sí
+PLA-S-0003;placas;fila de taladros y=95;P0;sí
+PLA-S-0003;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0003;placas;agujero central: Ø H7;P0;sí
+PLA-S-0003;placas;agujero central: situación X;P0;sí
+PLA-S-0003;placas;agujero central: situación Y;P0;sí
+PLA-S-0003;placas;rugosidad del agujero central;P0;sí
+PLA-S-0003;placas;rugosidad general;P3;sí
+PLA-S-0004;placas;longitud L;P1;sí
+PLA-S-0004;placas;anchura W;P1;sí
+PLA-S-0004;placas;espesor;P1;sí
+PLA-S-0004;placas;columna de taladros x=15;P0;sí
+PLA-S-0004;placas;columna de taladros x=90;P0;sí
+PLA-S-0004;placas;columna de taladros x=165;P0;sí
+PLA-S-0004;placas;columna de taladros x=240;P0;sí
+PLA-S-0004;placas;fila de taladros y=20;P0;sí
+PLA-S-0004;placas;fila de taladros y=135;P0;sí
+PLA-S-0004;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0004;placas;rugosidad general;P3;sí
+PLA-S-0005;placas;longitud L;P1;sí
+PLA-S-0005;placas;anchura W;P1;sí
+PLA-S-0005;placas;espesor;P1;sí
+PLA-S-0005;placas;columna de taladros x=10;P0;sí
+PLA-S-0005;placas;columna de taladros x=90;P0;sí
+PLA-S-0005;placas;fila de taladros y=25;P0;sí
+PLA-S-0005;placas;fila de taladros y=105;P0;sí
+PLA-S-0005;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0005;placas;agujero central: Ø H7;P0;sí
+PLA-S-0005;placas;agujero central: situación X;P0;sí
+PLA-S-0005;placas;agujero central: situación Y;P0;sí
+PLA-S-0005;placas;rugosidad del agujero central;P0;sí
+PLA-S-0005;placas;rugosidad general;P3;sí
+PLA-S-0006;placas;longitud L;P1;sí
+PLA-S-0006;placas;anchura W;P1;sí
+PLA-S-0006;placas;espesor;P1;sí
+PLA-S-0006;placas;columna de taladros x=15;P0;sí
+PLA-S-0006;placas;columna de taladros x=95;P0;sí
+PLA-S-0006;placas;columna de taladros x=175;P0;sí
+PLA-S-0006;placas;fila de taladros y=10;P0;sí
+PLA-S-0006;placas;fila de taladros y=50;P0;sí
+PLA-S-0006;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0006;placas;agujero central: Ø H7;P0;sí
+PLA-S-0006;placas;agujero central: situación X;P0;sí
+PLA-S-0006;placas;agujero central: situación Y;P0;sí
+PLA-S-0006;placas;rugosidad del agujero central;P0;sí
+PLA-S-0006;placas;radios de esquina;P1;sí
+PLA-S-0006;placas;rugosidad general;P3;sí
+PLA-S-0007;placas;longitud L;P1;sí
+PLA-S-0007;placas;anchura W;P1;sí
+PLA-S-0007;placas;espesor;P1;sí
+PLA-S-0007;placas;columna de taladros x=15;P0;sí
+PLA-S-0007;placas;columna de taladros x=180;P0;sí
+PLA-S-0007;placas;fila de taladros y=20;P0;sí
+PLA-S-0007;placas;fila de taladros y=135;P0;sí
+PLA-S-0007;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0007;placas;agujero central: Ø H7;P0;sí
+PLA-S-0007;placas;agujero central: situación X;P0;sí
+PLA-S-0007;placas;agujero central: situación Y;P0;sí
+PLA-S-0007;placas;rugosidad del agujero central;P0;sí
+PLA-S-0007;placas;radios de esquina;P1;sí
+PLA-S-0007;placas;rugosidad general;P3;sí
+PLA-S-0008;placas;longitud L;P1;sí
+PLA-S-0008;placas;anchura W;P1;sí
+PLA-S-0008;placas;espesor;P1;sí
+PLA-S-0008;placas;columna de taladros x=20;P0;sí
+PLA-S-0008;placas;columna de taladros x=160;P0;sí
+PLA-S-0008;placas;fila de taladros y=25;P0;sí
+PLA-S-0008;placas;fila de taladros y=85;P0;sí
+PLA-S-0008;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0008;placas;rugosidad general;P3;sí
+PLA-S-0009;placas;longitud L;P1;sí
+PLA-S-0009;placas;anchura W;P1;sí
+PLA-S-0009;placas;espesor;P1;sí
+PLA-S-0009;placas;columna de taladros x=25;P0;sí
+PLA-S-0009;placas;columna de taladros x=55;P0;sí
+PLA-S-0009;placas;columna de taladros x=85;P0;sí
+PLA-S-0009;placas;columna de taladros x=115;P0;sí
+PLA-S-0009;placas;fila de taladros y=20;P0;sí
+PLA-S-0009;placas;fila de taladros y=75;P0;sí
+PLA-S-0009;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0009;placas;radios de esquina;P1;sí
+PLA-S-0009;placas;rugosidad general;P3;sí
+PLA-S-0010;placas;longitud L;P1;sí
+PLA-S-0010;placas;anchura W;P1;sí
+PLA-S-0010;placas;espesor;P1;sí
+PLA-S-0010;placas;columna de taladros x=15;P0;sí
+PLA-S-0010;placas;columna de taladros x=115;P0;sí
+PLA-S-0010;placas;columna de taladros x=215;P0;sí
+PLA-S-0010;placas;columna de taladros x=315;P0;sí
+PLA-S-0010;placas;fila de taladros y=15;P0;sí
+PLA-S-0010;placas;fila de taladros y=105;P0;sí
+PLA-S-0010;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0010;placas;agujero central: Ø H7;P0;sí
+PLA-S-0010;placas;agujero central: situación X;P0;sí
+PLA-S-0010;placas;agujero central: situación Y;P0;sí
+PLA-S-0010;placas;rugosidad del agujero central;P0;sí
+PLA-S-0010;placas;radios de esquina;P1;sí
+PLA-S-0010;placas;rugosidad general;P3;sí
+PLA-S-0011;placas;longitud L;P1;sí
+PLA-S-0011;placas;anchura W;P1;sí
+PLA-S-0011;placas;espesor;P1;sí
+PLA-S-0011;placas;columna de taladros x=15;P0;sí
+PLA-S-0011;placas;columna de taladros x=170;P0;sí
+PLA-S-0011;placas;fila de taladros y=25;P0;sí
+PLA-S-0011;placas;fila de taladros y=120;P0;sí
+PLA-S-0011;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0011;placas;rugosidad general;P3;sí
+PLA-S-0012;placas;longitud L;P1;sí
+PLA-S-0012;placas;anchura W;P1;sí
+PLA-S-0012;placas;espesor;P1;sí
+PLA-S-0012;placas;columna de taladros x=10;P0;sí
+PLA-S-0012;placas;columna de taladros x=165;P0;sí
+PLA-S-0012;placas;fila de taladros y=20;P0;sí
+PLA-S-0012;placas;fila de taladros y=55;P0;sí
+PLA-S-0012;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0012;placas;agujero central: Ø H7;P0;sí
+PLA-S-0012;placas;agujero central: situación X;P0;sí
+PLA-S-0012;placas;agujero central: situación Y;P0;sí
+PLA-S-0012;placas;rugosidad del agujero central;P0;sí
+PLA-S-0012;placas;rugosidad general;P3;sí
+PLA-S-0013;placas;longitud L;P1;sí
+PLA-S-0013;placas;anchura W;P1;sí
+PLA-S-0013;placas;espesor;P1;sí
+PLA-S-0013;placas;columna de taladros x=25;P0;sí
+PLA-S-0013;placas;columna de taladros x=90;P0;sí
+PLA-S-0013;placas;columna de taladros x=155;P0;sí
+PLA-S-0013;placas;fila de taladros y=10;P0;sí
+PLA-S-0013;placas;fila de taladros y=125;P0;sí
+PLA-S-0013;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0013;placas;cajera: largo;P1;sí
+PLA-S-0013;placas;cajera: ancho;P1;sí
+PLA-S-0013;placas;cajera: profundidad;P1;sí
+PLA-S-0013;placas;cajera: situación X;P1;sí
+PLA-S-0013;placas;cajera: situación Y;P1;sí
+PLA-S-0013;placas;cajera: radios interiores;P1;sí
+PLA-S-0013;placas;rugosidad general;P3;sí
+PLA-S-0014;placas;longitud L;P1;sí
+PLA-S-0014;placas;anchura W;P1;sí
+PLA-S-0014;placas;espesor;P1;sí
+PLA-S-0014;placas;columna de taladros x=20;P0;sí
+PLA-S-0014;placas;columna de taladros x=75;P0;sí
+PLA-S-0014;placas;columna de taladros x=130;P0;sí
+PLA-S-0014;placas;columna de taladros x=185;P0;sí
+PLA-S-0014;placas;fila de taladros y=20;P0;sí
+PLA-S-0014;placas;fila de taladros y=100;P0;sí
+PLA-S-0014;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0014;placas;radios de esquina;P1;sí
+PLA-S-0014;placas;rugosidad general;P3;sí
+PLA-S-0015;placas;longitud L;P1;sí
+PLA-S-0015;placas;anchura W;P1;sí
+PLA-S-0015;placas;espesor;P1;sí
+PLA-S-0015;placas;columna de taladros x=20;P0;sí
+PLA-S-0015;placas;columna de taladros x=95;P0;sí
+PLA-S-0015;placas;columna de taladros x=170;P0;sí
+PLA-S-0015;placas;columna de taladros x=245;P0;sí
+PLA-S-0015;placas;fila de taladros y=20;P0;sí
+PLA-S-0015;placas;fila de taladros y=85;P0;sí
+PLA-S-0015;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0015;placas;rugosidad general;P3;sí
+PLA-S-0016;placas;longitud L;P1;sí
+PLA-S-0016;placas;anchura W;P1;sí
+PLA-S-0016;placas;espesor;P1;sí
+PLA-S-0016;placas;columna de taladros x=10;P0;sí
+PLA-S-0016;placas;columna de taladros x=95;P0;sí
+PLA-S-0016;placas;fila de taladros y=10;P0;sí
+PLA-S-0016;placas;fila de taladros y=80;P0;sí
+PLA-S-0016;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0016;placas;cajera: largo;P1;sí
+PLA-S-0016;placas;cajera: ancho;P1;sí
+PLA-S-0016;placas;cajera: profundidad;P1;sí
+PLA-S-0016;placas;cajera: situación X;P1;sí
+PLA-S-0016;placas;cajera: situación Y;P1;sí
+PLA-S-0016;placas;cajera: radios interiores;P1;sí
+PLA-S-0016;placas;rugosidad general;P3;sí
+PLA-S-0017;placas;longitud L;P1;sí
+PLA-S-0017;placas;anchura W;P1;sí
+PLA-S-0017;placas;espesor;P1;sí
+PLA-S-0017;placas;columna de taladros x=20;P0;sí
+PLA-S-0017;placas;columna de taladros x=220;P0;sí
+PLA-S-0017;placas;fila de taladros y=20;P0;sí
+PLA-S-0017;placas;fila de taladros y=140;P0;sí
+PLA-S-0017;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0017;placas;agujero central: Ø H7;P0;sí
+PLA-S-0017;placas;agujero central: situación X;P0;sí
+PLA-S-0017;placas;agujero central: situación Y;P0;sí
+PLA-S-0017;placas;rugosidad del agujero central;P0;sí
+PLA-S-0017;placas;radios de esquina;P1;sí
+PLA-S-0017;placas;rugosidad general;P3;sí
+PLA-S-0018;placas;longitud L;P1;sí
+PLA-S-0018;placas;anchura W;P1;sí
+PLA-S-0018;placas;espesor;P1;sí
+PLA-S-0018;placas;columna de taladros x=25;P0;sí
+PLA-S-0018;placas;columna de taladros x=55;P0;sí
+PLA-S-0018;placas;columna de taladros x=85;P0;sí
+PLA-S-0018;placas;columna de taladros x=115;P0;sí
+PLA-S-0018;placas;fila de taladros y=25;P0;sí
+PLA-S-0018;placas;fila de taladros y=80;P0;sí
+PLA-S-0018;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0018;placas;radios de esquina;P1;sí
+PLA-S-0018;placas;rugosidad general;P3;sí
+PLA-S-0019;placas;longitud L;P1;sí
+PLA-S-0019;placas;anchura W;P1;sí
+PLA-S-0019;placas;espesor;P1;sí
+PLA-S-0019;placas;columna de taladros x=15;P0;sí
+PLA-S-0019;placas;columna de taladros x=55;P0;sí
+PLA-S-0019;placas;columna de taladros x=95;P0;sí
+PLA-S-0019;placas;columna de taladros x=135;P0;sí
+PLA-S-0019;placas;fila de taladros y=15;P0;sí
+PLA-S-0019;placas;fila de taladros y=110;P0;sí
+PLA-S-0019;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0019;placas;rugosidad general;P3;sí
+PLA-S-0020;placas;longitud L;P1;sí
+PLA-S-0020;placas;anchura W;P1;sí
+PLA-S-0020;placas;espesor;P1;sí
+PLA-S-0020;placas;columna de taladros x=20;P0;sí
+PLA-S-0020;placas;columna de taladros x=110;P0;sí
+PLA-S-0020;placas;columna de taladros x=200;P0;sí
+PLA-S-0020;placas;fila de taladros y=10;P0;sí
+PLA-S-0020;placas;fila de taladros y=130;P0;sí
+PLA-S-0020;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0020;placas;cajera: largo;P1;sí
+PLA-S-0020;placas;cajera: ancho;P1;sí
+PLA-S-0020;placas;cajera: profundidad;P1;sí
+PLA-S-0020;placas;cajera: situación X;P1;sí
+PLA-S-0020;placas;cajera: situación Y;P1;sí
+PLA-S-0020;placas;cajera: radios interiores;P1;sí
+PLA-S-0020;placas;rugosidad general;P3;sí
+PLA-S-0021;placas;longitud L;P1;sí
+PLA-S-0021;placas;anchura W;P1;sí
+PLA-S-0021;placas;espesor;P1;sí
+PLA-S-0021;placas;columna de taladros x=25;P0;sí
+PLA-S-0021;placas;columna de taladros x=80;P0;sí
+PLA-S-0021;placas;fila de taladros y=15;P0;sí
+PLA-S-0021;placas;fila de taladros y=60;P0;sí
+PLA-S-0021;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0021;placas;rugosidad general;P3;sí
+PLA-S-0022;placas;longitud L;P1;sí
+PLA-S-0022;placas;anchura W;P1;sí
+PLA-S-0022;placas;espesor;P1;sí
+PLA-S-0022;placas;columna de taladros x=20;P0;sí
+PLA-S-0022;placas;columna de taladros x=80;P0;sí
+PLA-S-0022;placas;columna de taladros x=140;P0;sí
+PLA-S-0022;placas;fila de taladros y=25;P0;sí
+PLA-S-0022;placas;fila de taladros y=80;P0;sí
+PLA-S-0022;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0022;placas;rugosidad general;P3;sí
+PLA-S-0023;placas;longitud L;P1;sí
+PLA-S-0023;placas;anchura W;P1;sí
+PLA-S-0023;placas;espesor;P1;sí
+PLA-S-0023;placas;columna de taladros x=20;P0;sí
+PLA-S-0023;placas;columna de taladros x=80;P0;sí
+PLA-S-0023;placas;fila de taladros y=25;P0;sí
+PLA-S-0023;placas;fila de taladros y=120;P0;sí
+PLA-S-0023;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0023;placas;cajera: largo;P1;sí
+PLA-S-0023;placas;cajera: ancho;P1;sí
+PLA-S-0023;placas;cajera: profundidad;P1;sí
+PLA-S-0023;placas;cajera: situación X;P1;sí
+PLA-S-0023;placas;cajera: situación Y;P1;sí
+PLA-S-0023;placas;cajera: radios interiores;P1;sí
+PLA-S-0023;placas;rugosidad general;P3;sí
+PLA-S-0024;placas;longitud L;P1;sí
+PLA-S-0024;placas;anchura W;P1;sí
+PLA-S-0024;placas;espesor;P1;sí
+PLA-S-0024;placas;columna de taladros x=20;P0;sí
+PLA-S-0024;placas;columna de taladros x=70;P0;sí
+PLA-S-0024;placas;columna de taladros x=120;P0;sí
+PLA-S-0024;placas;fila de taladros y=25;P0;sí
+PLA-S-0024;placas;fila de taladros y=90;P0;sí
+PLA-S-0024;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0024;placas;rugosidad general;P3;sí
+PLA-S-0025;placas;longitud L;P1;sí
+PLA-S-0025;placas;anchura W;P1;sí
+PLA-S-0025;placas;espesor;P1;sí
+PLA-S-0025;placas;columna de taladros x=20;P0;sí
+PLA-S-0025;placas;columna de taladros x=110;P0;sí
+PLA-S-0025;placas;columna de taladros x=200;P0;sí
+PLA-S-0025;placas;fila de taladros y=10;P0;sí
+PLA-S-0025;placas;fila de taladros y=100;P0;sí
+PLA-S-0025;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0025;placas;cajera: largo;P1;sí
+PLA-S-0025;placas;cajera: ancho;P1;sí
+PLA-S-0025;placas;cajera: profundidad;P1;sí
+PLA-S-0025;placas;cajera: situación X;P1;sí
+PLA-S-0025;placas;cajera: situación Y;P1;sí
+PLA-S-0025;placas;cajera: radios interiores;P1;sí
+PLA-S-0025;placas;radios de esquina;P1;sí
+PLA-S-0025;placas;rugosidad general;P3;sí
+PLA-S-0026;placas;longitud L;P1;sí
+PLA-S-0026;placas;anchura W;P1;sí
+PLA-S-0026;placas;espesor;P1;sí
+PLA-S-0026;placas;columna de taladros x=15;P0;sí
+PLA-S-0026;placas;columna de taladros x=100;P0;sí
+PLA-S-0026;placas;columna de taladros x=185;P0;sí
+PLA-S-0026;placas;fila de taladros y=10;P0;sí
+PLA-S-0026;placas;fila de taladros y=55;P0;sí
+PLA-S-0026;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0026;placas;agujero central: Ø H7;P0;sí
+PLA-S-0026;placas;agujero central: situación X;P0;sí
+PLA-S-0026;placas;agujero central: situación Y;P0;sí
+PLA-S-0026;placas;rugosidad del agujero central;P0;sí
+PLA-S-0026;placas;rugosidad general;P3;sí
+PLA-S-0027;placas;longitud L;P1;sí
+PLA-S-0027;placas;anchura W;P1;sí
+PLA-S-0027;placas;espesor;P1;sí
+PLA-S-0027;placas;columna de taladros x=20;P0;sí
+PLA-S-0027;placas;columna de taladros x=90;P0;sí
+PLA-S-0027;placas;columna de taladros x=160;P0;sí
+PLA-S-0027;placas;fila de taladros y=10;P0;sí
+PLA-S-0027;placas;fila de taladros y=55;P0;sí
+PLA-S-0027;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0027;placas;cajera: largo;P1;sí
+PLA-S-0027;placas;cajera: ancho;P1;sí
+PLA-S-0027;placas;cajera: profundidad;P1;sí
+PLA-S-0027;placas;cajera: situación X;P1;sí
+PLA-S-0027;placas;cajera: situación Y;P1;sí
+PLA-S-0027;placas;cajera: radios interiores;P1;sí
+PLA-S-0027;placas;rugosidad general;P3;sí
+PLA-S-0028;placas;longitud L;P1;sí
+PLA-S-0028;placas;anchura W;P1;sí
+PLA-S-0028;placas;espesor;P1;sí
+PLA-S-0028;placas;columna de taladros x=15;P0;sí
+PLA-S-0028;placas;columna de taladros x=80;P0;sí
+PLA-S-0028;placas;columna de taladros x=145;P0;sí
+PLA-S-0028;placas;columna de taladros x=210;P0;sí
+PLA-S-0028;placas;fila de taladros y=10;P0;sí
+PLA-S-0028;placas;fila de taladros y=100;P0;sí
+PLA-S-0028;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0028;placas;rugosidad general;P3;sí
+PLA-S-0029;placas;longitud L;P1;sí
+PLA-S-0029;placas;anchura W;P1;sí
+PLA-S-0029;placas;espesor;P1;sí
+PLA-S-0029;placas;columna de taladros x=20;P0;sí
+PLA-S-0029;placas;columna de taladros x=105;P0;sí
+PLA-S-0029;placas;fila de taladros y=15;P0;sí
+PLA-S-0029;placas;fila de taladros y=125;P0;sí
+PLA-S-0029;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0029;placas;agujero central: Ø H7;P0;sí
+PLA-S-0029;placas;agujero central: situación X;P0;sí
+PLA-S-0029;placas;agujero central: situación Y;P0;sí
+PLA-S-0029;placas;rugosidad del agujero central;P0;sí
+PLA-S-0029;placas;rugosidad general;P3;sí
+PLA-S-0030;placas;longitud L;P1;sí
+PLA-S-0030;placas;anchura W;P1;sí
+PLA-S-0030;placas;espesor;P1;sí
+PLA-S-0030;placas;columna de taladros x=10;P0;sí
+PLA-S-0030;placas;columna de taladros x=70;P0;sí
+PLA-S-0030;placas;columna de taladros x=130;P0;sí
+PLA-S-0030;placas;fila de taladros y=20;P0;sí
+PLA-S-0030;placas;fila de taladros y=60;P0;sí
+PLA-S-0030;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0030;placas;agujero central: Ø H7;P0;sí
+PLA-S-0030;placas;agujero central: situación X;P0;sí
+PLA-S-0030;placas;agujero central: situación Y;P0;sí
+PLA-S-0030;placas;rugosidad del agujero central;P0;sí
+PLA-S-0030;placas;radios de esquina;P1;sí
+PLA-S-0030;placas;rugosidad general;P3;sí
+PLA-S-0031;placas;longitud L;P1;sí
+PLA-S-0031;placas;anchura W;P1;sí
+PLA-S-0031;placas;espesor;P1;sí
+PLA-S-0031;placas;columna de taladros x=25;P0;sí
+PLA-S-0031;placas;columna de taladros x=100;P0;sí
+PLA-S-0031;placas;fila de taladros y=15;P0;sí
+PLA-S-0031;placas;fila de taladros y=135;P0;sí
+PLA-S-0031;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0031;placas;agujero central: Ø H7;P0;sí
+PLA-S-0031;placas;agujero central: situación X;P0;sí
+PLA-S-0031;placas;agujero central: situación Y;P0;sí
+PLA-S-0031;placas;rugosidad del agujero central;P0;sí
+PLA-S-0031;placas;rugosidad general;P3;sí
+PLA-S-0032;placas;longitud L;P1;sí
+PLA-S-0032;placas;anchura W;P1;sí
+PLA-S-0032;placas;espesor;P1;sí
+PLA-S-0032;placas;columna de taladros x=10;P0;sí
+PLA-S-0032;placas;columna de taladros x=75;P0;sí
+PLA-S-0032;placas;columna de taladros x=140;P0;sí
+PLA-S-0032;placas;fila de taladros y=15;P0;sí
+PLA-S-0032;placas;fila de taladros y=50;P0;sí
+PLA-S-0032;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0032;placas;rugosidad general;P3;sí
+PLA-S-0033;placas;longitud L;P1;sí
+PLA-S-0033;placas;anchura W;P1;sí
+PLA-S-0033;placas;espesor;P1;sí
+PLA-S-0033;placas;columna de taladros x=25;P0;sí
+PLA-S-0033;placas;columna de taladros x=125;P0;sí
+PLA-S-0033;placas;columna de taladros x=225;P0;sí
+PLA-S-0033;placas;fila de taladros y=15;P0;sí
+PLA-S-0033;placas;fila de taladros y=135;P0;sí
+PLA-S-0033;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0033;placas;agujero central: Ø H7;P0;sí
+PLA-S-0033;placas;agujero central: situación X;P0;sí
+PLA-S-0033;placas;agujero central: situación Y;P0;sí
+PLA-S-0033;placas;rugosidad del agujero central;P0;sí
+PLA-S-0033;placas;radios de esquina;P1;sí
+PLA-S-0033;placas;rugosidad general;P3;sí
+PLA-S-0034;placas;longitud L;P1;sí
+PLA-S-0034;placas;anchura W;P1;sí
+PLA-S-0034;placas;espesor;P1;sí
+PLA-S-0034;placas;columna de taladros x=20;P0;sí
+PLA-S-0034;placas;columna de taladros x=75;P0;sí
+PLA-S-0034;placas;columna de taladros x=130;P0;sí
+PLA-S-0034;placas;fila de taladros y=15;P0;sí
+PLA-S-0034;placas;fila de taladros y=70;P0;sí
+PLA-S-0034;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0034;placas;agujero central: Ø H7;P0;sí
+PLA-S-0034;placas;agujero central: situación X;P0;sí
+PLA-S-0034;placas;agujero central: situación Y;P0;sí
+PLA-S-0034;placas;rugosidad del agujero central;P0;sí
+PLA-S-0034;placas;radios de esquina;P1;sí
+PLA-S-0034;placas;rugosidad general;P3;sí
+PLA-S-0035;placas;longitud L;P1;sí
+PLA-S-0035;placas;anchura W;P1;sí
+PLA-S-0035;placas;espesor;P1;sí
+PLA-S-0035;placas;columna de taladros x=15;P0;sí
+PLA-S-0035;placas;columna de taladros x=50;P0;sí
+PLA-S-0035;placas;columna de taladros x=85;P0;sí
+PLA-S-0035;placas;fila de taladros y=25;P0;sí
+PLA-S-0035;placas;fila de taladros y=105;P0;sí
+PLA-S-0035;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0035;placas;agujero central: Ø H7;P0;sí
+PLA-S-0035;placas;agujero central: situación X;P0;sí
+PLA-S-0035;placas;agujero central: situación Y;P0;sí
+PLA-S-0035;placas;rugosidad del agujero central;P0;sí
+PLA-S-0035;placas;rugosidad general;P3;sí
+PLA-S-0036;placas;longitud L;P1;sí
+PLA-S-0036;placas;anchura W;P1;sí
+PLA-S-0036;placas;espesor;P1;sí
+PLA-S-0036;placas;columna de taladros x=20;P0;sí
+PLA-S-0036;placas;columna de taladros x=85;P0;sí
+PLA-S-0036;placas;columna de taladros x=150;P0;sí
+PLA-S-0036;placas;columna de taladros x=215;P0;sí
+PLA-S-0036;placas;fila de taladros y=15;P0;sí
+PLA-S-0036;placas;fila de taladros y=80;P0;sí
+PLA-S-0036;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0036;placas;rugosidad general;P3;sí
+PLA-S-0037;placas;longitud L;P1;sí
+PLA-S-0037;placas;anchura W;P1;sí
+PLA-S-0037;placas;espesor;P1;sí
+PLA-S-0037;placas;columna de taladros x=10;P0;sí
+PLA-S-0037;placas;columna de taladros x=60;P0;sí
+PLA-S-0037;placas;columna de taladros x=110;P0;sí
+PLA-S-0037;placas;columna de taladros x=160;P0;sí
+PLA-S-0037;placas;fila de taladros y=10;P0;sí
+PLA-S-0037;placas;fila de taladros y=110;P0;sí
+PLA-S-0037;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0037;placas;agujero central: Ø H7;P0;sí
+PLA-S-0037;placas;agujero central: situación X;P0;sí
+PLA-S-0037;placas;agujero central: situación Y;P0;sí
+PLA-S-0037;placas;rugosidad del agujero central;P0;sí
+PLA-S-0037;placas;rugosidad general;P3;sí
+PLA-S-0038;placas;longitud L;P1;sí
+PLA-S-0038;placas;anchura W;P1;sí
+PLA-S-0038;placas;espesor;P1;sí
+PLA-S-0038;placas;columna de taladros x=10;P0;sí
+PLA-S-0038;placas;columna de taladros x=165;P0;sí
+PLA-S-0038;placas;fila de taladros y=15;P0;sí
+PLA-S-0038;placas;fila de taladros y=105;P0;sí
+PLA-S-0038;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0038;placas;cajera: largo;P1;sí
+PLA-S-0038;placas;cajera: ancho;P1;sí
+PLA-S-0038;placas;cajera: profundidad;P1;sí
+PLA-S-0038;placas;cajera: situación X;P1;sí
+PLA-S-0038;placas;cajera: situación Y;P1;sí
+PLA-S-0038;placas;cajera: radios interiores;P1;sí
+PLA-S-0038;placas;rugosidad general;P3;sí
+PLA-S-0039;placas;longitud L;P1;sí
+PLA-S-0039;placas;anchura W;P1;sí
+PLA-S-0039;placas;espesor;P1;sí
+PLA-S-0039;placas;columna de taladros x=20;P0;sí
+PLA-S-0039;placas;columna de taladros x=205;P0;sí
+PLA-S-0039;placas;fila de taladros y=25;P0;sí
+PLA-S-0039;placas;fila de taladros y=145;P0;sí
+PLA-S-0039;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0039;placas;agujero central: Ø H7;P0;sí
+PLA-S-0039;placas;agujero central: situación X;P0;sí
+PLA-S-0039;placas;agujero central: situación Y;P0;sí
+PLA-S-0039;placas;rugosidad del agujero central;P0;sí
+PLA-S-0039;placas;radios de esquina;P1;sí
+PLA-S-0039;placas;rugosidad general;P3;sí
+PLA-S-0040;placas;longitud L;P1;sí
+PLA-S-0040;placas;anchura W;P1;sí
+PLA-S-0040;placas;espesor;P1;sí
+PLA-S-0040;placas;columna de taladros x=10;P0;sí
+PLA-S-0040;placas;columna de taladros x=80;P0;sí
+PLA-S-0040;placas;columna de taladros x=150;P0;sí
+PLA-S-0040;placas;columna de taladros x=220;P0;sí
+PLA-S-0040;placas;fila de taladros y=20;P0;sí
+PLA-S-0040;placas;fila de taladros y=115;P0;sí
+PLA-S-0040;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0040;placas;agujero central: Ø H7;P0;sí
+PLA-S-0040;placas;agujero central: situación X;P0;sí
+PLA-S-0040;placas;agujero central: situación Y;P0;sí
+PLA-S-0040;placas;rugosidad del agujero central;P0;sí
+PLA-S-0040;placas;radios de esquina;P1;sí
+PLA-S-0040;placas;rugosidad general;P3;sí
+PLA-S-0041;placas;longitud L;P1;sí
+PLA-S-0041;placas;anchura W;P1;sí
+PLA-S-0041;placas;espesor;P1;sí
+PLA-S-0041;placas;columna de taladros x=20;P0;sí
+PLA-S-0041;placas;columna de taladros x=175;P0;sí
+PLA-S-0041;placas;fila de taladros y=25;P0;sí
+PLA-S-0041;placas;fila de taladros y=90;P0;sí
+PLA-S-0041;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0041;placas;rugosidad general;P3;sí
+PLA-S-0042;placas;longitud L;P1;sí
+PLA-S-0042;placas;anchura W;P1;sí
+PLA-S-0042;placas;espesor;P1;sí
+PLA-S-0042;placas;columna de taladros x=15;P0;sí
+PLA-S-0042;placas;columna de taladros x=55;P0;sí
+PLA-S-0042;placas;columna de taladros x=95;P0;sí
+PLA-S-0042;placas;fila de taladros y=20;P0;sí
+PLA-S-0042;placas;fila de taladros y=100;P0;sí
+PLA-S-0042;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0042;placas;agujero central: Ø H7;P0;sí
+PLA-S-0042;placas;agujero central: situación X;P0;sí
+PLA-S-0042;placas;agujero central: situación Y;P0;sí
+PLA-S-0042;placas;rugosidad del agujero central;P0;sí
+PLA-S-0042;placas;rugosidad general;P3;sí
+PLA-S-0043;placas;longitud L;P1;sí
+PLA-S-0043;placas;anchura W;P1;sí
+PLA-S-0043;placas;espesor;P1;sí
+PLA-S-0043;placas;columna de taladros x=10;P0;sí
+PLA-S-0043;placas;columna de taladros x=160;P0;sí
+PLA-S-0043;placas;fila de taladros y=10;P0;sí
+PLA-S-0043;placas;fila de taladros y=55;P0;sí
+PLA-S-0043;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0043;placas;agujero central: Ø H7;P0;sí
+PLA-S-0043;placas;agujero central: situación X;P0;sí
+PLA-S-0043;placas;agujero central: situación Y;P0;sí
+PLA-S-0043;placas;rugosidad del agujero central;P0;sí
+PLA-S-0043;placas;rugosidad general;P3;sí
+PLA-S-0044;placas;longitud L;P1;sí
+PLA-S-0044;placas;anchura W;P1;sí
+PLA-S-0044;placas;espesor;P1;sí
+PLA-S-0044;placas;columna de taladros x=20;P0;sí
+PLA-S-0044;placas;columna de taladros x=70;P0;sí
+PLA-S-0044;placas;fila de taladros y=15;P0;sí
+PLA-S-0044;placas;fila de taladros y=130;P0;sí
+PLA-S-0044;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0044;placas;rugosidad general;P3;sí
+PLA-S-0045;placas;longitud L;P1;sí
+PLA-S-0045;placas;anchura W;P1;sí
+PLA-S-0045;placas;espesor;P1;sí
+PLA-S-0045;placas;columna de taladros x=25;P0;sí
+PLA-S-0045;placas;columna de taladros x=60;P0;sí
+PLA-S-0045;placas;columna de taladros x=95;P0;sí
+PLA-S-0045;placas;columna de taladros x=130;P0;sí
+PLA-S-0045;placas;fila de taladros y=15;P0;sí
+PLA-S-0045;placas;fila de taladros y=60;P0;sí
+PLA-S-0045;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0045;placas;agujero central: Ø H7;P0;sí
+PLA-S-0045;placas;agujero central: situación X;P0;sí
+PLA-S-0045;placas;agujero central: situación Y;P0;sí
+PLA-S-0045;placas;rugosidad del agujero central;P0;sí
+PLA-S-0045;placas;rugosidad general;P3;sí
+PLA-S-0046;placas;longitud L;P1;sí
+PLA-S-0046;placas;anchura W;P1;sí
+PLA-S-0046;placas;espesor;P1;sí
+PLA-S-0046;placas;columna de taladros x=25;P0;sí
+PLA-S-0046;placas;columna de taladros x=125;P0;sí
+PLA-S-0046;placas;columna de taladros x=225;P0;sí
+PLA-S-0046;placas;fila de taladros y=10;P0;sí
+PLA-S-0046;placas;fila de taladros y=60;P0;sí
+PLA-S-0046;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0046;placas;rugosidad general;P3;sí
+PLA-S-0047;placas;longitud L;P1;sí
+PLA-S-0047;placas;anchura W;P1;sí
+PLA-S-0047;placas;espesor;P1;sí
+PLA-S-0047;placas;columna de taladros x=10;P0;sí
+PLA-S-0047;placas;columna de taladros x=110;P0;sí
+PLA-S-0047;placas;columna de taladros x=210;P0;sí
+PLA-S-0047;placas;columna de taladros x=310;P0;sí
+PLA-S-0047;placas;fila de taladros y=20;P0;sí
+PLA-S-0047;placas;fila de taladros y=95;P0;sí
+PLA-S-0047;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0047;placas;cajera: largo;P1;sí
+PLA-S-0047;placas;cajera: ancho;P1;sí
+PLA-S-0047;placas;cajera: profundidad;P1;sí
+PLA-S-0047;placas;cajera: situación X;P1;sí
+PLA-S-0047;placas;cajera: situación Y;P1;sí
+PLA-S-0047;placas;cajera: radios interiores;P1;sí
+PLA-S-0047;placas;rugosidad general;P3;sí
+PLA-S-0048;placas;longitud L;P1;sí
+PLA-S-0048;placas;anchura W;P1;sí
+PLA-S-0048;placas;espesor;P1;sí
+PLA-S-0048;placas;columna de taladros x=10;P0;sí
+PLA-S-0048;placas;columna de taladros x=85;P0;sí
+PLA-S-0048;placas;columna de taladros x=160;P0;sí
+PLA-S-0048;placas;columna de taladros x=235;P0;sí
+PLA-S-0048;placas;fila de taladros y=20;P0;sí
+PLA-S-0048;placas;fila de taladros y=110;P0;sí
+PLA-S-0048;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0048;placas;agujero central: Ø H7;P0;sí
+PLA-S-0048;placas;agujero central: situación X;P0;sí
+PLA-S-0048;placas;agujero central: situación Y;P0;sí
+PLA-S-0048;placas;rugosidad del agujero central;P0;sí
+PLA-S-0048;placas;radios de esquina;P1;sí
+PLA-S-0048;placas;rugosidad general;P3;sí
+PLA-S-0049;placas;longitud L;P1;sí
+PLA-S-0049;placas;anchura W;P1;sí
+PLA-S-0049;placas;espesor;P1;sí
+PLA-S-0049;placas;columna de taladros x=20;P0;sí
+PLA-S-0049;placas;columna de taladros x=65;P0;sí
+PLA-S-0049;placas;columna de taladros x=110;P0;sí
+PLA-S-0049;placas;columna de taladros x=155;P0;sí
+PLA-S-0049;placas;fila de taladros y=25;P0;sí
+PLA-S-0049;placas;fila de taladros y=105;P0;sí
+PLA-S-0049;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0049;placas;cajera: largo;P1;sí
+PLA-S-0049;placas;cajera: ancho;P1;sí
+PLA-S-0049;placas;cajera: profundidad;P1;sí
+PLA-S-0049;placas;cajera: situación X;P1;sí
+PLA-S-0049;placas;cajera: situación Y;P1;sí
+PLA-S-0049;placas;cajera: radios interiores;P1;sí
+PLA-S-0049;placas;radios de esquina;P1;sí
+PLA-S-0049;placas;rugosidad general;P3;sí
+PLA-S-0050;placas;longitud L;P1;sí
+PLA-S-0050;placas;anchura W;P1;sí
+PLA-S-0050;placas;espesor;P1;sí
+PLA-S-0050;placas;columna de taladros x=10;P0;sí
+PLA-S-0050;placas;columna de taladros x=80;P0;sí
+PLA-S-0050;placas;fila de taladros y=25;P0;sí
+PLA-S-0050;placas;fila de taladros y=60;P0;sí
+PLA-S-0050;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0050;placas;cajera: largo;P1;sí
+PLA-S-0050;placas;cajera: ancho;P1;sí
+PLA-S-0050;placas;cajera: profundidad;P1;sí
+PLA-S-0050;placas;cajera: situación X;P1;sí
+PLA-S-0050;placas;cajera: situación Y;P1;sí
+PLA-S-0050;placas;cajera: radios interiores;P1;sí
+PLA-S-0050;placas;radios de esquina;P1;sí
+PLA-S-0050;placas;rugosidad general;P3;sí
+PLA-S-0051;placas;longitud L;P1;sí
+PLA-S-0051;placas;anchura W;P1;sí
+PLA-S-0051;placas;espesor;P1;sí
+PLA-S-0051;placas;columna de taladros x=20;P0;sí
+PLA-S-0051;placas;columna de taladros x=170;P0;sí
+PLA-S-0051;placas;fila de taladros y=20;P0;sí
+PLA-S-0051;placas;fila de taladros y=60;P0;sí
+PLA-S-0051;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0051;placas;agujero central: Ø H7;P0;sí
+PLA-S-0051;placas;agujero central: situación X;P0;sí
+PLA-S-0051;placas;agujero central: situación Y;P0;sí
+PLA-S-0051;placas;rugosidad del agujero central;P0;sí
+PLA-S-0051;placas;rugosidad general;P3;sí
+PLA-S-0052;placas;longitud L;P1;sí
+PLA-S-0052;placas;anchura W;P1;sí
+PLA-S-0052;placas;espesor;P1;sí
+PLA-S-0052;placas;columna de taladros x=10;P0;sí
+PLA-S-0052;placas;columna de taladros x=70;P0;sí
+PLA-S-0052;placas;fila de taladros y=15;P0;sí
+PLA-S-0052;placas;fila de taladros y=45;P0;sí
+PLA-S-0052;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0052;placas;rugosidad general;P3;sí
+PLA-S-0053;placas;longitud L;P1;sí
+PLA-S-0053;placas;anchura W;P1;sí
+PLA-S-0053;placas;espesor;P1;sí
+PLA-S-0053;placas;columna de taladros x=10;P0;sí
+PLA-S-0053;placas;columna de taladros x=60;P0;sí
+PLA-S-0053;placas;columna de taladros x=110;P0;sí
+PLA-S-0053;placas;fila de taladros y=20;P0;sí
+PLA-S-0053;placas;fila de taladros y=70;P0;sí
+PLA-S-0053;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0053;placas;rugosidad general;P3;sí
+PLA-S-0054;placas;longitud L;P1;sí
+PLA-S-0054;placas;anchura W;P1;sí
+PLA-S-0054;placas;espesor;P1;sí
+PLA-S-0054;placas;columna de taladros x=20;P0;sí
+PLA-S-0054;placas;columna de taladros x=115;P0;sí
+PLA-S-0054;placas;fila de taladros y=10;P0;sí
+PLA-S-0054;placas;fila de taladros y=110;P0;sí
+PLA-S-0054;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0054;placas;cajera: largo;P1;sí
+PLA-S-0054;placas;cajera: ancho;P1;sí
+PLA-S-0054;placas;cajera: profundidad;P1;sí
+PLA-S-0054;placas;cajera: situación X;P1;sí
+PLA-S-0054;placas;cajera: situación Y;P1;sí
+PLA-S-0054;placas;cajera: radios interiores;P1;sí
+PLA-S-0054;placas;rugosidad general;P3;sí
+PLA-S-0055;placas;longitud L;P1;sí
+PLA-S-0055;placas;anchura W;P1;sí
+PLA-S-0055;placas;espesor;P1;sí
+PLA-S-0055;placas;columna de taladros x=20;P0;sí
+PLA-S-0055;placas;columna de taladros x=200;P0;sí
+PLA-S-0055;placas;fila de taladros y=15;P0;sí
+PLA-S-0055;placas;fila de taladros y=65;P0;sí
+PLA-S-0055;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0055;placas;radios de esquina;P1;sí
+PLA-S-0055;placas;rugosidad general;P3;sí
+PLA-S-0056;placas;longitud L;P1;sí
+PLA-S-0056;placas;anchura W;P1;sí
+PLA-S-0056;placas;espesor;P1;sí
+PLA-S-0056;placas;columna de taladros x=20;P0;sí
+PLA-S-0056;placas;columna de taladros x=115;P0;sí
+PLA-S-0056;placas;columna de taladros x=210;P0;sí
+PLA-S-0056;placas;columna de taladros x=305;P0;sí
+PLA-S-0056;placas;fila de taladros y=20;P0;sí
+PLA-S-0056;placas;fila de taladros y=90;P0;sí
+PLA-S-0056;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0056;placas;agujero central: Ø H7;P0;sí
+PLA-S-0056;placas;agujero central: situación X;P0;sí
+PLA-S-0056;placas;agujero central: situación Y;P0;sí
+PLA-S-0056;placas;rugosidad del agujero central;P0;sí
+PLA-S-0056;placas;radios de esquina;P1;sí
+PLA-S-0056;placas;rugosidad general;P3;sí
+PLA-S-0057;placas;longitud L;P1;sí
+PLA-S-0057;placas;anchura W;P1;sí
+PLA-S-0057;placas;espesor;P1;sí
+PLA-S-0057;placas;columna de taladros x=10;P0;sí
+PLA-S-0057;placas;columna de taladros x=75;P0;sí
+PLA-S-0057;placas;columna de taladros x=140;P0;sí
+PLA-S-0057;placas;fila de taladros y=25;P0;sí
+PLA-S-0057;placas;fila de taladros y=60;P0;sí
+PLA-S-0057;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0057;placas;rugosidad general;P3;sí
+PLA-S-0058;placas;longitud L;P1;sí
+PLA-S-0058;placas;anchura W;P1;sí
+PLA-S-0058;placas;espesor;P1;sí
+PLA-S-0058;placas;columna de taladros x=10;P0;sí
+PLA-S-0058;placas;columna de taladros x=95;P0;sí
+PLA-S-0058;placas;columna de taladros x=180;P0;sí
+PLA-S-0058;placas;fila de taladros y=20;P0;sí
+PLA-S-0058;placas;fila de taladros y=100;P0;sí
+PLA-S-0058;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0058;placas;cajera: largo;P1;sí
+PLA-S-0058;placas;cajera: ancho;P1;sí
+PLA-S-0058;placas;cajera: profundidad;P1;sí
+PLA-S-0058;placas;cajera: situación X;P1;sí
+PLA-S-0058;placas;cajera: situación Y;P1;sí
+PLA-S-0058;placas;cajera: radios interiores;P1;sí
+PLA-S-0058;placas;radios de esquina;P1;sí
+PLA-S-0058;placas;rugosidad general;P3;sí
+PLA-S-0059;placas;longitud L;P1;sí
+PLA-S-0059;placas;anchura W;P1;sí
+PLA-S-0059;placas;espesor;P1;sí
+PLA-S-0059;placas;columna de taladros x=25;P0;sí
+PLA-S-0059;placas;columna de taladros x=205;P0;sí
+PLA-S-0059;placas;fila de taladros y=20;P0;sí
+PLA-S-0059;placas;fila de taladros y=65;P0;sí
+PLA-S-0059;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0059;placas;cajera: largo;P1;sí
+PLA-S-0059;placas;cajera: ancho;P1;sí
+PLA-S-0059;placas;cajera: profundidad;P1;sí
+PLA-S-0059;placas;cajera: situación X;P1;sí
+PLA-S-0059;placas;cajera: situación Y;P1;sí
+PLA-S-0059;placas;cajera: radios interiores;P1;sí
+PLA-S-0059;placas;rugosidad general;P3;sí
+PLA-S-0060;placas;longitud L;P1;sí
+PLA-S-0060;placas;anchura W;P1;sí
+PLA-S-0060;placas;espesor;P1;sí
+PLA-S-0060;placas;columna de taladros x=10;P0;sí
+PLA-S-0060;placas;columna de taladros x=50;P0;sí
+PLA-S-0060;placas;columna de taladros x=90;P0;sí
+PLA-S-0060;placas;columna de taladros x=130;P0;sí
+PLA-S-0060;placas;fila de taladros y=10;P0;sí
+PLA-S-0060;placas;fila de taladros y=95;P0;sí
+PLA-S-0060;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0060;placas;radios de esquina;P1;sí
+PLA-S-0060;placas;rugosidad general;P3;sí
+PLA-S-0061;placas;longitud L;P1;sí
+PLA-S-0061;placas;anchura W;P1;sí
+PLA-S-0061;placas;espesor;P1;sí
+PLA-S-0061;placas;columna de taladros x=25;P0;sí
+PLA-S-0061;placas;columna de taladros x=185;P0;sí
+PLA-S-0061;placas;fila de taladros y=15;P0;sí
+PLA-S-0061;placas;fila de taladros y=135;P0;sí
+PLA-S-0061;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0061;placas;rugosidad general;P3;sí
+PLA-S-0062;placas;longitud L;P1;sí
+PLA-S-0062;placas;anchura W;P1;sí
+PLA-S-0062;placas;espesor;P1;sí
+PLA-S-0062;placas;columna de taladros x=25;P0;sí
+PLA-S-0062;placas;columna de taladros x=70;P0;sí
+PLA-S-0062;placas;columna de taladros x=115;P0;sí
+PLA-S-0062;placas;fila de taladros y=25;P0;sí
+PLA-S-0062;placas;fila de taladros y=105;P0;sí
+PLA-S-0062;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0062;placas;agujero central: Ø H7;P0;sí
+PLA-S-0062;placas;agujero central: situación X;P0;sí
+PLA-S-0062;placas;agujero central: situación Y;P0;sí
+PLA-S-0062;placas;rugosidad del agujero central;P0;sí
+PLA-S-0062;placas;rugosidad general;P3;sí
+PLA-S-0063;placas;longitud L;P1;sí
+PLA-S-0063;placas;anchura W;P1;sí
+PLA-S-0063;placas;espesor;P1;sí
+PLA-S-0063;placas;columna de taladros x=15;P0;sí
+PLA-S-0063;placas;columna de taladros x=210;P0;sí
+PLA-S-0063;placas;fila de taladros y=25;P0;sí
+PLA-S-0063;placas;fila de taladros y=60;P0;sí
+PLA-S-0063;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0063;placas;rugosidad general;P3;sí
+PLA-S-0064;placas;longitud L;P1;sí
+PLA-S-0064;placas;anchura W;P1;sí
+PLA-S-0064;placas;espesor;P1;sí
+PLA-S-0064;placas;columna de taladros x=10;P0;sí
+PLA-S-0064;placas;columna de taladros x=75;P0;sí
+PLA-S-0064;placas;columna de taladros x=140;P0;sí
+PLA-S-0064;placas;columna de taladros x=205;P0;sí
+PLA-S-0064;placas;fila de taladros y=15;P0;sí
+PLA-S-0064;placas;fila de taladros y=45;P0;sí
+PLA-S-0064;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0064;placas;agujero central: Ø H7;P0;sí
+PLA-S-0064;placas;agujero central: situación X;P0;sí
+PLA-S-0064;placas;agujero central: situación Y;P0;sí
+PLA-S-0064;placas;rugosidad del agujero central;P0;sí
+PLA-S-0064;placas;rugosidad general;P3;sí
+PLA-S-0065;placas;longitud L;P1;sí
+PLA-S-0065;placas;anchura W;P1;sí
+PLA-S-0065;placas;espesor;P1;sí
+PLA-S-0065;placas;columna de taladros x=15;P0;sí
+PLA-S-0065;placas;columna de taladros x=105;P0;sí
+PLA-S-0065;placas;columna de taladros x=195;P0;sí
+PLA-S-0065;placas;columna de taladros x=285;P0;sí
+PLA-S-0065;placas;fila de taladros y=10;P0;sí
+PLA-S-0065;placas;fila de taladros y=130;P0;sí
+PLA-S-0065;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0065;placas;agujero central: Ø H7;P0;sí
+PLA-S-0065;placas;agujero central: situación X;P0;sí
+PLA-S-0065;placas;agujero central: situación Y;P0;sí
+PLA-S-0065;placas;rugosidad del agujero central;P0;sí
+PLA-S-0065;placas;rugosidad general;P3;sí
+PLA-S-0066;placas;longitud L;P1;sí
+PLA-S-0066;placas;anchura W;P1;sí
+PLA-S-0066;placas;espesor;P1;sí
+PLA-S-0066;placas;columna de taladros x=25;P0;sí
+PLA-S-0066;placas;columna de taladros x=160;P0;sí
+PLA-S-0066;placas;fila de taladros y=10;P0;sí
+PLA-S-0066;placas;fila de taladros y=40;P0;sí
+PLA-S-0066;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0066;placas;rugosidad general;P3;sí
+PLA-S-0067;placas;longitud L;P1;sí
+PLA-S-0067;placas;anchura W;P1;sí
+PLA-S-0067;placas;espesor;P1;sí
+PLA-S-0067;placas;columna de taladros x=15;P0;sí
+PLA-S-0067;placas;columna de taladros x=80;P0;sí
+PLA-S-0067;placas;columna de taladros x=145;P0;sí
+PLA-S-0067;placas;fila de taladros y=10;P0;sí
+PLA-S-0067;placas;fila de taladros y=65;P0;sí
+PLA-S-0067;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0067;placas;rugosidad general;P3;sí
+PLA-S-0068;placas;longitud L;P1;sí
+PLA-S-0068;placas;anchura W;P1;sí
+PLA-S-0068;placas;espesor;P1;sí
+PLA-S-0068;placas;columna de taladros x=15;P0;sí
+PLA-S-0068;placas;columna de taladros x=95;P0;sí
+PLA-S-0068;placas;columna de taladros x=175;P0;sí
+PLA-S-0068;placas;fila de taladros y=15;P0;sí
+PLA-S-0068;placas;fila de taladros y=90;P0;sí
+PLA-S-0068;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0068;placas;cajera: largo;P1;sí
+PLA-S-0068;placas;cajera: ancho;P1;sí
+PLA-S-0068;placas;cajera: profundidad;P1;sí
+PLA-S-0068;placas;cajera: situación X;P1;sí
+PLA-S-0068;placas;cajera: situación Y;P1;sí
+PLA-S-0068;placas;cajera: radios interiores;P1;sí
+PLA-S-0068;placas;radios de esquina;P1;sí
+PLA-S-0068;placas;rugosidad general;P3;sí
+PLA-S-0069;placas;longitud L;P1;sí
+PLA-S-0069;placas;anchura W;P1;sí
+PLA-S-0069;placas;espesor;P1;sí
+PLA-S-0069;placas;columna de taladros x=15;P0;sí
+PLA-S-0069;placas;columna de taladros x=90;P0;sí
+PLA-S-0069;placas;fila de taladros y=20;P0;sí
+PLA-S-0069;placas;fila de taladros y=95;P0;sí
+PLA-S-0069;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0069;placas;rugosidad general;P3;sí
+PLA-S-0070;placas;longitud L;P1;sí
+PLA-S-0070;placas;anchura W;P1;sí
+PLA-S-0070;placas;espesor;P1;sí
+PLA-S-0070;placas;columna de taladros x=20;P0;sí
+PLA-S-0070;placas;columna de taladros x=55;P0;sí
+PLA-S-0070;placas;columna de taladros x=90;P0;sí
+PLA-S-0070;placas;fila de taladros y=10;P0;sí
+PLA-S-0070;placas;fila de taladros y=120;P0;sí
+PLA-S-0070;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0070;placas;rugosidad general;P3;sí
+PLA-S-0071;placas;longitud L;P1;sí
+PLA-S-0071;placas;anchura W;P1;sí
+PLA-S-0071;placas;espesor;P1;sí
+PLA-S-0071;placas;columna de taladros x=20;P0;sí
+PLA-S-0071;placas;columna de taladros x=65;P0;sí
+PLA-S-0071;placas;columna de taladros x=110;P0;sí
+PLA-S-0071;placas;columna de taladros x=155;P0;sí
+PLA-S-0071;placas;fila de taladros y=25;P0;sí
+PLA-S-0071;placas;fila de taladros y=90;P0;sí
+PLA-S-0071;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0071;placas;radios de esquina;P1;sí
+PLA-S-0071;placas;rugosidad general;P3;sí
+PLA-S-0072;placas;longitud L;P1;sí
+PLA-S-0072;placas;anchura W;P1;sí
+PLA-S-0072;placas;espesor;P1;sí
+PLA-S-0072;placas;columna de taladros x=15;P0;sí
+PLA-S-0072;placas;columna de taladros x=55;P0;sí
+PLA-S-0072;placas;columna de taladros x=95;P0;sí
+PLA-S-0072;placas;columna de taladros x=135;P0;sí
+PLA-S-0072;placas;fila de taladros y=25;P0;sí
+PLA-S-0072;placas;fila de taladros y=115;P0;sí
+PLA-S-0072;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0072;placas;agujero central: Ø H7;P0;sí
+PLA-S-0072;placas;agujero central: situación X;P0;sí
+PLA-S-0072;placas;agujero central: situación Y;P0;sí
+PLA-S-0072;placas;rugosidad del agujero central;P0;sí
+PLA-S-0072;placas;radios de esquina;P1;sí
+PLA-S-0072;placas;rugosidad general;P3;sí
+PLA-S-0073;placas;longitud L;P1;sí
+PLA-S-0073;placas;anchura W;P1;sí
+PLA-S-0073;placas;espesor;P1;sí
+PLA-S-0073;placas;columna de taladros x=20;P0;sí
+PLA-S-0073;placas;columna de taladros x=50;P0;sí
+PLA-S-0073;placas;columna de taladros x=80;P0;sí
+PLA-S-0073;placas;columna de taladros x=110;P0;sí
+PLA-S-0073;placas;fila de taladros y=20;P0;sí
+PLA-S-0073;placas;fila de taladros y=80;P0;sí
+PLA-S-0073;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0073;placas;radios de esquina;P1;sí
+PLA-S-0073;placas;rugosidad general;P3;sí
+PLA-S-0074;placas;longitud L;P1;sí
+PLA-S-0074;placas;anchura W;P1;sí
+PLA-S-0074;placas;espesor;P1;sí
+PLA-S-0074;placas;columna de taladros x=10;P0;sí
+PLA-S-0074;placas;columna de taladros x=85;P0;sí
+PLA-S-0074;placas;columna de taladros x=160;P0;sí
+PLA-S-0074;placas;fila de taladros y=15;P0;sí
+PLA-S-0074;placas;fila de taladros y=135;P0;sí
+PLA-S-0074;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0074;placas;agujero central: Ø H7;P0;sí
+PLA-S-0074;placas;agujero central: situación X;P0;sí
+PLA-S-0074;placas;agujero central: situación Y;P0;sí
+PLA-S-0074;placas;rugosidad del agujero central;P0;sí
+PLA-S-0074;placas;rugosidad general;P3;sí
+PLA-S-0075;placas;longitud L;P1;sí
+PLA-S-0075;placas;anchura W;P1;sí
+PLA-S-0075;placas;espesor;P1;sí
+PLA-S-0075;placas;columna de taladros x=10;P0;sí
+PLA-S-0075;placas;columna de taladros x=70;P0;sí
+PLA-S-0075;placas;fila de taladros y=10;P0;sí
+PLA-S-0075;placas;fila de taladros y=120;P0;sí
+PLA-S-0075;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0075;placas;agujero central: Ø H7;P0;sí
+PLA-S-0075;placas;agujero central: situación X;P0;sí
+PLA-S-0075;placas;agujero central: situación Y;P0;sí
+PLA-S-0075;placas;rugosidad del agujero central;P0;sí
+PLA-S-0075;placas;rugosidad general;P3;sí
+PLA-S-0076;placas;longitud L;P1;sí
+PLA-S-0076;placas;anchura W;P1;sí
+PLA-S-0076;placas;espesor;P1;sí
+PLA-S-0076;placas;columna de taladros x=20;P0;sí
+PLA-S-0076;placas;columna de taladros x=115;P0;sí
+PLA-S-0076;placas;fila de taladros y=10;P0;sí
+PLA-S-0076;placas;fila de taladros y=70;P0;sí
+PLA-S-0076;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0076;placas;agujero central: Ø H7;P0;sí
+PLA-S-0076;placas;agujero central: situación X;P0;sí
+PLA-S-0076;placas;agujero central: situación Y;P0;sí
+PLA-S-0076;placas;rugosidad del agujero central;P0;sí
+PLA-S-0076;placas;rugosidad general;P3;sí
+PLA-S-0077;placas;longitud L;P1;sí
+PLA-S-0077;placas;anchura W;P1;sí
+PLA-S-0077;placas;espesor;P1;sí
+PLA-S-0077;placas;columna de taladros x=15;P0;sí
+PLA-S-0077;placas;columna de taladros x=115;P0;sí
+PLA-S-0077;placas;columna de taladros x=215;P0;sí
+PLA-S-0077;placas;columna de taladros x=315;P0;sí
+PLA-S-0077;placas;fila de taladros y=25;P0;sí
+PLA-S-0077;placas;fila de taladros y=60;P0;sí
+PLA-S-0077;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0077;placas;agujero central: Ø H7;P0;sí
+PLA-S-0077;placas;agujero central: situación X;P0;sí
+PLA-S-0077;placas;agujero central: situación Y;P0;sí
+PLA-S-0077;placas;rugosidad del agujero central;P0;sí
+PLA-S-0077;placas;rugosidad general;P3;sí
+PLA-S-0078;placas;longitud L;P1;sí
+PLA-S-0078;placas;anchura W;P1;sí
+PLA-S-0078;placas;espesor;P1;sí
+PLA-S-0078;placas;columna de taladros x=10;P0;sí
+PLA-S-0078;placas;columna de taladros x=90;P0;sí
+PLA-S-0078;placas;columna de taladros x=170;P0;sí
+PLA-S-0078;placas;fila de taladros y=25;P0;sí
+PLA-S-0078;placas;fila de taladros y=90;P0;sí
+PLA-S-0078;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0078;placas;agujero central: Ø H7;P0;sí
+PLA-S-0078;placas;agujero central: situación X;P0;sí
+PLA-S-0078;placas;agujero central: situación Y;P0;sí
+PLA-S-0078;placas;rugosidad del agujero central;P0;sí
+PLA-S-0078;placas;rugosidad general;P3;sí
+PLA-S-0079;placas;longitud L;P1;sí
+PLA-S-0079;placas;anchura W;P1;sí
+PLA-S-0079;placas;espesor;P1;sí
+PLA-S-0079;placas;columna de taladros x=25;P0;sí
+PLA-S-0079;placas;columna de taladros x=65;P0;sí
+PLA-S-0079;placas;columna de taladros x=105;P0;sí
+PLA-S-0079;placas;fila de taladros y=20;P0;sí
+PLA-S-0079;placas;fila de taladros y=55;P0;sí
+PLA-S-0079;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0079;placas;radios de esquina;P1;sí
+PLA-S-0079;placas;rugosidad general;P3;sí
+PLA-S-0080;placas;longitud L;P1;sí
+PLA-S-0080;placas;anchura W;P1;sí
+PLA-S-0080;placas;espesor;P1;sí
+PLA-S-0080;placas;columna de taladros x=15;P0;sí
+PLA-S-0080;placas;columna de taladros x=65;P0;sí
+PLA-S-0080;placas;columna de taladros x=115;P0;sí
+PLA-S-0080;placas;columna de taladros x=165;P0;sí
+PLA-S-0080;placas;fila de taladros y=25;P0;sí
+PLA-S-0080;placas;fila de taladros y=115;P0;sí
+PLA-S-0080;placas;nota de taladros (N× Ø / M);P0;sí
+PLA-S-0080;placas;agujero central: Ø H7;P0;sí
+PLA-S-0080;placas;agujero central: situación X;P0;sí
+PLA-S-0080;placas;agujero central: situación Y;P0;sí
+PLA-S-0080;placas;rugosidad del agujero central;P0;sí
+PLA-S-0080;placas;radios de esquina;P1;sí
+PLA-S-0080;placas;rugosidad general;P3;sí

@@ -1,0 +1,11 @@
+# Entorno Python del TFG (fase MVP). Dependencias de fases posteriores (PyTorch, PyG, MLflow) se añaden al llegar.
+numpy
+pandas
+pyarrow
+scikit-learn
+xgboost
+matplotlib
+jupyter
+jsonschema
+pytest
+openpyxl

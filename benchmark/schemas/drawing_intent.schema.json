@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DrawingIntent: una intención de acotación (docs/DRAWING_INTENT.md)",
+  "type": "object",
+  "required": ["Id", "Tipo", "Feature", "ValorMm", "Prioridad", "Regla", "Norma", "Representacion", "Importancia",
+               "PrioridadColocacion", "CosteMovimiento", "VistasCandidatas", "EstrategiaColocacion", "NivelesDecision", "Estado"],
+  "properties": {
+    "Id": { "type": "string" },
+    "Tipo": { "enum": ["Lineal", "Diametro", "Radio", "Nota", "Rugosidad", "LineaCentros", "Angular"] },
+    "TipoFinal": { "enum": ["Lineal", "Diametro", "Radio", "Nota", "Rugosidad", "LineaCentros", "Angular"] },
+    "Feature": { "type": "string" },
+    "ValorMm": { "type": "number" },
+    "Prioridad": { "enum": ["P0", "P1", "P2", "P3"] },
+    "Regla": { "type": "string" },
+    "Norma": { "type": "string" },
+    "FuenteRegla": { "type": "string" },
+    "Representacion": { "enum": ["cota", "nota", "simbolo", "linea_centros"] },
+    "Importancia": { "enum": ["Funcional", "Fabricacion", "Inspeccion", "Informativa"] },
+    "PrioridadColocacion": { "type": "integer", "minimum": 0 },
+    "CosteMovimiento": { "type": "number", "exclusiveMinimum": 0 },
+    "VistasCandidatas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["Vista", "Adecuacion", "Motivo"],
+        "properties": { "Vista": { "type": "string" }, "Adecuacion": { "type": "number", "minimum": 0, "maximum": 1 }, "Motivo": { "type": "string" } }
+      }
+    },
+    "Vista": { "type": ["string", "null"] },
+    "EstrategiaColocacion": { "type": "string" },
+    "Grupo": { "type": ["string", "null"] },
+    "Referencia": { "type": ["string", "null"] },
+    "Lado": { "type": ["string", "null"] },
+    "Fila": { "type": "integer" },
+    "DistanciaCm": { "type": "number" },
+    "NivelesDecision": {
+      "type": "object",
+      "required": ["existencia", "representacion", "vista", "referencia", "colocacion"],
+      "additionalProperties": { "enum": ["Restriccion", "Heuristica", "Estilo"] }
+    },
+    "Estado": { "enum": ["Candidata", "Aceptada", "Rechazada", "Colocada", "Validada"] },
+    "Motivo": { "type": ["string", "null"] },
+    "Historial": { "type": "array", "items": { "type": "string" } }
+  }
+}

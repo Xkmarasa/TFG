@@ -1,0 +1,1232 @@
+{
+  "id": "PLA-S-0039",
+  "familia": "Placa con taladros",
+  "semilla": 1692982144,
+  "generador": "SyntheticGen 1.0 (2026-09-30)",
+  "fecha": "2026-10-01T19:42:27",
+  "sintetico": true,
+  "verificado_por_humano": false,
+  "parametros": {
+    "L": 225,
+    "W": 170,
+    "T": 10,
+    "Nx": 2,
+    "Mx": 20,
+    "Px": 185,
+    "My": 25,
+    "DTaladro": 6.6,
+    "DCentral": 35,
+    "CajeraL": null,
+    "CajeraW": null,
+    "CajeraProf": null,
+    "RadioEsquina": 3,
+    "CajeraRadio": null,
+    "Rosca": null,
+    "Xs": [
+      20,
+      205
+    ],
+    "Ys": [
+      25,
+      145
+    ]
+  },
+  "hoja": {
+    "formato": "A3",
+    "ancho_cm": 42,
+    "alto_cm": 29.7
+  },
+  "vistas": [
+    {
+      "Nombre": "VIEW1",
+      "Tipo": "Standard",
+      "Izq": 4.999999995,
+      "Der": 16.250000005,
+      "Inf": 14.899999995000002,
+      "Sup": 23.400000005000003,
+      "Escala": 0.5
+    },
+    {
+      "Nombre": "VIEW2",
+      "Tipo": "Projected",
+      "Izq": 4.999999995,
+      "Der": 16.250000005,
+      "Inf": 11.399999995,
+      "Sup": 11.900000005000003,
+      "Escala": 0.5
+    }
+  ],
+  "cotas": [
+    {
+      "Id": "X1",
+      "Tipo": "lineal",
+      "Vista": "planta",
+      "ValorEsperadoMm": 20,
+      "ValorMedidoMm": 20,
+      "Texto": "20",
+      "Feature": "columna de taladros",
+      "Regla": "R-P2 cotas en paralelo desde el canto izquierdo",
+      "Norma": "UNE-EN ISO 129-1",
+      "Ok": true,
+      "TextoX": 5.5,
+      "TextoY": 24.93477439612858,
+      "Prioridad": "P0",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "VistaHoja": "VIEW1",
+      "RelX": 0.044,
+      "RelY": 1.181,
+      "Zona": "superior",
+      "DistVistaMm": 15.3,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 20 mm = esperada",
+      "Grupo": "serie-x",
+      "Fila": 0,
+      "Lado": "Arriba",
+      "MovidaMm": 0
+    },
+    {
+      "Id": "X2",
+      "Tipo": "lineal",
+      "Vista": "planta",
+      "ValorEsperadoMm": 112.5,
+      "ValorMedidoMm": 112.5,
+      "Texto": "112,5",
+      "Feature": "centro agujero central",
+      "Regla": "R-P2 cotas en paralelo desde el canto izquierdo",
+      "Norma": "UNE-EN ISO 129-1",
+      "Ok": true,
+      "TextoX": 7.8125,
+      "TextoY": 25.77462447767854,
+      "Prioridad": "P0",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "VistaHoja": "VIEW1",
+      "RelX": 0.25,
+      "RelY": 1.279,
+      "Zona": "superior",
+      "DistVistaMm": 23.7,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 112,5 mm = esperada",
+      "Grupo": "serie-x",
+      "Fila": 1,
+      "Lado": "Arriba",
+      "MovidaMm": 0
+    },
+    {
+      "Id": "X3",
+      "Tipo": "lineal",
+      "Vista": "planta",
+      "ValorEsperadoMm": 205,
+      "ValorMedidoMm": 205,
+      "Texto": "205",
+      "Feature": "columna de taladros",
+      "Regla": "R-P2 cotas en paralelo desde el canto izquierdo",
+      "Norma": "UNE-EN ISO 129-1",
+      "Ok": true,
+      "TextoX": 10.125,
+      "TextoY": 26.534774396128583,
+      "Prioridad": "P0",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "VistaHoja": "VIEW1",
+      "RelX": 0.456,
+      "RelY": 1.369,
+      "Zona": "superior",
+      "DistVistaMm": 31.3,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 205 mm = esperada",
+      "Grupo": "serie-x",
+      "Fila": 2,
+      "Lado": "Arriba",
+      "MovidaMm": 0
+    },
+    {
+      "Id": "Y1",
+      "Tipo": "lineal",
+      "Vista": "planta",
+      "ValorEsperadoMm": 25,
+      "ValorMedidoMm": 25,
+      "Texto": "25",
+      "Feature": "fila de taladros",
+      "Regla": "R-P2 cotas en paralelo desde el canto inferior",
+      "Norma": "UNE-EN ISO 129-1",
+      "Ok": true,
+      "TextoX": 17.11522560387142,
+      "TextoY": 15.525000000000002,
+      "Prioridad": "P0",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "VistaHoja": "VIEW1",
+      "RelX": 1.077,
+      "RelY": 0.074,
+      "Zona": "derecha",
+      "DistVistaMm": 8.7,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 25 mm = esperada",
+      "Grupo": "serie-y",
+      "Fila": 0,
+      "Lado": "Derecha",
+      "MovidaMm": 0
+    },
+    {
+      "Id": "Y2",
+      "Tipo": "lineal",
+      "Vista": "planta",
+      "ValorEsperadoMm": 85,
+      "ValorMedidoMm": 85,
+      "Texto": "85",
+      "Feature": "centro agujero central",
+      "Regla": "R-P2 cotas en paralelo desde el canto inferior",
+      "Norma": "UNE-EN ISO 129-1",
+      "Ok": true,
+      "TextoX": 17.914658344837278,
+      "TextoY": 17.025000000000002,
+      "Prioridad": "P0",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "VistaHoja": "VIEW1",
+      "RelX": 1.148,
+      "RelY": 0.25,
+      "Zona": "derecha",
+      "DistVistaMm": 16.6,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 85 mm = esperada",
+      "Grupo": "serie-y",
+      "Fila": 1,
+      "Lado": "Derecha",
+      "MovidaMm": 0
+    },
+    {
+      "Id": "Y3",
+      "Tipo": "lineal",
+      "Vista": "planta",
+      "ValorEsperadoMm": 145,
+      "ValorMedidoMm": 145,
+      "Texto": "145",
+      "Feature": "fila de taladros",
+      "Regla": "R-P2 cotas en paralelo desde el canto inferior",
+      "Norma": "UNE-EN ISO 129-1",
+      "Ok": true,
+      "TextoX": 18.718345534496382,
+      "TextoY": 18.525000000000002,
+      "Prioridad": "P0",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "VistaHoja": "VIEW1",
+      "RelX": 1.219,
+      "RelY": 0.426,
+      "Zona": "derecha",
+      "DistVistaMm": 24.7,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 145 mm = esperada",
+      "Grupo": "serie-y",
+      "Fila": 2,
+      "Lado": "Derecha",
+      "MovidaMm": 0
+    },
+    {
+      "Id": "T1",
+      "Tipo": "nota",
+      "Vista": "planta",
+      "ValorEsperadoMm": 6.6,
+      "ValorMedidoMm": 6.6,
+      "Texto": "4× Ø6,6 pasante",
+      "Feature": "taladros pasantes 4×Ø6,6",
+      "Regla": "R-P3 nota de taladros iguales N× Ø",
+      "Norma": "UNE-EN ISO 129-1",
+      "Ok": true,
+      "TextoX": 21.05,
+      "TextoY": 24.200000000000003,
+      "Prioridad": "P0",
+      "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
+      "VistaHoja": "VIEW1",
+      "RelX": 1.427,
+      "RelY": 1.094,
+      "Zona": "superior-derecha",
+      "DistVistaMm": 48.7,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 6,6 mm = esperada",
+      "Grupo": null,
+      "Fila": null,
+      "Lado": "Libre",
+      "MovidaMm": null
+    },
+    {
+      "Id": "D1",
+      "Tipo": "diametro",
+      "Vista": "planta",
+      "ValorEsperadoMm": 35,
+      "ValorMedidoMm": 35,
+      "Texto": "n35",
+      "Feature": "agujero central (ajuste)",
+      "Regla": "R-P4 Ø con ajuste H7",
+      "Norma": "UNE-EN ISO 286-1",
+      "Ok": true,
+      "TextoX": 10.009595440721512,
+      "TextoY": 21.025000000000002,
+      "Prioridad": "P0",
+      "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
+      "VistaHoja": "VIEW1",
+      "RelX": 0.445,
+      "RelY": 0.721,
+      "Zona": "interior",
+      "DistVistaMm": 0,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 35 mm = esperada",
+      "Grupo": null,
+      "Fila": null,
+      "Lado": "Libre",
+      "MovidaMm": 16
+    },
+    {
+      "Id": "S1",
+      "Tipo": "rugosidad",
+      "Vista": "planta",
+      "ValorEsperadoMm": 1.6,
+      "ValorMedidoMm": 1.6,
+      "Texto": "Ra 1,6",
+      "Feature": "agujero central H7",
+      "Regla": "R-G2 Ra 1,6 en agujeros con ajuste",
+      "Norma": "UNE-EN ISO 1302",
+      "Ok": true,
+      "TextoX": 12.375089283436704,
+      "TextoY": 20.900089283436706,
+      "Prioridad": "P0",
+      "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
+      "VistaHoja": "VIEW1",
+      "RelX": 0.656,
+      "RelY": 0.706,
+      "Zona": "interior",
+      "DistVistaMm": 0,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 1,6 mm = esperada",
+      "Grupo": null,
+      "Fila": null,
+      "Lado": "Libre",
+      "MovidaMm": null
+    },
+    {
+      "Id": "X4",
+      "Tipo": "lineal",
+      "Vista": "planta",
+      "ValorEsperadoMm": 225,
+      "ValorMedidoMm": 225,
+      "Texto": "225",
+      "Feature": "longitud total",
+      "Regla": "R-P2 cotas en paralelo desde el canto izquierdo",
+      "Norma": "UNE-EN ISO 129-1",
+      "Ok": true,
+      "TextoX": 10.625,
+      "TextoY": 27.334774396128584,
+      "Prioridad": "P1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "VistaHoja": "VIEW1",
+      "RelX": 0.5,
+      "RelY": 1.463,
+      "Zona": "superior",
+      "DistVistaMm": 39.3,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 225 mm = esperada",
+      "Grupo": "serie-x",
+      "Fila": 3,
+      "Lado": "Arriba",
+      "MovidaMm": 0
+    },
+    {
+      "Id": "Y4",
+      "Tipo": "lineal",
+      "Vista": "planta",
+      "ValorEsperadoMm": 170,
+      "ValorMedidoMm": 170,
+      "Texto": "170",
+      "Feature": "anchura total",
+      "Regla": "R-P2 cotas en paralelo desde el canto inferior",
+      "Norma": "UNE-EN ISO 129-1",
+      "Ok": true,
+      "TextoX": 19.515367418222503,
+      "TextoY": 19.150000000000002,
+      "Prioridad": "P1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "VistaHoja": "VIEW1",
+      "RelX": 1.29,
+      "RelY": 0.5,
+      "Zona": "derecha",
+      "DistVistaMm": 32.7,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 170 mm = esperada",
+      "Grupo": "serie-y",
+      "Fila": 3,
+      "Lado": "Derecha",
+      "MovidaMm": 0
+    },
+    {
+      "Id": "R1",
+      "Tipo": "radio",
+      "Vista": "planta",
+      "ValorEsperadoMm": 3,
+      "ValorMedidoMm": 3,
+      "Texto": "R3",
+      "Feature": "radios de esquina (4)",
+      "Regla": "R-P6 radios iguales en una sola cota 4× R",
+      "Norma": "UNE-EN ISO 129-1",
+      "Ok": true,
+      "TextoX": 3.7190983634149735,
+      "TextoY": 14.582706218607022,
+      "Prioridad": "P1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "VistaHoja": "VIEW1",
+      "RelX": -0.114,
+      "RelY": -0.037,
+      "Zona": "inferior-izquierda",
+      "DistVistaMm": 13.2,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 3 mm = esperada",
+      "Grupo": null,
+      "Fila": null,
+      "Lado": "Libre",
+      "MovidaMm": 0
+    },
+    {
+      "Id": "E1",
+      "Tipo": "lineal",
+      "Vista": "alzado",
+      "ValorEsperadoMm": 10,
+      "ValorMedidoMm": 10,
+      "Texto": "10",
+      "Feature": "espesor",
+      "Regla": "R-P7 espesor en la vista inferior",
+      "Norma": "UNE-EN ISO 129-1",
+      "Ok": true,
+      "TextoX": 3.665367418222502,
+      "TextoY": 11.650000000000002,
+      "Prioridad": "P1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "VistaHoja": "VIEW2",
+      "RelX": -0.119,
+      "RelY": 0.5,
+      "Zona": "izquierda",
+      "DistVistaMm": 13.3,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 10 mm = esperada",
+      "Grupo": null,
+      "Fila": null,
+      "Lado": "Izquierda",
+      "MovidaMm": 0
+    },
+    {
+      "Id": "RG",
+      "Tipo": "rugosidad",
+      "Vista": "general",
+      "ValorEsperadoMm": 3.2,
+      "ValorMedidoMm": 3.2,
+      "Texto": "Ra 3,2 (general)",
+      "Feature": "resto de superficies",
+      "Regla": "R-G1 rugosidad general del plano (símbolo mayoritario)",
+      "Norma": "UNE-EN ISO 1302",
+      "Ok": true,
+      "TextoX": 21.5,
+      "TextoY": 5.6,
+      "Prioridad": "P3",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "VistaHoja": null,
+      "RelX": null,
+      "RelY": null,
+      "Zona": null,
+      "DistVistaMm": null,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 3,2 mm = esperada",
+      "Grupo": null,
+      "Fila": null,
+      "Lado": "Libre",
+      "MovidaMm": null
+    }
+  ],
+  "n_cotas": 14,
+  "plan_vistas": [
+    {
+      "Rol": "planta",
+      "EsCorte": false,
+      "Motivo": "vista principal: cara con los taladros (§6)",
+      "LadosOcupados": [
+        1
+      ]
+    },
+    {
+      "Rol": "alzado",
+      "EsCorte": false,
+      "Motivo": "ninguna intención exige corte: vista proyectada para el espesor (§32)",
+      "LadosOcupados": [
+        0
+      ]
+    }
+  ],
+  "intenciones": [
+    {
+      "Id": "X1",
+      "Tipo": "Lineal",
+      "TipoFinal": "Lineal",
+      "Feature": "columna de taladros",
+      "ValorMm": 20,
+      "Prioridad": "P0",
+      "Regla": "R-P2 cotas en paralelo desde el canto izquierdo",
+      "Norma": "UNE-EN ISO 129-1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "Orientacion": "Horizontal",
+      "Anclas": [
+        "arista x=0",
+        "centro (20, 145) Ø6,6"
+      ],
+      "Grupo": "serie-x",
+      "Referencia": "canto izquierdo",
+      "VistasPermitidas": [
+        "planta"
+      ],
+      "Vista": "planta",
+      "Lado": "Arriba",
+      "Fila": 0,
+      "DistanciaCm": 1.2,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 20 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «planta»",
+        "Aceptada→Colocada: creada en «planta»",
+        "Colocada→Colocada: Lineal en «planta», lado Arriba, fila 0",
+        "Colocada→Validada: medida en el modelo 20 mm = esperada"
+      ],
+      "Representacion": "cota",
+      "Importancia": "Funcional",
+      "PrioridadColocacion": 0,
+      "CosteMovimiento": 3,
+      "VistasCandidatas": [
+        {
+          "Vista": "planta",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "serie en paralelo desde una referencia",
+      "NivelesDecision": {
+        "existencia": "Restriccion",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Estilo",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "X2",
+      "Tipo": "Lineal",
+      "TipoFinal": "Lineal",
+      "Feature": "centro agujero central",
+      "ValorMm": 112.5,
+      "Prioridad": "P0",
+      "Regla": "R-P2 cotas en paralelo desde el canto izquierdo",
+      "Norma": "UNE-EN ISO 129-1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "Orientacion": "Horizontal",
+      "Anclas": [
+        "arista x=0",
+        "centro (112,5, 85) Ø35"
+      ],
+      "Grupo": "serie-x",
+      "Referencia": "canto izquierdo",
+      "VistasPermitidas": [
+        "planta"
+      ],
+      "Vista": "planta",
+      "Lado": "Arriba",
+      "Fila": 1,
+      "DistanciaCm": 2,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 112,5 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «planta»",
+        "Aceptada→Colocada: creada en «planta»",
+        "Colocada→Colocada: Lineal en «planta», lado Arriba, fila 1",
+        "Colocada→Validada: medida en el modelo 112,5 mm = esperada"
+      ],
+      "Representacion": "cota",
+      "Importancia": "Funcional",
+      "PrioridadColocacion": 0,
+      "CosteMovimiento": 3,
+      "VistasCandidatas": [
+        {
+          "Vista": "planta",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "serie en paralelo desde una referencia",
+      "NivelesDecision": {
+        "existencia": "Restriccion",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Estilo",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "X3",
+      "Tipo": "Lineal",
+      "TipoFinal": "Lineal",
+      "Feature": "columna de taladros",
+      "ValorMm": 205,
+      "Prioridad": "P0",
+      "Regla": "R-P2 cotas en paralelo desde el canto izquierdo",
+      "Norma": "UNE-EN ISO 129-1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "Orientacion": "Horizontal",
+      "Anclas": [
+        "arista x=0",
+        "centro (205, 145) Ø6,6"
+      ],
+      "Grupo": "serie-x",
+      "Referencia": "canto izquierdo",
+      "VistasPermitidas": [
+        "planta"
+      ],
+      "Vista": "planta",
+      "Lado": "Arriba",
+      "Fila": 2,
+      "DistanciaCm": 2.8,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 205 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «planta»",
+        "Aceptada→Colocada: creada en «planta»",
+        "Colocada→Colocada: Lineal en «planta», lado Arriba, fila 2",
+        "Colocada→Validada: medida en el modelo 205 mm = esperada"
+      ],
+      "Representacion": "cota",
+      "Importancia": "Funcional",
+      "PrioridadColocacion": 0,
+      "CosteMovimiento": 3,
+      "VistasCandidatas": [
+        {
+          "Vista": "planta",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "serie en paralelo desde una referencia",
+      "NivelesDecision": {
+        "existencia": "Restriccion",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Estilo",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "X4",
+      "Tipo": "Lineal",
+      "TipoFinal": "Lineal",
+      "Feature": "longitud total",
+      "ValorMm": 225,
+      "Prioridad": "P1",
+      "Regla": "R-P2 cotas en paralelo desde el canto izquierdo",
+      "Norma": "UNE-EN ISO 129-1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "Orientacion": "Horizontal",
+      "Anclas": [
+        "arista x=0",
+        "arista x=225"
+      ],
+      "Grupo": "serie-x",
+      "Referencia": "canto izquierdo",
+      "VistasPermitidas": [
+        "planta"
+      ],
+      "Vista": "planta",
+      "Lado": "Arriba",
+      "Fila": 3,
+      "DistanciaCm": 3.6000000000000005,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 225 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «planta»",
+        "Aceptada→Colocada: creada en «planta»",
+        "Colocada→Colocada: Lineal en «planta», lado Arriba, fila 3",
+        "Colocada→Validada: medida en el modelo 225 mm = esperada"
+      ],
+      "Representacion": "cota",
+      "Importancia": "Fabricacion",
+      "PrioridadColocacion": 1,
+      "CosteMovimiento": 1.5,
+      "VistasCandidatas": [
+        {
+          "Vista": "planta",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "serie en paralelo desde una referencia",
+      "NivelesDecision": {
+        "existencia": "Restriccion",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Estilo",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "Y1",
+      "Tipo": "Lineal",
+      "TipoFinal": "Lineal",
+      "Feature": "fila de taladros",
+      "ValorMm": 25,
+      "Prioridad": "P0",
+      "Regla": "R-P2 cotas en paralelo desde el canto inferior",
+      "Norma": "UNE-EN ISO 129-1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "Orientacion": "Vertical",
+      "Anclas": [
+        "arista y=0",
+        "centro (205, 25) Ø6,6"
+      ],
+      "Grupo": "serie-y",
+      "Referencia": "canto inferior",
+      "VistasPermitidas": [
+        "planta"
+      ],
+      "Vista": "planta",
+      "Lado": "Derecha",
+      "Fila": 0,
+      "DistanciaCm": 1.2,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 25 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «planta»",
+        "Aceptada→Colocada: creada en «planta»",
+        "Colocada→Colocada: Lineal en «planta», lado Derecha, fila 0",
+        "Colocada→Validada: medida en el modelo 25 mm = esperada"
+      ],
+      "Representacion": "cota",
+      "Importancia": "Funcional",
+      "PrioridadColocacion": 0,
+      "CosteMovimiento": 3,
+      "VistasCandidatas": [
+        {
+          "Vista": "planta",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "serie en paralelo desde una referencia",
+      "NivelesDecision": {
+        "existencia": "Restriccion",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Estilo",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "Y2",
+      "Tipo": "Lineal",
+      "TipoFinal": "Lineal",
+      "Feature": "centro agujero central",
+      "ValorMm": 85,
+      "Prioridad": "P0",
+      "Regla": "R-P2 cotas en paralelo desde el canto inferior",
+      "Norma": "UNE-EN ISO 129-1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "Orientacion": "Vertical",
+      "Anclas": [
+        "arista y=0",
+        "centro (112,5, 85) Ø35"
+      ],
+      "Grupo": "serie-y",
+      "Referencia": "canto inferior",
+      "VistasPermitidas": [
+        "planta"
+      ],
+      "Vista": "planta",
+      "Lado": "Derecha",
+      "Fila": 1,
+      "DistanciaCm": 2,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 85 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «planta»",
+        "Aceptada→Colocada: creada en «planta»",
+        "Colocada→Colocada: Lineal en «planta», lado Derecha, fila 1",
+        "Colocada→Validada: medida en el modelo 85 mm = esperada"
+      ],
+      "Representacion": "cota",
+      "Importancia": "Funcional",
+      "PrioridadColocacion": 0,
+      "CosteMovimiento": 3,
+      "VistasCandidatas": [
+        {
+          "Vista": "planta",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "serie en paralelo desde una referencia",
+      "NivelesDecision": {
+        "existencia": "Restriccion",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Estilo",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "Y3",
+      "Tipo": "Lineal",
+      "TipoFinal": "Lineal",
+      "Feature": "fila de taladros",
+      "ValorMm": 145,
+      "Prioridad": "P0",
+      "Regla": "R-P2 cotas en paralelo desde el canto inferior",
+      "Norma": "UNE-EN ISO 129-1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "Orientacion": "Vertical",
+      "Anclas": [
+        "arista y=0",
+        "centro (205, 145) Ø6,6"
+      ],
+      "Grupo": "serie-y",
+      "Referencia": "canto inferior",
+      "VistasPermitidas": [
+        "planta"
+      ],
+      "Vista": "planta",
+      "Lado": "Derecha",
+      "Fila": 2,
+      "DistanciaCm": 2.8,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 145 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «planta»",
+        "Aceptada→Colocada: creada en «planta»",
+        "Colocada→Colocada: Lineal en «planta», lado Derecha, fila 2",
+        "Colocada→Validada: medida en el modelo 145 mm = esperada"
+      ],
+      "Representacion": "cota",
+      "Importancia": "Funcional",
+      "PrioridadColocacion": 0,
+      "CosteMovimiento": 3,
+      "VistasCandidatas": [
+        {
+          "Vista": "planta",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "serie en paralelo desde una referencia",
+      "NivelesDecision": {
+        "existencia": "Restriccion",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Estilo",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "Y4",
+      "Tipo": "Lineal",
+      "TipoFinal": "Lineal",
+      "Feature": "anchura total",
+      "ValorMm": 170,
+      "Prioridad": "P1",
+      "Regla": "R-P2 cotas en paralelo desde el canto inferior",
+      "Norma": "UNE-EN ISO 129-1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "Orientacion": "Vertical",
+      "Anclas": [
+        "arista y=0",
+        "arista y=170"
+      ],
+      "Grupo": "serie-y",
+      "Referencia": "canto inferior",
+      "VistasPermitidas": [
+        "planta"
+      ],
+      "Vista": "planta",
+      "Lado": "Derecha",
+      "Fila": 3,
+      "DistanciaCm": 3.6000000000000005,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 170 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «planta»",
+        "Aceptada→Colocada: creada en «planta»",
+        "Colocada→Colocada: Lineal en «planta», lado Derecha, fila 3",
+        "Colocada→Validada: medida en el modelo 170 mm = esperada"
+      ],
+      "Representacion": "cota",
+      "Importancia": "Fabricacion",
+      "PrioridadColocacion": 1,
+      "CosteMovimiento": 1.5,
+      "VistasCandidatas": [
+        {
+          "Vista": "planta",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "serie en paralelo desde una referencia",
+      "NivelesDecision": {
+        "existencia": "Restriccion",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Estilo",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "T1",
+      "Tipo": "Nota",
+      "TipoFinal": "Nota",
+      "Feature": "taladros pasantes 4×Ø6,6",
+      "ValorMm": 6.6,
+      "Prioridad": "P0",
+      "Regla": "R-P3 nota de taladros iguales N× Ø",
+      "Norma": "UNE-EN ISO 129-1",
+      "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
+      "Orientacion": "Libre",
+      "Anclas": [
+        "circulo (205, 145) Ø6,6"
+      ],
+      "Grupo": null,
+      "Referencia": null,
+      "VistasPermitidas": [
+        "planta"
+      ],
+      "Vista": "planta",
+      "Lado": "Libre",
+      "Fila": 0,
+      "DistanciaCm": 0,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 6,6 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «planta»",
+        "Aceptada→Colocada: creada en «planta»",
+        "Colocada→Colocada: Nota en «planta», lado Libre, fila 0",
+        "Colocada→Validada: medida en el modelo 6,6 mm = esperada"
+      ],
+      "Representacion": "nota",
+      "Importancia": "Funcional",
+      "PrioridadColocacion": 0,
+      "CosteMovimiento": 3,
+      "VistasCandidatas": [
+        {
+          "Vista": "planta",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "con directriz",
+      "NivelesDecision": {
+        "existencia": "Restriccion",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Heuristica",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "D1",
+      "Tipo": "Diametro",
+      "TipoFinal": "Diametro",
+      "Feature": "agujero central (ajuste)",
+      "ValorMm": 35,
+      "Prioridad": "P0",
+      "Regla": "R-P4 Ø con ajuste H7",
+      "Norma": "UNE-EN ISO 286-1",
+      "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
+      "Orientacion": "Libre",
+      "Anclas": [
+        "circulo (112,5, 85) Ø35"
+      ],
+      "Grupo": null,
+      "Referencia": null,
+      "VistasPermitidas": [
+        "planta"
+      ],
+      "Vista": "planta",
+      "Lado": "Libre",
+      "Fila": 0,
+      "DistanciaCm": 0,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 35 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «planta»",
+        "Aceptada→Colocada: creada en «planta»",
+        "Colocada→Colocada: Diametro en «planta», lado Libre, fila 0",
+        "Colocada→Validada: medida en el modelo 35 mm = esperada"
+      ],
+      "Representacion": "cota",
+      "Importancia": "Funcional",
+      "PrioridadColocacion": 0,
+      "CosteMovimiento": 3,
+      "VistasCandidatas": [
+        {
+          "Vista": "planta",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "radial, en la dirección despejada",
+      "NivelesDecision": {
+        "existencia": "Restriccion",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Heuristica",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "S1",
+      "Tipo": "Rugosidad",
+      "TipoFinal": "Rugosidad",
+      "Feature": "agujero central H7",
+      "ValorMm": 1.6,
+      "Prioridad": "P0",
+      "Regla": "R-G2 Ra 1,6 en agujeros con ajuste",
+      "Norma": "UNE-EN ISO 1302",
+      "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
+      "Orientacion": "Libre",
+      "Anclas": [
+        "circulo (112,5, 85) Ø35"
+      ],
+      "Grupo": null,
+      "Referencia": null,
+      "VistasPermitidas": [
+        "planta"
+      ],
+      "Vista": "planta",
+      "Lado": "Libre",
+      "Fila": 0,
+      "DistanciaCm": 0,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 1,6 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «planta»",
+        "Aceptada→Colocada: creada en «planta»",
+        "Colocada→Colocada: Rugosidad en «planta», lado Libre, fila 0",
+        "Colocada→Validada: medida en el modelo 1,6 mm = esperada"
+      ],
+      "Representacion": "simbolo",
+      "Importancia": "Funcional",
+      "PrioridadColocacion": 0,
+      "CosteMovimiento": 3,
+      "VistasCandidatas": [
+        {
+          "Vista": "planta",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "con directriz",
+      "NivelesDecision": {
+        "existencia": "Heuristica",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Heuristica",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "R1",
+      "Tipo": "Radio",
+      "TipoFinal": "Radio",
+      "Feature": "radios de esquina (4)",
+      "ValorMm": 3,
+      "Prioridad": "P1",
+      "Regla": "R-P6 radios iguales en una sola cota 4× R",
+      "Norma": "UNE-EN ISO 129-1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "Orientacion": "Libre",
+      "Anclas": [
+        "arco_esquina 3"
+      ],
+      "Grupo": null,
+      "Referencia": null,
+      "VistasPermitidas": [
+        "planta"
+      ],
+      "Vista": "planta",
+      "Lado": "Libre",
+      "Fila": 0,
+      "DistanciaCm": 0,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 3 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «planta»",
+        "Aceptada→Colocada: creada en «planta»",
+        "Colocada→Colocada: Radio en «planta», lado Libre, fila 0",
+        "Colocada→Validada: medida en el modelo 3 mm = esperada"
+      ],
+      "Representacion": "cota",
+      "Importancia": "Fabricacion",
+      "PrioridadColocacion": 1,
+      "CosteMovimiento": 1.5,
+      "VistasCandidatas": [
+        {
+          "Vista": "planta",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "radial, en la dirección despejada",
+      "NivelesDecision": {
+        "existencia": "Restriccion",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Heuristica",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "E1",
+      "Tipo": "Lineal",
+      "TipoFinal": "Lineal",
+      "Feature": "espesor",
+      "ValorMm": 10,
+      "Prioridad": "P1",
+      "Regla": "R-P7 espesor en la vista inferior",
+      "Norma": "UNE-EN ISO 129-1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "Orientacion": "Vertical",
+      "Anclas": [
+        "cara_superior",
+        "cara_inferior"
+      ],
+      "Grupo": null,
+      "Referencia": null,
+      "VistasPermitidas": [
+        "alzado",
+        "corte A-A"
+      ],
+      "Vista": "alzado",
+      "Lado": "Izquierda",
+      "Fila": 0,
+      "DistanciaCm": 1.2,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 10 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: vista natural «alzado»",
+        "Aceptada→Colocada: creada en «alzado»",
+        "Colocada→Colocada: Lineal en «alzado», lado Izquierda, fila 0",
+        "Colocada→Validada: medida en el modelo 10 mm = esperada"
+      ],
+      "Representacion": "cota",
+      "Importancia": "Fabricacion",
+      "PrioridadColocacion": 1,
+      "CosteMovimiento": 1.5,
+      "VistasCandidatas": [
+        {
+          "Vista": "alzado",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        },
+        {
+          "Vista": "corte A-A",
+          "Adecuacion": 0.7,
+          "Motivo": "admisible"
+        }
+      ],
+      "EstrategiaColocacion": "individual",
+      "NivelesDecision": {
+        "existencia": "Restriccion",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Heuristica",
+        "colocacion": "Estilo"
+      }
+    },
+    {
+      "Id": "RG",
+      "Tipo": "Rugosidad",
+      "TipoFinal": "Rugosidad",
+      "Feature": "resto de superficies",
+      "ValorMm": 3.2,
+      "Prioridad": "P3",
+      "Regla": "R-G1 rugosidad general del plano (símbolo mayoritario)",
+      "Norma": "UNE-EN ISO 1302",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "Orientacion": "Libre",
+      "Anclas": [],
+      "Grupo": null,
+      "Referencia": null,
+      "VistasPermitidas": [
+        "general"
+      ],
+      "Vista": "general",
+      "Lado": "Libre",
+      "Fila": 0,
+      "DistanciaCm": 0,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 3,2 mm = esperada",
+      "Historial": [
+        "Candidata→Aceptada: anotación general de la hoja",
+        "Aceptada→Colocada: creada en «general»",
+        "Colocada→Colocada: Rugosidad en «alzado», lado Libre, fila 0",
+        "Colocada→Validada: medida en el modelo 3,2 mm = esperada"
+      ],
+      "Representacion": "simbolo",
+      "Importancia": "Informativa",
+      "PrioridadColocacion": 3,
+      "CosteMovimiento": 1,
+      "VistasCandidatas": [
+        {
+          "Vista": "general",
+          "Adecuacion": 1,
+          "Motivo": "vista natural"
+        }
+      ],
+      "EstrategiaColocacion": "con directriz",
+      "NivelesDecision": {
+        "existencia": "Heuristica",
+        "representacion": "Heuristica",
+        "vista": "Heuristica",
+        "referencia": "Heuristica",
+        "colocacion": "Estilo"
+      }
+    }
+  ],
+  "colocacion_global": {
+    "Cotas": 11,
+    "Movidas": 1,
+    "CosteInicial": 4660,
+    "CosteFinal": 732.6,
+    "ConflictosSinResolver": 0,
+    "Cruces": 0,
+    "Revertidas": 0,
+    "Reparadas": 0,
+    "ConViolacionDura": 0
+  },
+  "qa_3ddescomposer": {
+    "Puntuacion": 100,
+    "Errores": 0,
+    "Avisos": 4,
+    "Incidencias": [
+      "Warning/pro-jerarquia-invertida: '112,5' (menor) quedó por FUERA de '205' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02).",
+      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealVertical): '4× R3', '10' — un delineante las agruparía por tipo (PRO-03/04).",
+      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'n35', '205' — un delineante las agruparía por tipo (PRO-03/04).",
+      "Warning/pro-estilo-lineas: Auxiliar de '225' de 11,2 cm (> 10) — la cota vive lejos de su elemento (PRO-05)."
+    ],
+    "Estadisticas": {
+      "cobertura_agujeros_pct": "56",
+      "envolvente_mm": "225",
+      "cota_mayor_mm": "225",
+      "distancia_min_texto_texto_cm": "0,44",
+      "distancia_min_texto_vista_cm": "0,00",
+      "distancia_min_texto_borde_cm": "0,18",
+      "leaders": "2",
+      "leader_longitud_media_mm": "20,9",
+      "leader_longitud_max_mm": "28,2",
+      "alineacion_pct": "36",
+      "cruces_extension_contorno": "6",
+      "pro_avisos": "4",
+      "cotas": "11",
+      "cotas_angulares": "0",
+      "vistas": "7",
+      "tiempo_analisis_ms": "797",
+      "cobertura_falsos_positivos_descartados": "1",
+      "texto_sobre_linea": "0"
+    }
+  },
+  "n_cotas_autovalidadas": 14,
+  "estado": "ok",
+  "segundos": 5
+}

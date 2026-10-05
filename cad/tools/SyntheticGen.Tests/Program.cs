@@ -1,0 +1,198 @@
+using System.Text.Json;
+using SyntheticGen;
+
+// Pruebas de la capa de intención (acción 5). Sin Inventor. Uso: dotnet run --project cad/tools/SyntheticGen.Tests
+var fallos = 0; var total = 0;
+void Caso(string nombre, Action a)
+{
+    total++;
+    try { a(); Console.WriteLine($"  ok  {nombre}"); }
+    catch (Exception ex) { fallos++; Console.WriteLine($"  ✗   {nombre}: {ex.Message}"); }
+}
+void Check(bool c, string msg) { if (!c) throw new Exception(msg); }
+
+var conCentral = new PlacaParams(150, 65, 15, 3, 15, 60, 10, 5, 20, null, null, null, null, null, "M6");
+var conCajera = new PlacaParams(160, 90, 12, 2, 20, 120, 15, 9, null, 80, 40, 4, 5, 3);
+var simple = new PlacaParams(100, 60, 8, 2, 10, 80, 10, 6.6, null, null, null, null, null);
+
+Console.WriteLine("Capa de intención — placas");
+Caso("R-P2b: columna alineada con el agujero central → cota al centro + línea de centros", () =>
+{
+    var it = IntencionesPlaca.Derivar(conCentral);
+    var x = it.Where(i => i.Grupo == "serie-x").ToList();
+    Check(x.Count == 4, $"serie X con {x.Count} cotas (esperadas 4: 15, 75 centro, 135, 150)");
+    Check(x.Single(i => i.ValorMm == 75).Feature.StartsWith("centro"), "la cota x=75 debe referirse al agujero central");
+    Check(it.Count(i => i.Tipo == TipoCota.LineaCentros) == 1, "falta la línea de centros común");
+});
+Caso("Prioridades P0/P1/P3 fijadas en la intención (§5)", () =>
+{
+    var it = IntencionesPlaca.Derivar(conCentral);
+    Check(it.Single(i => i.Id == "D1").Prioridad == "P0", "Ø H7 debe ser P0");
+    Check(it.Single(i => i.Feature == "longitud total").Prioridad == "P1", "longitud total debe ser P1");
+    Check(it.Single(i => i.Id == "RG").Prioridad == "P3", "rugosidad general debe ser P3");
+});
+Caso("§32: sin cajera no hay corte; con cajera, sí (derivado de las intenciones)", () =>
+{
+    Check(IntencionesPlaca.PlanVistas(IntencionesPlaca.Derivar(conCentral)).All(v => !v.EsCorte), "placa con agujero pasante no necesita corte");
+    Check(IntencionesPlaca.PlanVistas(IntencionesPlaca.Derivar(simple)).All(v => !v.EsCorte), "placa simple no necesita corte");
+    var pv = IntencionesPlaca.PlanVistas(IntencionesPlaca.Derivar(conCajera));
+    Check(pv.Any(v => v.Rol == IntencionesPlaca.Corte), "placa con cajera necesita el corte A-A");
+});
+Caso("Asignación: profundidad al corte; espesor a la vista inferior que exista", () =>
+{
+    var it = IntencionesPlaca.Derivar(conCajera);
+    AsignadorVistas.Asignar(it, IntencionesPlaca.PlanVistas(it));
+    Check(it.Single(i => i.Id == "K3").Vista == IntencionesPlaca.Corte, "K3 debe ir al corte");
+    Check(it.Single(i => i.Id == "E1").Vista == IntencionesPlaca.Corte, "E1 debe ir al corte (no hay alzado)");
+    Check(it.All(i => i.Estado == EstadoIntencion.Aceptada), "todas aceptadas");
+});
+Caso("Asignación: sin corte, la profundidad pasa a nota en planta (alternativa con motivo)", () =>
+{
+    var it = IntencionesPlaca.Derivar(conCajera);
+    AsignadorVistas.Asignar(it, new List<VistaPlan> { new(IntencionesPlaca.Planta, false, "", new[] { Lado.Abajo }), new(IntencionesPlaca.Alzado, false, "", new[] { Lado.Arriba }) });
+    var k3 = it.Single(i => i.Id == "K3");
+    Check(k3.TipoFinal == TipoCota.Nota && k3.Vista == IntencionesPlaca.Planta, "K3 debe convertirse en nota en planta");
+    Check(k3.Motivo!.Contains("alternativa"), "el motivo debe explicar la alternativa");
+});
+Caso("Asignación: sin vista admisible ni alternativa → rechazada con motivo (§82)", () =>
+{
+    var it = IntencionesPlaca.Derivar(simple);
+    AsignadorVistas.Asignar(it, new List<VistaPlan> { new(IntencionesPlaca.Alzado, false, "", Array.Empty<Lado>()) });
+    var x1 = it.Single(i => i.Id == "X1");
+    Check(x1.Estado == EstadoIntencion.Rechazada && x1.Motivo!.Contains("ninguna vista"), "X1 debía rechazarse con motivo");
+});
+Caso("Colocación: §10 horizontales abajo salvo vista vecina → arriba; verticales a la derecha", () =>
+{
+    var it = IntencionesPlaca.Derivar(conCentral); var pv = IntencionesPlaca.PlanVistas(it);
+    AsignadorVistas.Asignar(it, pv); Colocador.Colocar(it, pv, NormaDibujo.Defecto);
+    Check(it.Where(i => i.Grupo == "serie-x").All(i => i.Lado == Lado.Arriba), "la serie X debía ir arriba (abajo está el alzado)");
+    Check(it.Where(i => i.Grupo == "serie-y").All(i => i.Lado == Lado.Derecha), "la serie Y debía ir a la derecha");
+    var sinVecina = new List<VistaPlan> { new(IntencionesPlaca.Planta, false, "", Array.Empty<Lado>()), new(IntencionesPlaca.Alzado, false, "", Array.Empty<Lado>()) };
+    var it2 = IntencionesPlaca.Derivar(conCentral); AsignadorVistas.Asignar(it2, sinVecina); Colocador.Colocar(it2, sinVecina, NormaDibujo.Defecto);
+    Check(it2.Where(i => i.Grupo == "serie-x").All(i => i.Lado == Lado.Abajo), "sin vista vecina la serie X debía ir abajo (§10)");
+});
+Caso("Colocación: §11 filas por magnitud, la total por fuera", () =>
+{
+    var it = IntencionesPlaca.Derivar(conCentral); var pv = IntencionesPlaca.PlanVistas(it);
+    AsignadorVistas.Asignar(it, pv); Colocador.Colocar(it, pv, NormaDibujo.Defecto);
+    var x = it.Where(i => i.Grupo == "serie-x").OrderBy(i => i.Fila).ToList();
+    Check(x.Select(i => i.ValorMm).SequenceEqual(x.Select(i => i.ValorMm).OrderBy(v => v)), "filas no ordenadas por valor");
+    Check(x.Last().Feature == "longitud total", "la total debe ser la fila exterior");
+    Check(Math.Abs(x[1].DistanciaCm - x[0].DistanciaCm - NormaDibujo.Defecto.PasoFilaCm) < 1e-9, "paso entre filas distinto del de la norma");
+});
+Caso("Anclas equivalentes: serie X arriba → taladro de la fila superior (auxiliares cortas, §17)", () =>
+{
+    var it = IntencionesPlaca.Derivar(conCentral); var pv = IntencionesPlaca.PlanVistas(it);
+    AsignadorVistas.Asignar(it, pv); Colocador.Colocar(it, pv, NormaDibujo.Defecto);
+    var col = it.First(i => i.Grupo == "serie-x" && i.Feature.StartsWith("columna"));
+    Check(Math.Abs(col.Anclas[1].Y - (conCentral.W - conCentral.My)) < 1e-9, $"ancla en y={col.Anclas[1].Y}, esperada la fila superior");
+    var fila = it.First(i => i.Grupo == "serie-y" && i.Feature.StartsWith("fila"));
+    Check(Math.Abs(fila.Anclas[1].X - conCentral.Xs.Last()) < 1e-9, "la serie Y (derecha) debe anclar en la columna derecha");
+});
+Caso("Norma configurable: cambiar el paso cambia la reserva de espacio (acción 6)", () =>
+{
+    var it = IntencionesPlaca.Derivar(conCentral); var pv = IntencionesPlaca.PlanVistas(it);
+    AsignadorVistas.Asignar(it, pv); Colocador.Colocar(it, pv, NormaDibujo.Defecto);
+    var r1 = Colocador.Reserva(it, IntencionesPlaca.Planta, NormaDibujo.Defecto);
+    var ancha = NormaDibujo.Defecto with { PasoFilaCm = 1.0 };
+    Colocador.Colocar(it, pv, ancha);
+    var r2 = Colocador.Reserva(it, IntencionesPlaca.Planta, ancha);
+    Check(r2.Arriba > r1.Arriba, "más paso entre filas debe reservar más espacio arriba");
+});
+Caso("Dirección despejada para Ø: lejos de los taladros vecinos", () =>
+{
+    var a = Colocador.DireccionDespejada(0, 0, new[] { (10.0, 10.0), (-10.0, 10.0), (-10.0, -10.0) });
+    Check(Colocador.DifAng(a, 315) < 1, $"esperado 315°, obtenido {a}°");
+});
+
+// Equivalencia con v0.9: las intenciones derivadas coinciden (id y valor) con las cotas que generó v0.9 en el dataset.
+var raiz = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "..", "dataset", "synthetic", "placas"));
+if (Directory.Exists(raiz))
+{
+    Caso($"Equivalencia con las placas v0.9 del dataset ({raiz})", () =>
+    {
+        var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        var n = 0; var difs = new List<string>();
+        foreach (var f in Directory.GetFiles(raiz, "pieza.json", SearchOption.AllDirectories).Where(f => !f.Contains("OldVersions")))
+        {
+            using var doc = JsonDocument.Parse(File.ReadAllText(f));
+            var p = doc.RootElement.GetProperty("parametros").Deserialize<PlacaParams>(opts)!;
+            var v09 = doc.RootElement.GetProperty("cotas").EnumerateArray()
+                .Select(c => $"{c.GetProperty("Id").GetString()}={c.GetProperty("ValorEsperadoMm").GetDouble():0.###}").ToHashSet();
+            var v10 = IntencionesPlaca.Derivar(p).Select(i => $"{i.Id}={i.ValorMm:0.###}").ToHashSet();
+            if (!v09.SetEquals(v10))
+                difs.Add($"{Path.GetFileName(Path.GetDirectoryName(f))}: solo v0.9 [{string.Join(",", v09.Except(v10))}] solo v1.0 [{string.Join(",", v10.Except(v09))}]");
+            n++;
+        }
+        Check(n > 0, "sin placas");
+        Check(difs.Count == 0, $"{difs.Count}/{n} placas difieren: {string.Join(" | ", difs.Take(5))}");
+        Console.WriteLine($"      {n} placas equivalentes");
+    });
+}
+
+// Equivalencia del resto de familias (etapa 1): id, valor y feature idénticos a los registros de v0.9.
+var dsRoot = Path.GetDirectoryName(raiz)!;
+void Equivalencia<T>(string carpeta, Func<T, List<DimensionIntent>> derivar)
+{
+    var dir = Path.Combine(dsRoot, carpeta);
+    if (!Directory.Exists(dir)) return;
+    Caso($"Equivalencia con {carpeta} v0.9 (id, valor y feature)", () =>
+    {
+        var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        var n = 0; var difs = new List<string>();
+        foreach (var f in Directory.GetFiles(dir, "pieza.json", SearchOption.AllDirectories).Where(f => !f.Contains("OldVersions")))
+        {
+            using var doc = JsonDocument.Parse(File.ReadAllText(f));
+            var p = doc.RootElement.GetProperty("parametros").Deserialize<T>(opts)!;
+            var v09 = doc.RootElement.GetProperty("cotas").EnumerateArray()
+                .Select(c => $"{c.GetProperty("Id").GetString()}={c.GetProperty("ValorEsperadoMm").GetDouble():0.###}|{c.GetProperty("Feature").GetString()}").ToHashSet();
+            var v10 = derivar(p).Select(i => $"{i.Id}={i.ValorMm:0.###}|{i.Feature}").ToHashSet();
+            if (!v09.SetEquals(v10))
+                difs.Add($"{Path.GetFileName(Path.GetDirectoryName(f))}: solo v0.9 [{string.Join(",", v09.Except(v10))}] solo intenciones [{string.Join(",", v10.Except(v09))}]");
+            n++;
+        }
+        Check(difs.Count == 0, $"{difs.Count}/{n} difieren: {string.Join(" | ", difs.Take(4))}");
+        Console.WriteLine($"      {n} piezas equivalentes");
+    });
+}
+Equivalencia<EjeParams>("ejes", IntencionesFamilias.Eje);
+Equivalencia<BridaParams>("bridas", IntencionesFamilias.Brida);
+Equivalencia<CasquilloParams>("casquillos", IntencionesFamilias.Casquillo);
+Equivalencia<EscuadraParams>("escuadras", IntencionesFamilias.Escuadra);
+Caso("Casquillo con engrase: la intención C7 exige la vista superior (§7)", () =>
+{
+    var it = IntencionesFamilias.Casquillo(new CasquilloParams(30, 20, 40, 40, 5, 1, 5, 20));
+    var pv = IntencionesFamilias.PlanVistas(it, "superior");
+    Check(pv.Select(v => v.Rol).SequenceEqual(new[] { "superior", "corte A-A" }), string.Join(",", pv.Select(v => v.Rol)));
+});
+
+Caso("DrawingIntent: importancia semántica y prioridad de colocación son independientes", () =>
+{
+    var it = IntencionesPlaca.Derivar(conCentral);
+    var d1 = it.Single(i => i.Id == "D1"); var total1 = it.Single(i => i.Feature == "longitud total");
+    Check(d1.Importancia == Importancia.Funcional && d1.PrioridadColocacion == 0 && d1.CosteMovimiento == 3.0, "Ø H7: funcional, se coloca primero y cuesta moverla");
+    Check(total1.Importancia == Importancia.Fabricacion && total1.PrioridadColocacion == 1, "longitud total: fabricación");
+    var otra = new DimensionIntent { Id = "X", Tipo = TipoCota.Lineal, Feature = "longitud total", ValorMm = 1, Prioridad = "P1", Regla = "r", Norma = "n", PrioridadColocacionFijada = 0 };
+    Check(otra.Importancia == Importancia.Fabricacion && otra.PrioridadColocacion == 0, "un estilo puede colocar antes una cota de fabricación sin cambiar su importancia");
+});
+Caso("DrawingIntent: vistas candidatas con adecuación; la natural primero y la alternativa al final", () =>
+{
+    var k3 = IntencionesPlaca.Derivar(conCajera).Single(i => i.Id == "K3");
+    var c = k3.VistasCandidatas;
+    Check(c[0].Vista == IntencionesPlaca.Corte && c[0].Adecuacion == 1.0, "la vista natural de la profundidad es el corte");
+    Check(c[^1].Motivo.Contains("alternativa") && c[^1].Adecuacion < c[0].Adecuacion, "la alternativa (nota) es la menos adecuada");
+    var e1 = IntencionesPlaca.Derivar(conCajera).Single(i => i.Id == "E1");
+    Check(e1.VistasCandidatas.Count == 2 && e1.VistasCandidatas[1].Adecuacion < 1.0, "el espesor admite dos vistas, con distinta adecuación");
+});
+Caso("DrawingIntent: nivel de cada decisión (restricción / heurística / estilo) y representación", () =>
+{
+    var it = IntencionesPlaca.Derivar(conCentral);
+    var x1 = it.First(i => i.Grupo == "serie-x");
+    Check(x1.NivelesDecision["existencia"] == NivelRegla.Restriccion, "que la posición quede definida es una restricción");
+    Check(x1.NivelesDecision["colocacion"] == NivelRegla.Estilo && x1.NivelesDecision["referencia"] == NivelRegla.Estilo, "lado, fila y referencia de la serie son estilo");
+    Check(it.Single(i => i.Id == "T1").Representacion == "nota" && it.Single(i => i.Id == "S1").Representacion == "simbolo", "una característica no siempre es una cota");
+    Check(it.Single(i => i.Id == "RG").NivelesDecision["existencia"] == NivelRegla.Heuristica, "la rugosidad general es práctica habitual, no restricción");
+});
+
+Console.WriteLine($"{total - fallos}/{total} casos correctos");
+return fallos == 0 ? 0 : 1;

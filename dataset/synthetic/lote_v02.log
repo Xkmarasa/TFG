@@ -1,0 +1,234 @@
+[21:20:50] Conectado a Inventor 2027.1 en marcha
+[21:20:50] Conectado a Inventor 2027.1 en marcha
+[21:20:50] EJE-S-0001 (semilla 577957418)
+[21:20:53]   → ok · 17/17 cotas autovalidadas · 2,9 s
+[21:20:53] EJE-S-0002 (semilla 566252233)
+[21:20:56]   → ok · 17/17 cotas autovalidadas · 2,7 s
+[21:20:56] EJE-S-0003 (semilla 1193445356)
+[21:20:59]   → ok · 20/20 cotas autovalidadas · 2,9 s
+[21:20:59] EJE-S-0004 (semilla 1639870063)
+[21:21:02]   → ok · 13/13 cotas autovalidadas · 2,5 s
+[21:21:02] EJE-S-0005 (semilla 389485456)
+[21:21:05]   → ok · 17/17 cotas autovalidadas · 3,6 s
+[21:21:05] EJE-S-0006 (semilla 1105453765)
+[21:21:08]   → ok · 14/14 cotas autovalidadas · 2,3 s
+[21:21:08] EJE-S-0007 (semilla 1684277306)
+[21:21:10]   → ok · 13/13 cotas autovalidadas · 2,2 s
+[21:21:10] EJE-S-0008 (semilla 1919525579)
+[21:21:12]   → ok · 13/13 cotas autovalidadas · 2,2 s
+[21:21:12] EJE-S-0009 (semilla 2020084052)
+[21:21:14]   → ok · 10/10 cotas autovalidadas · 2,2 s
+[21:21:14] EJE-S-0010 (semilla 1047577399)
+[21:21:17]   → ok · 17/17 cotas autovalidadas · 2,8 s
+[21:21:17] EJE-S-0011 (semilla 1037356570)
+[21:21:20]   → ok · 20/20 cotas autovalidadas · 2,7 s
+[21:21:20] EJE-S-0012 (semilla 1604488004)
+[21:21:22]   → ok · 10/10 cotas autovalidadas · 1,6 s
+[21:21:22] EJE-S-0013 (semilla 1254170221)
+[21:21:24]   → ok · 17/17 cotas autovalidadas · 2,6 s
+[21:21:24] EJE-S-0014 (semilla 802874699)
+[21:21:27]   → ok · 14/14 cotas autovalidadas · 2,3 s
+[21:21:27] EJE-S-0015 (semilla 579992155)
+[21:21:29]   → ok · 13/13 cotas autovalidadas · 2 s
+[21:21:29] EJE-S-0016 (semilla 977993808)
+[21:21:32]   → ok · 14/14 cotas autovalidadas · 2,9 s
+[21:21:32] EJE-S-0017 (semilla 1512792927)
+[21:21:35]   → ok · 20/20 cotas autovalidadas · 3,4 s
+[21:21:35] EJE-S-0018 (semilla 1800234157)
+[21:21:38]   → ok · 20/20 cotas autovalidadas · 3,2 s
+[21:21:38] EJE-S-0019 (semilla 712010526)
+[21:21:41]   → ok · 17/17 cotas autovalidadas · 2,9 s
+[21:21:41] EJE-S-0020 (semilla 1124298669)
+[21:21:44]   → ok · 14/14 cotas autovalidadas · 2,5 s
+[21:21:44] EJE-S-0021 (semilla 1081994097)
+[21:21:47]   → ok · 20/20 cotas autovalidadas · 3,1 s
+[21:21:47] EJE-S-0022 (semilla 724342476)
+[21:21:49]   → ok · 14/14 cotas autovalidadas · 2,2 s
+[21:21:49] EJE-S-0023 (semilla 642511728)
+[21:21:51]   → ok · 14/14 cotas autovalidadas · 2,2 s
+[21:21:51] EJE-S-0024 (semilla 251480323)
+[21:21:54]   → ok · 17/17 cotas autovalidadas · 2,7 s
+[21:21:54] EJE-S-0025 (semilla 1352582634)
+[21:21:57]   → ok · 14/14 cotas autovalidadas · 2,5 s
+[21:21:57] Lote Eje escalonado: 25 ok, 0 fallidas, 0 ya hechas
+[21:21:57] Conectado a Inventor 2027.1 en marcha
+[21:21:57] Conectado a Inventor 2027.1 en marcha
+[21:21:57] BRI-S-0001 (semilla 551049934)
+[21:21:58]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:00]   → ok · 8/8 cotas autovalidadas · 2,1 s
+[21:22:00] BRI-S-0002 (semilla 450096162)
+[21:22:00]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:02]   → ok · 8/8 cotas autovalidadas · 2,6 s
+[21:22:02] BRI-S-0003 (semilla 1810320952)
+[21:22:03]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:05]   → ok · 6/6 cotas autovalidadas · 2,3 s
+[21:22:05] BRI-S-0004 (semilla 1145159767)
+[21:22:05]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:07]   → ok · 8/8 cotas autovalidadas · 2,4 s
+[21:22:07] BRI-S-0005 (semilla 1303231794)
+[21:22:07]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:09]   → ok · 6/6 cotas autovalidadas · 2 s
+[21:22:09] BRI-S-0006 (semilla 759242918)
+[21:22:09]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:11]   → ok · 8/8 cotas autovalidadas · 2,2 s
+[21:22:11] BRI-S-0007 (semilla 1486902474)
+[21:22:12]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:13]   → ok · 8/8 cotas autovalidadas · 1,9 s
+[21:22:13] BRI-S-0008 (semilla 1376166177)
+[21:22:14]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:15]   → ok · 6/6 cotas autovalidadas · 1,9 s
+[21:22:15] BRI-S-0009 (semilla 1087804862)
+[21:22:16]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:18]   → ok · 8/8 cotas autovalidadas · 2,5 s
+[21:22:18] BRI-S-0010 (semilla 344905615)
+[21:22:18]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:20]   → ok · 6/6 cotas autovalidadas · 2,3 s
+[21:22:20] BRI-S-0011 (semilla 1277657775)
+[21:22:20]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:22]   → ok · 8/8 cotas autovalidadas · 1,8 s
+[21:22:22] BRI-S-0012 (semilla 2099198145)
+[21:22:22]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:24]   → ok · 6/6 cotas autovalidadas · 1,6 s
+[21:22:24] BRI-S-0013 (semilla 92831943)
+[21:22:24]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:25]   → ok · 6/6 cotas autovalidadas · 1,6 s
+[21:22:25] BRI-S-0014 (semilla 1293178835)
+[21:22:26]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:27]   → ok · 6/6 cotas autovalidadas · 2 s
+[21:22:27] BRI-S-0015 (semilla 1343298242)
+[21:22:28]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:29]   → ok · 6/6 cotas autovalidadas · 1,9 s
+[21:22:29] BRI-S-0016 (semilla 116648)
+[21:22:30]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:32]   → ok · 8/8 cotas autovalidadas · 2,1 s
+[21:22:32] BRI-S-0017 (semilla 1345283261)
+[21:22:32]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:34]   → ok · 8/8 cotas autovalidadas · 2,3 s
+[21:22:34] BRI-S-0018 (semilla 906203496)
+[21:22:34]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:36]   → ok · 8/8 cotas autovalidadas · 2,3 s
+[21:22:36] BRI-S-0019 (semilla 47813818)
+[21:22:36]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:38]   → ok · 6/6 cotas autovalidadas · 1,7 s
+[21:22:38] BRI-S-0020 (semilla 909097117)
+[21:22:38]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:40]   → ok · 8/8 cotas autovalidadas · 2,4 s
+[21:22:40] BRI-S-0021 (semilla 993102112)
+[21:22:41]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:43]   → ok · 6/6 cotas autovalidadas · 2,2 s
+[21:22:43] BRI-S-0022 (semilla 114841328)
+[21:22:43]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:44]   → ok · 8/8 cotas autovalidadas · 1,8 s
+[21:22:44] BRI-S-0023 (semilla 785164581)
+[21:22:45]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:46]   → ok · 6/6 cotas autovalidadas · 1,8 s
+[21:22:46] BRI-S-0024 (semilla 1644091320)
+[21:22:46]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:48]   → ok · 8/8 cotas autovalidadas · 2 s
+[21:22:48] BRI-S-0025 (semilla 752067214)
+[21:22:48]     taladros: HoleFeature no corta; se usa extrusión de corte
+[21:22:50]   → ok · 6/6 cotas autovalidadas · 1,8 s
+[21:22:50] Lote Brida o disco: 25 ok, 0 fallidas, 0 ya hechas
+[21:22:51] Conectado a Inventor 2027.1 en marcha
+[21:22:51] Conectado a Inventor 2027.1 en marcha
+[21:22:51] PLA-S-0001 (semilla 1242319949)
+[21:22:53]   → ok · 11/11 cotas autovalidadas · 2,1 s
+[21:22:53] PLA-S-0002 (semilla 1213372164)
+[21:22:55]   → ok · 10/10 cotas autovalidadas · 1,8 s
+[21:22:55] PLA-S-0003 (semilla 938480481)
+[21:22:57]   → ok · 13/13 cotas autovalidadas · 2 s
+[21:22:57] PLA-S-0004 (semilla 1802071476)
+[21:22:59]   → ok · 10/10 cotas autovalidadas · 1,7 s
+[21:22:59] PLA-S-0005 (semilla 1213211769)
+[21:23:00]   → ok · 11/11 cotas autovalidadas · 1,8 s
+[21:23:00] PLA-S-0006 (semilla 698872566)
+[21:23:03]   → ok · 12/12 cotas autovalidadas · 2,4 s
+[21:23:03] PLA-S-0007 (semilla 90864499)
+[21:23:05]   → ok · 12/12 cotas autovalidadas · 2,3 s
+[21:23:05] PLA-S-0008 (semilla 600936044)
+[21:23:07]   → ok · 8/8 cotas autovalidadas · 2 s
+[21:23:07] PLA-S-0009 (semilla 1334696930)
+[21:23:09]   → ok · 11/11 cotas autovalidadas · 1,8 s
+[21:23:09] PLA-S-0010 (semilla 320600648)
+[21:23:11]   → ok · 14/14 cotas autovalidadas · 2,1 s
+[21:23:11] PLA-S-0011 (semilla 497156308)
+[21:23:13]   → ok · 8/8 cotas autovalidadas · 1,4 s
+[21:23:13] PLA-S-0012 (semilla 1386274060)
+[21:23:14]   → ok · 11/11 cotas autovalidadas · 1,4 s
+[21:23:14] PLA-S-0013 (semilla 694220793)
+[21:23:16]   → ok · 14/14 cotas autovalidadas · 1,7 s
+[21:23:16] PLA-S-0014 (semilla 2077295209)
+[21:23:18]   → ok · 11/11 cotas autovalidadas · 2 s
+[21:23:18] PLA-S-0015 (semilla 722751752)
+[21:23:19]   → ok · 10/10 cotas autovalidadas · 1,6 s
+[21:23:19] PLA-S-0016 (semilla 356770203)
+[21:23:21]   → ok · 13/13 cotas autovalidadas · 2 s
+[21:23:21] PLA-S-0017 (semilla 1702096926)
+[21:23:23]   → ok · 12/12 cotas autovalidadas · 2 s
+[21:23:23] PLA-S-0018 (semilla 1701606337)
+[21:23:26]   → ok · 11/11 cotas autovalidadas · 2 s
+[21:23:26] PLA-S-0019 (semilla 536916433)
+[21:23:27]   → ok · 10/10 cotas autovalidadas · 1,8 s
+[21:23:27] PLA-S-0020 (semilla 1210056880)
+[21:23:29]   → ok · 14/14 cotas autovalidadas · 1,9 s
+[21:23:29] PLA-S-0021 (semilla 1996790958)
+[21:23:31]   → ok · 8/8 cotas autovalidadas · 1,4 s
+[21:23:31] PLA-S-0022 (semilla 460562372)
+[21:23:32]   → ok · 9/9 cotas autovalidadas · 1,5 s
+[21:23:32] PLA-S-0023 (semilla 686857822)
+[21:23:35]   → ok · 13/13 cotas autovalidadas · 2,2 s
+[21:23:35] PLA-S-0024 (semilla 1910612487)
+[21:23:36]   → ok · 9/9 cotas autovalidadas · 1,7 s
+[21:23:36] PLA-S-0025 (semilla 923151032)
+[21:23:38]   → ok · 15/15 cotas autovalidadas · 2,1 s
+[21:23:38] PLA-S-0026 (semilla 2101739085)
+[21:23:41]   → ok · 11/11 cotas autovalidadas · 2,1 s
+[21:23:41] PLA-S-0027 (semilla 944996778)
+[21:23:42]   → ok · 14/14 cotas autovalidadas · 1,9 s
+[21:23:42] PLA-S-0028 (semilla 383434337)
+[21:23:44]   → ok · 10/10 cotas autovalidadas · 1,6 s
+[21:23:44] PLA-S-0029 (semilla 339000953)
+[21:23:46]   → ok · 11/11 cotas autovalidadas · 1,8 s
+[21:23:46] PLA-S-0030 (semilla 853875120)
+[21:23:48]   → ok · 12/12 cotas autovalidadas · 2 s
+[21:23:48] PLA-S-0031 (semilla 481633697)
+[21:23:50]   → ok · 11/11 cotas autovalidadas · 1,5 s
+[21:23:50] PLA-S-0032 (semilla 266567802)
+[21:23:51]   → ok · 9/9 cotas autovalidadas · 1,4 s
+[21:23:51] PLA-S-0033 (semilla 700225121)
+[21:23:53]   → ok · 12/12 cotas autovalidadas · 1,8 s
+[21:23:53] PLA-S-0034 (semilla 1604466964)
+[21:23:55]   → ok · 12/12 cotas autovalidadas · 2 s
+[21:23:55] PLA-S-0035 (semilla 1076956391)
+[21:23:57]   → ok · 11/11 cotas autovalidadas · 1,9 s
+[21:23:57] PLA-S-0036 (semilla 1433780519)
+[21:23:59]   → ok · 10/10 cotas autovalidadas · 1,9 s
+[21:23:59] PLA-S-0037 (semilla 663612508)
+[21:24:01]   → ok · 13/13 cotas autovalidadas · 2,3 s
+[21:24:01] PLA-S-0038 (semilla 763977052)
+[21:24:04]   → ok · 13/13 cotas autovalidadas · 2,5 s
+[21:24:04] PLA-S-0039 (semilla 1692982144)
+[21:24:06]   → ok · 12/12 cotas autovalidadas · 2 s
+[21:24:06] PLA-S-0040 (semilla 1901368014)
+[21:24:08]   → ok · 14/14 cotas autovalidadas · 2,2 s
+[21:24:08] PLA-S-0041 (semilla 1347480188)
+[21:24:09]   → ok · 8/8 cotas autovalidadas · 1,4 s
+[21:24:09] PLA-S-0042 (semilla 1599025970)
+[21:24:11]   → ok · 11/11 cotas autovalidadas · 1,4 s
+[21:24:11] PLA-S-0043 (semilla 2055703819)
+[21:24:12]   → ok · 11/11 cotas autovalidadas · 1,5 s
+[21:24:12] PLA-S-0044 (semilla 1804466795)
+[21:24:14]   → ok · 8/8 cotas autovalidadas · 1,5 s
+[21:24:14] PLA-S-0045 (semilla 1166960443)
+[21:24:16]   → ok · 13/13 cotas autovalidadas · 1,8 s
+[21:24:16] PLA-S-0046 (semilla 1722182546)
+[21:24:17]   → ok · 9/9 cotas autovalidadas · 1,5 s
+[21:24:17] PLA-S-0047 (semilla 1306172246)
+[21:24:19]   → ok · 15/15 cotas autovalidadas · 2,1 s
+[21:24:19] PLA-S-0048 (semilla 1230258109)
+[21:24:22]   → ok · 14/14 cotas autovalidadas · 2,3 s
+[21:24:22] PLA-S-0049 (semilla 1055139895)
+[21:24:24]   → ok · 16/16 cotas autovalidadas · 2 s
+[21:24:24] PLA-S-0050 (semilla 1218820668)
+[21:24:26]   → ok · 14/14 cotas autovalidadas · 2,1 s
+[21:24:26] Lote Placa con taladros: 50 ok, 0 fallidas, 0 ya hechas

@@ -1,0 +1,39 @@
+# Ficheros personales / sensibles
+autodesk_backup_code.txt
+*backup_code*
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Node (generador de la bitácora)
+node_modules/
+
+# Datos y artefactos (no se versionan: licencias y tamaño)
+dataset/raw/
+dataset/processed/
+models/
+experiments/*/artifacts/
+output/
+logs/
+mlruns/
+
+# Word
+~$*.docx
+OldVersions/
+
+# Benchmark de referencia: los modelos/planos de terceros no se versionan (licencias); sí metadatos, esquemas y resultados
+benchmark/references/**/*.ipt
+benchmark/references/**/*.idw
+benchmark/references/**/*.pdf
+benchmark/references/**/*.dwg
+benchmark_privado/

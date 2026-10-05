@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Capa de intención, plan de vistas, asignación y colocación inicial del generador sintético (acción 5).
+       Sin dependencia de Inventor: se prueba con SyntheticGen.Tests. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SyntheticGen</RootNamespace>
+  </PropertyGroup>
+</Project>

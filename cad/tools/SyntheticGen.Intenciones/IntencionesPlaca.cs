@@ -1,0 +1,172 @@
+namespace SyntheticGen;
+
+/// <summary>
+/// Intenciones de acotación de una PLACA, derivadas solo de sus parámetros (criterios R-P* de
+/// docs/criterios_acotacion_sinteticos.md). No decide posiciones de hoja: solo qué, con qué prioridad, desde qué
+/// referencia, en qué vistas admisibles y con qué regla.
+/// </summary>
+public static class IntencionesPlaca
+{
+    const string N129 = "UNE-EN ISO 129-1";
+    public const string Planta = "planta", Corte = "corte A-A", Alzado = "alzado";
+
+    public static List<DimensionIntent> Derivar(PlacaParams p)
+    {
+        var l = new List<DimensionIntent>();
+
+        // R-P2: series en paralelo desde el canto izquierdo (X) y desde el canto inferior (Y). La total cierra cada serie.
+        var xs = p.Xs.Select(x => (v: x, what: "columna de taladros", b: Ancla.Centro(x, p.My, p.DTaladro))).ToList();
+        var ys = p.Ys.Select(y => (v: y, what: "fila de taladros", b: Ancla.Centro(p.Xs.Last(), y, p.DTaladro))).ToList();
+        // Cualquier taladro de la columna (fila) define su x (y): el Colocador elige el más cercano a la serie.
+        List<Ancla>? Equiv(string what, double v, bool esX) =>
+            what.StartsWith("columna") && esX ? p.Ys.Select(y => Ancla.Centro(v, y, p.DTaladro)).ToList()
+            : what.StartsWith("fila") && !esX ? p.Xs.Select(x => Ancla.Centro(x, v, p.DTaladro)).ToList() : null;
+        if (p.DCentral is double dc0)
+        {
+            xs.Add((p.L / 2, "centro agujero central", Ancla.Centro(p.L / 2, p.W / 2, dc0)));
+            ys.Add((p.W / 2, "centro agujero central", Ancla.Centro(p.L / 2, p.W / 2, dc0)));
+        }
+        if (p.CajeraL is double cl0 && p.CajeraW is double cw0)
+        {
+            xs.Add((p.L / 2 - cl0 / 2, "cajera (canto izquierdo)", Ancla.AristaX(p.L / 2 - cl0 / 2)));
+            ys.Add((p.W / 2 - cw0 / 2, "cajera (canto inferior)", Ancla.AristaY(p.W / 2 - cw0 / 2)));
+        }
+        xs.Add((p.L, "longitud total", Ancla.AristaX(p.L)));
+        ys.Add((p.W, "anchura total", Ancla.AristaY(p.W)));
+
+        // R-P2b: si el agujero central coincide en X con una columna, la cota común se refiere al agujero central
+        // (elemento funcional H7) y la alineación de la columna se hace explícita con una línea de centros común.
+        var alineadasX = xs.GroupBy(t => Math.Round(t.v, 3))
+                           .Where(g => g.Any(t => t.what.StartsWith("centro")) && g.Any(t => t.what.StartsWith("columna")))
+                           .Select(g => g.First().v).ToList();
+        xs = xs.GroupBy(t => Math.Round(t.v, 3)).Select(g => g.OrderBy(t => t.what.StartsWith("centro") ? 0 : 1).First()).OrderBy(t => t.v).ToList();
+        ys = ys.GroupBy(t => Math.Round(t.v, 3)).Select(g => g.First()).OrderBy(t => t.v).ToList();
+
+        string PrioSerie(string what) => what.StartsWith("columna") || what.StartsWith("fila") || what.StartsWith("centro") ? "P0" : "P1";
+        for (var i = 0; i < xs.Count; i++)
+            l.Add(new DimensionIntent
+            {
+                Id = $"X{i + 1}", Tipo = TipoCota.Lineal, Feature = xs[i].what, ValorMm = xs[i].v, Prioridad = PrioSerie(xs[i].what),
+                Regla = "R-P2 cotas en paralelo desde el canto izquierdo", Norma = N129, Orientacion = Orientacion.Horizontal,
+                Anclas = { Ancla.AristaX(0), xs[i].b }, AnclasEquivalentes = Equiv(xs[i].what, xs[i].v, true), Grupo = "serie-x", Referencia = "canto izquierdo", VistasPermitidas = { Planta },
+            });
+        for (var j = 0; j < ys.Count; j++)
+            l.Add(new DimensionIntent
+            {
+                Id = $"Y{j + 1}", Tipo = TipoCota.Lineal, Feature = ys[j].what, ValorMm = ys[j].v, Prioridad = PrioSerie(ys[j].what),
+                Regla = "R-P2 cotas en paralelo desde el canto inferior", Norma = N129, Orientacion = Orientacion.Vertical,
+                Anclas = { Ancla.AristaY(0), ys[j].b }, AnclasEquivalentes = Equiv(ys[j].what, ys[j].v, false), Grupo = "serie-y", Referencia = "canto inferior", VistasPermitidas = { Planta },
+            });
+        for (var a = 0; a < alineadasX.Count; a++)
+        {
+            var xa = alineadasX[a];
+            l.Add(new DimensionIntent
+            {
+                Id = $"A{a + 1}", Tipo = TipoCota.LineaCentros, Feature = $"columna de taladros x={xa} alineada con el agujero central",
+                ValorMm = xa, Prioridad = "P0", Regla = "R-P2b alineación por línea de centros común con el agujero central", Norma = N129,
+                Anclas = { Ancla.Centro(xa, p.My, p.DTaladro), Ancla.Centro(xa, p.W / 2, p.DCentral!.Value), Ancla.Centro(xa, p.W - p.My, p.DTaladro) },
+                VistasPermitidas = { Planta }, LadoPreferido = Lado.Interior,
+            });
+        }
+
+        // R-P3: taladros iguales en una sola nota.
+        var n = 2 * p.Nx;
+        l.Add(new DimensionIntent
+        {
+            Id = "T1", Tipo = TipoCota.Nota, ValorMm = p.DTaladro, Prioridad = "P0", VistasPermitidas = { Planta },
+            Feature = p.Rosca != null ? $"taladros roscados {n}×{p.Rosca}" : $"taladros pasantes {n}×Ø{p.DTaladro}",
+            TextoNota = p.Rosca != null ? $"{n}× {p.Rosca}-6H pasante" : $"{n}× Ø{p.DTaladro:0.#} pasante",
+            Regla = p.Rosca != null ? "R-P3 nota de roscas iguales N× M (UNE-EN ISO 6410)" : "R-P3 nota de taladros iguales N× Ø",
+            Norma = p.Rosca != null ? "UNE-EN ISO 6410-1" : N129, FuenteRegla = Fuentes.Tabla,
+            Anclas = { Ancla.Circulo(p.Xs.Last(), p.W - p.My, p.DTaladro) },
+        });
+
+        // R-P4: agujero central con Ø y ajuste H7 (vista donde es circunferencia) + rugosidad funcional R-G2.
+        if (p.DCentral is double dc)
+        {
+            l.Add(new DimensionIntent
+            {
+                Id = "D1", Tipo = TipoCota.Diametro, Feature = "agujero central (ajuste)", ValorMm = dc, Prioridad = "P0",
+                Regla = "R-P4 Ø con ajuste H7", Norma = "UNE-EN ISO 286-1", FuenteRegla = Fuentes.Tabla, AjusteAgujero = "H7",
+                Anclas = { Ancla.Circulo(p.L / 2, p.W / 2, dc) }, VistasPermitidas = { Planta },
+            });
+            l.Add(new DimensionIntent
+            {
+                Id = "S1", Tipo = TipoCota.Rugosidad, Feature = "agujero central H7", ValorMm = 1.6, Ra = 1.6, Prioridad = "P0",
+                Regla = "R-G2 Ra 1,6 en agujeros con ajuste", Norma = "UNE-EN ISO 1302", FuenteRegla = Fuentes.Tabla,
+                Anclas = { Ancla.Circulo(p.L / 2, p.W / 2, dc) }, VistasPermitidas = { Planta },
+            });
+        }
+
+        // R-P5: cajera — largo y ancho en planta (dentro de la cajera), profundidad en el corte (o nota si no hay corte).
+        if (p.CajeraL is double cl && p.CajeraW is double cw && p.CajeraProf is double cp)
+        {
+            double xl = p.L / 2 - cl / 2, xr = p.L / 2 + cl / 2, yb = p.W / 2 - cw / 2, yt = p.W / 2 + cw / 2;
+            l.Add(new DimensionIntent
+            {
+                Id = "K1", Tipo = TipoCota.Lineal, Feature = "cajera (largo)", ValorMm = cl, Prioridad = "P1", Regla = "R-P5 cajera: largo", Norma = N129,
+                Orientacion = Orientacion.Horizontal, Anclas = { Ancla.AristaX(xl), Ancla.AristaX(xr) }, VistasPermitidas = { Planta }, LadoPreferido = Lado.Interior,
+            });
+            l.Add(new DimensionIntent
+            {
+                Id = "K2", Tipo = TipoCota.Lineal, Feature = "cajera (ancho)", ValorMm = cw, Prioridad = "P1", Regla = "R-P5 cajera: ancho", Norma = N129,
+                Orientacion = Orientacion.Vertical, Anclas = { Ancla.AristaY(yb), Ancla.AristaY(yt) }, VistasPermitidas = { Planta }, LadoPreferido = Lado.Interior,
+            });
+            l.Add(new DimensionIntent
+            {
+                Id = "K3", Tipo = TipoCota.Lineal, Feature = "cajera (profundidad)", ValorMm = cp, Prioridad = "P1",
+                Regla = "R-P5 profundidad de la cajera en el corte", Norma = N129, Orientacion = Orientacion.Vertical,
+                Anclas = { Ancla.CaraSuperior, Ancla.FondoCajera(cp) }, VistasPermitidas = { Corte }, LadoPreferido = Lado.Derecha,
+                Alternativa = (TipoCota.Nota, Planta), TextoNota = $"Prof. cajera = {cp:0.#}",
+            });
+            if (p.CajeraRadio is double crr)
+                l.Add(new DimensionIntent
+                {
+                    Id = "R2", Tipo = TipoCota.Radio, Feature = "radios interiores de la cajera (4)", ValorMm = crr, Prioridad = "P1",
+                    Regla = "R-P5 radios de cajera iguales en una sola cota 4× R", Norma = N129, Prefijo = "4× ",
+                    Anclas = { Ancla.ArcoCajera(crr) }, VistasPermitidas = { Planta },
+                });
+        }
+
+        // R-P6: radios de esquina iguales, una sola cota.
+        if (p.RadioEsquina is double r)
+            l.Add(new DimensionIntent
+            {
+                Id = "R1", Tipo = TipoCota.Radio, Feature = "radios de esquina (4)", ValorMm = r, Prioridad = "P1",
+                Regla = "R-P6 radios iguales en una sola cota 4× R", Norma = N129, Prefijo = "4× ",
+                Anclas = { Ancla.ArcoEsquina(r) }, VistasPermitidas = { Planta },
+            });
+
+        // R-P7: espesor en la vista inferior (alzado o corte, la que exista).
+        l.Add(new DimensionIntent
+        {
+            Id = "E1", Tipo = TipoCota.Lineal, Feature = "espesor", ValorMm = p.T, Prioridad = "P1", Regla = "R-P7 espesor en la vista inferior", Norma = N129,
+            Orientacion = Orientacion.Vertical, Anclas = { Ancla.CaraSuperior, Ancla.CaraInferior }, VistasPermitidas = { Alzado, Corte }, LadoPreferido = Lado.Izquierda,
+        });
+
+        // R-G1: rugosidad general del plano.
+        l.Add(new DimensionIntent
+        {
+            Id = "RG", Tipo = TipoCota.Rugosidad, Feature = "resto de superficies", ValorMm = 3.2, Ra = 3.2, Prioridad = "P3",
+            Regla = "R-G1 rugosidad general del plano (símbolo mayoritario)", Norma = "UNE-EN ISO 1302", VistasPermitidas = { "general" },
+        });
+        return l;
+    }
+
+    /// <summary>
+    /// Vistas necesarias, DERIVADAS de las intenciones (§32: una sección solo si aporta información que ninguna otra
+    /// vista da). Planta siempre; debajo, el corte A-A si alguna intención solo se puede mostrar en él, si no el alzado.
+    /// </summary>
+    public static List<VistaPlan> PlanVistas(IReadOnlyList<DimensionIntent> intents)
+    {
+        var soloCorte = intents.Where(i => i.VistasPermitidas.Count > 0 && i.VistasPermitidas.All(v => v.StartsWith("corte"))).Select(i => i.Id).ToList();
+        var inferior = soloCorte.Count > 0
+            ? new VistaPlan(Corte, true, $"necesario para {string.Join(", ", soloCorte)} (solo visible en corte)", new[] { Lado.Arriba })
+            : new VistaPlan(Alzado, false, "ninguna intención exige corte: vista proyectada para el espesor (§32)", new[] { Lado.Arriba });
+        return new List<VistaPlan>
+        {
+            new(Planta, false, "vista principal: cara con los taladros (§6)", new[] { Lado.Abajo }),
+            inferior,
+        };
+    }
+}

@@ -1,0 +1,66 @@
+using System.Text.Json;
+using Inventor;
+using Path = System.IO.Path;
+using File = System.IO.File;
+using SyntheticGen;
+
+void Log(string m) => Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] {m}");
+
+var mode = args.Length > 0 ? args[0] : "--help";
+Opciones.V09 = args.Contains("--v09");
+if (mode == "--muestras")
+{
+    // --muestras <eje|brida|placa> <n>: solo parámetros, sin Inventor (para revisar la distribución)
+    IFamilia f = args[1] switch { "eje" => new FamiliaEje(), "brida" => new FamiliaBrida(), "escuadra" => new FamiliaEscuadra(), "casquillo" => new FamiliaCasquillo(), _ => new FamiliaPlaca() };
+    for (var i = 1; i <= int.Parse(args[2]); i++)
+        Console.WriteLine(JsonSerializer.Serialize(f.Sample(new Random(Batch.SeedFor(f.Codigo, i)))));
+    return;
+}
+if (mode == "--intenciones")
+{
+    // Sin Inventor: completa las intenciones de los pieza.json existentes con el DrawingIntent formal.
+    IntencionesJson.Run(Path.GetFullPath(args[1]), Log);
+    return;
+}
+var app = Inv.Connect(Log);
+switch (mode)
+{
+    case "--qa":
+        Qa.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
+        break;
+    case "--reqa":
+        ReQa.Run(app, Path.GetFullPath(args[1]), Log);
+        break;
+    case "--huella":
+        Huella.Run(app, Path.GetFullPath(args[1]), Log);
+        break;
+    case "--probe-hole":
+        ProbeHole.Run(app, Log);
+        break;
+    case "--probe":
+        Probe.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
+        break;
+    case "--test-eje":
+    {
+        var seed = int.Parse(args[1]); var outDir = Path.GetFullPath(args[2]);
+        Directory.CreateDirectory(outDir);
+        var p = Eje.Sample(new Random(seed));
+        Log("Parámetros: " + JsonSerializer.Serialize(p));
+        var part = Eje.BuildPart(app, p, Path.Combine(outDir, $"eje_{seed}.ipt"), Log);
+        var k = EjeDrawing.Build(app, part, p, $"test-{seed}", Log);
+        k.SaveAndPdf(Path.Combine(outDir, $"eje_{seed}.idw"), Path.Combine(outDir, $"eje_{seed}.pdf"));
+        foreach (var r in k.Records) Log($"  {r.Id,-4} {r.Tipo,-8} esp={r.ValorEsperadoMm,7} med={r.ValorMedidoMm,7} ok={r.Ok} · {r.Feature}");
+        k.Doc.Close(true); part.Close(true);
+        break;
+    }
+    case "--lote":
+    {
+        // --lote <eje|brida|placa> <desde> <hasta> <carpeta_salida>
+        IFamilia fam = args[1] switch { "eje" => new FamiliaEje(), "brida" => new FamiliaBrida(), "placa" => new FamiliaPlaca(), "escuadra" => new FamiliaEscuadra(), "casquillo" => new FamiliaCasquillo(), _ => throw new ArgumentException("familia desconocida: " + args[1]) };
+        Batch.Run(fam, int.Parse(args[2]), int.Parse(args[3]), Path.GetFullPath(args[4]), Log, args.Contains("--rehacer"));
+        break;
+    }
+    default:
+        Console.WriteLine("Uso: SyntheticGen --probe <pieza.ipt> <salida.idw> | --test-eje <semilla> <carpeta>");
+        break;
+}

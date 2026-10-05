@@ -1,0 +1,1454 @@
+{
+  "proyecto": {
+    "titulo": "IA para la automatización inteligente de planos de fabricación",
+    "subtitulo": "Documentación de desarrollo (bitácora técnica)",
+    "tipo": "Trabajo de Fin de Grado (TFG)",
+    "titulacion": "Grado en Ingeniería Informática",
+    "universidad": "Universitat Politècnica de València (UPV)",
+    "lugar": "València, España",
+    "autor": "[pendiente]",
+    "tutor": "[pendiente]"
+  },
+  "entradas": [
+    {
+      "id": "E-001",
+      "fecha": "2026-09-26",
+      "titulo": "Definición del alcance y del tipo de piezas del dataset",
+      "fase": "Fase 0 — Definición y alcance",
+      "contexto": "El plan de acción fija como MVP los planos de fabricación de piezas mecánicas. Había que concretar qué planos buscar para que el sistema se centre en maquinaria industrial.",
+      "pasos": [
+        "Revisión del plan de acción y del documento de recursos del proyecto.",
+        "Traducción de «maquinaria industrial» a familias de piezas mecanizadas individuales que forman una máquina.",
+        "Definición de prioridades, proporción inicial del dataset y criterios de aceptación de cada archivo."
+      ],
+      "decisiones": [
+        {
+          "decision": "El MVP se limita a piezas mecanizadas individuales: ejes y árboles; bridas, casquillos, poleas y tapas (prioridad 1); placas de montaje y soportes (prioridad 2); utillaje y carcasas (prioridad 3).",
+          "justificacion": "Son las familias que concentran los elementos objetivo del MVP (diámetros, chaflanes, patrones de agujeros, tolerancias) y requieren pocas vistas, lo que reduce la complejidad del primer modelo."
+        },
+        {
+          "decision": "Se excluyen los componentes comerciales normalizados (tornillos, rodamientos, motores), la chapa, la soldadura y los ensamblajes completos.",
+          "justificacion": "Los componentes comerciales se compran y no llevan plano de fabricación; chapa y soldadura siguen convenciones distintas que ampliarían el alcance sin aportar a la hipótesis principal."
+        },
+        {
+          "decision": "Criterios de aceptación: IPT + IDW nativos (o STEP + PDF/DXF), modelo paramétrico, una pieza por plano, métrica ISO, tolerancias reales y licencia académica verificada.",
+          "justificacion": "El formato nativo conserva el árbol de operaciones, necesario para relacionar cada cota con su feature 3D."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [],
+      "referencias": [
+        "docs/INICIO_PROYECTO.md §2",
+        "docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md §5"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-002",
+      "fecha": "2026-09-26",
+      "titulo": "Restricción de presupuesto cero",
+      "fase": "Fase 0 — Definición y alcance",
+      "contexto": "El proyecto debe realizarse sin coste económico. Había que comprobar si era viable y sustituir cualquier recurso de pago.",
+      "pasos": [
+        "Inventario de todos los recursos del plan (software, datos, cálculo, normas, bibliografía).",
+        "Identificación de los recursos de pago y búsqueda de alternativas gratuitas.",
+        "Incorporación de la restricción al plan de acción."
+      ],
+      "decisiones": [
+        {
+          "decision": "Se usan únicamente la licencia educativa de Autodesk, software libre (Python, scikit-learn, PyTorch, etc.), Visual Studio Community, recursos de la universidad y fuentes de datos gratuitas.",
+          "justificacion": "Cubren el 100 % de las necesidades del MVP sin coste."
+        },
+        {
+          "decision": "Se excluyen APS Design Automation (créditos de pago), la compra de normas ISO/ASME y las licencias comerciales de otros CAD. Las normas se consultan a través de la biblioteca de la UPV.",
+          "justificacion": "Son los únicos elementos del plan con coste y ninguno es imprescindible para el MVP."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "La licencia educativa de Inventor solo permite uso no comercial.",
+          "solucion": "Compatible con el TFG. Si en el futuro colabora una empresa, la generación de planos para producción se haría con la licencia de la empresa."
+        }
+      ],
+      "pruebas": [],
+      "referencias": [
+        "docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md §1",
+        "docs/INICIO_PROYECTO.md §3"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-003",
+      "fecha": "2026-09-26",
+      "titulo": "Estrategia de arranque: validar el riesgo técnico antes que la IA",
+      "fase": "Planificación",
+      "contexto": "Había que decidir por dónde empezar el desarrollo.",
+      "pasos": [
+        "Identificación de la suposición de la que depende todo el proyecto: poder relacionar cada cota del plano con la geometría 3D que acota.",
+        "Planificación de una prueba técnica sobre una sola pieza antes de diseñar el dataset o entrenar modelos."
+      ],
+      "decisiones": [
+        {
+          "decision": "Primero una prueba técnica con una pieza (eje): extraer modelo, plano y relación cota↔modelo a JSON; después 20 piezas y un baseline de reglas; el ML a partir del mes 2.",
+          "justificacion": "Si la relación 3D↔2D no se puede extraer, cambia el diseño del dataset entero. Validarlo primero evita construir sobre una suposición falsa («empezar por el dato y la representación, no por la IA»)."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [],
+      "referencias": [
+        "docs/INICIO_PROYECTO.md §6"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-004",
+      "fecha": "2026-09-26",
+      "titulo": "Análisis del proyecto previo 3DDescomposer y decisión de reutilización",
+      "fase": "Fase 1 — Estado del arte / Fase 3 — Extractor",
+      "contexto": "El autor dispone de un proyecto propio previo (3DDescomposer, repositorio privado) de automatización de planos en Autodesk Inventor, escrito en C# (.NET 8, ~61.000 líneas).",
+      "pasos": [
+        "Revisión de la documentación de contexto, arquitectura, alineamiento y bugs de la API COM del proyecto previo.",
+        "Mapeo de sus componentes contra las fases del plan del TFG.",
+        "Registro de la reutilización en el plan (sección 4 bis y marcas ♻️ en cada fase)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Se reutilizan únicamente el código fuente y las conclusiones documentadas del proyecto previo, ambos de autoría propia.",
+          "justificacion": "Aporta ya resueltos el extractor de planos (SheetSnapshot), el dataset de decisiones de acotación, el reconocimiento de features 3D, el optimizador de layout, el QA y la ejecución robusta por lotes. El TFG se centra en lo que no existía: representación independiente del CAD, modelos de ML y adaptación de estilo medida."
+        },
+        {
+          "decision": "No se reutiliza ningún plano ni dato de la empresa con la que se desarrolló el proyecto previo, ni datos derivados de ellos (ficheros de decisiones, calibraciones, políticas). El dataset del TFG se construye desde cero.",
+          "justificacion": "Los datos pertenecen a la empresa. Las conclusiones medidas sobre ellos se tratan como hipótesis y se vuelven a medir con el dataset propio."
+        },
+        {
+          "decision": "El código del proyecto previo se conecta al nuevo solo a través de ficheros JSON.",
+          "justificacion": "Mantiene la separación entre CAD e IA (criterio de éxito del plan) y evita arrastrar la complejidad del proyecto previo (riesgo R7)."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Riesgo R6, medido en el proyecto previo: en planos acotados a mano, la cadena cota → curva de la vista funciona (100 %), pero curva → geometría del modelo (DrawingCurve.ModelGeometry) resuelve el 0 %. En planos generados por el motor llega al 72 %.",
+          "solucion": "Se convierte en el primer experimento técnico del TFG. Alternativas previstas: emparejamiento geométrico con certeza declarada, o casos sintéticos donde el enlace se registra al crear la cota."
+        },
+        {
+          "problema": "Sin datos de empresa no hay un «estilo de empresa» real para el experimento de adaptación.",
+          "solucion": "Estilos simulados (las mismas piezas acotadas con dos convenciones documentadas) o una empresa colaboradora nueva con autorización."
+        }
+      ],
+      "pruebas": [],
+      "referencias": [
+        "docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md §4 bis, §29 (R6, R7)",
+        "docs/legacy_3ddescomposer/PLAN_ALIGNMENT_ENGINE.md",
+        "docs/legacy_3ddescomposer/INVENTOR_BUGS.md"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-005",
+      "fecha": "2026-09-28",
+      "titulo": "Análisis del hardware y arquitectura de cómputo distribuida",
+      "fase": "Fase 16 — Infraestructura",
+      "contexto": "Inventor solo puede instalarse en el portátil del autor; en los equipos de la universidad previsiblemente no. Había que decidir dónde ejecutar cada parte.",
+      "pasos": [
+        "Consulta del hardware: Intel Core i5-1334U (10 núcleos / 12 hilos), 16 GB de RAM, Intel Iris Xe (sin CUDA), SSD de 512 GB (~149 GB libres).",
+        "Evaluación de cada tarea del proyecto frente a esos recursos.",
+        "Evaluación de la alternativa de instalar Inventor en un servidor de la universidad.",
+        "Estimación del volumen de datos a transferir."
+      ],
+      "decisiones": [
+        {
+          "decision": "Arquitectura distribuida: el portátil ejecuta todo lo que requiere Inventor (extracción, generación de planos, QA) y el servidor de la universidad solo Python (procesado, entrenamiento, experimentos). Se comunican mediante ficheros sincronizados.",
+          "justificacion": "Inventor es el recurso escaso (un equipo, una sesión COM). El servidor no necesita Windows ni Inventor."
+        },
+        {
+          "decision": "Extraer una sola vez, en crudo y con toda la información que ofrezca la API; las features derivadas se calculan en el servidor.",
+          "justificacion": "Cambiar la representación geométrica no obliga a volver a abrir Inventor."
+        },
+        {
+          "decision": "No instalar Inventor en un servidor de la universidad para el MVP.",
+          "justificacion": "Requiere Windows con gráficos y sesión interactiva; la API COM es de un solo hilo, por lo que un servidor no sería mucho más rápido; la licencia de estudiante es personal; y con 20–250 piezas la extracción cabe en pocas noches."
+        },
+        {
+          "decision": "Reglas de uso con 16 GB: no ejecutar Inventor y entrenamientos a la vez, guardia de memoria de Inventor en ~5–6 GB, reinicio cada 20–30 planos, lotes nocturnos con el equipo enchufado.",
+          "justificacion": "Evitar que el sistema use el disco como memoria y que las sesiones COM largas se degraden."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Estimación del tráfico entre portátil y servidor.",
+          "resultado": "Cientos de MB en total para el MVP; suficiente con una conexión doméstica media."
+        }
+      ],
+      "referencias": [
+        "docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md §22"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-006",
+      "fecha": "2026-09-28",
+      "titulo": "Instalación del entorno de desarrollo",
+      "fase": "Semana 0 — Preparación",
+      "contexto": "Preparación de las herramientas necesarias, todas gratuitas.",
+      "pasos": [
+        "Comprobación del software ya presente: Git, Visual Studio 2022 Community, .NET SDK 9.0.203, VS Code y Python 3.11.9.",
+        "Instalación de Autodesk Inventor Professional 2027 con licencia educativa en las rutas por defecto (C:\\Program Files\\Autodesk y C:\\ProgramData\\Autodesk).",
+        "Verificación de la DLL de interoperabilidad (Autodesk.Inventor.Interop.dll) y de la carga de trabajo «Desarrollo de escritorio de .NET» de Visual Studio."
+      ],
+      "decisiones": [
+        {
+          "decision": "Instalar la versión 2027 de Inventor en la ruta por defecto.",
+          "justificacion": "El código reutilizado referencia la DLL de interoperabilidad en C:\\Program Files\\Autodesk\\Inventor 2027\\Bin\\Public Assemblies. Cambiar versión o ruta obligaría a modificar el proyecto."
+        },
+        {
+          "decision": "No instalar las librerías de Content Center, AutoCAD, Vault, Inventor CAM ni Nastran.",
+          "justificacion": "No se necesitan en el MVP (las piezas normalizadas están fuera de alcance) y ocupan espacio en disco."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El SDK de Inventor (developertools.msi) no se instala automáticamente.",
+          "solucion": "Pendiente de ejecutar manualmente desde C:\\Users\\Public\\Documents\\Autodesk\\Inventor 2027\\SDK."
+        },
+        {
+          "problema": "La instalación no incluye archivos de ejemplo (Samples solo contiene la carpeta de idioma).",
+          "solucion": "Descargar los «Inventor Sample Files» desde Autodesk Support (fuente 1 del dataset)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Existencia de Inventor.exe y de la DLL de interoperabilidad en la ruta esperada.",
+          "resultado": "Correcto."
+        }
+      ],
+      "referencias": [
+        "docs/INICIO_PROYECTO.md §3"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-09-28_instalacion_inventor_rutas.png",
+          "pie": "Rutas de instalación de Inventor Professional 2027 (se mantienen las rutas por defecto)."
+        }
+      ]
+    },
+    {
+      "id": "E-007",
+      "fecha": "2026-09-28",
+      "titulo": "Creación de la estructura del proyecto e incorporación del código reutilizado",
+      "fase": "Semana 0 — Preparación",
+      "contexto": "Primer paso de implementación: organizar el repositorio del TFG e incorporar el código del proyecto previo.",
+      "pasos": [
+        "Creación de la estructura de carpetas: cad/ (C#), src/drawing_ai/ (Python), dataset/, experiments/, models/, notebooks/, tests/, configs/, scripts/, reference_library/ y docs/.",
+        "Traslado de los documentos de planificación a docs/.",
+        "Copia selectiva del proyecto previo: solución .sln, proyectos Core, Core.Tests, Infrastructure, Inventor y App, y los scripts de tools/.",
+        "Copia de los documentos .md del proyecto previo a docs/legacy_3ddescomposer/ como referencia de conclusiones.",
+        "Compilación de la solución y ejecución de la batería de pruebas."
+      ],
+      "decisiones": [
+        {
+          "decision": "Separar el código C# (cad/) del código Python (src/drawing_ai/).",
+          "justificacion": "Refleja la arquitectura: el CAD y la IA solo se comunican por JSON."
+        },
+        {
+          "decision": "Excluir de la copia: el proyecto Desktop (WPF), los datos de empresa y sus derivados (CSV, JSON de políticas y calibración, planos de referencia), la norma UNE en PDF y las plantillas.",
+          "justificacion": "Desktop contiene la marca de la empresa y queda fuera del alcance; los datos son de la empresa; la norma tiene derechos de autor; las plantillas estaban vacías."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Compilación de la solución con dotnet build (Debug).",
+          "resultado": "Correcta: 0 errores, 0 advertencias."
+        },
+        {
+          "prueba": "Batería de pruebas del dominio (Core.Tests).",
+          "resultado": "87 de 87 bloques de prueba correctos."
+        }
+      ],
+      "referencias": [
+        "cad/InventorDrawingAutomation.sln",
+        "docs/legacy_3ddescomposer/"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-008",
+      "fecha": "2026-09-28",
+      "titulo": "SDK de Inventor, verificación de la conexión COM y entorno Python",
+      "fase": "Semana 0 — Preparación",
+      "contexto": "Completar el entorno antes del primer experimento: SDK de la API de Inventor, comprobación de que Inventor puede controlarse desde código y entorno Python reproducible.",
+      "pasos": [
+        "Instalación del SDK de Inventor 2027 (developertools.msi), que añade la documentación, cabeceras y ejemplos de la API en SDKDeveloperTools.",
+        "Primer arranque de Inventor y comprobación de la conexión COM desde PowerShell (Marshal.GetActiveObject(\"Inventor.Application\")).",
+        "Creación del entorno virtual de Python (.venv, Python 3.11.9) e instalación de las dependencias del MVP: numpy, pandas, pyarrow, scikit-learn, xgboost, matplotlib, jupyter, jsonschema y pytest.",
+        "Registro de las dependencias en requirements.txt y de las versiones exactas en requirements-lock.txt."
+      ],
+      "decisiones": [
+        {
+          "decision": "Instalar solo las dependencias del MVP; PyTorch, PyTorch Geometric y MLflow se añadirán al llegar a sus fases.",
+          "justificacion": "Mantiene el entorno ligero en un equipo de 16 GB y evita dependencias sin uso."
+        },
+        {
+          "decision": "Fijar las versiones exactas en requirements-lock.txt además de la lista abierta en requirements.txt.",
+          "justificacion": "Reproducibilidad de los experimentos (Fase 17 del plan): el mismo entorno puede recrearse en el servidor de la UPV."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El primer intento de conexión COM falló con MK_E_UNAVAILABLE (0x800401E3).",
+          "solucion": "Inventor todavía estaba arrancando y aún no se había registrado como objeto COM activo. Se esperó a que la propiedad Ready fuera verdadera y la conexión funcionó. Lección para la automatización: esperar a Ready antes de lanzar trabajos."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Conexión COM a Inventor en ejecución.",
+          "resultado": "Correcta: Inventor 2027.1, 0 documentos abiertos."
+        },
+        {
+          "prueba": "Instalación de dependencias Python.",
+          "resultado": "Correcta: numpy 2.4.6, pandas 3.0.6, pyarrow 25.0.1, scikit-learn 1.9.1, xgboost 3.2.0."
+        }
+      ],
+      "referencias": [
+        "requirements.txt",
+        "requirements-lock.txt",
+        "C:UsersPublicDocumentsAutodeskInventor 2027SDKDeveloperTools"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-009",
+      "fecha": "2026-09-28",
+      "titulo": "Modelado de la primera pieza propia (eje_001): perfil y revolución",
+      "fase": "Semanas 1–2 — Experimento R6",
+      "contexto": "Primera pieza del dataset propio y base del experimento R6: un eje escalonado de tres tramos (Ø20×30, Ø25×60, Ø30×40 mm), modelado por revolución de un perfil en el plano XY.",
+      "pasos": [
+        "Configuración de unidades: el documento se había creado en pulgadas; se rehízo con la plantilla métrica Standard (mm).ipt y se fijó la plantilla por defecto en milímetros e ISO (Tools → Application Options → File → Configure Default Template).",
+        "Dibujo del perfil (medio eje) con líneas y acotación paramétrica del boceto.",
+        "Diagnóstico del boceto desde la API COM (lectura de líneas, puntos y cotas) para localizar los errores.",
+        "Corrección del perfil, revolución completa (Revolve) alrededor de la línea del eje y guardado como dataset/raw/propias/eje_001/eje_001.ipt."
+      ],
+      "decisiones": [
+        {
+          "decision": "Todo el dataset se modela y acota en milímetros y con la norma ISO.",
+          "justificacion": "Coherencia de los datos (la misma pieza no debe aparecer con valores distintos por cambio de unidades) y compatibilidad con el extractor reutilizado, que interpreta el texto de las cotas de planos métricos ISO. La tolerancia h6 prevista pertenece al sistema ISO métrico."
+        },
+        {
+          "decision": "Las alturas del perfil se acotan desde la línea del eje (radios 10 / 12,5 / 15) y no como longitud de cada escalón.",
+          "justificacion": "Refleja la intención de diseño: cada tramo se define por su diámetro, que es la cota funcional que aparecerá en el plano."
+        },
+        {
+          "decision": "En el boceto no se incluyen cotas redundantes (longitud total 130 ni altura final 15).",
+          "justificacion": "Son deducibles de las demás (30+60+40 y 10+2,5+2,5). La cota total se añadirá en el plano, donde sí es relevante para fabricación."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El documento se había creado en pulgadas: las medidas tecleadas se interpretaban como pulgadas.",
+          "solucion": "Rehacer la pieza con la plantilla métrica y cambiar la plantilla por defecto a mm/ISO."
+        },
+        {
+          "problema": "Con la entrada dinámica, el ángulo de 90° a veces generaba la línea en sentido contrario.",
+          "solucion": "En Inventor el ángulo se mide respecto a la línea anterior y el lado depende de la posición del cursor. Se dibujó orientando la línea con el ratón (esperando el símbolo de horizontal/vertical) e introduciendo solo la longitud."
+        },
+        {
+          "problema": "Las alturas de 12,5 y 15 se aplicaron como longitud del escalón (el perfil quedó a 22,5 y 37,5 mm), había una línea horizontal sobrante y la vertical derecha medía 130,5 mm; el perfil quedaba abierto.",
+          "solucion": "Corrección de los parámetros d28 y d33 a 2,5 mm y d1 a 15 mm desde Manage → Parameters, y eliminación de la línea sobrante."
+        },
+        {
+          "problema": "Una esquina del perfil (30, 10) tenía dos puntos distintos en la misma posición, por lo que el contorno no era cerrado. Quedaban además líneas de construcción residuales de la entrada de ángulos.",
+          "solucion": "Unión de los puntos (SketchPoint.Merge) y eliminación de las líneas de construcción mediante la API."
+        },
+        {
+          "problema": "Al borrar las líneas de construcción, dos cotas angulares de referencia quedaron sin geometría («Cannot resolve dimension»).",
+          "solucion": "Eliminación de esas dos cotas."
+        },
+        {
+          "problema": "Tras cerrar el perfil, todas las cotas pasaron a «Cannot solve dimension» y la barra de estado indicaba «-2 dimensions needed»: el boceto estaba sobre-acotado con dos cotas redundantes (130 = 30+60+40 y 15 = 10+2,5+2,5).",
+          "solucion": "Eliminación de las cotas 130 y 15. El boceto quedó resoluble y la revolución se creó correctamente."
+        },
+        {
+          "problema": "La creación de la revolución por API (RevolveFeatures.AddFull) devolvía E_FAIL.",
+          "solucion": "La causa era que el boceto estaba desactualizado o sobre-acotado. Lección para el extractor y el adaptador: comprobar HealthStatus y ConstraintStatus del boceto antes de crear operaciones."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Área del perfil (API: Profile.RegionProperties.Area).",
+          "resultado": "16,5 cm², igual al valor teórico (10×30 + 12,5×60 + 15×40 mm²)."
+        },
+        {
+          "prueba": "Volumen del sólido frente al teórico π·(1²·3 + 1,25²·6 + 1,5²·4) cm³.",
+          "resultado": "67,152 cm³ en ambos casos: geometría correcta."
+        },
+        {
+          "prueba": "Caja envolvente del sólido.",
+          "resultado": "X 0..130 mm, Y/Z −15..15 mm (Ø30 máximo); 7 caras; operación Revolution1 sin errores."
+        }
+      ],
+      "referencias": [
+        "dataset/raw/propias/eje_001/eje_001.ipt"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-09-28_eje001_boceto_sobreacotado.png",
+          "pie": "Boceto sobre-acotado: el Design Doctor marca todas las cotas como «Cannot solve dimension» y la barra de estado indica «-2 dimensions needed»."
+        }
+      ]
+    },
+    {
+      "id": "E-010",
+      "fecha": "2026-09-28",
+      "titulo": "eje_001: chaflanes, redondeo y chavetero (script reproducible por API)",
+      "fase": "Semanas 1–2 — Experimento R6",
+      "contexto": "Completar la geometría de eje_001 con los detalles previstos: chaflanes 1×45° en los extremos, redondeo R1 en el rincón del escalón Ø25/Ø30 y chavetero 8×4×25 mm en el tramo Ø25.",
+      "pasos": [
+        "Chaflanes y redondeo creados manualmente en Inventor.",
+        "Verificación por API a partir de las áreas de las caras: los chaflanes eran correctos, pero el redondeo se había aplicado a la arista convexa del escalón Ø20/Ø25 en lugar de al rincón Ø25/Ø30.",
+        "Creación del script scripts/inventor/eje_001_detalles.ps1 (C# sobre la interop de Inventor): recoloca el redondeo y crea el chavetero (plano de trabajo tangente al Ø25, boceto de ranura y corte de 4 mm).",
+        "El script es idempotente: borra el corte y el boceto previos antes de rehacerlos, así que se puede ejecutar varias veces sin duplicar operaciones."
+      ],
+      "decisiones": [
+        {
+          "decision": "Las operaciones de modelado que no forman parte del experimento se automatizan por API mediante scripts versionados.",
+          "justificacion": "Reproducibilidad y ahorro de tiempo. El experimento R6 solo exige que el plano se acote a mano, no el modelo 3D. Los scripts son además la base de un futuro generador de piezas sintéticas."
+        },
+        {
+          "decision": "Validar la geometría generada por propiedades medibles (área del perfil, volumen retirado, posición de caras) en lugar de suponer que la llamada a la API hizo lo previsto.",
+          "justificacion": "El sentido de los arcos en un boceto depende de la orientación del plano de boceto respecto al modelo. En el primer intento los extremos de la ranura salieron curvados hacia dentro (área de 85,7 mm² en lugar de 186,3 mm²), y solo la comprobación del área lo detectó."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Redondeo aplicado en una arista distinta de la prevista.",
+          "solucion": "El script localiza la arista circular cóncava por su geometría (x = 90 mm, r = 12,5 mm) y recrea el redondeo en ella."
+        },
+        {
+          "problema": "Arcos de la ranura invertidos: perfil en forma de «hueso» con un área de 85,7 mm².",
+          "solucion": "El script prueba ambos sentidos y acepta el que da el área teórica (17×8 + π·4² = 186,3 mm²)."
+        },
+        {
+          "problema": "E_FAIL al renombrar la operación de corte como «Chavetero».",
+          "solucion": "El nombre ya lo usaba el boceto (Inventor exige nombres únicos entre operaciones y bocetos). Se renombró el boceto a «Boceto chavetero» y el corte a «Chavetero 8x4x25»."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Área del perfil de la ranura.",
+          "resultado": "186,3 mm², igual a la teórica."
+        },
+        {
+          "prueba": "Volumen retirado por el chavetero frente a la estimación analítica (área × profundidad menos el hueco de curvatura del cilindro, ≈706 mm³).",
+          "resultado": "702,2 mm³: coherente."
+        },
+        {
+          "prueba": "Estado de las operaciones y del modelo.",
+          "resultado": "Revolution1, Chamfer1, Fillet2 y Chavetero 8x4x25 actualizados y sin errores; 15 caras; volumen final 66,39 cm³; guardado."
+        }
+      ],
+      "referencias": [
+        "scripts/inventor/eje_001_detalles.ps1",
+        "dataset/raw/propias/eje_001/eje_001.ipt"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-011",
+      "fecha": "2026-09-28",
+      "titulo": "Preparación del trabajo desatendido del portátil",
+      "fase": "Infraestructura",
+      "contexto": "El autor pidió que el generador trabajara durante la noche y mientras se desplazaba, con la tapa del portátil cerrada.",
+      "pasos": [
+        "Diagnóstico de la configuración de energía (powercfg): el cierre de tapa suspendía el equipo con batería.",
+        "El autor configuró «No hacer nada» al cerrar la tapa, con corriente y con batería; la suspensión por inactividad ya estaba en «Nunca».",
+        "Verificación posterior por lectura de la configuración (índices AC y DC de LIDACTION = 0).",
+        "Procedimiento documentado en README.md (sección «Trabajo desatendido») para futuras sesiones."
+      ],
+      "decisiones": [
+        {
+          "decision": "Los ajustes del sistema los aplica el usuario; el asistente solo proporciona los comandos y verifica el resultado.",
+          "justificacion": "Separación de responsabilidades y seguridad: la configuración del sistema operativo es decisión del propietario del equipo."
+        },
+        {
+          "decision": "Los lotes guardan cada pieza al terminarla y son reanudables.",
+          "justificacion": "Con la batería (≈36,6 Wh, ~1,5–2,5 h con Inventor a plena carga), un corte no debe perder el trabajo hecho."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Riesgo de sobrecalentamiento y de agotar la batería con la tapa cerrada en una bolsa.",
+          "solucion": "Recomendación documentada: enchufado sobre una mesa; con batería, bolsa ventilada y restaurar después «Suspender» al cerrar la tapa."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "powercfg /qh LIDACTION tras el cambio.",
+          "resultado": "AC = 0x0 y DC = 0x0 (no hacer nada)."
+        }
+      ],
+      "referencias": [
+        "README.md §Trabajo desatendido"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-012",
+      "fecha": "2026-09-28",
+      "titulo": "Generador de piezas y planos sintéticos (SyntheticGen)",
+      "fase": "Dataset — datos sintéticos",
+      "contexto": "El autor pidió generar durante la noche piezas y planos acotados según la normativa española (UNE-EN ISO) para revisarlos al día siguiente. Proporción: ¼ ejes, ¼ bridas/discos, ½ placas con taladros.",
+      "pasos": [
+        "Sondeo de la API de dibujo: las curvas de cada vista (DrawingCurve) exponen su geometría 2D por segmentos, lo que permite localizar aristas, siluetas y centros por posición.",
+        "Programa C# (cad/tools/SyntheticGen) con tres familias paramétricas: muestreo reproducible de parámetros, modelado 3D por API y plano A3 ISO con vistas y cotas.",
+        "Cada cota se crea conociendo la feature 3D que acota (enlace N1) y se registra con su regla y norma en pieza.json.",
+        "Autovalidación: tras crear cada cota se compara el valor medido por Inventor con el esperado.",
+        "Revisión visual de los PDF de prueba y corrección de problemas de presentación.",
+        "Lote reanudable: 25 ejes, 25 bridas y 50 placas; exportación a PDF; hoja de verificación en Excel.",
+        "Documentación de criterios (docs/criterios_acotacion_sinteticos.md) y del dataset (dataset/synthetic/README.md)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Planos tratados como SINTÉTICOS, separados de los acotados por personas y pendientes de verificación humana.",
+          "justificacion": "Un modelo entrenado solo con ellos aprendería las reglas del generador y no el criterio del delineante. Sirven para el extractor, el enlace N1 y el baseline de reglas (Experimento A); las correcciones del autor aportan criterio humano y permiten medir la Human Correction Rate."
+        },
+        {
+          "decision": "Reglas de acotación explícitas y documentadas por familia (R-E*, R-B*, R-P*), basadas en principios de UNE-EN ISO 129-1, 128, 286-1, 5455 y 22768-1.",
+          "justificacion": "Hace el baseline trazable y verificable. Las normas no se han consultado en su texto oficial (presupuesto cero): deben contrastarse en la biblioteca de la UPV."
+        },
+        {
+          "decision": "Acotación en paralelo desde una referencia común en las tres familias, sin cadenas cerradas.",
+          "justificacion": "Principio de ISO 129-1: evita acumulación de tolerancias y cotas redundantes."
+        },
+        {
+          "decision": "Valores sin ceros decimales sobrantes y desviaciones de ajuste con 3 decimales.",
+          "justificacion": "Con 2 decimales, h6 en Ø25 se mostraba como −0,01 en vez de −0,013: un dato falso en el plano."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Las cotas de longitud se salían del marco (vista demasiado alta) y los decimales aparecían como «80,00».",
+          "solucion": "Reserva de espacio para las filas de cotas en el cálculo de la posición de la vista y estilo de cota sin ceros finales."
+        },
+        {
+          "problema": "Los extremos del chavetero en planta no son arcos sino B-splines (intersección del fresado con el cilindro), divididos en dos cuartos.",
+          "solucion": "Acotar al punto extremo común de los dos cuartos mediante intención de punto inicial/final."
+        },
+        {
+          "problema": "HoleFeature no cortaba desde un boceto de colocación (E_FAIL o sin material retirado).",
+          "solucion": "Taladros por extrusión de corte pasante, validada contando las caras nuevas. Queda como limitación: las notas de taladro no son asociativas."
+        },
+        {
+          "problema": "La cota de espesor de las bridas se enganchaba a la línea del chaflán (1 mm en lugar de 18 mm).",
+          "solucion": "Detectado por la autovalidación. Se elige la cara del disco más alejada de la de referencia."
+        },
+        {
+          "problema": "Una pieza fallida dejaba su documento abierto en memoria.",
+          "solucion": "Cierre del documento en el manejador de errores de cada constructor."
+        },
+        {
+          "problema": "El borrado de una carpeta de salida fue bloqueado por una comprobación de seguridad del entorno.",
+          "solucion": "Se añadió la opción --rehacer, que regenera y sobrescribe sin borrar."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Primer lote completo (v0.1): 100 piezas.",
+          "resultado": "100/100 generadas; 1.112 cotas, todas autovalidadas; ~2 s por pieza."
+        },
+        {
+          "prueba": "Revisión visual de planos de cada familia.",
+          "resultado": "Correctos; limitaciones anotadas: sin vistas en corte, vista superior completa en ejes, solapes puntuales de texto en escalas pequeñas."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/",
+        "docs/criterios_acotacion_sinteticos.md",
+        "dataset/synthetic/README.md",
+        "scripts/verificacion/generar_hoja_verificacion.py"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-09-28_sintetico_EJE-S-0003.png",
+          "pie": "Eje sintético EJE-S-0003: diámetros con Ø en vista longitudinal, longitudes en paralelo desde la cara izquierda, ajuste Ø40 h6 (0/−0,016), radios, chaflanes y chavetero 12×5 en planta."
+        },
+        {
+          "ruta": "img/2026-09-28_sintetico_BRI-S-0001.png",
+          "pie": "Brida sintética BRI-S-0001: vista circular con Ø exterior, línea de centros con Ø primitivo, nota de taladros, agujero central H7 y vista lateral con espesor y altura total."
+        },
+        {
+          "ruta": "img/2026-09-28_sintetico_PLA-S-0025.png",
+          "pie": "Placa sintética PLA-S-0025: situación de taladros y cajera en paralelo desde la esquina de referencia, nota de taladros, radios 4× R3, cajera con profundidad por nota y espesor en la vista proyectada."
+        }
+      ]
+    },
+    {
+      "id": "E-013",
+      "fecha": "2026-09-28",
+      "titulo": "Error de diversidad: semillas consecutivas correlacionadas en System.Random",
+      "fase": "Dataset — datos sintéticos",
+      "contexto": "Al revisar la distribución del primer lote, ninguna de las 50 placas tenía cajera, pese a que el muestreo la preveía en ~30 % de los casos.",
+      "pasos": [
+        "Modo --muestras para inspeccionar la distribución de parámetros sin abrir Inventor.",
+        "Diagnóstico: con semillas consecutivas (300001, 300002…), System.Random de .NET produce los primeros valores muy correlacionados, así que la misma rama se repetía en casi todas las piezas.",
+        "Corrección: la semilla se obtiene mezclando familia e índice con SplitMix64. Versión del generador 0.2.",
+        "Comprobación de la nueva distribución y regeneración completa del dataset con --rehacer."
+      ],
+      "decisiones": [
+        {
+          "decision": "Validar siempre la distribución de parámetros de un generador antes de dar por bueno un lote.",
+          "justificacion": "Todas las cotas estaban autovalidadas y el lote parecía correcto, pero la diversidad del dataset era mucho menor de lo diseñado. Es un sesgo que afectaría a cualquier experimento de generalización."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Diversidad insuficiente del lote v0.1 (0 cajeras; ramas de muestreo repetidas en ejes y bridas).",
+          "solucion": "Semillas mezcladas con SplitMix64 y regeneración de las 100 piezas."
+        },
+        {
+          "problema": "28 documentos sin guardar quedaron abiertos en Inventor por los intentos fallidos anteriores al cierre automático.",
+          "solucion": "Cerrados sin guardar (eran piezas incompletas del generador); se mantuvo abierto el documento del usuario (Part1)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Distribución en 50 muestras por familia (v0.2).",
+          "resultado": "Placas: 22 con agujero central, 10 con cajera, 16 con radios, nx 2/3/4 equilibrado. Bridas: 22 con cubo; N = 3/4/6/8. Ejes: 3–5 tramos; 32 con chavetero."
+        },
+        {
+          "prueba": "Lote definitivo v0.2 (regeneración completa).",
+          "resultado": "100/100 piezas (25 ejes, 25 bridas, 50 placas); 1.139 cotas, todas autovalidadas; hoja de verificación con 100 planos y 1.139 cotas."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Batch.cs (SeedFor)"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-014",
+      "fecha": "2026-09-28",
+      "titulo": "Generador v0.3–v0.4: vistas en corte, nuevas variantes y familia de escuadras",
+      "fase": "Dataset — datos sintéticos",
+      "contexto": "El autor pidió seguir generando para aumentar la variedad y resolver las limitaciones detectadas en la primera versión (profundidades por nota, vista superior repetida en ejes, solapes y cajeras con esquinas vivas).",
+      "pasos": [
+        "Utilidad de vistas en corte en la API (DrawingViews.AddSectionView): línea de corte en un boceto de la vista padre, ruptura de la alineación automática (Aligned = false) y designación «A-A» bajo la vista.",
+        "Ejes: se elimina la vista superior completa; la longitud y la situación del chavetero pasan a la vista principal y el ancho y la profundidad (d − t1, práctica DIN 6885) al corte A-A.",
+        "Bridas: el corte A-A por el eje sustituye a la vista lateral lisa; el agujero central H7 se acota en el corte.",
+        "Placas: corte A-A por el centro cuando hay cajera o agujero central; profundidad de cajera acotada en el corte; radios interiores de cajera (4× R) modelados y acotados.",
+        "Nuevas variantes: ejes con ranura para anillo elástico (DIN 471) y extremo roscado con rosca cosmética (M…-6g); placas con taladros roscados M6–M12 (broca ISO 2306 + rosca cosmética, nota N× M…-6H).",
+        "Nueva familia: escuadras en L con taladros en ambas alas, radio interior y tres vistas. Localización de geometría con DrawingView.ModelToSheetSpace (más robusta que la heurística por posición).",
+        "Ampliación del lote a 200 piezas (50 ejes, 50 bridas, 70 placas, 30 escuadras) manteniendo la mitad de piezas prismáticas."
+      ],
+      "decisiones": [
+        {
+          "decision": "Profundidades de chavetero, cajera y agujero acotadas en vistas en corte, no por nota.",
+          "justificacion": "Práctica de UNE-EN ISO 128-40/44 y 129-1: la profundidad debe verse en verdadera magnitud; la nota era una simplificación marcada como limitación."
+        },
+        {
+          "decision": "Designación del corte debajo de la vista.",
+          "justificacion": "ISO 128 admite la designación encima o debajo; debajo evita el choque con las cotas superiores del propio corte."
+        },
+        {
+          "decision": "Cota de diámetro del tramo con chavetero desplazada al hueco izquierdo del tramo.",
+          "justificacion": "El centro lo ocupa la línea de corte A-A y su etiqueta queda a la derecha de la línea."
+        },
+        {
+          "decision": "Mantener la proporción mitad revolución / mitad prismáticas al añadir la familia de escuadras.",
+          "justificacion": "Respeta la distribución pedida por el autor (¼ ejes, ¼ bridas, ½ placas) incluyendo las escuadras en la mitad prismática."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El corte A-A del eje aparecía encima de la vista principal.",
+          "solucion": "Inventor alinea el corte con la vista padre en la dirección de proyección. Se rompe la alineación (Aligned = false) y se recoloca."
+        },
+        {
+          "problema": "Las etiquetas de la línea de corte incluyen la referencia de zona de la plantilla («A / .B3»).",
+          "solucion": "Sin solución por API (propiedad del estilo de la norma de la plantilla); documentado como limitación."
+        },
+        {
+          "problema": "La cota Ø del tramo con ranura chocaba con la cota Ø de fondo de la ranura.",
+          "solucion": "Diámetro del tramo en la parte más larga, lejos de la ranura, y Ø de fondo junto a la ranura."
+        },
+        {
+          "problema": "Una nota «1× Ø11» con un único taladro y títulos que desbordaban el cajetín.",
+          "solucion": "Multiplicador solo si N > 1; títulos cortos por familia."
+        },
+        {
+          "problema": "StandardThreadInfo no se aceptaba donde la API pide ThreadInfo (error de compilación).",
+          "solucion": "Conversión explícita a ThreadInfo."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Regeneración v0.3 (100 piezas) con cortes.",
+          "resultado": "100/100 correctas; todas las cotas autovalidadas."
+        },
+        {
+          "prueba": "Pruebas de las nuevas variantes (ranura + rosca en eje, placa roscada, 3 escuadras).",
+          "resultado": "Todas generadas con sus cotas autovalidadas; revisión visual correcta tras los ajustes de posición."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/",
+        "docs/criterios_acotacion_sinteticos.md (v0.4)"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-015",
+      "fecha": "2026-09-28",
+      "titulo": "Generador v0.5: casquillos, taladros cajeados y control estadístico del dataset",
+      "fase": "Dataset — datos sintéticos",
+      "contexto": "Seguir ampliando la variedad del dataset sintético y comprobar su coherencia de forma sistemática.",
+      "pasos": [
+        "Nueva familia: casquillos con valona (Ø exterior, agujero H7, valona, chaflanes interior y exterior, taladro radial de engrase), con vista frontal y corte longitudinal A-A.",
+        "Bridas con taladros cajeados para tornillos ISO 4762 (DIN 974-1). Con cajeado, el patrón se orienta para que el corte A-A pase por dos taladros opuestos y lo muestre.",
+        "Situación del taladro de engrase acotada a su eje mediante una línea de centros bisectriz (Centerlines.AddBisector) entre sus dos paredes.",
+        "Script de estadísticas (scripts/verificacion/estadisticas_dataset.py → dataset/synthetic/ESTADISTICAS.md): piezas y variantes por familia, cotas por tipo, regla y norma, y autovalidación.",
+        "Lote v0.5: 240 piezas (50 ejes, 50 bridas, 20 casquillos, 80 placas, 40 escuadras; mitad revolución, mitad prismáticas).",
+        "Hoja de verificación regenerada con las 240 piezas (no había correcciones del autor que conservar)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Contrastar el número de cotas por regla con los parámetros de cada familia (por ejemplo, 32 chaveteros × 4 cotas = 128 cotas R-E6).",
+          "justificacion": "La autovalidación comprueba que cada cota creada mide lo que debe, pero no detecta cotas que no se llegan a crear. El recuento por regla sí detecta esas omisiones."
+        },
+        {
+          "decision": "Eliminar el intento previo con HoleFeature en las bridas.",
+          "justificacion": "Fallaba siempre (E_FAIL) y solo añadía tiempo y ruido al registro; se crean directamente por extrusión de corte."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Las estadísticas mostraron solo 22 notas de chaflán en 50 bridas: faltaba en todos los discos sin cubo, sin ningún aviso en el registro.",
+          "solucion": "La cara z=0 se elegía por posición y en los discos planos se tomaba la opuesta. Ahora se localiza proyectando un punto de modelo de esa cara con ModelToSheetSpace. Se añadió un aviso si no se encuentra el chaflán y se regeneraron las 50 bridas: 50/50 con nota."
+        },
+        {
+          "problema": "E_FAIL al crear los cajeados.",
+          "solucion": "SketchToModelSpace fallaba sobre el boceto de los taladros ya consumido por la operación. Se guardan los puntos de modelo al crear los centros y se reutilizan."
+        },
+        {
+          "problema": "En el primer casquillo con engrase no se encontraban las generatrices: el taladro cortaba la línea justo en el punto de muestreo.",
+          "solucion": "Muestreo de las generatrices lejos de la posición del taladro."
+        },
+        {
+          "problema": "Solapes de textos en casquillos (longitud total con Ø del engrase, H7 junto al taladro) y nota de taladros de bridas sobre la etiqueta del corte.",
+          "solucion": "Reparto de las cotas en filas separadas y nota de taladros centrada por encima de la vista."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Lote v0.5 completo.",
+          "resultado": "240/240 piezas; 2.740 cotas, todas autovalidadas; ningún aviso de geometría no encontrada."
+        },
+        {
+          "prueba": "Recuento de cotas por regla frente a variantes (ESTADISTICAS.md).",
+          "resultado": "Coherente en todas las familias tras corregir los chaflanes de las bridas (R-B6: 50/50)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Casquillo*.cs",
+        "cad/tools/SyntheticGen/Brida*.cs",
+        "scripts/verificacion/estadisticas_dataset.py",
+        "dataset/synthetic/ESTADISTICAS.md"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-09-28_v05_EJE-S-0009.png",
+          "pie": "Eje EJE-S-0009 (v0.5): ranura para anillo elástico DIN 471 y extremo roscado M20-6g con rosca cosmética."
+        },
+        {
+          "ruta": "img/2026-09-28_v05_BRI-S-0011.png",
+          "pie": "Brida BRI-S-0011 (v0.5): taladros cajeados; el corte A-A pasa por dos taladros opuestos."
+        },
+        {
+          "ruta": "img/2026-09-28_v05_CAS-S-0003.png",
+          "pie": "Casquillo CAS-S-0003 (v0.5): corte longitudinal con Ø H7, valona y taladro de engrase situado a su eje."
+        },
+        {
+          "ruta": "img/2026-09-28_v05_ESC-S-0008.png",
+          "pie": "Escuadra ESC-S-0008 (v0.5): perfil en L, planta del ala horizontal y vista lateral del ala vertical con sus taladros."
+        },
+        {
+          "ruta": "img/2026-09-28_v05_PLA-S-0020.png",
+          "pie": "Placa PLA-S-0020 (v0.5): taladros roscados con representación normalizada de rosca y nota N× M…-6H."
+        }
+      ]
+    },
+    {
+      "id": "E-016",
+      "fecha": "2026-09-28",
+      "titulo": "Generador v0.6: indicación de rugosidad superficial",
+      "fase": "Dataset — datos sintéticos",
+      "contexto": "Los planos de fabricación reales indican la textura superficial; sin ella, un plano no es completo para mecanizar. Se añade a todas las familias.",
+      "pasos": [
+        "Utilidad de símbolo de rugosidad (Sheet.SurfaceTextureSymbols, arranque de viruta obligatorio) con directriz enganchada a la curva de la superficie.",
+        "Rugosidad general Ra 3,2 junto al cuadro de rotulación, con el símbolo «mayoritario» entre paréntesis.",
+        "Ra 0,8 en asientos h6 de ejes y agujeros de casquillos; Ra 1,6 en agujeros H7 de bridas y placas.",
+        "Regeneración completa v0.6 (240 piezas), estadísticas y hoja de verificación."
+      ],
+      "decisiones": [
+        {
+          "decision": "Rugosidad solo en superficies funcionales y una rugosidad general para el resto.",
+          "justificacion": "Práctica habitual (UNE-EN ISO 1302): el valor exigente solo donde hay ajuste, porque encarece el mecanizado."
+        },
+        {
+          "decision": "En el asiento con chavetero, la rugosidad se indica en el corte A-A y no en la vista principal.",
+          "justificacion": "La vista principal está saturada en ese tramo (cota Ø con ajuste, línea de corte y su etiqueta, cotas del chavetero). La norma permite indicarla en cualquier vista donde se vea la superficie."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Todos los símbolos mostraban una «P» (dirección de marcas «particular»), que no se había pedido.",
+          "solucion": "Se pasa el valor 0 de LayDirectionTypeEnum, que Inventor interpreta como «sin dirección»."
+        },
+        {
+          "problema": "La directriz de la rugosidad en circunferencias cruzaba la pieza (se enganchaba al lado opuesto).",
+          "solucion": "El punto de enganche se calcula en la circunferencia en la dirección del símbolo."
+        },
+        {
+          "problema": "El símbolo del agujero central de la placa caía sobre la línea de corte horizontal o sobre la cota H7.",
+          "solucion": "Se elige la diagonal opuesta a la cota y se separa del agujero."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Lote v0.6 completo.",
+          "resultado": "240/240 piezas; 3.134 anotaciones autovalidadas (394 de rugosidad)."
+        },
+        {
+          "prueba": "Recuento de rugosidades frente a superficies funcionales.",
+          "resultado": "Coherente: 50 asientos de eje, 50 agujeros de brida, 20 casquillos, 34 agujeros centrales de placa y 240 rugosidades generales."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/DrawingKit.cs (Rugosidad, RugosidadGeneral)",
+        "docs/criterios_acotacion_sinteticos.md (R-G1, R-G2)"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-09-28_v06_EJE-S-0003_rugosidad.png",
+          "pie": "Eje EJE-S-0003 (v0.6): rugosidad Ra 0,8 del asiento h6 indicada en el corte A-A y rugosidad general Ra 3,2 junto al cajetín."
+        }
+      ]
+    },
+    {
+      "id": "E-017",
+      "fecha": "2026-09-28",
+      "titulo": "Generador v0.7: taladros como HoleFeature nativos",
+      "fase": "Dataset — datos sintéticos",
+      "contexto": "Los taladros se modelaban como cortes por extrusión, así que en el árbol del modelo no figuraban como taladros. Para un dataset cuyo objetivo es relacionar features 3D con cotas, la semántica del árbol es relevante: un extractor debe poder reconocer «taladro pasante», «roscado» o «cajeado».",
+      "pasos": [
+        "Sonda aislada (--probe-hole) sobre una placa de ensayo con varias variantes de HoleFeature.",
+        "Diagnóstico: con el boceto en la cara de entrada y dirección positiva, el taladro se crea correctamente. Un intento fallido en la otra dirección deja inservibles los puntos del boceto, y eso hacía fallar el segundo intento en el código anterior.",
+        "Helper común (Holes.cs): taladros pasantes, roscados (tabla ISO de Inventor, 6H) y cajeados nativos (AddCBoreByThroughAllExtent). Cada intento usa un boceto nuevo y, si Inventor los rechaza, se recurre a extrusión de corte más rosca cosmética.",
+        "Integración en placas, escuadras y bridas; en los planos, los taladros roscados se localizan por su centro (el Ø modelado lo fija la tabla de roscas).",
+        "Regeneración completa v0.7."
+      ],
+      "decisiones": [
+        {
+          "decision": "Priorizar HoleFeature frente a extrusión de corte.",
+          "justificacion": "Reproduce cómo modela un diseñador real y conserva la semántica de fabricación en el árbol del modelo, útil para el reconocimiento de features del TFG."
+        },
+        {
+          "decision": "Mantener las notas de taladro como texto con directriz en español.",
+          "justificacion": "Las notas asociativas de la plantilla en-US salen en inglés («THRU»)."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Una placa con agujero central y roscados fallaba al elegir la dirección del símbolo de rugosidad (Min sobre una lista vacía por un fallo de precedencia de operadores).",
+          "solucion": "Paréntesis correctos y centros de taladros tomados de los parámetros, no del radio dibujado."
+        },
+        {
+          "problema": "Tras un fallo al generar el plano, la pieza quedaba abierta y el reintento no podía guardarse (E_INVALIDARG).",
+          "solucion": "El lote cierra por ruta cualquier documento de la pieza en curso antes de reintentar."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Lote v0.7 completo (240 piezas).",
+          "resultado": "240/240 correctas; ninguna pieza necesitó el recurso de extrusión (todos los taladros son HoleFeature)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Holes.cs",
+        "cad/tools/SyntheticGen/Probe.cs (ProbeHole)"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-018",
+      "fecha": "2026-09-29",
+      "titulo": "Análisis del generador frente a la especificación de acotación y composición",
+      "fase": "Validación / estado del arte",
+      "contexto": "El autor aportó una especificación de acotación y legibilidad (100 secciones: intención de cota, prioridades P0–P3, vistas, colocación, QA, aprendizaje). Se incorpora al proyecto y se usa como referencia para evaluar el generador sintético v0.7.",
+      "pasos": [
+        "Incorporación del documento en docs/normativa/REGLAS_ACOTACION_Y_COMPOSICION_PLANOS.md.",
+        "Revisión regla a regla contra el código del generador y los planos generados.",
+        "Nuevo modo SyntheticGen --qa que reutiliza el extractor de métricas de 3DDescomposer (DrawingFeatureReader + FeatureExtractor) sobre la sesión de Inventor abierta, sin cerrarla.",
+        "Medición de los 240 planos (cruces de líneas de cota, solapes de texto, separación mínima, ocupación, escalas) → dataset/synthetic/qa_metricas.csv.",
+        "Informe docs/normativa/ANALISIS_REGLAS_VS_GENERADOR.md con evaluación por regla y acciones priorizadas."
+      ],
+      "decisiones": [
+        {
+          "decision": "No aplicar la §56 de la especificación (usar los 227 planos de referencia).",
+          "justificacion": "Contradice la decisión E-004: son datos de la empresa del proyecto previo. El banco de referencia del TFG debe formarse con planos propios, públicos con licencia o de una empresa colaboradora autorizada."
+        },
+        {
+          "decision": "Usar la especificación como marco de la arquitectura objetivo (DimensionIntent → vista → colocación → QA) y el generador actual solo como baseline.",
+          "justificacion": "El generador acierta en «qué acotar», pero mezcla decisión y colocación en el mismo código, que es exactamente lo que la especificación exige separar."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El verbo --features de 3DDescomposer cierra Inventor al terminar.",
+          "solucion": "Modo --qa propio que usa la sesión abierta y solo abre y cierra cada plano."
+        },
+        {
+          "problema": "La primera medición procesó 1.273 planos: Inventor guarda copias en carpetas OldVersions en cada regeneración (~396 MB).",
+          "solucion": "Filtro por identificador de plano vigente. Pendiente: limpiar OldVersions y excluirlas del control de versiones."
+        },
+        {
+          "problema": "La hoja de verificación no se pudo regenerar a v0.7 porque estaba abierta en Excel.",
+          "solucion": "No se sobrescribe, para no perder posibles correcciones del autor."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Cruces de líneas de cota (§16) en 240 planos.",
+          "resultado": "0 cruces."
+        },
+        {
+          "prueba": "Solapes de texto (§20).",
+          "resultado": "19 planos (7,9 %), todos ejes; 18 de ellos con chavetero (56 % de los ejes con chavetero). Es el principal incumplimiento de restricciones duras."
+        },
+        {
+          "prueba": "Ocupación y escalas (§73–74).",
+          "resultado": "Ocupación de vistas del 6–14 %; 76 planos a 1:2 que en muchos casos admitirían 1:1."
+        }
+      ],
+      "referencias": [
+        "docs/normativa/REGLAS_ACOTACION_Y_COMPOSICION_PLANOS.md",
+        "docs/normativa/ANALISIS_REGLAS_VS_GENERADOR.md",
+        "dataset/synthetic/qa_metricas.csv",
+        "cad/tools/SyntheticGen/Qa.cs"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-019",
+      "fecha": "2026-09-29",
+      "titulo": "Generador v0.8: solapes corregidos, prioridad P0–P3, fuente de regla y posición de cada cota",
+      "fase": "Dataset — datos sintéticos",
+      "contexto": "Aplicación de las acciones 0, 1 y 2 del análisis frente a la especificación de acotación (E-018): eliminar los solapes de texto (restricción dura §20/§48), guardar la colocación de cada cota (§58–59) y clasificar cada cota por prioridad y fuente de la regla (§5, §91).",
+      "pasos": [
+        "Diagnóstico visual de los ejes con solape: el tramo con chavetero concentraba la cota Ø con ajuste, la línea de corte y su etiqueta, las cotas del chavetero y el radio.",
+        "Regla R-E2b: el Ø (y el ajuste h6 con su rugosidad) del tramo con chavetero se acota en el corte A-A, donde el eje se ve como circunferencia. Las cotas de longitud y situación del chavetero bajan por debajo de la etiqueta de la línea de corte.",
+        "Asiento h6 corto en un extremo: su cota Ø se coloca fuera, junto a la cara extrema (§23), y la nota del chaflán se aparta.",
+        "Registro ampliado de cada cota: posición del texto en la hoja, vista a la que pertenece por posición, coordenadas relativas a la caja de la vista, zona (superior/inferior/izquierda/derecha/interior) y distancia a la vista. Además, la lista de vistas con su caja y escala.",
+        "Clasificación automática P0 (funcional) / P1 (fabricación) / P3 (informativa) y FuenteRegla (heurística basada en ISO no contrastada, o valores de tabla DIN/ISO).",
+        "Hoja de verificación y estadísticas con las columnas nuevas (Prioridad, Zona). Se comprobó antes de regenerar que la hoja no tenía correcciones del autor."
+      ],
+      "decisiones": [
+        {
+          "decision": "Resolver los solapes cambiando la cota de vista y no reduciendo tamaños ni apretando posiciones.",
+          "justificacion": "Sigue el orden de resolución de conflictos de la especificación (§46: mover texto → cambiar lado → cambiar vista…; nunca hacer ilegible) y la regla de vista natural (§7): en el corte el Ø se ve como circunferencia."
+        },
+        {
+          "decision": "Declarar explícitamente la fuente de cada regla.",
+          "justificacion": "El campo Norma podía leerse como cumplimiento verificado. Ahora queda claro que las reglas de presentación son heurísticas basadas en principios ISO no contrastados con el texto oficial, y que solo los valores (chavetas, ranuras, taladros de paso, desviaciones de ajuste) proceden de tablas normalizadas."
+        },
+        {
+          "decision": "Guardar posiciones relativas a la vista además de las absolutas.",
+          "justificacion": "La especificación §59 pide aprender distribuciones transferibles entre formatos y escalas, no coordenadas absolutas."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El primer umbral para sacar la cota del asiento corto (2,6 cm de papel) no detectaba un tramo de 15 mm a escala 2:1 (3 cm), mientras que el texto con tolerancia mide unos 3,3 cm.",
+          "solucion": "Umbral de 3,6 cm, comprobado visualmente."
+        },
+        {
+          "problema": "Las posiciones de dos registros externos quedaban fuera del constructor al aplicar el parche automático.",
+          "solucion": "Corregido a mano; el compilador lo detectó antes de generar nada."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "QA de los 240 planos tras v0.8 (primera pasada).",
+          "resultado": "Solapes de texto: de 19 planos a 1; cruces: 0."
+        },
+        {
+          "prueba": "QA final tras corregir el asiento corto.",
+          "resultado": "240 planos: 0 solapes de texto (antes 19), 0 cruces; 1 plano (PLA-S-0075) con dos textos a menos de 2 mm sin solaparse. Pendiente de revisar."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/EjeDrawing.cs",
+        "cad/tools/SyntheticGen/Anotaciones.cs",
+        "docs/criterios_acotacion_sinteticos.md (R-E2b, prioridad y fuente)",
+        "dataset/synthetic/qa_metricas.csv"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-09-29_v08_EJE-S-0017.png",
+          "pie": "Eje EJE-S-0017 (v0.8): el Ø20 h6 del tramo con chavetero y su rugosidad pasan al corte A-A. La vista principal queda despejada (antes, 2 solapes de texto)."
+        }
+      ]
+    },
+    {
+      "id": "E-020",
+      "fecha": "2026-09-29",
+      "titulo": "Generador v0.9: incumplimientos concretos corregidos y comprobación de completitud",
+      "fase": "Dataset — datos sintéticos / QA",
+      "contexto": "Acciones 3 y 4 del análisis frente a la especificación (E-018): corregir los incumplimientos concretos detectados y comprobar automáticamente que cada característica del modelo queda definida en el plano (§50, §53, §88).",
+      "pasos": [
+        "Casquillos con taladro de engrase: la vista base pasa a ser la superior, donde el taladro se ve como circunferencia (§7), con llamada «Ø… engrase». Se mantiene el corte longitudinal para el resto.",
+        "Placas: el corte A-A solo se genera si hay cajera; un agujero pasante ya queda definido en planta (§32).",
+        "Placas: la serie vertical de cotas se refiere a la columna de taladros más cercana a las cotas, lo que acorta las líneas auxiliares (§17).",
+        "Script scripts/verificacion/completitud.py: deriva de los parámetros de cada pieza las intenciones que el plano debe definir (tamaño y posición de cada feature, generales, ajustes, roscas, rugosidades) y comprueba su cobertura, emparejando por valor y feature y no por identificador de cota. Salida: COMPLETITUD.md y completitud.csv.",
+        "La comprobación detectó 11 placas en las que el agujero central coincidía en X con una columna de taladros y el generador fusionaba ambas cotas: el agujero central quedaba situado solo por alineación implícita.",
+        "Corrección R-P2b: la cota común se refiere al agujero central (el elemento funcional H7) y una línea de centros común une el agujero y los taladros de la columna."
+      ],
+      "decisiones": [
+        {
+          "decision": "Hacer la comprobación de completitud independiente del generador.",
+          "justificacion": "Si el QA usara los identificadores que asigna el propio generador, no detectaría sus omisiones. Derivar las intenciones del modelo (§53: CAD Feature → Intent → Drawing) permite encontrar huecos reales, como el de las 11 placas."
+        },
+        {
+          "decision": "En la vista superior del casquillo, llamada con directriz en lugar de cota de diámetro.",
+          "justificacion": "El borde del taladro radial es la intersección con el cilindro: Inventor lo entrega como B-spline y no admite cota Ø. La llamada es la indicación habitual de taladros (§25) y se sitúa en la vista natural."
+        },
+        {
+          "decision": "Ante la coincidencia de X, acotar el agujero central y ligar la columna con línea de centros.",
+          "justificacion": "El agujero central es el elemento funcional (ajuste H7); la línea de centros hace explícita la alineación, que antes era implícita (§37: no eliminar información sin conocer su intención)."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El lote en segundo plano seguía usando el ejecutable anterior mientras se corregía el código (el ejecutable estaba bloqueado y no se podía recompilar).",
+          "solucion": "Se detuvo el lote, se cerraron los documentos a medio generar, se recompiló y se relanzó. El lote es reanudable y se regenera con --rehacer."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "QA de los 240 planos v0.9 (cruces, solapes, separaciones).",
+          "resultado": "240 planos: 0 solapes de texto, 0 cruces; 2 planos (CAS-S-0020, PLA-S-0075) con textos a menos de 2 mm, sin solaparse."
+        },
+        {
+          "prueba": "Comprobación de completitud (intenciones del modelo frente a cotas del plano).",
+          "resultado": "Antes de la corrección R-P2b: 229/240 planos completos (11 placas sin la situación X del agujero central). Después: 240/240 planos completos, 2.909 intenciones cubiertas, 0 sin cubrir."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/CasquilloDrawing.cs",
+        "cad/tools/SyntheticGen/PlacaDrawing.cs (R-P2b)",
+        "scripts/verificacion/completitud.py",
+        "dataset/synthetic/COMPLETITUD.md"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-021",
+      "fecha": "2026-09-30",
+      "titulo": "Generador v1.0: arquitectura intención → vista → colocación (acción 5)",
+      "fase": "Dataset — datos sintéticos / arquitectura",
+      "contexto": "Acción 5 del análisis frente a la especificación (E-018): el generador decidía en la misma línea de código qué acotar, en qué vista y dónde (§3–4). Objetivo: separar esas decisiones en capas, reutilizando el optimizador de colocación y el analizador de calidad de 3DDescomposer (solo código).",
+      "pasos": [
+        "Nueva biblioteca pura SyntheticGen.Intenciones (sin Inventor): DimensionIntent (feature, valor, prioridad P0–P3, regla, fuente, vistas admisibles, serie, alternativa, estado y motivo), NormaDibujo configurable, AsignadorVistas y Colocador. Los parámetros de las familias se trasladan a esta biblioteca.",
+        "Placas migradas por completo: intenciones → plan de vistas derivado (§32: corte solo si alguna intención solo se ve en él) → asignación → colocación inicial (§10 lado según vistas vecinas, §11 filas por magnitud, §17 ancla equivalente más cercana) → el builder solo resuelve anclas y crea cotas.",
+        "Ejes, bridas, casquillos y escuadras en etapa 1: sus intenciones se derivan antes de crear nada y el builder solo crea las cotas aceptadas, ligadas a su intención. Su colocación sigue en el builder (etapa 2 pendiente).",
+        "Colocación global con DimensionLayoutOptimizer y QA con DrawingQualityAnalyzer tras crear las cotas (Pipeline.cs); estado de cada intención Candidata → Aceptada → Colocada → Validada.",
+        "Proyecto de pruebas SyntheticGen.Tests (17 casos): capas, norma configurable y equivalencia con las 240 piezas v0.9.",
+        "Comparación A/B con las mismas semillas y el mismo QA (v0.9 frente a v1.0): script scripts/verificacion/comparar_ab.py.",
+        "Opción --v09 para regenerar con el generador anterior (conservado en PlacaDrawingV09.cs)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Capa de intención en una biblioteca sin Inventor.",
+          "justificacion": "Las decisiones de «qué acotar» se prueban sin abrir el CAD y quedan separadas de la API (especificación §3–4); es además la base de los futuros modelos de ML, que predecirán intenciones y no posiciones."
+        },
+        {
+          "decision": "Migración en dos etapas y prueba de equivalencia con las 240 piezas v0.9.",
+          "justificacion": "Garantiza que el cambio de arquitectura no altera qué se acota: la prueba compara identificador, valor y feature de cada cota. Pasó a la primera en las cinco familias."
+        },
+        {
+          "decision": "No usar la configuración del optimizador de 3DDescomposer; construir sus parámetros desde la NormaDibujo del TFG.",
+          "justificacion": "Su configuración original estaba calibrada para el estilo de la empresa del proyecto previo (13 mm entre textos y a las vistas): con ella cada par de cotas de una serie ISO (8 mm) contaba como solape y el optimizador deshacía las series. Medido en 5 placas: puntuación de calidad 90 → 82. Con los parámetros de la NormaDibujo (2 mm entre textos, paso de 8 mm) solo se mueve lo que está en conflicto. El estilo de una referencia no es la norma."
+        },
+        {
+          "decision": "La fila de una serie es un contrato (RowBandCm) y la prioridad de la intención es el peso de desplazamiento.",
+          "justificacion": "El optimizador podía deslizar una cota a la fila vecina y dejar parejas de cotas paralelas a menos de 7 mm (§12). Con el contrato solo se desliza a lo largo de su fila. Las P0 cuestan más de mover (§45)."
+        },
+        {
+          "decision": "Filtrar un falso positivo del analizador: taladros definidos por una nota «N× Ø» contados como sin acotar.",
+          "justificacion": "El analizador solo mira cotas; la nota de elementos repetidos es la práctica ISO. Se descarta la incidencia solo si una nota cubre ese radio (±0,1 mm) y se registra cuántas se descartan."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Primera prueba con el optimizador reutilizado: 9 de cada 10 cotas movidas y la puntuación de calidad bajó (90 → 82 de media en 5 placas), con solapes y cruces nuevos.",
+          "solucion": "Diagnóstico: su separación mínima entre textos (13 mm, calibrada para el estilo de la empresa previa) hacía que cada par de cotas de una serie ISO (8 mm) contara como solape. Se construyen los parámetros desde la NormaDibujo (2 mm entre textos) y solo se mueve lo que está en conflicto."
+        },
+        {
+          "problema": "El QA más estricto reveló cruces de líneas auxiliares en placas: las columnas se anclaban a la fila inferior de taladros aunque la serie va arriba.",
+          "solucion": "Anclas equivalentes: cualquier taladro de la columna define su x; el Colocador elige el más cercano al lado de la serie (líneas auxiliares cortas, §17)."
+        },
+        {
+          "problema": "Las cotas de largo y ancho de una cajera, ambas dentro del hueco, se cruzaban siempre; los textos «4× R» de radios pisaban geometría.",
+          "solucion": "Ancho de la cajera justo fuera de su arista; radio de esquina en la esquina a la que no llega ninguna serie; radio de la cajera dentro del hueco; regiones libres de la hoja como candidatas del optimizador para Ø y radios."
+        },
+        {
+          "problema": "El lote en marcha bloqueaba el ejecutable y no se podía recompilar.",
+          "solucion": "Compilación de comprobación en otra carpeta de salida mientras corrían los lotes."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "SyntheticGen.Tests: capas de intención, norma configurable y equivalencia con las 240 piezas v0.9 (identificador, valor y feature).",
+          "resultado": "17/17 casos correctos; 240/240 piezas equivalentes a la primera."
+        },
+        {
+          "prueba": "A/B en 80 placas (mismas semillas, mismo QA de 3DDescomposer), v0.9 frente a v1.0 (candidata 1).",
+          "resultado": "Puntuación media 95,1 → 99,2; v1.0 mejor en 47 planos, igual en 32, peor en 1. Planos con texto sobre geometría 49 → 11; con cruces de líneas de cota 48 → 5; solapes 0 → 0."
+        },
+        {
+          "prueba": "Jerarquía de las series (menor más cerca de la pieza) por posición absoluta, frente al aviso PRO-01/02 del analizador (9 → 31 planos).",
+          "resultado": "0 series invertidas de 160: el aviso es un artefacto (el analizador mide la profundidad respecto a anclajes a distinta altura). Documentado como falso positivo del validador."
+        },
+        {
+          "prueba": "Prueba rápida de ejes, bridas, casquillos y escuadras en etapa 1 (2 piezas de cada familia).",
+          "resultado": "8/8 piezas correctas y cotas autovalidadas; los errores de cobertura restantes eran falsos positivos (Ø acotados con cota lineal Ø en el corte), que se filtran con el mismo criterio documentado."
+        },
+        {
+          "prueba": "Regeneración con v1.0 y A/B definitivo de las placas (80 planos; mismas semillas y mismo QA).",
+          "resultado": "Puntuación media 95,1 → 99,3; v1.0 mejor en 52 planos, igual en 28, peor en 0. Texto sobre geometría 49 → 9 planos; cruces 48 → 5; solapes y fuera de hoja 0 → 0. Completitud 240/240 con 0 intenciones sin cubrir."
+        },
+        {
+          "prueba": "Regeneración de ejes, bridas, casquillos y escuadras con v1.0.",
+          "resultado": "Detenida por el autor el 2026-09-30 a las 16:05. El dataset queda mixto (placas v1.0, resto v0.9) y la referencia v0.9 del A/B está en output/ab_v09 (placas y ejes completos, bridas 12/50). Punto de reanudación y órdenes en docs/ESTADO_Y_TRABAJO_PENDIENTE.md §6."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen.Intenciones/",
+        "cad/tools/SyntheticGen.Tests/Program.cs",
+        "cad/tools/SyntheticGen/PlacaDrawing.cs",
+        "cad/tools/SyntheticGen/Pipeline.cs",
+        "docs/criterios_acotacion_sinteticos.md (arquitectura v1.0)",
+        "output/AB_v09_v10.md"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-09-30_v09_PLA-S-0001.png",
+          "pie": "PLA-S-0001 con v0.9: las líneas auxiliares de la serie superior parten de la fila inferior de taladros y cruzan la placa."
+        },
+        {
+          "ruta": "img/2026-09-30_v10_PLA-S-0001.png",
+          "pie": "PLA-S-0001 con v1.0: anclas equivalentes en la fila superior (líneas auxiliares cortas) y cotas dentro de su fila."
+        }
+      ]
+    },
+    {
+      "id": "E-022",
+      "fecha": "2026-09-30",
+      "titulo": "Validación en tres niveles de evidencia: diseño y fase V0",
+      "fase": "Evaluación / validación",
+      "contexto": "Propuesta del autor: validar cada plano con tres fuentes independientes — la norma (¿es correcto?), planos de referencia verificados (¿se parece a lo que decide un delineante?) y la evaluación humana ciega (¿lo aceptaría un experto?) — con la comparación 3D ↔ plano como eje, y sin fundirlo todo en una nota de «profesionalidad».",
+      "pasos": [
+        "Análisis de coherencia con el plan y con el código reutilizable: ValidationFramework y ProfessionalReferenceBank, SimilarityEngine, DocumentComparator (huella del documento), DimensioningDna y LayoutComparator (estrategia), DecisionComparator (decisiones), DrawingQualityAnalyzer y la comprobación de completitud.",
+        "Documento docs/VALIDACION_TRES_NIVELES.md: niveles GOLD/SILVER/BRONZE, scorecard por dimensiones, comparación por decisiones (emparejamiento por intención), protocolo humano ciego con α de Krippendorff, fuentes de referencia y plan V0–V4.",
+        "Búsqueda de fuentes: normas UNE en AENORmás (Biblioteca UPV, gratuito para estudiantes, VPN fuera del campus); Inventor Sample Files de Autodesk; interpretación de α de Krippendorff.",
+        "Fase V0: esqueleto benchmark/ (references, annotations, standards, evaluators, results), JSON Schema de metadata.json y links.json, validador scripts/validacion/validar_benchmark.py y modo SyntheticGen --huella.",
+        "Prototipos: scorecard del validador A (scripts/validacion/scorecard.py) y comparador por decisiones (scripts/validacion/comparar_decisiones.py), probados con el dataset sintético."
+      ],
+      "decisiones": [
+        {
+          "decision": "Aceptar la propuesta con ajustes.",
+          "justificacion": "Encaja con el plan (métricas de cobertura, similitud y Human Correction Rate) y con el código reutilizable. Ajustes: sin los 227 planos de la empresa previa; los PDF de normas no se copian al repositorio; ISO 1101 fuera del MVP; código nuevo fuera de cad/src."
+        },
+        {
+          "decision": "Informar por dimensiones, sin nota única.",
+          "justificacion": "Es más defendible académicamente; para ordenar versiones se usará dominancia de Pareto en lugar de una media ponderada arbitraria."
+        },
+        {
+          "decision": "Comparar decisiones, no posiciones.",
+          "justificacion": "Dos planos con las mismas cotas en la misma vista, serie y lado toman la misma decisión aunque las coordenadas difieran; la posición exacta no es transferible entre escalas y formatos."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El propio QA reutilizado produce falsos positivos (taladros por nota, auxiliares largas en cotas totales).",
+          "solucion": "Un validador también se valida: cada filtro se documenta y se prueba, y una muestra se revisa a mano (§5 del documento)."
+        },
+        {
+          "problema": "La página de licencia de los Inventor Sample Files no se pudo leer de forma automática (HTTP 403).",
+          "solucion": "Queda como tarea del autor leerla antes de usar esos ficheros; mientras tanto se usarán solo en local y se publicarán métricas agregadas."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "JSON Schema de metadata.json con un caso SILVER válido y un GOLD sin revisor.",
+          "resultado": "El SILVER valida; el GOLD sin revisor se rechaza («reviewed_by is a required property»)."
+        },
+        {
+          "prueba": "Comparador por decisiones: placas v0.9 del dataset frente a v1.0.",
+          "resultado": "100 % de recall y precision (mismas intenciones); misma vista y misma representación en el 100 % de las parejas; misma zona en el 99 % (las cotas movidas por el optimizador)."
+        }
+      ],
+      "referencias": [
+        "docs/VALIDACION_TRES_NIVELES.md",
+        "benchmark/README.md",
+        "benchmark/schemas/",
+        "scripts/validacion/",
+        "cad/tools/SyntheticGen/Huella.cs",
+        "https://upv-es.libguides.com/aenormas/acceso",
+        "https://en.wikipedia.org/wiki/Krippendorff's_alpha"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-023",
+      "fecha": "2026-10-01",
+      "titulo": "Memoria del TFG como documento vivo; parada y reanudación controlada de la regeneración v1.0",
+      "fase": "Documentación / dataset — datos sintéticos",
+      "contexto": "El autor pidió (2026-09-30) que la memoria del TFG en Word recoja todo lo aprendido y sucedido y que se actualice al mismo paso que el proyecto. Ese mismo día detuvo la regeneración del dataset con v1.0 para continuarla más adelante, y pidió restaurar la suspensión del portátil al cerrar la tapa. El 2026-10-01 se reanuda el trabajo.",
+      "pasos": [
+        "Memoria del TFG: capítulos en Markdown (docs/memoria/capitulos/: resumen, introducción, estado del arte, análisis, diseño, desarrollo, pruebas y resultados, conclusiones, trabajos futuros, referencias y anexos de ODS y bitácora) y generador a Word con portada, índice, tablas, figuras y numeración (generar_memoria.js / .ps1), reutilizando la librería de la bitácora.",
+        "Lo que aún no se conoce (datos del autor y del tutor, revisión bibliográfica, resumen en valenciano, relación con las asignaturas, ODS, fechas) se marca [PENDIENTE: …] y sale resaltado en rojo; no se inventa.",
+        "Regla «documentación viva» escrita en el README, en CLAUDE.md (instrucciones para todas las sesiones) y en la memoria persistente: tras cada paso se actualizan bitácora, memoria y documento de estado.",
+        "Parada controlada del lote: se detuvo el proceso, se cerró sin guardar la pieza a medio modelar en Inventor y se documentó el punto de reanudación con las órdenes exactas (docs/ESTADO_Y_TRABAJO_PENDIENTE.md §6).",
+        "Restauración de «Suspender» al cerrar la tapa (enchufado y con batería): comandos ejecutados por el autor y verificados con powercfg /qh (0x00000001 en ambos).",
+        "Reanudación (2026-10-01): comprobación previa (17/17 pruebas, compilación sin errores, estado de las carpetas) y relanzamiento de los lotes pendientes: referencia v0.9 de bridas, casquillos y escuadras y regeneración v1.0 de ejes, bridas, casquillos y escuadras."
+      ],
+      "decisiones": [
+        {
+          "decision": "Memoria generada desde capítulos Markdown, no editada directamente en Word.",
+          "justificacion": "Los capítulos son texto versionable y fácil de actualizar en cada paso; el Word se regenera con una orden y mantiene formato, índice y numeración coherentes. Es el mismo esquema ya probado con la bitácora."
+        },
+        {
+          "decision": "Marcar lo desconocido como [PENDIENTE] en lugar de redactarlo.",
+          "justificacion": "Una memoria académica no puede contener referencias, cifras o datos personales inventados; las marcas hacen visible lo que falta."
+        },
+        {
+          "decision": "Documentar el punto de reanudación antes de cerrar la sesión.",
+          "justificacion": "El dataset quedaba en estado mixto (placas v1.0, resto v0.9): sin el registro del estado exacto y de las órdenes, los resultados posteriores no serían reproducibles."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Dentro de los textos [PENDIENTE] de la memoria, la cursiva Markdown aparecía con asteriscos.",
+          "solucion": "El generador procesa el formato en línea también dentro de las marcas de pendiente."
+        },
+        {
+          "problema": "Con la suspensión restaurada, cerrar la tapa durante un lote lo interrumpiría.",
+          "solucion": "Aviso al autor; los lotes guardan cada pieza al terminarla y son reanudables. Para trabajo desatendido se vuelve a aplicar el procedimiento del README."
+        },
+        {
+          "problema": "Al reanudar, Inventor no estaba abierto y el arranque automático por COM desde el generador falló con CO_E_SERVER_EXEC_FAILURE (0x80080005); quedó un proceso Inventor.exe sin ventana ni documentos y los lotes encadenados terminaron sin generar nada.",
+          "solucion": "Se detuvo la cadena y se cerró el proceso atascado. Lanzado de forma normal, Inventor tampoco llegó al estado Ready en más de dos minutos, con el gestor de identidad de Autodesk activo: previsiblemente espera un inicio de sesión o la validación de la licencia educativa, que debe hacer el autor. Lección: antes de un lote, comprobar que Inventor está abierto y Ready (los lotes anteriores siempre se lanzaron con Inventor ya abierto)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Generación de Memoria_TFG.docx y revisión visual de páginas (exportación a PDF).",
+          "resultado": "28 páginas, 12 capítulos, 16 tablas y 2 figuras; índice actualizado con Word."
+        },
+        {
+          "prueba": "Verificación de la acción al cerrar la tapa tras los comandos del autor.",
+          "resultado": "Corriente alterna y continua: 0x00000001 (Suspender)."
+        },
+        {
+          "prueba": "Completitud del dataset en estado mixto tras la parada.",
+          "resultado": "240/240 planos, 0 intenciones sin cubrir."
+        },
+        {
+          "prueba": "Regeneración v1.0 de ejes, bridas, casquillos y escuadras tras la reanudación.",
+          "resultado": "Bloqueada hasta que el autor abrió Inventor e inició sesión; completada el mismo día (ver E-024)."
+        }
+      ],
+      "referencias": [
+        "docs/memoria/capitulos/",
+        "docs/memoria/generador/generar_memoria.js",
+        "docs/memoria/Memoria_TFG.docx",
+        "CLAUDE.md",
+        "README.md (Documentación viva)",
+        "docs/ESTADO_Y_TRABAJO_PENDIENTE.md §6"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-024",
+      "fecha": "2026-10-01",
+      "titulo": "A/B completo de v1.0, regla dura del autor «ningún número sobre líneas» y medición con caja orientada",
+      "fase": "Dataset — datos sintéticos / QA",
+      "contexto": "Reanudada la regeneración, se completó el A/B de las cinco familias. Al comparar planos a simple vista, el autor señaló un texto de cota (Ø20 H7) sobre la circunferencia de un agujero y sobre la línea auxiliar de otra cota, y fijó la regla: «cualquier número se debe colocar en sitios sin líneas ni otros elementos». Ningún control automático comprobaba el segundo caso.",
+      "pasos": [
+        "A/B de las cinco familias con la medida inicial: tres ejes empeoraban. Causa: el optimizador y el analizador no medían igual (borde útil, holgura frente a las vistas y momento de lectura de las cajas). Se alinearon los tres criterios y se añadió una guardia que relee la posición real de cada cota movida y deshace el movimiento si queda peor.",
+        "Nuevo falso positivo de cobertura del analizador en casquillos: las circunferencias de las aristas de los chaflanes (Ø ± 2c), definidas por la nota del chaflán. Añadido al filtro documentado.",
+        "Regla dura R-G3 (del autor) implementada en Medidor.cs: el texto de una cota no puede quedar sobre la línea de cota, las auxiliares o la directriz de otra cota ni sobre una línea de centros; las líneas de una cota no pueden pasar sobre el texto de otra cota, de una nota o de un símbolo de rugosidad. Cada caso es un error «texto-sobre-linea» (−5 puntos).",
+        "Paso de reparación tras el optimizador: las cotas que incumplen una regla dura se recolocan probando posiciones (deslizar por su fila si es de una serie; anillos alrededor del centro del círculo si es un Ø o un radio; ambos ejes en el resto) y midiendo cada una en Inventor.",
+        "Modo --reqa: re-mide planos ya generados con el QA vigente, para que las dos versiones de un A/B se puntúen con las mismas reglas cuando el QA cambia. Servirá también para medir planos de referencia humanos.",
+        "Caja de texto orientada: Inventor solo da la caja alineada con los ejes; para un texto en diagonal (Ø y radios) es mucho mayor que el texto. El Medidor reconstruye ancho, alto y ángulo, y con esa caja se mide y se descartan los avisos «invade-vista» del analizador que solo se deben a la caja alineada.",
+        "Símbolo de rugosidad de las placas: se coloca en el primer hueco libre de cotas, líneas, líneas de centros y geometría. El texto del Ø arranca a una distancia que cuenta con su longitud.",
+        "Regeneración definitiva de las 240 piezas y re-medición de los 240 planos v0.9 con la medida final."
+      ],
+      "decisiones": [
+        {
+          "decision": "Convertir la observación del autor en una regla medible antes de corregir planos concretos.",
+          "justificacion": "Un defecto que el QA no ve reaparece. Con la regla en el Medidor, la guardia, la reparación y el QA usan exactamente el mismo criterio: lo que se optimiza es lo que se mide."
+        },
+        {
+          "decision": "Medir las posiciones candidatas de verdad en Inventor en lugar de predecirlas.",
+          "justificacion": "Al mover el texto de un Ø o de un radio, Inventor lo reorienta y su caja cambia; las predicciones daban por buenas posiciones malas y por malas posiciones buenas."
+        },
+        {
+          "decision": "Retirar una regla de colocación recién añadida (excluir el cuadrante de las líneas auxiliares del agujero central).",
+          "justificacion": "Daba 100 puntos en el control automático, pero la revisión visual mostró planos peores (directriz cruzando el texto de la rugosidad). Se retiró y se amplió la medida para que viera ese defecto. La puntuación no sustituye a mirar el plano."
+        },
+        {
+          "decision": "Dejar como error visible los casos sin solución por colocación.",
+          "justificacion": "En placas pequeñas a escala 1:2 con agujero central con ajuste, el texto con tolerancia no cabe limpio en ninguna posición: la solución es de escala o composición de la hoja, no de mover textos. Se marca en el QA en lugar de darlo por bueno."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Tres ejes empeoraban con v1.0 (EJE-S-0035, 0009 y 0042).",
+          "solucion": "Mismo borde útil, misma holgura y misma actualización de hoja que el analizador, más la guardia de posición real. Tras la corrección: 100, 100 y 100 (v0.9: 96, 100 y 98)."
+        },
+        {
+          "problema": "El control automático dio 100 a un plano con la directriz del Ø cruzando el texto «Ra 1,6».",
+          "solucion": "La medida no incluía las líneas de una cota sobre textos de notas y símbolos. Se añadió y el símbolo de rugosidad pasó a colocarse buscando hueco libre."
+        },
+        {
+          "problema": "La reparación no encontraba posición en placas con sitio de sobra (45 candidatas medidas sin mejora).",
+          "solucion": "La caja alineada con los ejes de un texto en diagonal medía 2,5 × 4 cm y «tocaba» casi cualquier cosa. Con la caja orientada y candidatas alrededor del centro del agujero, la reparación encuentra posición."
+        },
+        {
+          "problema": "Reparación y QA discrepaban (la reparación daba la cota por limpia y el QA no).",
+          "solucion": "El texto de un Ø termina de reorientarse en una segunda actualización de la hoja: se actualiza dos veces antes de medir y se informa el valor real final."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B definitivo, 240 planos, mismas semillas y misma medida (v0.9 re-medida con --reqa).",
+          "resultado": "Puntuación media 93,7 → 98,3. Por familia: placas 92,0 → 99,3; ejes 94,8 → 99,2; bridas 91,7 → 96,1; casquillos 96,0 → 100; escuadras 97,0 → 97,0. Planos mejor / igual / peor: 137 / 102 / 1 (PLA-S-0006, 93 → 91)."
+        },
+        {
+          "prueba": "Regla R-G3 (número sobre líneas u otros elementos): planos con algún caso.",
+          "resultado": "77 → 8 (bridas 27 → 1, casquillos 4 → 0, ejes 13 → 3, placas 33 → 4)."
+        },
+        {
+          "prueba": "Texto de cota sobre geometría de una vista (con caja orientada): planos con algún caso.",
+          "resultado": "95 → 4. Solapes de texto: 0 → 0."
+        },
+        {
+          "prueba": "Colocación global en los 240 planos v1.0.",
+          "resultado": "2.353 cotas con texto; 228 movidas; 7 movimientos deshechos por la guardia; 73 cotas reparadas; 16 planos conservan alguna violación dura."
+        },
+        {
+          "prueba": "Completitud, autovalidación y pruebas de la capa de intención sobre el dataset final.",
+          "resultado": "240/240 planos completos (2.909 intenciones, 0 sin cubrir); 3.145/3.145 cotas autovalidadas; 20/20 pruebas."
+        },
+        {
+          "prueba": "Defectos reales confirmados por el QA y aún sin resolver.",
+          "resultado": "Bridas: los Ø concéntricos de la vista circular se cruzan en el centro (50/50 planos). Escuadras: la posición Z de los taladros se acota en dos vistas (40/40). Un plano con texto fuera del borde útil (placas)."
+        },
+        {
+          "prueba": "Revisión visual de PLA-S-0001 (el plano señalado por el autor) en el dataset final.",
+          "resultado": "Mejor que antes, pero no limpio: el inicio del texto «Ø20» toca la circunferencia del agujero y el QA le da 100. La medida con caja orientada todavía subestima el texto; queda como pendiente prioritario."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Medidor.cs",
+        "cad/tools/SyntheticGen/Pipeline.cs",
+        "cad/tools/SyntheticGen/ReQa.cs",
+        "cad/tools/SyntheticGen/PlacaDrawing.cs",
+        "docs/criterios_acotacion_sinteticos.md (R-G3)",
+        "output/AB_v09_v10.md",
+        "benchmark/results/v1.0/"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-01_v10_PLA-S-0001_RG3.png",
+          "pie": "PLA-S-0001 tras la regla R-G3: el Ø20 H7 ya no cruza la línea auxiliar de la cota 32,5 y el símbolo Ra 1,6 queda en un hueco libre. El arranque del texto Ø sigue pegado a la circunferencia del agujero y el control automático no lo detecta: la caja orientada estimada se queda corta (pendiente)."
+        }
+      ]
+    },
+    {
+      "id": "E-025",
+      "fecha": "2026-10-01",
+      "titulo": "Árbol de decisión de la acotación y DrawingIntent formal (restricción, heurística y estilo)",
+      "fase": "Arquitectura",
+      "contexto": "El autor pidió el árbol de decisión del programa y aportó una revisión: varias reglas estaban expresadas como verdades universales, cuando deberían separarse en restricciones, heurísticas profesionales y preferencias de estilo aprendibles, con vistas al CompanyStyle del plan.",
+      "pasos": [
+        "Árbol de decisión del generador v1.0 en ocho pasos (qué se acota, prioridad, vistas necesarias, vista de cada cota, colocación inicial, creación, movimiento y reparación, calidad): docs/ARBOL_DECISION_ACOTACION.md.",
+        "DrawingIntent formal en la capa de intención: representación (cota, nota, símbolo o línea de centros), importancia semántica separada de la prioridad de colocación y del coste de movimiento, vistas candidatas con adecuación, estrategia de colocación y nivel de cada decisión (existencia, representación, vista, referencia, colocación).",
+        "El optimizador usa el coste de movimiento de la intención; el orden de creación usa la prioridad de colocación.",
+        "Esquema JSON (benchmark/schemas/drawing_intent.schema.json) y modo --intenciones, que añade estos campos a los pieza.json existentes sin Inventor.",
+        "Documento de diseño docs/DRAWING_INTENT.md, con la transición prevista hacia un modelo general y un CompanyStyle."
+      ],
+      "decisiones": [
+        {
+          "decision": "Clasificar cada decisión en restricción, heurística o estilo.",
+          "justificacion": "Deja claro qué puede aprender un modelo de los datos sintéticos (nada de estilo: solo vería la norma de dibujo del generador) y qué exige planos de referencia."
+        },
+        {
+          "decision": "Separar importancia semántica de prioridad de colocación.",
+          "justificacion": "Una cota puede ser funcionalmente crítica sin ser la primera que se coloca; un estilo de empresa puede cambiar lo segundo sin tocar lo primero."
+        },
+        {
+          "decision": "Adecuación de vista como valor ordinal, declarado heurístico.",
+          "justificacion": "Hoy refleja el orden de preferencia de cada regla, no una probabilidad aprendida; es el hueco que ocupará el modelo de selección de vista."
+        },
+        {
+          "decision": "Puntuación 0–100 solo como indicador auxiliar.",
+          "justificacion": "Sirve para ordenar dos versiones medidas con las mismas reglas, no como medida de profesionalidad; el informe se organiza por bloques (restricciones duras, cobertura, colocación, estilo, validación humana)."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Tres puntos de la revisión no se pueden implementar aún con rigor.",
+          "solucion": "Quedan anotados como pendientes: necesidad y redundancia como paso explícito, adecuación de vista calculada desde la geometría y la capa CompanyStyle (necesita referencias)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Pruebas de la capa de intención con los campos nuevos.",
+          "resultado": "20/20 (incluidas las de equivalencia con las 240 piezas v0.9)."
+        },
+        {
+          "prueba": "Actualización de las intenciones del dataset con --intenciones.",
+          "resultado": "240 piezas actualizadas, sin regenerar planos."
+        },
+        {
+          "prueba": "Comparación por decisiones v0.9 frente a v1.0.",
+          "resultado": "Recall y precision 100 %; misma vista y misma representación 100 %; misma zona entre el 78 % (bridas) y el 100 % (escuadras)."
+        }
+      ],
+      "referencias": [
+        "docs/ARBOL_DECISION_ACOTACION.md",
+        "docs/DRAWING_INTENT.md",
+        "cad/tools/SyntheticGen.Intenciones/Modelo.cs",
+        "cad/tools/SyntheticGen/IntencionesJson.cs",
+        "benchmark/schemas/drawing_intent.schema.json"
+      ],
+      "imagenes": []
+    }
+  ],
+  "pendientes": [
+    "Estado y tareas priorizadas en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación).",
+    "PRIORITARIO: la caja orientada del texto de los Ø subestima su longitud (PLA-S-0001: el texto toca el agujero y el QA da 100). Calibrarla con la geometría real del texto y volver a medir; hasta entonces, las cifras de «texto sobre geometría» de los Ø son optimistas.",
+    "Desarrollo inmediato: casos que la colocación no resuelve (placas pequeñas a 1:2 con agujero con ajuste: escala y composición de hoja); Ø concéntricos de las bridas al corte; posición Z duplicada en escuadras; medir textos de notas sobre líneas.",
+    "Desarrollo: etapa 2 de la migración (colocación de ejes, bridas, casquillos y escuadras en el Colocador); necesidad y redundancia como paso explícito; adecuación de vista desde la geometría.",
+    "Regenerar la hoja de verificación (--force, tras comprobar que no tiene correcciones del autor) y qa_metricas.csv (--qa).",
+    "Reunión con el tutor: referencias GOLD, alcance y calendario.",
+    "Experimento R6: acotar A MANO eje_001.idw y registrarlo como caso EJE-R-001 del benchmark.",
+    "Contrastar las reglas R-* con las normas UNE en AENORmás y anotar el apartado.",
+    "Revisar una muestra de planos v1.0 (dataset/synthetic) y anotar los defectos: cada uno puede convertirse en una regla medible.",
+    "Descargar los Inventor Sample Files y leer su licencia.",
+    "Limpiar las carpetas OldVersions de dataset/synthetic y de output."
+  ]
+}

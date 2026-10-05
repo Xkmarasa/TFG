@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Metadatos de un caso del Reference Benchmark (docs/VALIDACION_TRES_NIVELES.md §4.2)",
+  "type": "object",
+  "required": ["id", "family", "source", "license", "author_role", "has_3d", "has_2d_native", "standard", "tier", "tier_reason"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^(EJE|BRI|CAS|PLA|ESC|CAR)-R-[0-9]{3}$" },
+    "family": { "enum": ["eje", "brida", "casquillo", "placa", "escuadra", "carcasa"] },
+    "source": { "type": "string", "minLength": 3, "description": "Procedencia (ejercicio UPV, Autodesk Sample Files, empresa X, autor del TFG…)" },
+    "license": { "type": "string", "minLength": 3, "description": "Licencia o autorización que permite usarlo en el TFG" },
+    "author_role": { "enum": ["alumno", "profesor", "delineante", "ingeniero", "autor_tfg", "desconocido"] },
+    "reviewed_by": { "type": ["string", "null"], "description": "Rol del revisor (el nombre, en el registro privado)" },
+    "cad": { "type": "string" },
+    "drawing": { "enum": ["IDW", "DWG", "PDF", "DXF"] },
+    "standard": { "type": "string", "description": "ISO (UNE-EN), ASME…" },
+    "has_3d": { "type": "boolean" },
+    "has_2d_native": { "type": "boolean" },
+    "tier": { "enum": ["GOLD", "SILVER", "BRONZE"] },
+    "tier_reason": { "type": "string", "minLength": 3 },
+    "private": { "type": "boolean", "default": false, "description": "true = vive en benchmark_privado/ (empresa colaboradora)" },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    { "if": { "properties": { "tier": { "const": "GOLD" } } },
+      "then": { "required": ["reviewed_by"], "properties": { "has_3d": { "const": true }, "has_2d_native": { "const": true }, "reviewed_by": { "type": "string", "minLength": 2 } } } }
+  ],
+  "additionalProperties": false
+}

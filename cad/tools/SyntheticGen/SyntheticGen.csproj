@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SyntheticGen</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Autodesk.Inventor.Interop">
+      <HintPath>C:\Program Files\Autodesk\Inventor 2027\Bin\Public Assemblies\Autodesk.Inventor.Interop.dll</HintPath>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Métricas de QA reutilizadas de 3DDescomposer (SnapshotReader + FeatureExtractor) -->
+    <ProjectReference Include="..\..\src\Inventor\Inventor.csproj" />
+    <!-- Capa de intención (acción 5): intenciones, plan de vistas, asignación y colocación inicial -->
+    <ProjectReference Include="..\SyntheticGen.Intenciones\SyntheticGen.Intenciones.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pruebas de la capa de intención (mismo estilo que Core.Tests: ejecutable que lanza excepción al fallar). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SyntheticGen.Intenciones\SyntheticGen.Intenciones.csproj" />
+  </ItemGroup>
+</Project>

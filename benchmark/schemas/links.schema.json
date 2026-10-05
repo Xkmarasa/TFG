@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Enlaces cota ↔ feature de un plano de referencia (dimension_feature_links)",
+  "type": "object",
+  "required": ["id", "links"],
+  "properties": {
+    "id": { "type": "string" },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dimension", "type", "value_mm", "feature", "level"],
+        "properties": {
+          "dimension": { "type": "string", "description": "Identificador de la cota en el plano (nombre o índice estable)" },
+          "type": { "enum": ["lineal", "diametro", "radio", "angular", "nota", "rugosidad"] },
+          "value_mm": { "type": "number" },
+          "feature": { "type": "string", "description": "Feature del modelo (nombre del árbol de Inventor o descripción)" },
+          "view": { "type": "string", "description": "Rol de la vista: planta, alzado, perfil, corte A-A…" },
+          "group": { "type": ["string", "null"], "description": "Serie/cadena a la que pertenece (misma referencia)" },
+          "level": { "enum": ["N1", "N2", "N3", "manual"], "description": "N1 construcción, N2 intent, N3 proximidad, manual = etiquetado humano" },
+          "priority": { "enum": ["P0", "P1", "P2", "P3"] }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

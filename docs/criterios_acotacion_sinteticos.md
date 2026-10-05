@@ -1,0 +1,201 @@
+# Criterios de acotación de los planos sintéticos
+
+Generador: `cad/tools/SyntheticGen` (versión 1.0, 2026-09-30; arquitectura por capas descrita al final). Planos A3, método de proyección europeo (primer diedro), plantilla ISO de Inventor 2027.
+
+> ⚠️ **Aviso de alcance.** Estas reglas aplican **principios generales** de las normas UNE-EN ISO de dibujo técnico, según el conocimiento del autor del generador. El texto oficial de las normas **todavía no** se ha consultado. Es **gratuito para estudiantes** a través de **AENORmás** (Biblioteca UPV; desde fuera del campus, con VPN): se debe contrastar cada regla y anotar el apartado antes de citarla como cumplida en la memoria (ver `VALIDACION_TRES_NIVELES.md`). Los planos son **sintéticos** y están **pendientes de verificación humana**.
+
+## Normas de referencia
+
+AENOR publica en España, como normas UNE, las normas ISO/EN de dibujo técnico:
+
+| Norma | Tema | Uso en el generador |
+|---|---|---|
+| UNE-EN ISO 128 (partes 1–3, 40, 44) | Representación, vistas, cortes | Vistas mínimas, proyección europea, cortes A-A con designación |
+| UNE-EN ISO 129-1 | Acotación: principios generales | Todas las reglas de cotas |
+| UNE-EN ISO 1302 / 21920-1 | Indicación de la textura superficial | Símbolos Ra con arranque de viruta; rugosidad general del plano |
+| UNE-EN ISO 6410-1 | Representación de roscas | Roscas cosméticas y designación M…-6g / M…-6H |
+| UNE-EN ISO 5455 | Escalas | 5:1, 2:1, 1:1, 1:2, 1:5 |
+| UNE-EN ISO 5457 / 7200 | Formatos y cuadro de rotulación | A3 con cajetín (plantilla ISO de Inventor) |
+| UNE-EN ISO 286-1 | Sistema ISO de ajustes | h6 en asientos de eje, H7 en agujeros centrales |
+| UNE-EN 22768-1 (ISO 2768-1) | Tolerancias generales | Nota «ISO 2768-m» |
+| UNE-EN 20273 (ISO 273) | Agujeros de paso para tornillos | Ø6,6 / 9 / 11 / 13,5 / 17,5 |
+| ISO 2306 | Brocas para roscar | Ø5 / 6,8 / 8,5 / 10,2 para M6 / M8 / M10 / M12 |
+| DIN 6885-1 / UNE 17102-1 | Chavetas paralelas | Ancho b y profundidad t1 del chavetero según Ø |
+| DIN 471 | Anillos elásticos para ejes | Ø de fondo d2 y ancho m de la ranura según Ø |
+| DIN 974-1 / ISO 4762 | Cajeados para tornillos Allen | Ø y profundidad del cajeado según el taladro de paso |
+
+## Principios comunes
+
+1. **Cada cota una sola vez**, en la vista donde la forma se ve mejor.
+2. **Sin cadenas cerradas**: las series de cotas parten de una **referencia común** (acotación en paralelo), y la cota total es la última de la serie.
+3. **Cotas fuera de la pieza** cuando es posible; los diámetros de ejes van sobre la vista longitudinal.
+4. **Elementos repetidos** con una nota «N× …»; con un solo elemento no se escribe «1×».
+5. **Ajustes ISO** solo donde hay función (asientos y agujeros centrales); el resto, tolerancia general.
+6. **Valores sin ceros decimales sobrantes** (80, R0,5). Las desviaciones de ajuste se muestran con 3 decimales para no falsear el valor (por ejemplo, h6 en Ø25 → 0/−0,013).
+7. **Profundidades por corte**, no por nota: chaveteros, cajeras y agujeros se acotan en una vista en corte A-A cuando existen (v0.3).
+
+## Regla dura de legibilidad del autor (R-G3, 2026-10-01)
+
+> **Cualquier número se coloca en un sitio sin líneas ni otros elementos.**
+
+Aplicación en el generador (`Medidor.cs`), con las cajas y las líneas **reales** que dibuja Inventor:
+
+| Caso | ¿Restricción dura? | Desde |
+|---|---|---|
+| Texto de cota sobre el texto de otra cota | Sí | v0.8 |
+| Texto de cota sobre geometría de una vista, notas, símbolos o cajetín | Sí | v1.0 |
+| Texto de cota fuera del borde útil de la hoja | Sí | v1.0 |
+| **Texto de cota sobre la línea de cota, las auxiliares o la directriz de otra cota** | **Sí** | v1.0 (R-G3) |
+| **Texto de cota sobre una línea de centros** | **Sí** | v1.0 (R-G3) |
+| **Líneas de una cota sobre el texto de otra** | **Sí** | v1.0 (R-G3) |
+| **Líneas de una cota sobre el texto de una nota o de un símbolo de rugosidad** | **Sí** | v1.0 (R-G3) |
+| Símbolo de rugosidad en un hueco sin cotas, líneas ni geometría | Se coloca buscando hueco libre (placas) | v1.0 |
+| Texto o directriz de una NOTA sobre líneas de cota | ⏳ Pendiente de medir | — |
+
+Cómo se cumple:
+
+1. el optimizador coloca;
+2. una **guardia** deshace los movimientos que empeoran la posición real;
+3. una **reparación** recoloca las cotas que aún incumplen, probando posiciones y midiendo cada una de verdad. Desliza la cota a lo largo de su fila si pertenece a una serie, la mueve en un anillo alrededor si es un Ø o un radio, y prueba ambos ejes en el resto.
+
+El QA cuenta cada caso restante como error `texto-sobre-linea` (−5 puntos).
+
+**Cómo se mide el texto.** Inventor solo da la caja del texto alineada con los ejes de la hoja. Para un texto en diagonal (los Ø y los radios se alinean con su directriz) esa caja es mucho mayor que el texto: 2,5 × 4 cm para un «Ø16 H7» con tolerancia. Por eso el `Medidor` reconstruye la **caja orientada** (ancho, alto y ángulo) y mide con ella. Con la caja alineada, casi cualquier posición «tocaba» algo y la reparación no encontraba sitio; el analizador reutilizado tiene el mismo sesgo en su aviso `invade-vista`, que se descarta cuando la caja orientada no toca nada.
+
+**Reparación de Ø y radios.** Las posiciones candidatas se generan en anillos alrededor del **centro del círculo** acotado (8 radios × 12 direcciones) y cada una se **aplica y se mide** en Inventor, porque el texto se reorienta al moverlo y ninguna predicción es fiable.
+
+## Rugosidad superficial (todas las familias, v0.6)
+
+| Regla | Descripción |
+|---|---|
+| R-G1 | Rugosidad general **Ra 3,2** junto al cuadro de rotulación, con el símbolo entre paréntesis («resto de superficies») |
+| R-G2 | Superficies con ajuste: **Ra 0,8** en asientos h6 de ejes y agujeros de casquillos; **Ra 1,6** en agujeros H7 de bridas y placas. Si la vista principal está saturada (asiento con chavetero), se indica en el corte A-A |
+
+## Reglas por familia
+
+### Ejes escalonados (EJE)
+
+| Regla | Descripción |
+|---|---|
+| R-E1 | Vista principal: alzado longitudinal con el eje horizontal (posición de mecanizado en torno) |
+| R-E2 | Diámetro de cada tramo en la vista longitudinal, con símbolo Ø |
+| R-E3 | Longitudes en paralelo desde la cara izquierda (hombros, ranuras y longitud total) |
+| R-E4 | Chaflanes de los extremos por nota «c×45°» |
+| R-E5 | Radios de acuerdo de los rincones con R |
+| R-E2b | El Ø del tramo **con chavetero** (y su ajuste) se acota en el **corte A-A**, donde se ve como circunferencia. En la vista principal ese tramo concentra la línea de corte y las cotas del chavetero (v0.8; especificación §46) |
+| R-E6 | Chavetero: longitud y situación en la vista principal; ancho b y profundidad como **d − t1** en el **corte A-A** |
+| R-E7 | Tramo de asiento/chavetero con ajuste **h6** |
+| R-E8 | Extremo roscado designado por su métrica (**M20-6g**) en lugar de Ø; rosca cosmética |
+| R-E9 | Ranura para anillo elástico: situación en la serie de longitudes, ancho **m** y Ø de fondo **d2** |
+
+### Bridas y discos (BRI)
+
+| Regla | Descripción |
+|---|---|
+| R-B1 | Vista principal circular (muestra el patrón de taladros) + **corte A-A** por el eje |
+| R-B2 | Diámetros exterior y de cubo en la vista circular con Ø |
+| R-B3 | Agujero central con Ø y ajuste **H7**, acotado en el corte |
+| R-B4 | Circunferencia de taladros como línea de centros con su Ø; nota «N× Ø… pasante, equidistantes» |
+| R-B5 | En el corte: espesor del disco y altura total desde la misma cara (la altura del cubo se deduce) |
+| R-B6 | Chaflán exterior por nota |
+| R-B7 | Taladros cajeados: nota con Ø de paso, Ø y profundidad del cajeado; el corte A-A pasa por dos taladros opuestos para mostrarlo |
+
+### Placas con taladros (PLA)
+
+| Regla | Descripción |
+|---|---|
+| R-P1 | Vista principal: la cara taladrada; **corte A-A** por el centro solo si hay cajera (su profundidad no se ve en planta); si no, vista proyectada. Un agujero pasante ya queda definido en planta (v0.9, §32) |
+| R-P2 | Situación de taladros, agujero central y cajera **en paralelo desde la esquina de referencia**; L y W cierran cada serie |
+| R-P2b | Si el agujero central coincide en X con una columna de taladros, la cota común va al **agujero central** y una **línea de centros común** une ambos (alineación explícita). La serie vertical se refiere a la columna **más cercana** a las cotas para acortar las líneas auxiliares (v0.9, §17) |
+| R-P3 | Una nota «N× Ø… pasante», o «N× M…-6H pasante» si son roscados (rosca cosmética) |
+| R-P4 | Agujero central con **H7** |
+| R-P5 | Cajera: largo, ancho y radios interiores «4× R» en planta; **profundidad en el corte** |
+| R-P6 | Radios de esquina iguales con una sola cota «4× R» |
+| R-P7 | Espesor en la vista inferior (corte o proyección) |
+
+### Escuadras en L (ESC, v0.4)
+
+| Regla | Descripción |
+|---|---|
+| R-L1 | Vista principal: perfil en L; vista superior (ala horizontal) y lateral (ala vertical) con sus taladros |
+| R-L2 | En el perfil: longitud de cada ala desde la cara exterior de la otra, espesores y radio interior |
+| R-L3 | Taladros de cada ala en paralelo desde la cara exterior de la otra ala y desde el canto de referencia |
+| R-L4 | Anchura B una sola vez (vista superior); una nota de taladros por ala |
+
+### Casquillos con valona (CAS, v0.5)
+
+| Regla | Descripción |
+|---|---|
+| R-C1 | Vista frontal (circular) + corte longitudinal A-A, donde se acota la pieza |
+| R-C2 | Ø exterior, Ø interior con **H7** y Ø de valona en el corte |
+| R-C3 | Longitud total y espesor de valona desde la cara de la valona (referencia) |
+| R-C4 | Chaflanes exterior e interior por nota |
+| R-C5 | Taladro de engrase: **vista superior como base**, donde el taladro se ve como circunferencia, con llamada «Ø… engrase»; situación de su **eje** en el corte desde la cara de referencia (v0.9, §7) |
+
+## Prioridad, fuente y colocación de cada cota (v0.8)
+
+Cada cota de `pieza.json` incluye, además, estos campos (especificación §5, §58–59 y §91):
+
+- `Prioridad`: **P0** funcional (ajustes, rugosidades funcionales, situación de taladros, roscas, chaveteros, ranuras, patrones), **P1** fabricación (resto de tamaños, espesores, radios, chaflanes, generales), **P3** informativa (rugosidad general). No hay P2 porque el MVP no incluye GD&T.
+- `FuenteRegla`: «heurística basada en principios UNE-EN ISO (texto no contrastado)» o «valores de tabla normalizada DIN/ISO» (tamaños de chaveta, ranura, taladro de paso y desviaciones de ajuste). Ninguna regla de presentación se declara normativa verificada.
+- `TextoX`/`TextoY` (cm de hoja), `VistaHoja`, `RelX`/`RelY` (relativas a la caja de la vista), `Zona` (superior/inferior/izquierda/derecha/interior) y `DistVistaMm`.
+- Además, cada `pieza.json` guarda la lista de vistas (nombre, tipo, caja y escala) y el formato de la hoja.
+
+## Arquitectura v1.0: intención → vista → colocación (acción 5)
+
+Hasta la v0.9, cada builder decidía **en la misma línea de código** qué acotar, en qué vista y dónde (`k.Linear(id, vista, k.P(x, y), …)`), y registraba la cota *después* (especificación §3–4). Desde la v1.0 el generador separa las decisiones en capas:
+
+| Capa | Dónde | Qué decide | Especificación |
+|---|---|---|---|
+| 1. Intención | `SyntheticGen.Intenciones/Intenciones*.cs` (sin Inventor) | Qué hay que definir: feature, valor, tipo, **prioridad P0–P3**, regla, norma, fuente, **vistas admisibles** por preferencia, **serie** (grupo) y referencia, alternativa si no hay vista | §4, §5, §91 |
+| 2. Plan de vistas | `IntencionesPlaca.PlanVistas`, `IntencionesFamilias.PlanVistas` | Qué vistas hacen falta, **derivado de las intenciones**: un corte solo si alguna intención solo se ve en él; la vista superior del casquillo solo si hay taladro de engrase | §6–8, §32 |
+| 3. Asignación | `AsignadorVistas` | En qué vista va cada intención: la natural si existe; si no, otra admisible o su **alternativa** (p. ej. profundidad → nota); si no, **rechazo con motivo** | §7, §76–78, §82 |
+| 4. Colocación inicial | `Colocador` + `NormaDibujo` | Lado de cada serie (§10: horizontales abajo y verticales a la derecha salvo vista vecina), fila por magnitud (§11), distancia (§12), **ancla equivalente** más cercana al lado (§17), reserva de espacio para elegir la escala | §10–12, §17, §45 |
+| 5. Creación | builders de Inventor | Solo **resuelven** las anclas sobre la geometría real y crean las cotas **aceptadas** | — |
+| 6. Colocación global | `Pipeline.Optimizar` (reutiliza `DimensionLayoutOptimizer` de 3DDescomposer) | Resuelve los conflictos que queden con una función de coste. El peso de desplazamiento sale de la prioridad (P0 = 3, P1 = 1,5, P3 = 1) y la fila de una serie es un **contrato** (la cota se desliza a lo largo de su fila, pero no cambia de fila) | §46–47 |
+| 7. QA | `Pipeline.Validar` (reutiliza `DrawingQualityAnalyzer`) | Puntuación e incidencias por categoría; cierra el ciclo **Candidata → Aceptada → Colocada → Validada** | §48, §82 |
+
+**Norma de dibujo configurable (`NormaDibujo`, acción 6):**
+
+- primera fila a 12 mm;
+- paso entre filas de 8 mm;
+- lado preferente de horizontales y verticales;
+- separación mínima entre textos de 2 mm;
+- margen radial de 13 mm.
+
+El optimizador reutilizado **no** usa su configuración original, calibrada para el estilo de la empresa del proyecto previo con 13 mm entre textos: con ella deshacía las series ISO (§5 de `VALIDACION_TRES_NIVELES.md`).
+
+**Estado de la migración:**
+
+| Familia | Capas 1–3 (intención, vistas, asignación) | Capa 4 (colocación en el Colocador) | Capas 6–7 |
+|---|---|---|---|
+| Placas | ✅ | ✅ | ✅ |
+| Ejes, bridas, casquillos, escuadras | ✅ (**etapa 1**: el builder solo crea cotas aceptadas y las liga a su intención) | ⏳ **etapa 2**: su colocación sigue calculada en el builder | ✅ |
+
+**Garantía de no regresión:** `SyntheticGen.Tests` comprueba que las intenciones de las **240 piezas v0.9** coinciden una a una con las cotas que generó v0.9 (identificador, valor y, salvo en placas, feature), además de los casos de cada capa. Se ejecuta con:
+
+```
+dotnet run --project cad/tools/SyntheticGen.Tests
+```
+
+**Nuevos campos en `pieza.json` (v1.0):**
+
+- `plan_vistas`, con el motivo de cada vista;
+- `intenciones`: todas, con anclas, vistas admisibles, vista asignada, lado, fila, estado, motivo e historial de estados;
+- `colocacion_global`: cotas movidas, coste inicial y final, conflictos y cruces;
+- `qa_3ddescomposer`: puntuación, errores, avisos, incidencias y estadísticas;
+- en cada cota: `Estado`, `Motivo`, `Grupo`, `Fila`, `Lado` y `MovidaMm`.
+
+La opción `--v09` regenera con el generador anterior (conservado en `PlacaDrawingV09.cs`) para comparaciones A/B.
+
+## Limitaciones conocidas (a valorar en la verificación)
+
+- Las etiquetas de la línea de corte incluyen la **referencia de zona** de la plantilla ISO de Inventor («A / .B3»). La API no permite quitarla.
+- Desde la v0.7 los taladros son *HoleFeature* nativos (pasantes, roscados con tabla ISO y cajeados), con recurso a extrusión de corte si Inventor no los acepta. Las **notas** de taladro siguen siendo texto con directriz en español, no notas asociativas (las asociativas de la plantilla salen en inglés: «THRU»).
+- Las etiquetas del cajetín salen en inglés (plantilla en-US).
+- La posición de los textos se decide con heurísticas. Pueden aparecer **solapes** puntuales, sobre todo a escala 1:2.
+- Se usan escalas conservadoras: algunas piezas salen a 1:2 cuando podrían caber a 1:1 recolocando vistas.
+
+## Autovalidación
+
+Cada cota se crea sabiendo qué feature 3D acota (enlace **N1**, de construcción). Tras crearla se compara el valor que mide Inventor con el esperado por el generador (`Ok` en `pieza.json`). Durante el desarrollo, esta comprobación detectó, por ejemplo, una cota de espesor enganchada a la línea de un chaflán (1 mm en lugar de 18 mm).
