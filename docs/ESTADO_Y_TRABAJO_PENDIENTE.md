@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-033 · **Última sesión:** 2026-10-06 (trabajo autónomo) · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-034 · **Última sesión:** 2026-10-06 (trabajo autónomo) · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -75,7 +75,7 @@ Por orden de impacto en el TFG:
 | A8 | Limpiar las carpetas `OldVersions` de `dataset/synthetic` | Ocupan cientos de MB | Borrarlas desde el Explorador (el generador no las necesita) |
 | A9 | ~~Restaurar «Suspender» al cerrar la tapa~~ ✅ **Hecho y verificado el 2026-09-30** (0x00000001 enchufado y con batería) | — | Para volver a trabajar desatendido: README, «Trabajo desatendido», punto 1 |
 
-**Referencias externas (E-032):** piloto con 3 piezas de TraceParts, descargadas a mano por el autor (`dataset/externo/`). Leister 125.316: GOLD-A. HepcoMotion: SILVER-catálogo. ANR: solo 3D. **Leister (E-033):** 13 piezas en `dataset/externo/leister/`, 11 GOLD-A validadas. Autor: volver a bajar el STEP de 107.254 y el PDF 2D de 179.537. Desarrollo: extraer las cotas y compararlas con las reglas; buscar piezas prismáticas y ejes.
+**Referencias externas (E-032):** piloto con 3 piezas de TraceParts, descargadas a mano por el autor (`dataset/externo/`). Leister 125.316: GOLD-A. HepcoMotion: SILVER-catálogo. ANR: solo 3D. **Leister (E-033):** 13 piezas en `dataset/externo/leister/`, 11 GOLD-A validadas. Autor: volver a bajar el STEP de 107.254 y el PDF 2D de 179.537. **Comparación con las reglas (E-034):** 12 planos; las reglas reproducen el 72 % de lo que acota el delineante (86 % con formas equivalentes) y el delineante pone el 56 % de lo que acotarían las reglas. Faltan en las reglas: Ø de conos, entrecaras (SW), patrón cuadrado, rosca por designación; sobra en planos de cliente: espesor del ala y escalones pequeños. Informe en `experiments/referencias_externas/resultados.md`. Siguiente: decidir con el tutor qué se adopta, comparar la colocación y buscar piezas prismáticas y ejes.
 
 ## 3. Trabajo de DESARROLLO pendiente (por orden)
 

@@ -88,6 +88,23 @@ El plano de Leister acota todos los Ø concéntricos en el corte longitudinal, i
 
 Con el mismo criterio se reunieron 13 piezas de la web de Leister (E-033): conexiones de brida, bridas de entrada y salida y adaptadores de boquilla, todas de revolución. Cada STEP se abrió en Inventor y su caja real se comparó con las cotas del plano. 11 piezas son GOLD-A; a una le falta el PDF 2D (tiene el DXF) y a otra el modelo 3D. Dos estilos de plano conviven en el mismo fabricante: uno con las cotas explotadas como texto y otro con entidades de cota reales en el DXF.
 
+**Comparación con las reglas (E-034).** Para 12 de esas piezas se leyó la geometría del STEP, se extrajeron las cotas del PDF y se generaron las cotas que pondrían las reglas del generador para la misma geometría. El emparejamiento es por valor.
+
+| Medida | Valor |
+|---|---|
+| Cotas del delineante / de las reglas | 79 / 102 |
+| Coinciden | 57 |
+| Cotas del delineante que las reglas reproducen | 72 % (86 % contando formas equivalentes) |
+| Cotas de las reglas que el delineante pone | 56 % |
+
+- El delineante acota todos los Ø concéntricos en la vista en corte longitudinal, como R-B2b/R-C2.
+- Las longitudes van desde una misma cara (cotas en paralelo), como R-B5/R-C3; en 7 casos usa otra cara de referencia (misma información).
+- No acota el espesor del ala (1–1,5 mm) ni las posiciones intermedias de chaflanes y escalones pequeños: son planos para el cliente, no de taller. Las reglas sí lo acotarían (30 longitudes de más).
+- Trata casos que las reglas no cubren: Ø de los extremos de un cono (4), entrecaras de hexágono «SW 17», contorno cuadrado «□66,8» y separación de taladros en cuadrado «□50,8» en lugar de la circunferencia de taladros, espesor de pared, y la designación de rosca «G 1/4"» en lugar del Ø.
+- A veces acota un Ø como cota lineal sin símbolo en la vista circular (4 casos).
+
+La conclusión es doble: las reglas de bridas y casquillos coinciden con la práctica del delineante en lo esencial (dónde y desde dónde se acotan los Ø y las longitudes), y la comparación señala qué falta para piezas reales (conos, hexágonos, contornos cuadrados, roscas) y qué sobra en un plano para cliente. El emparejamiento por valor puede confundir dos cotas de igual valor; es una limitación aceptada para esta escala.
+
 ## Primeros modelos de aprendizaje automático (Fase 6)
 
 Se entrenaron modelos pequeños para las decisiones del plan con las 240 piezas:

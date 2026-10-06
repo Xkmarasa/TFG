@@ -1835,11 +1835,61 @@
         "dataset/externo/traceparts/fichas.json"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-034",
+      "fecha": "2026-10-06",
+      "titulo": "Comparación automática de 12 planos de Leister con las reglas del generador",
+      "fase": "Validación — referencias humanas",
+      "contexto": "Con los pares 3D ↔ plano validados (E-033) se puede medir cuánto se parecen las decisiones de un delineante real a las reglas del generador para bridas y casquillos.",
+      "pasos": [
+        "Lector de STEP propio (superficies analíticas): eje principal, Ø coaxiales exteriores e interiores (según el sentido de la cara), taladros paralelos al eje (Ø y circunferencia), conos y posiciones axiales.",
+        "Extractor de cotas del PDF: los planos de Leister se dibujaron con Solid Edge; las cotas usan su fuente de cotas y los símbolos Ø, □ van en una fuente de símbolos aparte. Se emparejan por posición y sentido de lectura; se reconocen roscas (G 1/4\") y entrecaras (SW).",
+        "Cotas de las reglas a partir de la geometría: todos los Ø coaxiales (R-B2b/R-C2), Ø de taladro y circunferencia de taladros (R-B4) y longitudes desde la cara de referencia (R-B5/R-C3).",
+        "Emparejamiento por valor (±0,06 mm) y clasificación de cada cota humana; informe en experiments/referencias_externas/resultados.md."
+      ],
+      "decisiones": [
+        {
+          "decision": "Leer el STEP directamente en Python en vez de usar Inventor.",
+          "justificacion": "Las piezas son de revolución con superficies analíticas; leer cilindros, conos y planos basta, no necesita Inventor y es reproducible."
+        },
+        {
+          "decision": "Clasificar las diferencias en lugar de dar solo un porcentaje.",
+          "justificacion": "Separa lo que es otra forma de dar la misma información (Ø sin símbolo, cadena) de lo que las reglas no cubren (conos, hexágonos, cuadrados, roscas)."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Asociar el símbolo Ø al número por orden de texto daba errores (un «Ø97» que era una longitud).",
+          "solucion": "Se usa la posición: el símbolo debe estar justo antes del número en el sentido de lectura de la línea."
+        },
+        {
+          "problema": "En los conos el radio mínimo salía 0 porque los centros de las circunferencias están en el eje.",
+          "solucion": "Se descartan los puntos sobre el eje al medir los Ø de los extremos."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "12 planos (11 de la web de Leister + 125.316 de TraceParts); 79 cotas humanas, 102 de las reglas.",
+          "resultado": "Coinciden 57. De lo que acota el delineante, las reglas lo reproducen en un 72 % (86 % contando como equivalentes los Ø sin símbolo y las longitudes desde otra cara). De lo que acotarían las reglas, el delineante lo acota en un 56 %."
+        },
+        {
+          "prueba": "Pruebas unitarias con un STEP mínimo de casquillo con valona.",
+          "resultado": "2/2 (geometría, reglas y clasificación); con el resto de Python, 8/8."
+        }
+      ],
+      "referencias": [
+        "src/drawing_ai/validation/referencias_externas.py",
+        "scripts/validacion/referencias_externas.py",
+        "experiments/referencias_externas/resultados.md",
+        "tests/test_referencias_externas.py"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
     "Estado y tareas priorizadas en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación).",
-    "Referencias externas: extraer las cotas de las 12 piezas válidas de Leister (posición en el PDF o DIMENSION del DXF), compararlas con lo que propondrían las reglas; volver a bajar el STEP de 107.254 y el PDF 2D de 179.537; buscar piezas prismáticas y ejes.",
+    "Referencias externas: decidir con el tutor qué reglas nuevas se adoptan (Ø de conos, entrecaras, patrón cuadrado, rosca por designación) y si el espesor del ala se mantiene obligatorio; comparar también la colocación (vista y lado); volver a bajar el STEP de 107.254 y el PDF 2D de 179.537; buscar piezas prismáticas y ejes.",
     "Desarrollo: recolocar NOTAS y símbolos cuando una línea auxiliar anclada los atraviesa (4 de los 5 planos restantes); cruce del Ø h6 con la cota del chavetero en el corte de los ejes; etapa 2 de la migración (D1); búsqueda bibliográfica sistemática.",
     "Autor: pasar el kit output/evaluacion_ciega_v09_v10 a 2–3 evaluadores (validador C) y git push de los commits locales.",
     "Desarrollo inmediato: casos que la colocación no resuelve (placas pequeñas a 1:2 con agujero con ajuste: escala y composición de hoja); Ø concéntricos de las bridas al corte; posición Z duplicada en escuadras; medir textos de notas sobre líneas.",

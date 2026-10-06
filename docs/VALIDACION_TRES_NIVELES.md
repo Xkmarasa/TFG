@@ -186,6 +186,8 @@ Fichas en `dataset/externo/traceparts/fichas.json`. Escala: **GOLD-A** (plano re
 
 **Leister (E-033):** 13 piezas descargadas por el autor en `dataset/externo/leister/`; 11 GOLD-A validadas (caja del STEP en Inventor = cotas del plano), 179.537 sin PDF 2D, 107.254 sin STEP.
 
+**Comparación con las reglas (E-034):** 12 planos, 79 cotas humanas frente a 102 de las reglas; coinciden 57. Las reglas reproducen el 72 % de lo que acota el delineante (86 % con formas equivalentes); el delineante pone el 56 % de lo que acotarían las reglas. Informe: `experiments/referencias_externas/resultados.md`.
+
 ## 7. Plan de implantación
 
 | Fase | Contenido | Depende de | Esfuerzo |
