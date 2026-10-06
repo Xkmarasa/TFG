@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 694220793,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:40:19",
+  "fecha": "2026-10-06T01:50:56",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -420,21 +420,21 @@
       "Regla": "R-P5 radios de cajera iguales en una sola cota 4× R",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 9.955602460922195,
-      "TextoY": 14.674525339903079,
+      "TextoX": 11.314449635696413,
+      "TextoY": 16.635341653020678,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.551,
-      "RelY": -0.174,
-      "Zona": "inferior",
-      "DistVistaMm": 11.8,
+      "RelX": 0.702,
+      "RelY": 0.116,
+      "Zona": "interior",
+      "DistVistaMm": 0,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 8 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 35.3
+      "MovidaMm": 16
     },
     {
       "Id": "E1",
@@ -1353,21 +1353,20 @@
   "colocacion_global": {
     "Cotas": 14,
     "Movidas": 3,
-    "CosteInicial": 14000,
-    "CosteFinal": 108,
+    "CosteInicial": 12860,
+    "CosteFinal": 100.8,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
-    "Reparadas": 1,
+    "Reparadas": 0,
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
     "Puntuacion": 100,
     "Errores": 0,
-    "Avisos": 3,
+    "Avisos": 2,
     "Incidencias": [
-      "Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '10', '22,5' — un delineante las agruparía por tipo (PRO-03/04).",
-      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '180', '45', '4× R8' — un delineante las agruparía por tipo (PRO-03/04).",
+      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealVertical): '4× R8', '5' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-estilo-lineas: Auxiliar de '5' de 0,25 cm (< 0,5) — línea raquítica (PRO-05)."
     ],
     "Estadisticas": {
@@ -1378,20 +1377,20 @@
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,18",
       "leaders": "1",
-      "leader_longitud_media_mm": "25,5",
-      "leader_longitud_max_mm": "25,5",
-      "alineacion_pct": "57",
+      "leader_longitud_media_mm": "22,6",
+      "leader_longitud_max_mm": "22,6",
+      "alineacion_pct": "50",
       "cruces_extension_contorno": "7",
-      "pro_avisos": "3",
+      "pro_avisos": "2",
       "cotas": "14",
       "cotas_angulares": "0",
       "vistas": "6",
-      "tiempo_analisis_ms": "773",
+      "tiempo_analisis_ms": "1319",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 16,
   "estado": "ok",
-  "segundos": 4.6
+  "segundos": 6.7
 }

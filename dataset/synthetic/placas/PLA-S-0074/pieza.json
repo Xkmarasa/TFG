@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 919562781,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:44:58",
+  "fecha": "2026-10-06T01:56:19",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -285,21 +285,21 @@
       "Regla": "R-P4 Ø con ajuste H7",
       "Norma": "UNE-EN ISO 286-1",
       "Ok": true,
-      "TextoX": 11.449846011364997,
-      "TextoY": 20.26595454001272,
+      "TextoX": 3.6926125843286526,
+      "TextoY": 20.94903810567666,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "VIEW1",
-      "RelX": 0.759,
-      "RelY": 0.582,
-      "Zona": "interior",
-      "DistVistaMm": 0,
+      "RelX": -0.154,
+      "RelY": 0.673,
+      "Zona": "izquierda",
+      "DistVistaMm": 13.1,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 16 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 8
+      "MovidaMm": 109.8
     },
     {
       "Id": "S1",
@@ -1189,20 +1189,23 @@
   "colocacion_global": {
     "Cotas": 10,
     "Movidas": 1,
-    "CosteInicial": 4600,
-    "CosteFinal": 703.8,
+    "CosteInicial": 8660,
+    "CosteFinal": 790.2,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
     "Reparadas": 0,
-    "ConViolacionDura": 0
+    "ConViolacionDura": 1
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 100,
-    "Errores": 0,
-    "Avisos": 1,
+    "Puntuacion": 86,
+    "Errores": 1,
+    "Avisos": 3,
     "Incidencias": [
-      "Warning/pro-jerarquia-invertida: '85' (menor) quedó por FUERA de '160' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02)."
+      "Error/fuera-de-hoja: El texto de la cota 'n16' queda fuera del borde útil de la hoja.",
+      "Warning/invade-vista: El texto de 'n16' pisa geometría dibujada de una vista.",
+      "Warning/pro-jerarquia-invertida: '85' (menor) quedó por FUERA de '160' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02).",
+      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+Radial): '20', 'n16' — un delineante las agruparía por tipo (PRO-03/04)."
     ],
     "Estadisticas": {
       "cobertura_agujeros_pct": "14",
@@ -1210,22 +1213,22 @@
       "cota_mayor_mm": "170",
       "distancia_min_texto_texto_cm": "0,44",
       "distancia_min_texto_vista_cm": "0,00",
-      "distancia_min_texto_borde_cm": "0,18",
+      "distancia_min_texto_borde_cm": "-0,33",
       "leaders": "1",
-      "leader_longitud_media_mm": "19,0",
-      "leader_longitud_max_mm": "19,0",
-      "alineacion_pct": "40",
-      "cruces_extension_contorno": "6",
-      "pro_avisos": "1",
+      "leader_longitud_media_mm": "53,1",
+      "leader_longitud_max_mm": "53,1",
+      "alineacion_pct": "60",
+      "cruces_extension_contorno": "7",
+      "pro_avisos": "2",
       "cotas": "10",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "595",
+      "tiempo_analisis_ms": "987",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 14,
   "estado": "ok",
-  "segundos": 4
+  "segundos": 7.2
 }

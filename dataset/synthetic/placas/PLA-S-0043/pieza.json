@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 2055703819,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:42:48",
+  "fecha": "2026-10-06T01:53:33",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -257,13 +257,13 @@
       "Regla": "R-P4 Ø con ajuste H7",
       "Norma": "UNE-EN ISO 286-1",
       "Ok": true,
-      "TextoX": 12.884595440721512,
-      "TextoY": 18.950000000000003,
+      "TextoX": 10.89261258432865,
+      "TextoY": 20.150000000000002,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "VIEW1",
-      "RelX": 0.464,
-      "RelY": 0.315,
+      "RelX": 0.347,
+      "RelY": 0.5,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -271,7 +271,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 24
+      "MovidaMm": 58.3
     },
     {
       "Id": "S1",
@@ -1109,12 +1109,12 @@
   "colocacion_global": {
     "Cotas": 10,
     "Movidas": 1,
-    "CosteInicial": 4660,
-    "CosteFinal": 761.4,
+    "CosteInicial": 5460,
+    "CosteFinal": 715.2,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
-    "Reparadas": 0,
+    "Reparadas": 1,
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
@@ -1123,7 +1123,7 @@
     "Avisos": 4,
     "Incidencias": [
       "Warning/pro-jerarquia-invertida: '85' (menor) quedó por FUERA de '160' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02).",
-      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'n20', '160' — un delineante las agruparía por tipo (PRO-03/04).",
+      "Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'n20', '65' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-estilo-lineas: Auxiliar de '32,5' de 10,5 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
       "Warning/pro-estilo-lineas: Auxiliar de '170' de 17,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05)."
     ],
@@ -1135,20 +1135,20 @@
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,18",
       "leaders": "1",
-      "leader_longitud_media_mm": "22,8",
-      "leader_longitud_max_mm": "22,8",
+      "leader_longitud_media_mm": "24,8",
+      "leader_longitud_max_mm": "24,8",
       "alineacion_pct": "20",
       "cruces_extension_contorno": "6",
       "pro_avisos": "4",
       "cotas": "10",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "785",
+      "tiempo_analisis_ms": "928",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 13,
   "estado": "ok",
-  "segundos": 4.8
+  "segundos": 5.4
 }

@@ -3,7 +3,7 @@
   "familia": "Brida o disco",
   "semilla": 705352819,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:53:48",
+  "fecha": "2026-10-06T02:07:03",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -58,21 +58,21 @@
       "Regla": "R-B2 diámetro en vista circular con Ø",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 5.867730834284471,
-      "TextoY": 13.247957621039035,
+      "TextoX": 7.499999999999996,
+      "TextoY": 9.571796769724493,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": -0.126,
-      "RelY": 0.139,
-      "Zona": "izquierda",
-      "DistVistaMm": 11.3,
+      "RelX": 0.056,
+      "RelY": -0.27,
+      "Zona": "inferior",
+      "DistVistaMm": 24.3,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 180 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": null,
-      "MovidaMm": 25.4
+      "MovidaMm": 19.3
     },
     {
       "Id": "D3",
@@ -85,13 +85,13 @@
       "Regla": "R-B2 diámetro en vista circular con Ø",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 10.161146728047616,
-      "TextoY": 14.384226384287546,
+      "TextoX": 9.594744111674235,
+      "TextoY": 15.4,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.351,
-      "RelY": 0.265,
+      "RelX": 0.288,
+      "RelY": 0.378,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -99,7 +99,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": null,
-      "MovidaMm": 0
+      "MovidaMm": 7.7
     },
     {
       "Id": "P1",
@@ -112,13 +112,13 @@
       "Regla": "R-B4 Ø primitivo sobre línea de centros",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 14.568830622393131,
-      "TextoY": 19.053130689734683,
+      "TextoX": 14.99745668525696,
+      "TextoY": 19.571150005215408,
       "Prioridad": "P0",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.841,
-      "RelY": 0.784,
+      "RelX": 0.889,
+      "RelY": 0.841,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -126,7 +126,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": null,
-      "MovidaMm": 8
+      "MovidaMm": 0
     },
     {
       "Id": "T1",
@@ -830,7 +830,7 @@
     "Cruces": 3,
     "Revertidas": 0,
     "Reparadas": 2,
-    "ConViolacionDura": 1
+    "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
     "Puntuacion": 94,
@@ -847,22 +847,22 @@
       "cota_mayor_mm": "180",
       "distancia_min_texto_texto_cm": "0,44",
       "distancia_min_texto_vista_cm": "0,00",
-      "distancia_min_texto_borde_cm": "3,23",
+      "distancia_min_texto_borde_cm": "4,38",
       "leaders": "3",
-      "leader_longitud_media_mm": "19,5",
-      "leader_longitud_max_mm": "26,4",
+      "leader_longitud_media_mm": "25,0",
+      "leader_longitud_max_mm": "35,9",
       "alineacion_pct": "33",
       "cruces_extension_contorno": "3",
       "pro_avisos": "0",
       "cotas": "6",
       "cotas_angulares": "0",
       "vistas": "8",
-      "tiempo_analisis_ms": "874",
+      "tiempo_analisis_ms": "1745",
       "cobertura_falsos_positivos_descartados": "2",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 10,
   "estado": "ok",
-  "segundos": 7.7
+  "segundos": 11.1
 }

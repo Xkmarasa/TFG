@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 1076956391,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:42:04",
+  "fecha": "2026-10-06T01:52:51",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -285,21 +285,21 @@
       "Regla": "R-P4 Ø con ajuste H7",
       "Norma": "UNE-EN ISO 286-1",
       "Ok": true,
-      "TextoX": 13.173855572383,
-      "TextoY": 23.42269155610133,
+      "TextoX": 20.53285883243453,
+      "TextoY": 23.400000000000006,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "VIEW1",
-      "RelX": 1.635,
-      "RelY": 1.003,
+      "RelX": 3.107,
+      "RelY": 1,
       "Zona": "superior-derecha",
-      "DistVistaMm": 31.7,
+      "DistVistaMm": 105.3,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 20 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 37
+      "MovidaMm": 79.8
     },
     {
       "Id": "S1",
@@ -367,12 +367,12 @@
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
       "TextoX": 13.265225603871421,
-      "TextoY": 20.150000000000002,
+      "TextoY": 19.35,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
       "RelX": 1.653,
-      "RelY": 0.5,
+      "RelY": 0.377,
       "Zona": "derecha",
       "DistVistaMm": 32.7,
       "Estado": "Validada",
@@ -380,7 +380,7 @@
       "Grupo": "serie-y",
       "Fila": 3,
       "Lado": "Derecha",
-      "MovidaMm": 0
+      "MovidaMm": 8
     },
     {
       "Id": "E1",
@@ -1188,48 +1188,46 @@
   ],
   "colocacion_global": {
     "Cotas": 10,
-    "Movidas": 1,
-    "CosteInicial": 4600,
-    "CosteFinal": 775.8,
+    "Movidas": 2,
+    "CosteInicial": 3460,
+    "CosteFinal": 801.3,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
-    "Revertidas": 1,
-    "Reparadas": 0,
-    "ConViolacionDura": 2
+    "Revertidas": 0,
+    "Reparadas": 1,
+    "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 89,
-    "Errores": 1,
-    "Avisos": 4,
+    "Puntuacion": 96,
+    "Errores": 0,
+    "Avisos": 3,
     "Incidencias": [
-      "Warning/invade-vista: El texto de 'n20' pisa geometría dibujada de una vista.",
       "Warning/cruce-linea: La línea de la cota '105' cruza la de 'n20'.",
-      "Warning/pro-jerarquia-invertida: '65' (menor) quedó por FUERA de '105' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02).",
-      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealVertical): 'n20', '130' — un delineante las agruparía por tipo (PRO-03/04).",
-      "Error/texto-sobre-linea: El texto de 'n20' queda sobre una línea de la cota '130'."
+      "Warning/cruce-linea: La línea de la cota 'n20' cruza la de '130'.",
+      "Warning/pro-jerarquia-invertida: '65' (menor) quedó por FUERA de '105' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02)."
     ],
     "Estadisticas": {
       "cobertura_agujeros_pct": "14",
       "envolvente_mm": "130",
       "cota_mayor_mm": "130",
       "distancia_min_texto_texto_cm": "0,43",
-      "distancia_min_texto_vista_cm": "0,00",
+      "distancia_min_texto_vista_cm": "0,22",
       "distancia_min_texto_borde_cm": "0,18",
       "leaders": "1",
-      "leader_longitud_media_mm": "60,5",
-      "leader_longitud_max_mm": "60,5",
+      "leader_longitud_media_mm": "129,3",
+      "leader_longitud_max_mm": "129,3",
       "alineacion_pct": "40",
       "cruces_extension_contorno": "7",
-      "pro_avisos": "2",
+      "pro_avisos": "1",
       "cotas": "10",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "1463",
+      "tiempo_analisis_ms": "773",
       "cobertura_falsos_positivos_descartados": "1",
-      "texto_sobre_linea": "1"
+      "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 14,
   "estado": "ok",
-  "segundos": 7.5
+  "segundos": 5.2
 }

@@ -41,40 +41,45 @@ Medido con el extractor de métricas del proyecto previo sobre los 240 planos:
 
 Las mismas piezas (mismas semillas) se generaron con v0.9 y con v1.0 y se midieron con el **mismo** analizador de calidad reutilizado, cuya puntuación va de 0 a 100.
 
-**Resultado definitivo (240 planos).** Antes de comparar, los planos v0.9 se re-midieron con el QA final (modo `--reqa`), de modo que las dos versiones se puntúan con las mismas reglas, incluida la regla R-G3 del autor (ningún número sobre líneas ni otros elementos):
+**Resultado definitivo (240 planos, 2026-10-06).** Antes de comparar, los planos v0.9 se re-midieron con el QA final (modo `--reqa`), de modo que las dos versiones se puntúan con las mismas reglas, incluida la regla R-G3 del autor. La versión 1.0 escribe el texto de los Ø y los radios **horizontal**: así Inventor da su caja exacta y la regla se mide sin estimaciones.
 
 | Familia | Planos | Puntuación v0.9 | Puntuación v1.0 | Mejor / igual / peor |
 |---|---|---|---|---|
-| Placas | 80 | 92,0 | 99,3 | 52 / 27 / 1 |
-| Ejes | 50 | 94,8 | 99,2 | 38 / 12 / 0 |
+| Placas | 80 | 92,0 | 99,3 | 51 / 28 / 1 |
+| Ejes | 50 | 94,8 | 99,6 | 43 / 7 / 0 |
 | Bridas y discos | 50 | 91,7 | 96,1 | 33 / 17 / 0 |
 | Casquillos | 20 | 96,0 | 100,0 | 14 / 6 / 0 |
 | Escuadras | 40 | 97,0 | 97,0 | 0 / 40 / 0 |
-| **Total** | **240** | **93,7** | **98,3** | **137 / 102 / 1** |
+| **Total** | **240** | **93,7** | **98,4** | **141 / 98 / 1** |
 
 | Planos con al menos un caso de… | v0.9 | v1.0 |
 |---|---|---|
-| Número sobre líneas de otras cotas, de centros o de notas (R-G3) | 77 | 8 |
-| Texto sobre geometría de una vista | 95 | 4 |
-| Cruce de líneas de cota | 130 | 67 |
+| Número sobre líneas de otras cotas, de centros o de notas (R-G3) | 77 | 2 |
+| Texto sobre geometría de una vista | 95 | 3 |
+| Cruce de líneas de cota | 130 | 68 |
 | Solape de textos | 0 | 0 |
 | Texto fuera del borde útil | 0 | 1 |
 | Medida repetida en dos vistas | 41 | 41 |
 
-En los 240 planos v1.0, el optimizador movió 228 de 2.353 cotas, la guardia deshizo 7 movimientos que empeoraban la posición real y la reparación recolocó 73 cotas. **16 planos conservan alguna violación dura**: en su mayoría, placas pequeñas a escala 1:2 con agujero central con ajuste, donde el texto con tolerancia no cabe limpio. La comparación por decisiones confirma que la arquitectura v1.0 no cambia qué se acota: recall y precision del 100 %, misma vista y misma representación en el 100 % de las parejas de cotas.
+En los 240 planos v1.0, el optimizador movió 227 de 2.353 cotas, la guardia deshizo 9 movimientos que empeoraban la posición real y la reparación recolocó 81 cotas. **5 planos conservan alguna violación dura.** El único plano que empeora (PLA-S-0074) es una placa pequeña a escala 1:2 donde el Ø16 H7 con tolerancia no cabe; su solución es de escala o composición, no de colocación. La comparación por decisiones confirma que la arquitectura v1.0 no cambia qué se acota: recall y precision del 100 %, misma vista y misma representación en el 100 % de las parejas.
 
-Los defectos que quedan son **reales y estructurales**:
+Defectos reales que quedan:
 
 - en las bridas, las cotas Ø concéntricas de la vista circular se cruzan en el centro (50 de 50 planos);
-- en las escuadras, la posición Z de los taladros se acota en dos vistas (40 de 40).
+- en las escuadras, la posición Z se acota en dos vistas (40 de 40).
 
-[PENDIENTE: la caja orientada con que se mide el texto de los Ø subestima su longitud. En PLA-S-0001 el inicio del texto «Ø20» toca la circunferencia del agujero y el QA le da 100. Las cifras de «texto sobre geometría» de los Ø son, por tanto, optimistas hasta calibrarla.]
+La revisión visual encontró además dos casos que la medida todavía no cubre:
+
+- un texto Ø pegado a la circunferencia de centros de los taladros de una brida (línea de centros circular);
+- una tolerancia pegada a una nota de chaflán.
+
+[PENDIENTE: completar la regla R-G3 con líneas de centros circulares y con textos de notas frente a textos de cota.]
 
 La Figura 1 y la Figura 2 muestran el mismo plano en las dos versiones. En v0.9, las líneas auxiliares de las columnas de taladros parten de la fila inferior y cruzan toda la placa. En v1.0, el `Colocador` elige el taladro equivalente más cercano a la serie y las líneas auxiliares son cortas.
 
 ![Placa PLA-S-0001 generada con v0.9: las líneas auxiliares de la serie superior atraviesan la placa desde la fila inferior de taladros.](img/2026-09-30_v09_PLA-S-0001.png)
 
-![La misma placa generada con v1.0: anclas equivalentes en la fila superior, líneas auxiliares cortas, cotas en su fila y símbolo de rugosidad en un hueco libre. El inicio del texto Ø20 aún toca la circunferencia (pendiente).](img/2026-10-01_v10_PLA-S-0001_RG3.png)
+![La misma placa generada con v1.0: anclas equivalentes en la fila superior, líneas auxiliares cortas, cotas en su fila, texto del Ø horizontal en un hueco sin líneas y símbolo de rugosidad en un hueco libre.](img/2026-10-06_v10_PLA-S-0001_horizontal.png)
 
 ## Incidencias de los validadores
 

@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 890160797,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:44:48",
+  "fecha": "2026-10-06T01:56:05",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -313,13 +313,13 @@
       "Regla": "R-P4 Ø con ajuste H7",
       "Norma": "UNE-EN ISO 286-1",
       "Ok": true,
-      "TextoX": 7.389469795061988,
-      "TextoY": 17.427694954802714,
+      "TextoX": 9.85,
+      "TextoY": 17.000961894323343,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "VIEW1",
-      "RelX": 0.319,
-      "RelY": 0.375,
+      "RelX": 0.647,
+      "RelY": 0.314,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -327,7 +327,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 50.6
+      "MovidaMm": 51.5
     },
     {
       "Id": "S1",
@@ -421,15 +421,15 @@
       "Regla": "R-P6 radios iguales en una sola cota 4× R",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 3.7190983634149744,
-      "TextoY": 14.482706218607017,
+      "TextoX": 2.812495281744022,
+      "TextoY": 14.509774392356725,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": -0.171,
-      "RelY": -0.045,
+      "RelX": -0.292,
+      "RelY": -0.041,
       "Zona": "inferior-izquierda",
-      "DistVistaMm": 13.2,
+      "DistVistaMm": 22.1,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 3 mm = esperada",
       "Grupo": null,
@@ -1347,24 +1347,20 @@
   "colocacion_global": {
     "Cotas": 13,
     "Movidas": 1,
-    "CosteInicial": 4600,
-    "CosteFinal": 747,
+    "CosteInicial": 2660,
+    "CosteFinal": 688.8,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
-    "Reparadas": 0,
-    "ConViolacionDura": 3
+    "Reparadas": 1,
+    "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 95,
-    "Errores": 1,
-    "Avisos": 4,
+    "Puntuacion": 100,
+    "Errores": 0,
+    "Avisos": 1,
     "Incidencias": [
-      "Warning/pro-jerarquia-invertida: '75' (menor) quedó por FUERA de '95' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02).",
-      "Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'n35', '115' — un delineante las agruparía por tipo (PRO-03/04).",
-      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealVertical): '4× R3', '25' — un delineante las agruparía por tipo (PRO-03/04).",
-      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '95', 'n35' — un delineante las agruparía por tipo (PRO-03/04).",
-      "Error/texto-sobre-linea: El texto de 'n35' queda sobre una línea de la cota '75'."
+      "Warning/pro-jerarquia-invertida: '75' (menor) quedó por FUERA de '95' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02)."
     ],
     "Estadisticas": {
       "cobertura_agujeros_pct": "38",
@@ -1372,23 +1368,22 @@
       "cota_mayor_mm": "150",
       "distancia_min_texto_texto_cm": "0,44",
       "distancia_min_texto_vista_cm": "0,00",
-      "distancia_min_texto_borde_cm": "0,18",
+      "distancia_min_texto_borde_cm": "0,05",
       "leaders": "2",
-      "leader_longitud_media_mm": "11,1",
-      "leader_longitud_max_mm": "13,6",
-      "alineacion_pct": "54",
+      "leader_longitud_media_mm": "20,1",
+      "leader_longitud_max_mm": "22,3",
+      "alineacion_pct": "0",
       "cruces_extension_contorno": "8",
-      "pro_avisos": "4",
+      "pro_avisos": "1",
       "cotas": "13",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "658",
+      "tiempo_analisis_ms": "1563",
       "cobertura_falsos_positivos_descartados": "1",
-      "invade_vista_falsos_positivos_caja": "1",
-      "texto_sobre_linea": "1"
+      "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 16,
   "estado": "ok",
-  "segundos": 6.3
+  "segundos": 9
 }

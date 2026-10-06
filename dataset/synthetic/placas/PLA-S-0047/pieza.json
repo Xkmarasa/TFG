@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 1306172246,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:43:04",
+  "fecha": "2026-10-06T01:53:50",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -368,12 +368,12 @@
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
       "TextoX": 13,
-      "TextoY": 19.509632581777495,
+      "TextoY": 19.909632581777494,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
       "RelX": 0.5,
-      "RelY": 0.602,
+      "RelY": 0.671,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -381,7 +381,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Interior",
-      "MovidaMm": 0
+      "MovidaMm": 4
     },
     {
       "Id": "K2",
@@ -395,12 +395,12 @@
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
       "TextoX": 14.565367418222502,
-      "TextoY": 20.525000000000002,
+      "TextoY": 18.925,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
       "RelX": 0.598,
-      "RelY": 0.778,
+      "RelY": 0.5,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -408,7 +408,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Interior",
-      "MovidaMm": 16
+      "MovidaMm": 0
     },
     {
       "Id": "K3",
@@ -448,13 +448,13 @@
       "Regla": "R-P5 radios de cajera iguales en una sola cota 4× R",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 13.634725827092845,
-      "TextoY": 17.824767729850507,
+      "TextoX": 13.805255888325762,
+      "TextoY": 19.175,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.54,
-      "RelY": 0.309,
+      "RelX": 0.55,
+      "RelY": 0.543,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -462,7 +462,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 11.4
+      "MovidaMm": 6.8
     },
     {
       "Id": "E1",
@@ -1433,19 +1433,20 @@
   "colocacion_global": {
     "Cotas": 15,
     "Movidas": 2,
-    "CosteInicial": 10000,
-    "CosteFinal": 80.7,
+    "CosteInicial": 10060,
+    "CosteFinal": 125.4,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
-    "Reparadas": 0,
-    "ConViolacionDura": 0
+    "Reparadas": 1,
+    "ConViolacionDura": 1
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 100,
+    "Puntuacion": 96,
     "Errores": 0,
-    "Avisos": 2,
+    "Avisos": 3,
     "Incidencias": [
+      "Warning/invade-vista: El texto de '50' pisa geometría dibujada de una vista.",
       "Warning/pro-estilo-lineas: Auxiliar de '320' de 16,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
       "Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) — línea raquítica (PRO-05)."
     ],
@@ -1453,25 +1454,24 @@
       "cobertura_agujeros_pct": "33",
       "envolvente_mm": "320",
       "cota_mayor_mm": "320",
-      "distancia_min_texto_texto_cm": "0,36",
+      "distancia_min_texto_texto_cm": "0,02",
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,18",
       "leaders": "1",
-      "leader_longitud_media_mm": "13,6",
-      "leader_longitud_max_mm": "13,6",
-      "alineacion_pct": "20",
-      "cruces_extension_contorno": "8",
+      "leader_longitud_media_mm": "25,8",
+      "leader_longitud_max_mm": "25,8",
+      "alineacion_pct": "33",
+      "cruces_extension_contorno": "9",
       "pro_avisos": "2",
       "cotas": "15",
       "cotas_angulares": "0",
       "vistas": "6",
-      "tiempo_analisis_ms": "1121",
+      "tiempo_analisis_ms": "1568",
       "cobertura_falsos_positivos_descartados": "1",
-      "invade_vista_falsos_positivos_caja": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 17,
   "estado": "ok",
-  "segundos": 6.2
+  "segundos": 7.2
 }

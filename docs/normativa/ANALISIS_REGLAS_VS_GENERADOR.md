@@ -175,17 +175,17 @@ Medido con el analizador de calidad de 3DDescomposer, las mismas semillas y el f
 | Planos con cruces de líneas de cota | 48 | 5 |
 | Planos mejor / igual / peor | — | 52 / 28 / 0 |
 
-**Las 240 piezas (2026-10-01), con la regla R-G3 del autor y las dos versiones re-medidas con el mismo QA:**
+**Las 240 piezas (2026-10-06), con la regla R-G3 del autor, el texto de Ø y radios horizontal y las dos versiones re-medidas con el mismo QA:**
 
 | Familia | v0.9 | v1.0 | Mejor / igual / peor |
 |---|---|---|---|
-| Placas | 92,0 | 99,3 | 52 / 27 / 1 |
-| Ejes | 94,8 | 99,2 | 38 / 12 / 0 |
+| Placas | 92,0 | 99,3 | 51 / 28 / 1 |
+| Ejes | 94,8 | 99,6 | 43 / 7 / 0 |
 | Bridas | 91,7 | 96,1 | 33 / 17 / 0 |
 | Casquillos | 96,0 | 100,0 | 14 / 6 / 0 |
 | Escuadras | 97,0 | 97,0 | 0 / 40 / 0 |
 
-Planos con algún número sobre líneas (R-G3): de 77 a 8. Planos con texto sobre geometría: de 95 a 4. Quedan como incumplimientos reales:
+Planos con algún número sobre líneas (R-G3): de 77 a 2. Planos con texto sobre geometría: de 95 a 3. Quedan como incumplimientos reales:
 
 - **§16:** los Ø concéntricos de las bridas, que se cruzan en el centro;
 - **§53:** la cota Z duplicada en las escuadras.

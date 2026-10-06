@@ -210,6 +210,7 @@ public sealed class Medidor
                             cands.Add(horizontal ? (0, sg * 0.4 * i) : (sg * 0.4 * i, 0));      // cambiar de fila (solo fuera de series)
             }
             var mejor = (V: v0, Dx: 0.0, Dy: 0.0);
+            var aplicado = (Dx: 0.0, Dy: 0.0);   // última posición puesta en Inventor
             var pruebas = 0;
             foreach (var (dx, dy) in cands.OrderBy(c => c.Dx * c.Dx + c.Dy * c.Dy))
             {
@@ -220,6 +221,7 @@ public sealed class Medidor
                 try
                 {
                     d.Text.Origin = app.TransientGeometry.CreatePoint2d(o0.X + dx, o0.Y + dy);
+                    aplicado = (dx, dy);
                     sheet.Update();
                     if (radial) sheet.Update();   // el texto de un Ø/radio se reorienta en la segunda actualización
                     Refrescar(d);
@@ -231,12 +233,16 @@ public sealed class Medidor
                 }
                 catch (Exception ex) { if (System.Environment.GetEnvironmentVariable("SG_DEBUG") == "1") log($"      [debug] {nombre(d)}: {ex.Message}"); }
             }
-            try
-            {
-                d.Text.Origin = app.TransientGeometry.CreatePoint2d(o0.X + mejor.Dx, o0.Y + mejor.Dy);
-                sheet.Update(); sheet.Update();
-            }
-            catch { }
+            // Solo se vuelve a mover si la mejor no es la que ya está puesta: con el texto horizontal en línea, poner dos
+            // veces la misma posición no da siempre el mismo resultado (Inventor elige el lado de la directriz según el
+            // estado anterior), así que una posición medida como limpia se deja tal cual.
+            if (aplicado != (mejor.Dx, mejor.Dy))
+                try
+                {
+                    d.Text.Origin = app.TransientGeometry.CreatePoint2d(o0.X + mejor.Dx, o0.Y + mejor.Dy);
+                    sheet.Update(); sheet.Update();
+                }
+                catch { }
             Refrescar(d);
             mejor.V = Violaciones(d);   // valor REAL final (lo que verá el QA)
             if (mejor.V < v0) { reparadas++; log($"    reparación: {nombre(d)} {v0} → {mejor.V} (texto movido {Math.Sqrt(mejor.Dx * mejor.Dx + mejor.Dy * mejor.Dy) * 10:0} mm)"); }

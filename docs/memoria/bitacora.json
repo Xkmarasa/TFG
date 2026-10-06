@@ -1436,11 +1436,75 @@
         "benchmark/schemas/drawing_intent.schema.json"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-026",
+      "fecha": "2026-10-06",
+      "titulo": "Repositorio en GitHub y texto de Ø y radios horizontal (D2)",
+      "fase": "Infraestructura / dataset — QA",
+      "contexto": "Primera subida del proyecto a su repositorio y resolución del pendiente prioritario D2: la medida del texto de los Ø, que en PLA-S-0001 seguía tocando el agujero con una puntuación de 100.",
+      "pasos": [
+        "Repositorio del proyecto: https://github.com/Xkmarasa/TFG. git init local, remoto origin y credential.useHttpPath=true para que la credencial se guarde solo para ese repositorio. El autor creó un fine-grained token limitado a TFG (Contents: lectura y escritura) y lo introdujo él mismo en el primer push (commit e9c4749, 1.544 ficheros, ~109 MB). En el chat, el acceso a GitHub quedó restringido a ese repositorio.",
+        "Diagnóstico de D2: la caja de texto que da Inventor está alineada con los ejes de la hoja; con el texto de Ø y radios inclinado a lo largo de la directriz (estilo kInlineAlignedDimensionText), estimar su caja orientada no era fiable.",
+        "Cambio de estilo: texto de Ø y radios horizontal, en línea con la directriz (kInlineHorizontalDimensionText). La caja de Inventor pasa a ser exacta y la regla R-G3 se mide sin estimaciones.",
+        "Corrección en la reparación: si la última posición probada es la mejor, no se vuelve a aplicar (con texto horizontal, aplicar dos veces la misma posición no da siempre el mismo resultado).",
+        "Regeneración de las 240 piezas (la tarea en segundo plano se detuvo por su límite de tiempo en la escuadra 11 y se completó relanzando las escuadras 12 a 40) y A/B frente a la referencia v0.9 re-medida."
+      ],
+      "decisiones": [
+        {
+          "decision": "Texto horizontal para Ø y radios en lugar de seguir estimando la caja de un texto inclinado.",
+          "justificacion": "Elimina la causa del error de medida en vez de compensarla, y se lee sin girar el plano. Es una decisión de estilo (nivel C): la práctica ISO admite ambas formas."
+        },
+        {
+          "decision": "Restringir la credencial de GitHub por repositorio y por permisos.",
+          "justificacion": "Mínimo privilegio: el token solo puede leer y escribir el contenido de TFG y caduca; credential.useHttpPath impide que se use para otros repositorios desde este equipo."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El push desde el entorno de Claude fallaba: el Administrador de credenciales de Git no podía pedir el token sin una terminal interactiva, y la terminal integrada no cargaba su integración.",
+          "solucion": "El autor ejecutó el push en su propia terminal e introdujo el token."
+        },
+        {
+          "problema": "La regeneración en segundo plano se detuvo por límite de tiempo (Inventor se ralentizó a ~40 s por pieza de madrugada).",
+          "solucion": "Cada pieza se guarda al terminarla: se cerraron los documentos huérfanos y se relanzaron solo las piezas pendientes. Lección: reiniciar Inventor antes de lotes largos y lanzarlos por familias."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B definitivo con texto horizontal (240 planos, mismas reglas).",
+          "resultado": "Puntuación media 93,7 → 98,4. Placas 92,0 → 99,3; ejes 94,8 → 99,6; bridas 91,7 → 96,1; casquillos 96,0 → 100; escuadras 97,0 → 97,0. Mejor / igual / peor: 141 / 98 / 1 (PLA-S-0074, 88 → 86: el texto del Ø16 H7 no cabe en la placa a escala 1:2)."
+        },
+        {
+          "prueba": "Regla R-G3 y restricciones duras.",
+          "resultado": "Planos con números sobre líneas: 77 → 2. Texto sobre geometría: 95 → 3. Planos con alguna violación dura tras la reparación: 16 → 5."
+        },
+        {
+          "prueba": "Revisión visual de PLA-S-0001, -0035, -0074, -0077, BRI-S-0007 y EJE-S-0035.",
+          "resultado": "El Ø20 H7 de PLA-S-0001 queda limpio. Defectos que el control aún no ve: en bridas, el texto Ø puede quedar sobre la circunferencia de centros de los taladros (línea de centros circular, no medida); en EJE-S-0035, la tolerancia del Ø12 h6 queda pegada a la nota de chaflán."
+        },
+        {
+          "prueba": "Completitud, autovalidación y pruebas.",
+          "resultado": "240/240 (2.909 intenciones, 0 sin cubrir); 3.145/3.145; 20/20."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/DrawingKit.cs (estilos)",
+        "cad/tools/SyntheticGen/Medidor.cs",
+        "output/AB_v09_v10.md",
+        "https://github.com/Xkmarasa/TFG"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-06_v10_PLA-S-0001_horizontal.png",
+          "pie": "PLA-S-0001 con el texto de Ø horizontal: el Ø20 H7 queda en un hueco sin líneas, encima de la placa, y el símbolo Ra 1,6 en un hueco libre."
+        }
+      ]
     }
   ],
   "pendientes": [
     "Estado y tareas priorizadas en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación).",
-    "PRIORITARIO: la caja orientada del texto de los Ø subestima su longitud (PLA-S-0001: el texto toca el agujero y el QA da 100). Calibrarla con la geometría real del texto y volver a medir; hasta entonces, las cifras de «texto sobre geometría» de los Ø son optimistas.",
+    "R-G3 incompleta: medir las líneas de centros CIRCULARES (circunferencia de taladros de las bridas) y los textos de notas frente a textos de cota (EJE-S-0035: tolerancia pegada a la nota de chaflán). PLA-S-0074: el Ø16 H7 no cabe a 1:2 (escala o composición).",
     "Desarrollo inmediato: casos que la colocación no resuelve (placas pequeñas a 1:2 con agujero con ajuste: escala y composición de hoja); Ø concéntricos de las bridas al corte; posición Z duplicada en escuadras; medir textos de notas sobre líneas.",
     "Desarrollo: etapa 2 de la migración (colocación de ejes, bridas, casquillos y escuadras en el Colocador); necesidad y redundancia como paso explícito; adecuación de vista desde la geometría.",
     "Regenerar la hoja de verificación (--force, tras comprobar que no tiene correcciones del autor) y qa_metricas.csv (--qa).",

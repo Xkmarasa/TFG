@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 2101739085,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:41:16",
+  "fecha": "2026-10-06T01:52:03",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -285,13 +285,13 @@
       "Regla": "R-P4 Ø con ajuste H7",
       "Norma": "UNE-EN ISO 286-1",
       "Ok": true,
-      "TextoX": 17.33129257789387,
-      "TextoY": 21.67247416023022,
+      "TextoX": 19.949278120107248,
+      "TextoY": 22.91098897155006,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "VIEW1",
-      "RelX": 0.617,
-      "RelY": 0.734,
+      "RelX": 0.747,
+      "RelY": 0.925,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -299,7 +299,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 14.7
+      "MovidaMm": 4
     },
     {
       "Id": "S1",
@@ -1189,8 +1189,8 @@
   "colocacion_global": {
     "Cotas": 10,
     "Movidas": 1,
-    "CosteInicial": 4600,
-    "CosteFinal": 657.6,
+    "CosteInicial": 4660,
+    "CosteFinal": 674.4,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
@@ -1214,20 +1214,20 @@
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,18",
       "leaders": "1",
-      "leader_longitud_media_mm": "18,2",
-      "leader_longitud_max_mm": "18,2",
+      "leader_longitud_media_mm": "46,9",
+      "leader_longitud_max_mm": "46,9",
       "alineacion_pct": "0",
       "cruces_extension_contorno": "6",
       "pro_avisos": "3",
       "cotas": "10",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "449",
+      "tiempo_analisis_ms": "859",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 14,
   "estado": "ok",
-  "segundos": 3.4
+  "segundos": 4.3
 }

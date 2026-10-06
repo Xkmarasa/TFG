@@ -21,7 +21,7 @@ Versiones del generador: SyntheticGen 1.0 (2026-09-30) (240)
 
 **Por prioridad:** P0 200, P1 194, P3 50
 
-**Por zona respecto a su vista:** interior 112, derecha 98, superior 89, inferior-derecha 50, inferior 23, izquierda 20, superior-derecha 2
+**Por zona respecto a su vista:** interior 104, derecha 102, superior 89, inferior-derecha 50, inferior-izquierda 20, inferior 14, izquierda 13, superior-derecha 2
 
 ## casquillos
 
@@ -45,7 +45,7 @@ Versiones del generador: SyntheticGen 1.0 (2026-09-30) (240)
 
 **Por prioridad:** P0 219, P1 615, P3 50
 
-**Por zona respecto a su vista:** superior 375, interior 190, inferior 80, izquierda 59, superior-derecha 38, superior-izquierda 33, inferior-izquierda 32, derecha 27
+**Por zona respecto a su vista:** superior 371, interior 189, inferior 84, izquierda 66, superior-derecha 39, superior-izquierda 33, inferior-izquierda 32, derecha 20
 
 ## escuadras
 
@@ -69,7 +69,7 @@ Versiones del generador: SyntheticGen 1.0 (2026-09-30) (240)
 
 **Por prioridad:** P0 614, P1 350, P3 80
 
-**Por zona respecto a su vista:** superior 374, derecha 294, interior 101, izquierda 86, superior-derecha 83, inferior-izquierda 23, inferior 3
+**Por zona respecto a su vista:** superior 380, derecha 295, interior 89, izquierda 89, superior-derecha 84, inferior-izquierda 22, inferior-derecha 3, inferior 2
 
 ## Cotas por norma de referencia
 

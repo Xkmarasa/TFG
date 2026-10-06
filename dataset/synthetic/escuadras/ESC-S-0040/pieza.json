@@ -3,7 +3,7 @@
   "familia": "Escuadra en L",
   "semilla": 1884595104,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T20:02:42",
+  "fecha": "2026-10-06T02:33:35",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -181,13 +181,13 @@
       "Regla": "R-L2 radio interior con R",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 8.262877641620126,
-      "TextoY": 22.837122358379876,
+      "TextoX": 9.156852359128008,
+      "TextoY": 22.93534165516272,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.302,
-      "RelY": 0.427,
+      "RelX": 0.465,
+      "RelY": 0.447,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -1454,7 +1454,7 @@
     "Incidencias": [
       "Warning/duplicados: 3 medida(s) repetidas en más de una vista con el mismo tipo y valor (la deduplicación por valor debería haber conservado una sola — revisar).",
       "Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '85', 'R8' — un delineante las agruparía por tipo (PRO-03/04).",
-      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+Radial): '60', 'R8' — un delineante las agruparía por tipo (PRO-03/04).",
+      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '95', 'R8' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) — línea raquítica (PRO-05).",
       "Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) — línea raquítica (PRO-05)."
     ],
@@ -1466,20 +1466,20 @@
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,48",
       "leaders": "1",
-      "leader_longitud_media_mm": "21,2",
-      "leader_longitud_max_mm": "21,2",
+      "leader_longitud_media_mm": "28,1",
+      "leader_longitud_max_mm": "28,1",
       "alineacion_pct": "47",
       "cruces_extension_contorno": "10",
       "pro_avisos": "4",
       "cotas": "15",
       "cotas_angulares": "0",
       "vistas": "8",
-      "tiempo_analisis_ms": "1574",
+      "tiempo_analisis_ms": "5368",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 18,
   "estado": "ok",
-  "segundos": 7.9
+  "segundos": 23.2
 }

@@ -1,121 +1,121 @@
-[19:55:32] Conectado a Inventor 2027.1 en marcha
-[19:55:32] Conectado a Inventor 2027.1 en marcha
-[19:55:32] CAS-S-0001 (semilla 1191104129)
-[19:55:34]     [colocaci¢n] Layout de cotas optimizado: coste 4000  43 en 11 pasada(s), 1 de 5 cota(s) movida(s).
-[19:55:34]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  43,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:55:35]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
-[19:55:36]    ok ú 8/8 cotas autovalidadas ú 4,3 s
-[19:55:36] CAS-S-0002 (semilla 961566237)
-[19:55:39]     [colocaci¢n] Layout de cotas optimizado: coste 4000  43 en 12 pasada(s), 1 de 5 cota(s) movida(s).
-[19:55:39]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  43,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:55:41]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:55:41]       ú Warning/pro-estilo-lineas: Auxiliar de '2' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[19:55:42]    ok ú 8/8 cotas autovalidadas ú 6,1 s
-[19:55:42] CAS-S-0003 (semilla 1915117636)
-[19:55:46]     [colocaci¢n] Layout de cotas optimizado: coste 4000  101 en 10 pasada(s), 1 de 6 cota(s) movida(s).
-[19:55:46]     colocaci¢n global: 1/6 cotas movidas ú coste 4000  100,8 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:55:47]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:55:47]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+LinealHorizontal): '20', '22' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:55:47]       ú Warning/pro-estilo-lineas: Auxiliar de '2' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[19:55:49]    ok ú 10/10 cotas autovalidadas ú 6,9 s
-[19:55:49] CAS-S-0004 (semilla 403670665)
-[19:55:52]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 5 cota(s) movida(s).
-[19:55:52]     colocaci¢n global: 0/5 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:55:53]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
-[19:55:56]    ok ú 8/8 cotas autovalidadas ú 6,4 s
-[19:55:56] CAS-S-0005 (semilla 1557139782)
-[19:55:58]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 3 cota(s) movida(s).
-[19:55:58]     colocaci¢n global: 0/3 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:55:59]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:55:59]       ú Warning/pro-estilo-lineas: Auxiliar de '60' de 12,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
-[19:56:01]    ok ú 6/6 cotas autovalidadas ú 5,2 s
-[19:56:01] CAS-S-0006 (semilla 132961474)
-[19:56:04]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 5 cota(s) movida(s).
-[19:56:04]     colocaci¢n global: 0/5 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:56:05]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:56:05]       ú Warning/pro-estilo-lineas: Auxiliar de '2' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[19:56:07]    ok ú 8/8 cotas autovalidadas ú 6 s
-[19:56:07] CAS-S-0007 (semilla 733958752)
-[19:56:10]     [colocaci¢n] Layout de cotas optimizado: coste 4000  86 en 10 pasada(s), 1 de 5 cota(s) movida(s).
-[19:56:10]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  86,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:56:12]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:56:12]       ú Warning/pro-estilo-lineas: Auxiliar de '60' de 12,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
-[19:56:12]       ú Warning/pro-estilo-lineas: Auxiliar de '2' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[19:56:14]    ok ú 8/8 cotas autovalidadas ú 6,3 s
-[19:56:14] CAS-S-0008 (semilla 226806123)
-[19:56:17]     [colocaci¢n] Layout de cotas optimizado: coste 4000  86 en 11 pasada(s), 1 de 6 cota(s) movida(s).
-[19:56:17]     colocaci¢n global: 1/6 cotas movidas ú coste 4000  86,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:56:19]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
-[19:56:21]    ok ú 10/10 cotas autovalidadas ú 7,1 s
-[19:56:21] CAS-S-0009 (semilla 435879617)
-[19:56:24]     [colocaci¢n] Layout de cotas optimizado: coste 4000  14 en 10 pasada(s), 1 de 5 cota(s) movida(s).
-[19:56:24]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  14,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:56:25]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
-[19:56:27]    ok ú 8/8 cotas autovalidadas ú 6 s
-[19:56:27] CAS-S-0010 (semilla 90636940)
-[19:56:30]     [colocaci¢n] Layout de cotas optimizado: coste 4000  72 en 12 pasada(s), 1 de 4 cota(s) movida(s).
-[19:56:30]     colocaci¢n global: 1/4 cotas movidas ú coste 4000  72 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:56:31]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
-[19:56:33]    ok ú 8/8 cotas autovalidadas ú 6,2 s
-[19:56:33] CAS-S-0011 (semilla 937608254)
-[19:56:36]     [colocaci¢n] Layout de cotas optimizado: coste 4000  14 en 12 pasada(s), 1 de 5 cota(s) movida(s).
-[19:56:36]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  14,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:56:37]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:56:37]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '15', '22' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:56:39]    ok ú 8/8 cotas autovalidadas ú 6,4 s
-[19:56:39] CAS-S-0012 (semilla 1735909926)
-[19:56:42]     [colocaci¢n] Layout de cotas optimizado: coste 4000  58 en 11 pasada(s), 1 de 5 cota(s) movida(s).
-[19:56:42]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  57,6 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:56:44]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
-[19:56:45]    ok ú 8/8 cotas autovalidadas ú 5,9 s
-[19:56:45] CAS-S-0013 (semilla 2034929259)
-[19:56:48]     [colocaci¢n] Layout de cotas optimizado: coste 4000  29 en 11 pasada(s), 1 de 5 cota(s) movida(s).
-[19:56:48]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  28,8 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:56:50]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:56:50]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '25', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:56:52]    ok ú 8/8 cotas autovalidadas ú 6,3 s
-[19:56:52] CAS-S-0014 (semilla 2139226693)
-[19:56:55]     [colocaci¢n] Layout de cotas optimizado: coste 4000  72 en 11 pasada(s), 1 de 6 cota(s) movida(s).
-[19:56:55]     colocaci¢n global: 1/6 cotas movidas ú coste 4000  72 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:56:57]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:56:57]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+LinealHorizontal): '52', '24' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:56:57]       ú Warning/pro-estilo-lineas: Auxiliar de '4' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[19:56:59]    ok ú 10/10 cotas autovalidadas ú 7 s
-[19:56:59] CAS-S-0015 (semilla 178728281)
-[19:57:02]     [colocaci¢n] Layout de cotas optimizado: coste 4000  115 en 12 pasada(s), 1 de 4 cota(s) movida(s).
-[19:57:02]     colocaci¢n global: 1/4 cotas movidas ú coste 4000  115,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:57:04]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
-[19:57:05]    ok ú 8/8 cotas autovalidadas ú 6,6 s
-[19:57:05] CAS-S-0016 (semilla 174737945)
-[19:57:08]     [colocaci¢n] Layout de cotas optimizado: coste 4000  86 en 10 pasada(s), 1 de 3 cota(s) movida(s).
-[19:57:08]     colocaci¢n global: 1/3 cotas movidas ú coste 4000  86,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:57:09]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:57:09]       ú Warning/pro-estilo-lineas: Auxiliar de '55' de 11,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
-[19:57:11]    ok ú 6/6 cotas autovalidadas ú 5,5 s
-[19:57:11] CAS-S-0017 (semilla 496496318)
-[19:57:14]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 3 cota(s) movida(s).
-[19:57:14]     colocaci¢n global: 0/3 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:57:15]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
-[19:57:16]    ok ú 6/6 cotas autovalidadas ú 5,2 s
-[19:57:16] CAS-S-0018 (semilla 57225015)
-[19:57:19]     [colocaci¢n] Layout de cotas optimizado: coste 4000  14 en 10 pasada(s), 1 de 5 cota(s) movida(s).
-[19:57:19]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  14,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:57:21]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:57:21]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '15', '18' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:57:21]       ú Warning/pro-estilo-lineas: Auxiliar de '26' de 13,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
-[19:57:22]    ok ú 8/8 cotas autovalidadas ú 6,1 s
-[19:57:22] CAS-S-0019 (semilla 1844883752)
-[19:57:26]     [colocaci¢n] Layout de cotas optimizado: coste 4000  72 en 11 pasada(s), 1 de 6 cota(s) movida(s).
-[19:57:26]     colocaci¢n global: 1/6 cotas movidas ú coste 4000  72 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:57:28]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:57:28]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '2', '32' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:57:28]       ú Warning/pro-estilo-lineas: Auxiliar de '2' de 0,20 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[19:57:30]    ok ú 10/10 cotas autovalidadas ú 7,2 s
-[19:57:30] CAS-S-0020 (semilla 826713044)
-[19:57:33]     [colocaci¢n] Layout de cotas optimizado: coste 14000  65 en 13 pasada(s), 2 de 6 cota(s) movida(s).
-[19:57:33]     colocaci¢n global: 2/6 cotas movidas ú coste 14000  64,8 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[19:57:35]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:57:35]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '13', '28', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:57:35]       ú Warning/pro-estilo-lineas: Auxiliar de '3' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[19:57:37]    ok ú 10/10 cotas autovalidadas ú 6,9 s
-[19:57:37] Lote Casquillo: 20 ok, 0 fallidas, 0 ya hechas
+[02:10:24] Conectado a Inventor 2027.1 en marcha
+[02:10:24] Conectado a Inventor 2027.1 en marcha
+[02:10:24] CAS-S-0001 (semilla 1191104129)
+[02:10:29]     [colocaci¢n] Layout de cotas optimizado: coste 4000  43 en 11 pasada(s), 1 de 5 cota(s) movida(s).
+[02:10:29]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  43,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:10:33]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
+[02:10:37]    ok ú 8/8 cotas autovalidadas ú 12,5 s
+[02:10:37] CAS-S-0002 (semilla 961566237)
+[02:10:44]     [colocaci¢n] Layout de cotas optimizado: coste 4000  43 en 12 pasada(s), 1 de 5 cota(s) movida(s).
+[02:10:44]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  43,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:10:47]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:10:47]       ú Warning/pro-estilo-lineas: Auxiliar de '2' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[02:10:50]    ok ú 8/8 cotas autovalidadas ú 12,8 s
+[02:10:50] CAS-S-0003 (semilla 1915117636)
+[02:10:59]     [colocaci¢n] Layout de cotas optimizado: coste 4000  101 en 10 pasada(s), 1 de 6 cota(s) movida(s).
+[02:10:59]     colocaci¢n global: 1/6 cotas movidas ú coste 4000  100,8 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:11:02]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:11:02]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+LinealHorizontal): '20', '22' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:11:02]       ú Warning/pro-estilo-lineas: Auxiliar de '2' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[02:11:05]    ok ú 10/10 cotas autovalidadas ú 14,7 s
+[02:11:05] CAS-S-0004 (semilla 403670665)
+[02:11:10]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 5 cota(s) movida(s).
+[02:11:10]     colocaci¢n global: 0/5 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:11:14]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
+[02:11:17]    ok ú 8/8 cotas autovalidadas ú 12,3 s
+[02:11:17] CAS-S-0005 (semilla 1557139782)
+[02:11:22]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 3 cota(s) movida(s).
+[02:11:23]     colocaci¢n global: 0/3 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:11:26]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:11:26]       ú Warning/pro-estilo-lineas: Auxiliar de '60' de 12,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[02:11:29]    ok ú 6/6 cotas autovalidadas ú 11,8 s
+[02:11:29] CAS-S-0006 (semilla 132961474)
+[02:11:34]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 5 cota(s) movida(s).
+[02:11:34]     colocaci¢n global: 0/5 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:11:36]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:11:36]       ú Warning/pro-estilo-lineas: Auxiliar de '2' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[02:11:38]    ok ú 8/8 cotas autovalidadas ú 8,9 s
+[02:11:38] CAS-S-0007 (semilla 733958752)
+[02:11:41]     [colocaci¢n] Layout de cotas optimizado: coste 4000  86 en 10 pasada(s), 1 de 5 cota(s) movida(s).
+[02:11:41]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  86,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:11:43]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:11:43]       ú Warning/pro-estilo-lineas: Auxiliar de '60' de 12,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[02:11:43]       ú Warning/pro-estilo-lineas: Auxiliar de '2' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[02:11:44]    ok ú 8/8 cotas autovalidadas ú 6,3 s
+[02:11:44] CAS-S-0008 (semilla 226806123)
+[02:11:49]     [colocaci¢n] Layout de cotas optimizado: coste 4000  86 en 11 pasada(s), 1 de 6 cota(s) movida(s).
+[02:11:49]     colocaci¢n global: 1/6 cotas movidas ú coste 4000  86,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:11:52]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
+[02:11:53]    ok ú 10/10 cotas autovalidadas ú 8,9 s
+[02:11:53] CAS-S-0009 (semilla 435879617)
+[02:11:57]     [colocaci¢n] Layout de cotas optimizado: coste 4000  14 en 10 pasada(s), 1 de 5 cota(s) movida(s).
+[02:11:57]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  14,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:11:59]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
+[02:12:01]    ok ú 8/8 cotas autovalidadas ú 8,2 s
+[02:12:01] CAS-S-0010 (semilla 90636940)
+[02:12:08]     [colocaci¢n] Layout de cotas optimizado: coste 4000  72 en 12 pasada(s), 1 de 4 cota(s) movida(s).
+[02:12:08]     colocaci¢n global: 1/4 cotas movidas ú coste 4000  72 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:12:10]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
+[02:12:12]    ok ú 8/8 cotas autovalidadas ú 10,5 s
+[02:12:12] CAS-S-0011 (semilla 937608254)
+[02:12:18]     [colocaci¢n] Layout de cotas optimizado: coste 4000  14 en 12 pasada(s), 1 de 5 cota(s) movida(s).
+[02:12:18]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  14,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:12:22]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:12:22]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '15', '22' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:12:28]    ok ú 8/8 cotas autovalidadas ú 15,6 s
+[02:12:28] CAS-S-0012 (semilla 1735909926)
+[02:12:40]     [colocaci¢n] Layout de cotas optimizado: coste 4000  58 en 11 pasada(s), 1 de 5 cota(s) movida(s).
+[02:12:41]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  57,6 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:12:45]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
+[02:12:48]    ok ú 8/8 cotas autovalidadas ú 19,9 s
+[02:12:48] CAS-S-0013 (semilla 2034929259)
+[02:13:01]     [colocaci¢n] Layout de cotas optimizado: coste 4000  29 en 11 pasada(s), 1 de 5 cota(s) movida(s).
+[02:13:01]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  28,8 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:13:04]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:13:04]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '25', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:13:08]    ok ú 8/8 cotas autovalidadas ú 20,2 s
+[02:13:08] CAS-S-0014 (semilla 2139226693)
+[02:13:24]     [colocaci¢n] Layout de cotas optimizado: coste 4000  72 en 11 pasada(s), 1 de 6 cota(s) movida(s).
+[02:13:25]     colocaci¢n global: 1/6 cotas movidas ú coste 4000  72 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:13:28]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:13:28]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+LinealHorizontal): '52', '24' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:13:28]       ú Warning/pro-estilo-lineas: Auxiliar de '4' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[02:13:30]    ok ú 10/10 cotas autovalidadas ú 21,5 s
+[02:13:30] CAS-S-0015 (semilla 178728281)
+[02:13:38]     [colocaci¢n] Layout de cotas optimizado: coste 4000  115 en 12 pasada(s), 1 de 4 cota(s) movida(s).
+[02:13:39]     colocaci¢n global: 1/4 cotas movidas ú coste 4000  115,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:13:43]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
+[02:13:47]    ok ú 8/8 cotas autovalidadas ú 17,2 s
+[02:13:47] CAS-S-0016 (semilla 174737945)
+[02:13:53]     [colocaci¢n] Layout de cotas optimizado: coste 4000  86 en 10 pasada(s), 1 de 3 cota(s) movida(s).
+[02:13:54]     colocaci¢n global: 1/3 cotas movidas ú coste 4000  86,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:13:56]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:13:56]       ú Warning/pro-estilo-lineas: Auxiliar de '55' de 11,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[02:14:01]    ok ú 6/6 cotas autovalidadas ú 13,6 s
+[02:14:01] CAS-S-0017 (semilla 496496318)
+[02:14:07]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 3 cota(s) movida(s).
+[02:14:07]     colocaci¢n global: 0/3 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:14:10]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
+[02:14:14]    ok ú 6/6 cotas autovalidadas ú 13,3 s
+[02:14:14] CAS-S-0018 (semilla 57225015)
+[02:14:22]     [colocaci¢n] Layout de cotas optimizado: coste 4000  14 en 10 pasada(s), 1 de 5 cota(s) movida(s).
+[02:14:22]     colocaci¢n global: 1/5 cotas movidas ú coste 4000  14,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:14:26]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:14:26]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '15', '18' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:14:26]       ú Warning/pro-estilo-lineas: Auxiliar de '26' de 13,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[02:14:30]    ok ú 8/8 cotas autovalidadas ú 15,8 s
+[02:14:30] CAS-S-0019 (semilla 1844883752)
+[02:14:41]     [colocaci¢n] Layout de cotas optimizado: coste 4000  72 en 11 pasada(s), 1 de 6 cota(s) movida(s).
+[02:14:42]     colocaci¢n global: 1/6 cotas movidas ú coste 4000  72 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:14:47]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:14:47]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '2', '32' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:14:47]       ú Warning/pro-estilo-lineas: Auxiliar de '2' de 0,20 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[02:14:52]    ok ú 10/10 cotas autovalidadas ú 21,2 s
+[02:14:52] CAS-S-0020 (semilla 826713044)
+[02:15:01]     [colocaci¢n] Layout de cotas optimizado: coste 14000  65 en 13 pasada(s), 2 de 6 cota(s) movida(s).
+[02:15:02]     colocaci¢n global: 2/6 cotas movidas ú coste 14000  64,8 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[02:15:06]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:15:06]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '13', '28', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:15:06]       ú Warning/pro-estilo-lineas: Auxiliar de '3' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[02:15:10]    ok ú 10/10 cotas autovalidadas ú 18,3 s
+[02:15:10] Lote Casquillo: 20 ok, 0 fallidas, 0 ya hechas

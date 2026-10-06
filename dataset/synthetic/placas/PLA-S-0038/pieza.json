@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 763977052,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:42:21",
+  "fecha": "2026-10-06T01:53:07",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -392,13 +392,13 @@
       "Regla": "R-P5 radios de cajera iguales en una sola cota 4× R",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 9.300928542378191,
-      "TextoY": 19.335402958105938,
+      "TextoX": 10.189449635696358,
+      "TextoY": 19.635341653020685,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.492,
-      "RelY": 0.323,
+      "RelX": 0.593,
+      "RelY": 0.373,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -406,7 +406,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 7.3
+      "MovidaMm": 4
     },
     {
       "Id": "E1",
@@ -1273,7 +1273,7 @@
   "colocacion_global": {
     "Cotas": 13,
     "Movidas": 3,
-    "CosteInicial": 12000,
+    "CosteInicial": 8060,
     "CosteFinal": 57.6,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
@@ -1286,7 +1286,7 @@
     "Errores": 0,
     "Avisos": 2,
     "Incidencias": [
-      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '165', '4× R8', '175', '85' — un delineante las agruparía por tipo (PRO-03/04).",
+      "Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): '4× R8', '105' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-estilo-lineas: Auxiliar de '2' de 0,10 cm (< 0,5) — línea raquítica (PRO-05)."
     ],
     "Estadisticas": {
@@ -1297,20 +1297,20 @@
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,19",
       "leaders": "1",
-      "leader_longitud_media_mm": "20,6",
-      "leader_longitud_max_mm": "20,6",
-      "alineacion_pct": "46",
+      "leader_longitud_media_mm": "29,8",
+      "leader_longitud_max_mm": "29,8",
+      "alineacion_pct": "54",
       "cruces_extension_contorno": "6",
       "pro_avisos": "2",
       "cotas": "13",
       "cotas_angulares": "0",
       "vistas": "6",
-      "tiempo_analisis_ms": "952",
+      "tiempo_analisis_ms": "1308",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 15,
   "estado": "ok",
-  "segundos": 6.2
+  "segundos": 5.1
 }

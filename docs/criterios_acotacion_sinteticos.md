@@ -62,6 +62,8 @@ El QA cuenta cada caso restante como error `texto-sobre-linea` (−5 puntos).
 
 **Cómo se mide el texto.** Inventor solo da la caja del texto alineada con los ejes de la hoja. Para un texto en diagonal (los Ø y los radios se alinean con su directriz) esa caja es mucho mayor que el texto: 2,5 × 4 cm para un «Ø16 H7» con tolerancia. Por eso el `Medidor` reconstruye la **caja orientada** (ancho, alto y ángulo) y mide con ella. Con la caja alineada, casi cualquier posición «tocaba» algo y la reparación no encontraba sitio; el analizador reutilizado tiene el mismo sesgo en su aviso `invade-vista`, que se descarta cuando la caja orientada no toca nada.
 
+**Texto de Ø y radios horizontal (v1.0, 2026-10-06).** El texto de las cotas de diámetro y radio se escribe **horizontal, en línea con la directriz**, en lugar de inclinado a lo largo de ella (estilo `kInlineHorizontalDimensionText` de Inventor). Se lee sin girar el plano, y la práctica ISO admite ambas formas, así que es una decisión de **estilo** (nivel C). Sobre todo, con el texto horizontal la caja que da Inventor es exacta, y la regla R-G3 se mide sin estimaciones. La caja orientada solo sigue haciendo falta para medir planos ajenos con texto inclinado, como los v0.9.
+
 **Reparación de Ø y radios.** Las posiciones candidatas se generan en anillos alrededor del **centro del círculo** acotado (8 radios × 12 direcciones) y cada una se **aplica y se mide** en Inventor, porque el texto se reorienta al moverlo y ninguna predicción es fiable.
 
 ## Rugosidad superficial (todas las familias, v0.6)

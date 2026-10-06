@@ -1,421 +1,398 @@
-[19:50:34] Conectado a Inventor 2027.1 en marcha
-[19:50:34] Conectado a Inventor 2027.1 en marcha
-[19:50:34] BRI-S-0001 (semilla 551049934)
-[19:50:36]     [colocaci¢n] Layout de cotas optimizado: coste 2910  2702 en 11 pasada(s), 2 de 6 cota(s) movida(s).
-[19:50:37]     reparaci¢n: D1 2  0 (texto movido 71 mm)
-[19:50:37]     colocaci¢n global: 2/6 cotas movidas ú coste 2910  2702,4 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:50:39]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:50:39]       ú Warning/cruce-linea: La l¡nea de la cota 'n160' cruza la de 'n60'.
-[19:50:39]       ú Warning/cruce-linea: La l¡nea de la cota 'n160' cruza la de 'n110'.
-[19:50:39]       ú Warning/cruce-linea: La l¡nea de la cota 'n60' cruza la de 'n110'.
-[19:50:41]    ok ú 10/10 cotas autovalidadas ú 7 s
-[19:50:41] BRI-S-0002 (semilla 450096162)
-[19:50:45]     [colocaci¢n] Layout de cotas optimizado: coste 2520  2482 en 11 pasada(s), 1 de 6 cota(s) movida(s).
-[19:50:45]     reparaci¢n: D1 4  0 (texto movido 39 mm)
-[19:50:45]     colocaci¢n global: 1/6 cotas movidas ú coste 2520  2481,6 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:50:46]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:50:46]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n65'.
-[19:50:46]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n115'.
-[19:50:46]       ú Warning/cruce-linea: La l¡nea de la cota 'n65' cruza la de 'n115'.
-[19:50:48]    ok ú 10/10 cotas autovalidadas ú 6,9 s
-[19:50:48] BRI-S-0003 (semilla 1810320952)
-[19:50:51]     [colocaci¢n] Layout de cotas optimizado: coste 4860  912 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:50:51]     colocaci¢n global: 1/4 cotas movidas ú coste 4860  911,9 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[19:50:52]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:50:52]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n155'.
-[19:50:52]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealHorizontal): 'n155', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:50:55]    ok ú 8/8 cotas autovalidadas ú 6,6 s
-[19:50:55] BRI-S-0004 (semilla 1145159767)
-[19:50:59]     [colocaci¢n] Layout de cotas optimizado: coste 2460  2460 en 10 pasada(s), 0 de 6 cota(s) movida(s).
-[19:50:59]     reparaci¢n: D1 4  0 (texto movido 25 mm)
-[19:50:59]     reparaci¢n: P1 2  0 (texto movido 8 mm)
-[19:51:00]     colocaci¢n global: 2/6 cotas movidas ú coste 2460  2460 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 1
-[19:51:01]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:51:01]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n50'.
-[19:51:01]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n95'.
-[19:51:01]       ú Warning/cruce-linea: La l¡nea de la cota 'n50' cruza la de 'n95'.
-[19:51:03]    ok ú 10/10 cotas autovalidadas ú 7,9 s
-[19:51:03] BRI-S-0005 (semilla 1303231794)
-[19:51:06]     [colocaci¢n] Layout de cotas optimizado: coste 980  975 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:51:06]     colocaci¢n global: 1/4 cotas movidas ú coste 980  975,2 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[19:51:07]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:51:07]       ú Warning/cruce-linea: La l¡nea de la cota 'n100' cruza la de 'n75'.
-[19:51:07]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '25', '10' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:51:09]    ok ú 8/8 cotas autovalidadas ú 5,5 s
-[19:51:09] BRI-S-0006 (semilla 759242918)
-[19:51:12]     [colocaci¢n] Layout de cotas optimizado: coste 2460  2460 en 10 pasada(s), 0 de 6 cota(s) movida(s).
-[19:51:12]     reparaci¢n: D1 4  0 (texto movido 25 mm)
-[19:51:13]     reparaci¢n: P1 2  0 (texto movido 8 mm)
-[19:51:13]     colocaci¢n global: 2/6 cotas movidas ú coste 2460  2460 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 1
-[19:51:14]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:51:14]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n60'.
-[19:51:14]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n105'.
-[19:51:14]       ú Warning/cruce-linea: La l¡nea de la cota 'n60' cruza la de 'n105'.
-[19:51:16]    ok ú 10/10 cotas autovalidadas ú 7,2 s
-[19:51:16] BRI-S-0007 (semilla 1486902474)
-[19:51:19]     [colocaci¢n] Layout de cotas optimizado: coste 2460  2460 en 10 pasada(s), 0 de 6 cota(s) movida(s).
-[19:51:19]     reparaci¢n: D1 4  0 (texto movido 27 mm)
-[19:51:20]     reparaci¢n: P1 2  0 (texto movido 8 mm)
-[19:51:20]     colocaci¢n global: 2/6 cotas movidas ú coste 2460  2460 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 1
-[19:51:21]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:51:21]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n45'.
-[19:51:21]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n85'.
-[19:51:21]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n85'.
-[19:51:23]    ok ú 10/10 cotas autovalidadas ú 6,9 s
-[19:51:23] BRI-S-0008 (semilla 1376166177)
-[19:51:26]     [colocaci¢n] Layout de cotas optimizado: coste 860  807 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:51:26]     reparaci¢n: D1 2  0 (texto movido 21 mm)
-[19:51:26]     colocaci¢n global: 1/4 cotas movidas ú coste 860  807,2 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:51:27]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:51:27]       ú Warning/cruce-linea: La l¡nea de la cota 'n130' cruza la de 'n50'.
-[19:51:30]    ok ú 8/8 cotas autovalidadas ú 7 s
-[19:51:30] BRI-S-0009 (semilla 1087804862)
-[19:51:33]     [colocaci¢n] Layout de cotas optimizado: coste 2520  2474 en 10 pasada(s), 1 de 6 cota(s) movida(s).
-[19:51:33]     reparaci¢n: D1 4  0 (texto movido 36 mm)
-[19:51:34]     colocaci¢n global: 1/6 cotas movidas ú coste 2520  2474,4 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:51:35]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:51:35]       ú Warning/cruce-linea: La l¡nea de la cota 'n140' cruza la de 'n45'.
-[19:51:35]       ú Warning/cruce-linea: La l¡nea de la cota 'n140' cruza la de 'n66'.
-[19:51:35]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n66'.
-[19:51:37]    ok ú 10/10 cotas autovalidadas ú 7,3 s
-[19:51:37] BRI-S-0010 (semilla 344905615)
-[19:51:41]     [colocaci¢n] Layout de cotas optimizado: coste 920  865 en 10 pasada(s), 2 de 4 cota(s) movida(s).
-[19:51:41]     colocaci¢n global: 2/4 cotas movidas ú coste 920  864,8 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[19:51:42]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:51:42]       ú Warning/cruce-linea: La l¡nea de la cota 'n80' cruza la de 'n40'.
-[19:51:42]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealHorizontal): 'n40', '14' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:51:43]    ok ú 8/8 cotas autovalidadas ú 5,9 s
-[19:51:43] BRI-S-0011 (semilla 1277657775)
-[19:51:45]     [colocaci¢n] Layout de cotas optimizado: coste 10460  2549 en 11 pasada(s), 2 de 6 cota(s) movida(s).
-[19:51:45]     reparaci¢n: D1 4  0 (texto movido 30 mm)
-[19:51:46]     reparaci¢n: E2 sin posici¢n mejor (2; 15 candidatas medidas)
-[19:51:46]     colocaci¢n global: 3/6 cotas movidas ú coste 10460  2549,4 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 1
-[19:51:47]     QA: 89/100 (1 errores, 4 avisos; texto sobre l¡nea: 1)
-[19:51:47]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n55'.
-[19:51:47]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n80'.
-[19:51:47]       ú Warning/cruce-linea: La l¡nea de la cota 'n55' cruza la de 'n80'.
-[19:51:47]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '40', 'n80' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:51:47]       ú Error/texto-sobre-linea: Una l¡nea de la cota '40' pasa sobre el texto de una nota o de un s¡mbolo.
-[19:51:48]    ok ú 10/10 cotas autovalidadas ú 4,9 s
-[19:51:48] BRI-S-0012 (semilla 2099198145)
-[19:51:50]     [colocaci¢n] Layout de cotas optimizado: coste 800  800 en 9 pasada(s), 0 de 4 cota(s) movida(s).
-[19:51:50]     reparaci¢n: D1 2  0 (texto movido 13 mm)
-[19:51:50]     colocaci¢n global: 1/4 cotas movidas ú coste 800  800 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:51:51]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:51:51]       ú Warning/cruce-linea: La l¡nea de la cota 'n100' cruza la de 'n55'.
-[19:51:51]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '14', 'n55' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:51:51]    ok ú 8/8 cotas autovalidadas ú 3,4 s
-[19:51:51] BRI-S-0013 (semilla 92831943)
-[19:51:53]     [colocaci¢n] Layout de cotas optimizado: coste 4980  1027 en 10 pasada(s), 2 de 4 cota(s) movida(s).
-[19:51:53]     colocaci¢n global: 2/4 cotas movidas ú coste 4980  1027,1 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[19:51:53]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:51:53]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n140'.
-[19:51:53]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial+LinealHorizontal): '20', 'n140', '10' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:51:54]    ok ú 8/8 cotas autovalidadas ú 2,7 s
-[19:51:54] BRI-S-0014 (semilla 1293178835)
-[19:51:56]     [colocaci¢n] Layout de cotas optimizado: coste 4860  912 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:51:56]     reparaci¢n: D1 2  0 (texto movido 14 mm)
-[19:51:56]     colocaci¢n global: 2/4 cotas movidas ú coste 4860  911,9 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:51:57]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:51:57]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n90'.
-[19:51:57]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '20', 'n90' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:51:58]    ok ú 8/8 cotas autovalidadas ú 3,8 s
-[19:51:58] BRI-S-0015 (semilla 1343298242)
-[19:52:00]     [colocaci¢n] Layout de cotas optimizado: coste 800  800 en 9 pasada(s), 0 de 4 cota(s) movida(s).
-[19:52:00]     colocaci¢n global: 0/4 cotas movidas ú coste 800  800 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[19:52:00]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:52:00]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n165'.
-[19:52:01]    ok ú 8/8 cotas autovalidadas ú 3,5 s
-[19:52:01] BRI-S-0016 (semilla 116648)
-[19:52:03]     [colocaci¢n] Layout de cotas optimizado: coste 6460  2481 en 10 pasada(s), 2 de 6 cota(s) movida(s).
-[19:52:04]     reparaci¢n: D1 4  0 (texto movido 39 mm)
-[19:52:04]     colocaci¢n global: 2/6 cotas movidas ú coste 6460  2480,7 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:52:04]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:52:04]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n45'.
-[19:52:04]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n120'.
-[19:52:04]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n120'.
-[19:52:05]    ok ú 10/10 cotas autovalidadas ú 3,6 s
-[19:52:05] BRI-S-0017 (semilla 1345283261)
-[19:52:07]     [colocaci¢n] Layout de cotas optimizado: coste 2460  2460 en 10 pasada(s), 0 de 6 cota(s) movida(s).
-[19:52:07]     reparaci¢n: D1 4  0 (texto movido 27 mm)
-[19:52:07]     colocaci¢n global: 1/6 cotas movidas ú coste 2460  2460 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:52:08]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:52:08]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n55'.
-[19:52:08]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n90'.
-[19:52:08]       ú Warning/cruce-linea: La l¡nea de la cota 'n55' cruza la de 'n90'.
-[19:52:08]    ok ú 10/10 cotas autovalidadas ú 3,3 s
-[19:52:08] BRI-S-0018 (semilla 906203496)
-[19:52:11]     [colocaci¢n] Layout de cotas optimizado: coste 2400  2400 en 10 pasada(s), 0 de 6 cota(s) movida(s).
-[19:52:11]     reparaci¢n: D1 4  0 (texto movido 25 mm)
-[19:52:11]     colocaci¢n global: 1/6 cotas movidas ú coste 2400  2400 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:52:12]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:52:12]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n65'.
-[19:52:12]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n100'.
-[19:52:12]       ú Warning/cruce-linea: La l¡nea de la cota 'n65' cruza la de 'n100'.
-[19:52:13]    ok ú 10/10 cotas autovalidadas ú 4,4 s
-[19:52:13] BRI-S-0019 (semilla 47813818)
-[19:52:14]     [colocaci¢n] Layout de cotas optimizado: coste 920  865 en 10 pasada(s), 2 de 4 cota(s) movida(s).
-[19:52:14]     colocaci¢n global: 2/4 cotas movidas ú coste 920  864,8 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[19:52:15]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:52:15]       ú Warning/cruce-linea: La l¡nea de la cota 'n160' cruza la de 'n70'.
-[19:52:15]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '25', '10' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:52:16]    ok ú 8/8 cotas autovalidadas ú 2,9 s
-[19:52:16] BRI-S-0020 (semilla 909097117)
-[19:52:18]     [colocaci¢n] Layout de cotas optimizado: coste 6460  2505 en 11 pasada(s), 1 de 6 cota(s) movida(s).
-[19:52:18]     reparaci¢n: D1 4  0 (texto movido 25 mm)
-[19:52:18]     reparaci¢n: P1 2  0 (texto movido 8 mm)
-[19:52:18]     colocaci¢n global: 3/6 cotas movidas ú coste 6460  2504,7 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
-[19:52:19]     QA: 94/100 (0 errores, 5 avisos; texto sobre l¡nea: 0)
-[19:52:19]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n70'.
-[19:52:19]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n130'.
-[19:52:19]       ú Warning/cruce-linea: La l¡nea de la cota 'n70' cruza la de 'n130'.
-[19:52:19]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealHorizontal): 'n130', '8' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:52:19]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[19:52:19]    ok ú 10/10 cotas autovalidadas ú 3,6 s
-[19:52:19] BRI-S-0021 (semilla 993102112)
-[19:52:21]     [colocaci¢n] Layout de cotas optimizado: coste 4860  881 en 10 pasada(s), 2 de 4 cota(s) movida(s).
-[19:52:21]     reparaci¢n: D1 2  0 (texto movido 28 mm)
-[19:52:21]     colocaci¢n global: 2/4 cotas movidas ú coste 4860  880,7 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:52:21]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:52:21]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n55'.
-[19:52:22]    ok ú 8/8 cotas autovalidadas ú 2,6 s
-[19:52:22] BRI-S-0022 (semilla 114841328)
-[19:52:24]     [colocaci¢n] Layout de cotas optimizado: coste 2910  2688 en 11 pasada(s), 2 de 6 cota(s) movida(s).
-[19:52:24]     reparaci¢n: D1 2  0 (texto movido 66 mm)
-[19:52:24]     colocaci¢n global: 2/6 cotas movidas ú coste 2910  2688 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:52:24]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:52:24]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n65'.
-[19:52:24]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n105'.
-[19:52:24]       ú Warning/cruce-linea: La l¡nea de la cota 'n65' cruza la de 'n105'.
-[19:52:25]    ok ú 10/10 cotas autovalidadas ú 3,2 s
-[19:52:25] BRI-S-0023 (semilla 785164581)
-[19:52:27]     [colocaci¢n] Layout de cotas optimizado: coste 1040  997 en 10 pasada(s), 2 de 4 cota(s) movida(s).
-[19:52:27]     colocaci¢n global: 2/4 cotas movidas ú coste 1040  996,8 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[19:52:28]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:52:28]       ú Warning/cruce-linea: La l¡nea de la cota 'n160' cruza la de 'n120'.
-[19:52:30]    ok ú 8/8 cotas autovalidadas ú 4,3 s
-[19:52:30] BRI-S-0024 (semilla 1644091320)
-[19:52:33]     [colocaci¢n] Layout de cotas optimizado: coste 2460  2460 en 10 pasada(s), 0 de 6 cota(s) movida(s).
-[19:52:33]     reparaci¢n: D1 4  0 (texto movido 25 mm)
-[19:52:33]     colocaci¢n global: 1/6 cotas movidas ú coste 2460  2460 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:52:35]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:52:35]       ú Warning/cruce-linea: La l¡nea de la cota 'n90' cruza la de 'n45'.
-[19:52:35]       ú Warning/cruce-linea: La l¡nea de la cota 'n90' cruza la de 'n65'.
-[19:52:35]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n65'.
-[19:52:36]    ok ú 10/10 cotas autovalidadas ú 6,8 s
-[19:52:36] BRI-S-0025 (semilla 752067214)
-[19:52:39]     [colocaci¢n] Layout de cotas optimizado: coste 4800  845 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:52:39]     reparaci¢n: D1 2  0 (texto movido 14 mm)
-[19:52:39]     colocaci¢n global: 2/4 cotas movidas ú coste 4800  844,7 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:52:41]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:52:41]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n60'.
-[19:52:41]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '8', 'n60' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:52:43]    ok ú 8/8 cotas autovalidadas ú 6,5 s
-[19:52:43] BRI-S-0026 (semilla 263686510)
-[19:52:46]     [colocaci¢n] Layout de cotas optimizado: coste 2910  2731 en 11 pasada(s), 2 de 6 cota(s) movida(s).
-[19:52:46]     reparaci¢n: D1 2  0 (texto movido 39 mm)
-[19:52:46]     colocaci¢n global: 2/6 cotas movidas ú coste 2910  2731,2 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:52:48]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:52:48]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n55'.
-[19:52:48]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n115'.
-[19:52:48]       ú Warning/cruce-linea: La l¡nea de la cota 'n55' cruza la de 'n115'.
-[19:52:50]    ok ú 10/10 cotas autovalidadas ú 6,6 s
-[19:52:50] BRI-S-0027 (semilla 1872878465)
-[19:52:52]     [colocaci¢n] Layout de cotas optimizado: coste 4860  926 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:52:52]     reparaci¢n: D1 2  0 (texto movido 14 mm)
-[19:52:52]     colocaci¢n global: 2/4 cotas movidas ú coste 4860  926,3 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:52:53]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:52:53]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n60'.
-[19:52:53]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '20', 'n60' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:52:55]    ok ú 8/8 cotas autovalidadas ú 5,7 s
-[19:52:55] BRI-S-0028 (semilla 759573407)
-[19:52:58]     [colocaci¢n] Layout de cotas optimizado: coste 860  814 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:52:58]     reparaci¢n: D1 2  0 (texto movido 24 mm)
-[19:52:58]     colocaci¢n global: 1/4 cotas movidas ú coste 860  814,4 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:53:00]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:53:00]       ú Warning/cruce-linea: La l¡nea de la cota 'n140' cruza la de 'n115'.
-[19:53:02]    ok ú 8/8 cotas autovalidadas ú 6,7 s
-[19:53:02] BRI-S-0029 (semilla 2129272756)
-[19:53:06]     [colocaci¢n] Layout de cotas optimizado: coste 800  800 en 9 pasada(s), 0 de 4 cota(s) movida(s).
-[19:53:06]     reparaci¢n: D1 2  0 (texto movido 14 mm)
-[19:53:06]     colocaci¢n global: 1/4 cotas movidas ú coste 800  800 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:53:08]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:53:08]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n85'.
-[19:53:10]    ok ú 8/8 cotas autovalidadas ú 7,7 s
-[19:53:10] BRI-S-0030 (semilla 1569009863)
-[19:53:13]     [colocaci¢n] Layout de cotas optimizado: coste 4920  926 en 10 pasada(s), 2 de 4 cota(s) movida(s).
-[19:53:13]     reparaci¢n: D1 2  0 (texto movido 26 mm)
-[19:53:13]     colocaci¢n global: 2/4 cotas movidas ú coste 4920  926,3 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:53:14]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:53:14]       ú Warning/cruce-linea: La l¡nea de la cota 'n120' cruza la de 'n75'.
-[19:53:14]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '18', 'n75' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:53:16]    ok ú 8/8 cotas autovalidadas ú 6,5 s
-[19:53:16] BRI-S-0031 (semilla 472225806)
-[19:53:19]     [colocaci¢n] Layout de cotas optimizado: coste 2580  2580 en 10 pasada(s), 0 de 6 cota(s) movida(s).
-[19:53:20]     reparaci¢n: D1 2  0 (texto movido 25 mm)
-[19:53:20]     reparaci¢n: P1 2  0 (texto movido 8 mm)
-[19:53:20]     colocaci¢n global: 2/6 cotas movidas ú coste 2580  2580 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
-[19:53:21]     QA: 94/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
-[19:53:21]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n80'.
-[19:53:21]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n150'.
-[19:53:21]       ú Warning/cruce-linea: La l¡nea de la cota 'n80' cruza la de 'n150'.
-[19:53:21]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[19:53:23]    ok ú 10/10 cotas autovalidadas ú 6,7 s
-[19:53:23] BRI-S-0032 (semilla 1809027)
-[19:53:25]     [colocaci¢n] Layout de cotas optimizado: coste 980  874 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:53:26]     reparaci¢n: D1 2  0 (texto movido 13 mm)
-[19:53:26]     colocaci¢n global: 2/4 cotas movidas ú coste 980  874,4 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:53:27]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:53:27]       ú Warning/cruce-linea: La l¡nea de la cota 'n100' cruza la de 'n55'.
-[19:53:27]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '25', '8' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:53:29]    ok ú 8/8 cotas autovalidadas ú 5,7 s
-[19:53:29] BRI-S-0033 (semilla 1783313620)
-[19:53:32]     [colocaci¢n] Layout de cotas optimizado: coste 980  961 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:53:32]     colocaci¢n global: 1/4 cotas movidas ú coste 980  960,8 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[19:53:33]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:53:33]       ú Warning/cruce-linea: La l¡nea de la cota 'n200' cruza la de 'n140'.
-[19:53:33]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '35', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:53:35]    ok ú 8/8 cotas autovalidadas ú 5,7 s
-[19:53:35] BRI-S-0034 (semilla 880229152)
-[19:53:38]     [colocaci¢n] Layout de cotas optimizado: coste 6460  2512 en 10 pasada(s), 1 de 6 cota(s) movida(s).
-[19:53:39]     reparaci¢n: D1 4  0 (texto movido 27 mm)
-[19:53:39]     reparaci¢n: P1 2  0 (texto movido 8 mm)
-[19:53:39]     colocaci¢n global: 3/6 cotas movidas ú coste 6460  2511,9 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
-[19:53:41]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:53:41]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n55'.
-[19:53:41]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n145'.
-[19:53:41]       ú Warning/cruce-linea: La l¡nea de la cota 'n55' cruza la de 'n145'.
-[19:53:42]    ok ú 10/10 cotas autovalidadas ú 7,9 s
-[19:53:42] BRI-S-0035 (semilla 148651618)
-[19:53:45]     [colocaci¢n] Layout de cotas optimizado: coste 860  843 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:53:45]     colocaci¢n global: 1/4 cotas movidas ú coste 860  843,2 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[19:53:47]     QA: 98/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:53:47]       ú Warning/cruce-linea: La l¡nea de la cota 'n200' cruza la de 'n120'.
-[19:53:47]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealHorizontal): 'n120', '8' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:53:47]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[19:53:48]    ok ú 8/8 cotas autovalidadas ú 6 s
-[19:53:48] BRI-S-0036 (semilla 705352819)
-[19:53:52]     [colocaci¢n] Layout de cotas optimizado: coste 2400  2400 en 10 pasada(s), 0 de 6 cota(s) movida(s).
-[19:53:53]     reparaci¢n: D1 4  0 (texto movido 25 mm)
-[19:53:53]     reparaci¢n: P1 2  0 (texto movido 8 mm)
-[19:53:53]     colocaci¢n global: 2/6 cotas movidas ú coste 2400  2400 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 1
-[19:53:54]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:53:54]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n55'.
-[19:53:54]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n95'.
-[19:53:54]       ú Warning/cruce-linea: La l¡nea de la cota 'n55' cruza la de 'n95'.
-[19:53:56]    ok ú 10/10 cotas autovalidadas ú 7,7 s
-[19:53:56] BRI-S-0037 (semilla 566576358)
-[19:53:59]     [colocaci¢n] Layout de cotas optimizado: coste 920  882 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:53:59]     reparaci¢n: D1 2  0 (texto movido 28 mm)
-[19:53:59]     colocaci¢n global: 1/4 cotas movidas ú coste 920  881,6 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:54:01]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:54:01]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n70'.
-[19:54:01]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '14', 'n70' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:54:03]    ok ú 8/8 cotas autovalidadas ú 6,6 s
-[19:54:03] BRI-S-0038 (semilla 336322734)
-[19:54:06]     [colocaci¢n] Layout de cotas optimizado: coste 4800  852 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:54:06]     reparaci¢n: D1 2  0 (texto movido 10 mm)
-[19:54:06]     colocaci¢n global: 2/4 cotas movidas ú coste 4800  851,9 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:54:07]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:54:07]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n80'.
-[19:54:07]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '14', 'n80' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:54:09]    ok ú 8/8 cotas autovalidadas ú 6,4 s
-[19:54:09] BRI-S-0039 (semilla 1995652473)
-[19:54:12]     [colocaci¢n] Layout de cotas optimizado: coste 860  860 en 9 pasada(s), 0 de 4 cota(s) movida(s).
-[19:54:12]     reparaci¢n: D1 2  0 (texto movido 13 mm)
-[19:54:12]     colocaci¢n global: 1/4 cotas movidas ú coste 860  860 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:54:13]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:54:13]       ú Warning/cruce-linea: La l¡nea de la cota 'n200' cruza la de 'n135'.
-[19:54:13]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '45', '16' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:54:16]    ok ú 8/8 cotas autovalidadas ú 6,3 s
-[19:54:16] BRI-S-0040 (semilla 409014894)
-[19:54:20]     [colocaci¢n] Layout de cotas optimizado: coste 2400  2400 en 10 pasada(s), 0 de 6 cota(s) movida(s).
-[19:54:20]     reparaci¢n: D1 4  0 (texto movido 30 mm)
-[19:54:20]     colocaci¢n global: 1/6 cotas movidas ú coste 2400  2400 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:54:22]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:54:22]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n45'.
-[19:54:22]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n70'.
-[19:54:22]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n70'.
-[19:54:25]    ok ú 10/10 cotas autovalidadas ú 8,8 s
-[19:54:25] BRI-S-0041 (semilla 803720086)
-[19:54:27]     [colocaci¢n] Layout de cotas optimizado: coste 4860  905 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:54:27]     reparaci¢n: D1 2  0 (texto movido 15 mm)
-[19:54:27]     colocaci¢n global: 2/4 cotas movidas ú coste 4860  904,7 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:54:28]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:54:28]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n130'.
-[19:54:28]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[19:54:30]    ok ú 8/8 cotas autovalidadas ú 5,5 s
-[19:54:30] BRI-S-0042 (semilla 719503793)
-[19:54:32]     [colocaci¢n] Layout de cotas optimizado: coste 4800  845 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:54:33]     reparaci¢n: D1 2  0 (texto movido 25 mm)
-[19:54:33]     colocaci¢n global: 2/4 cotas movidas ú coste 4800  844,7 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:54:34]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:54:34]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n65'.
-[19:54:34]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[19:54:36]    ok ú 8/8 cotas autovalidadas ú 5,3 s
-[19:54:36] BRI-S-0043 (semilla 377463099)
-[19:54:38]     [colocaci¢n] Layout de cotas optimizado: coste 980  980 en 9 pasada(s), 0 de 4 cota(s) movida(s).
-[19:54:38]     colocaci¢n global: 0/4 cotas movidas ú coste 980  980 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[19:54:39]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:54:39]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n145'.
-[19:54:39]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '50', '14' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:54:41]    ok ú 8/8 cotas autovalidadas ú 5,2 s
-[19:54:41] BRI-S-0044 (semilla 521801456)
-[19:54:44]     [colocaci¢n] Layout de cotas optimizado: coste 4860  852 en 10 pasada(s), 2 de 4 cota(s) movida(s).
-[19:54:44]     reparaci¢n: D1 2  0 (texto movido 26 mm)
-[19:54:44]     colocaci¢n global: 2/4 cotas movidas ú coste 4860  851,9 ú cruces 1 ú reparadas 1 ú con violaci¢n dura 0
-[19:54:46]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:54:46]       ú Warning/cruce-linea: La l¡nea de la cota 'n120' cruza la de 'n75'.
-[19:54:46]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '16', 'n75' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:54:48]    ok ú 8/8 cotas autovalidadas ú 7 s
-[19:54:48] BRI-S-0045 (semilla 961175142)
-[19:54:51]     [colocaci¢n] Layout de cotas optimizado: coste 860  860 en 9 pasada(s), 0 de 4 cota(s) movida(s).
-[19:54:51]     colocaci¢n global: 0/4 cotas movidas ú coste 860  860 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[19:54:52]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[19:54:52]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n89'.
-[19:54:54]    ok ú 8/8 cotas autovalidadas ú 6,4 s
-[19:54:54] BRI-S-0046 (semilla 1803644124)
-[19:54:57]     [colocaci¢n] Layout de cotas optimizado: coste 2580  2580 en 10 pasada(s), 0 de 6 cota(s) movida(s).
-[19:54:58]     reparaci¢n: D1 4  0 (texto movido 27 mm)
-[19:54:58]     reparaci¢n: P1 2  0 (texto movido 8 mm)
-[19:54:58]     colocaci¢n global: 2/6 cotas movidas ú coste 2580  2580 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
-[19:55:00]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:55:00]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n70'.
-[19:55:00]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n145'.
-[19:55:00]       ú Warning/cruce-linea: La l¡nea de la cota 'n70' cruza la de 'n145'.
-[19:55:02]    ok ú 10/10 cotas autovalidadas ú 7,7 s
-[19:55:02] BRI-S-0047 (semilla 279583740)
-[19:55:05]     [colocaci¢n] Layout de cotas optimizado: coste 2460  2460 en 10 pasada(s), 0 de 6 cota(s) movida(s).
-[19:55:05]     reparaci¢n: D1 4  0 (texto movido 28 mm)
-[19:55:05]     colocaci¢n global: 1/6 cotas movidas ú coste 2460  2460 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:55:07]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:55:07]       ú Warning/cruce-linea: La l¡nea de la cota 'n200' cruza la de 'n65'.
-[19:55:07]       ú Warning/cruce-linea: La l¡nea de la cota 'n200' cruza la de 'n100'.
-[19:55:07]       ú Warning/cruce-linea: La l¡nea de la cota 'n65' cruza la de 'n100'.
-[19:55:09]    ok ú 10/10 cotas autovalidadas ú 6,6 s
-[19:55:09] BRI-S-0048 (semilla 62236888)
-[19:55:12]     [colocaci¢n] Layout de cotas optimizado: coste 2640  2503 en 10 pasada(s), 2 de 6 cota(s) movida(s).
-[19:55:12]     reparaci¢n: D1 2  0 (texto movido 36 mm)
-[19:55:12]     colocaci¢n global: 2/6 cotas movidas ú coste 2640  2503,2 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:55:13]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:55:13]       ú Warning/cruce-linea: La l¡nea de la cota 'n140' cruza la de 'n45'.
-[19:55:13]       ú Warning/cruce-linea: La l¡nea de la cota 'n140' cruza la de 'n90'.
-[19:55:13]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n90'.
-[19:55:15]    ok ú 10/10 cotas autovalidadas ú 6,7 s
-[19:55:15] BRI-S-0049 (semilla 384307080)
-[19:55:19]     [colocaci¢n] Layout de cotas optimizado: coste 4800  852 en 10 pasada(s), 1 de 4 cota(s) movida(s).
-[19:55:19]     colocaci¢n global: 1/4 cotas movidas ú coste 4800  851,9 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[19:55:20]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[19:55:20]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n135'.
-[19:55:20]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealHorizontal): 'n135', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[19:55:22]    ok ú 8/8 cotas autovalidadas ú 6,7 s
-[19:55:22] BRI-S-0050 (semilla 1347913224)
-[19:55:26]     [colocaci¢n] Layout de cotas optimizado: coste 2400  2400 en 9 pasada(s), 0 de 6 cota(s) movida(s).
-[19:55:26]     reparaci¢n: D1 4  0 (texto movido 30 mm)
-[19:55:26]     colocaci¢n global: 1/6 cotas movidas ú coste 2400  2400 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
-[19:55:28]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[19:55:28]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n45'.
-[19:55:28]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n70'.
-[19:55:28]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n70'.
-[19:55:31]    ok ú 10/10 cotas autovalidadas ú 8,4 s
-[19:55:31] Lote Brida o disco: 50 ok, 0 fallidas, 0 ya hechas
+[02:02:18] Conectado a Inventor 2027.1 en marcha
+[02:02:18] Conectado a Inventor 2027.1 en marcha
+[02:02:18] BRI-S-0001 (semilla 551049934)
+[02:02:23]     [colocaci¢n] Layout de cotas optimizado: coste 2910  2910 en 10 pasada(s), 0 de 6 cota(s) movida(s).
+[02:02:24]     reparaci¢n: D1 2  0 (texto movido 46 mm)
+[02:02:24]     reparaci¢n: P1 2  0 (texto movido 8 mm)
+[02:02:24]     colocaci¢n global: 2/6 cotas movidas ú coste 2910  2910 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
+[02:02:25]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:02:25]       ú Warning/cruce-linea: La l¡nea de la cota 'n160' cruza la de 'n60'.
+[02:02:25]       ú Warning/cruce-linea: La l¡nea de la cota 'n160' cruza la de 'n110'.
+[02:02:25]       ú Warning/cruce-linea: La l¡nea de la cota 'n60' cruza la de 'n110'.
+[02:02:28]    ok ú 10/10 cotas autovalidadas ú 9,1 s
+[02:02:28] BRI-S-0002 (semilla 450096162)
+[02:02:31]     [colocaci¢n] Layout de cotas optimizado: coste 2520  2509 en 11 pasada(s), 1 de 6 cota(s) movida(s).
+[02:02:31]     reparaci¢n: D1 2  0 (texto movido 32 mm)
+[02:02:31]     reparaci¢n: P1 2  0 (texto movido 8 mm)
+[02:02:31]     colocaci¢n global: 2/6 cotas movidas ú coste 2520  2509,4 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
+[02:02:33]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:02:33]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n65'.
+[02:02:33]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n115'.
+[02:02:33]       ú Warning/cruce-linea: La l¡nea de la cota 'n65' cruza la de 'n115'.
+[02:02:35]    ok ú 10/10 cotas autovalidadas ú 7,3 s
+[02:02:35] BRI-S-0003 (semilla 1810320952)
+[02:02:38]     [colocaci¢n] Layout de cotas optimizado: coste 4860  912 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:02:38]     colocaci¢n global: 1/4 cotas movidas ú coste 4860  911,9 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:02:40]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:02:40]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n155'.
+[02:02:42]    ok ú 8/8 cotas autovalidadas ú 6,9 s
+[02:02:42] BRI-S-0004 (semilla 1145159767)
+[02:02:45]     [colocaci¢n] Layout de cotas optimizado: coste 2460  2460 en 10 pasada(s), 0 de 6 cota(s) movida(s).
+[02:02:46]     reparaci¢n: D1 2  0 (texto movido 19 mm)
+[02:02:46]     reparaci¢n: D3 2  0 (texto movido 7 mm)
+[02:02:46]     colocaci¢n global: 2/6 cotas movidas ú coste 2460  2460 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
+[02:02:48]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:02:48]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n50'.
+[02:02:48]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n95'.
+[02:02:48]       ú Warning/cruce-linea: La l¡nea de la cota 'n50' cruza la de 'n95'.
+[02:02:49]    ok ú 10/10 cotas autovalidadas ú 7,1 s
+[02:02:49] BRI-S-0005 (semilla 1303231794)
+[02:02:51]     [colocaci¢n] Layout de cotas optimizado: coste 1040  987 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:02:52]     colocaci¢n global: 1/4 cotas movidas ú coste 1040  987,2 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:02:53]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:02:53]       ú Warning/cruce-linea: La l¡nea de la cota 'n100' cruza la de 'n75'.
+[02:02:53]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '25', '10' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:02:54]    ok ú 8/8 cotas autovalidadas ú 5,2 s
+[02:02:54] BRI-S-0006 (semilla 759242918)
+[02:03:04]     [colocaci¢n] Layout de cotas optimizado: coste 2460  2460 en 10 pasada(s), 0 de 6 cota(s) movida(s).
+[02:03:05]     reparaci¢n: D1 2  0 (texto movido 16 mm)
+[02:03:06]     reparaci¢n: D3 2  0 (texto movido 7 mm)
+[02:03:06]     colocaci¢n global: 2/6 cotas movidas ú coste 2460  2460 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
+[02:03:10]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:03:10]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n60'.
+[02:03:10]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n105'.
+[02:03:10]       ú Warning/cruce-linea: La l¡nea de la cota 'n60' cruza la de 'n105'.
+[02:03:12]    ok ú 10/10 cotas autovalidadas ú 17,9 s
+[02:03:12] BRI-S-0007 (semilla 1486902474)
+[02:03:15]     [colocaci¢n] Layout de cotas optimizado: coste 2460  2460 en 10 pasada(s), 0 de 6 cota(s) movida(s).
+[02:03:16]     reparaci¢n: D1 2  0 (texto movido 19 mm)
+[02:03:16]     reparaci¢n: D3 4  0 (texto movido 6 mm)
+[02:03:16]     colocaci¢n global: 2/6 cotas movidas ú coste 2460  2460 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
+[02:03:17]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:03:17]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n45'.
+[02:03:17]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n85'.
+[02:03:17]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n85'.
+[02:03:19]    ok ú 10/10 cotas autovalidadas ú 6,5 s
+[02:03:19] BRI-S-0008 (semilla 1376166177)
+[02:03:22]     [colocaci¢n] Layout de cotas optimizado: coste 920  889 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:03:22]     guardia: 1 movimiento(s) deshecho(s) por empeorar la posici¢n real
+[02:03:22]     colocaci¢n global: 0/4 cotas movidas ú coste 920  888,8 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:03:23]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:03:23]       ú Warning/cruce-linea: La l¡nea de la cota 'n130' cruza la de 'n50'.
+[02:03:25]    ok ú 8/8 cotas autovalidadas ú 6 s
+[02:03:25] BRI-S-0009 (semilla 1087804862)
+[02:03:28]     [colocaci¢n] Layout de cotas optimizado: coste 2520  2519 en 10 pasada(s), 1 de 6 cota(s) movida(s).
+[02:03:29]     reparaci¢n: D1 2  0 (texto movido 28 mm)
+[02:03:29]     colocaci¢n global: 1/6 cotas movidas ú coste 2520  2519,1 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
+[02:03:31]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:03:31]       ú Warning/cruce-linea: La l¡nea de la cota 'n140' cruza la de 'n45'.
+[02:03:31]       ú Warning/cruce-linea: La l¡nea de la cota 'n140' cruza la de 'n66'.
+[02:03:31]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n66'.
+[02:03:33]    ok ú 10/10 cotas autovalidadas ú 7,8 s
+[02:03:33] BRI-S-0010 (semilla 344905615)
+[02:03:37]     [colocaci¢n] Layout de cotas optimizado: coste 920  903 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:03:37]     colocaci¢n global: 1/4 cotas movidas ú coste 920  903,2 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:03:39]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:03:39]       ú Warning/cruce-linea: La l¡nea de la cota 'n80' cruza la de 'n40'.
+[02:03:39]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealHorizontal): 'n40', '14' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:03:41]    ok ú 8/8 cotas autovalidadas ú 7,9 s
+[02:03:41] BRI-S-0011 (semilla 1277657775)
+[02:03:45]     [colocaci¢n] Layout de cotas optimizado: coste 10520  2564 en 11 pasada(s), 3 de 6 cota(s) movida(s).
+[02:03:46]     reparaci¢n: D1 2  0 (texto movido 18 mm)
+[02:03:47]     reparaci¢n: E2 sin posici¢n mejor (2; 15 candidatas medidas)
+[02:03:47]     colocaci¢n global: 3/6 cotas movidas ú coste 10520  2563,8 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 1
+[02:03:49]     QA: 89/100 (1 errores, 3 avisos; texto sobre l¡nea: 1)
+[02:03:49]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n55'.
+[02:03:49]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n80'.
+[02:03:49]       ú Warning/cruce-linea: La l¡nea de la cota 'n55' cruza la de 'n80'.
+[02:03:49]       ú Error/texto-sobre-linea: Una l¡nea de la cota '40' pasa sobre el texto de una nota o de un s¡mbolo.
+[02:03:51]    ok ú 10/10 cotas autovalidadas ú 10,3 s
+[02:03:51] BRI-S-0012 (semilla 2099198145)
+[02:03:54]     [colocaci¢n] Layout de cotas optimizado: coste 920  867 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:03:55]     colocaci¢n global: 1/4 cotas movidas ú coste 920  867,2 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:03:57]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:03:57]       ú Warning/cruce-linea: La l¡nea de la cota 'n100' cruza la de 'n55'.
+[02:03:58]    ok ú 8/8 cotas autovalidadas ú 7,1 s
+[02:03:58] BRI-S-0013 (semilla 92831943)
+[02:04:01]     [colocaci¢n] Layout de cotas optimizado: coste 4980  1032 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:04:02]     colocaci¢n global: 1/4 cotas movidas ú coste 4980  1031,9 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:04:03]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:04:03]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n140'.
+[02:04:04]    ok ú 8/8 cotas autovalidadas ú 6,3 s
+[02:04:04] BRI-S-0014 (semilla 1293178835)
+[02:04:09]     [colocaci¢n] Layout de cotas optimizado: coste 4860  912 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:04:09]     colocaci¢n global: 1/4 cotas movidas ú coste 4860  911,9 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:04:11]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:04:11]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n90'.
+[02:04:11]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '20', 'n90' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:04:13]    ok ú 8/8 cotas autovalidadas ú 8,5 s
+[02:04:13] BRI-S-0015 (semilla 1343298242)
+[02:04:17]     [colocaci¢n] Layout de cotas optimizado: coste 800  800 en 9 pasada(s), 0 de 4 cota(s) movida(s).
+[02:04:17]     colocaci¢n global: 0/4 cotas movidas ú coste 800  800 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:04:19]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:04:19]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n165'.
+[02:04:21]    ok ú 8/8 cotas autovalidadas ú 7,8 s
+[02:04:21] BRI-S-0016 (semilla 116648)
+[02:04:25]     [colocaci¢n] Layout de cotas optimizado: coste 6460  2509 en 10 pasada(s), 2 de 6 cota(s) movida(s).
+[02:04:25]     reparaci¢n: D1 2  0 (texto movido 32 mm)
+[02:04:25]     reparaci¢n: D3 2  0 (texto movido 7 mm)
+[02:04:26]     colocaci¢n global: 3/6 cotas movidas ú coste 6460  2508,5 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
+[02:04:28]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:04:28]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n45'.
+[02:04:28]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n120'.
+[02:04:28]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n120'.
+[02:04:30]    ok ú 10/10 cotas autovalidadas ú 8,6 s
+[02:04:30] BRI-S-0017 (semilla 1345283261)
+[02:04:34]     [colocaci¢n] Layout de cotas optimizado: coste 2580  2474 en 11 pasada(s), 1 de 6 cota(s) movida(s).
+[02:04:34]     reparaci¢n: D1 2  0 (texto movido 19 mm)
+[02:04:34]     colocaci¢n global: 1/6 cotas movidas ú coste 2580  2474,4 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
+[02:04:37]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:04:37]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n55'.
+[02:04:37]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n90'.
+[02:04:37]       ú Warning/cruce-linea: La l¡nea de la cota 'n55' cruza la de 'n90'.
+[02:04:38]    ok ú 10/10 cotas autovalidadas ú 8,6 s
+[02:04:38] BRI-S-0018 (semilla 906203496)
+[02:04:44]     [colocaci¢n] Layout de cotas optimizado: coste 2400  2400 en 10 pasada(s), 0 de 6 cota(s) movida(s).
+[02:04:44]     reparaci¢n: D1 2  0 (texto movido 19 mm)
+[02:04:44]     colocaci¢n global: 1/6 cotas movidas ú coste 2400  2400 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
+[02:04:47]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:04:47]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n65'.
+[02:04:47]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n100'.
+[02:04:47]       ú Warning/cruce-linea: La l¡nea de la cota 'n65' cruza la de 'n100'.
+[02:04:50]    ok ú 10/10 cotas autovalidadas ú 11,3 s
+[02:04:50] BRI-S-0019 (semilla 47813818)
+[02:04:53]     [colocaci¢n] Layout de cotas optimizado: coste 920  918 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:04:53]     colocaci¢n global: 1/4 cotas movidas ú coste 920  917,6 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:04:55]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:04:55]       ú Warning/cruce-linea: La l¡nea de la cota 'n160' cruza la de 'n70'.
+[02:04:55]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '25', '10' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:04:57]    ok ú 8/8 cotas autovalidadas ú 7 s
+[02:04:57] BRI-S-0020 (semilla 909097117)
+[02:05:02]     [colocaci¢n] Layout de cotas optimizado: coste 6460  2505 en 11 pasada(s), 1 de 6 cota(s) movida(s).
+[02:05:02]     reparaci¢n: D1 2  0 (texto movido 16 mm)
+[02:05:03]     reparaci¢n: D3 2  0 (texto movido 9 mm)
+[02:05:03]     colocaci¢n global: 3/6 cotas movidas ú coste 6460  2504,7 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
+[02:05:05]     QA: 94/100 (0 errores, 5 avisos; texto sobre l¡nea: 0)
+[02:05:05]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n70'.
+[02:05:05]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n130'.
+[02:05:05]       ú Warning/cruce-linea: La l¡nea de la cota 'n70' cruza la de 'n130'.
+[02:05:05]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealHorizontal): 'n130', '8' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:05:05]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[02:05:08]    ok ú 10/10 cotas autovalidadas ú 10,7 s
+[02:05:08] BRI-S-0021 (semilla 993102112)
+[02:05:12]     [colocaci¢n] Layout de cotas optimizado: coste 4860  909 en 11 pasada(s), 2 de 4 cota(s) movida(s).
+[02:05:12]     colocaci¢n global: 2/4 cotas movidas ú coste 4860  908,5 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:05:14]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:05:14]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n55'.
+[02:05:16]    ok ú 8/8 cotas autovalidadas ú 8,1 s
+[02:05:16] BRI-S-0022 (semilla 114841328)
+[02:05:19]     [colocaci¢n] Layout de cotas optimizado: coste 2910  2759 en 11 pasada(s), 2 de 6 cota(s) movida(s).
+[02:05:19]     reparaci¢n: D1 2  0 (texto movido 32 mm)
+[02:05:19]     colocaci¢n global: 2/6 cotas movidas ú coste 2910  2759 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
+[02:05:20]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:05:20]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n65'.
+[02:05:20]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n105'.
+[02:05:20]       ú Warning/cruce-linea: La l¡nea de la cota 'n65' cruza la de 'n105'.
+[02:05:22]    ok ú 10/10 cotas autovalidadas ú 6 s
+[02:05:22] BRI-S-0023 (semilla 785164581)
+[02:05:25]     [colocaci¢n] Layout de cotas optimizado: coste 1040  1040 en 9 pasada(s), 0 de 4 cota(s) movida(s).
+[02:05:25]     colocaci¢n global: 0/4 cotas movidas ú coste 1040  1040 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:05:27]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:05:27]       ú Warning/cruce-linea: La l¡nea de la cota 'n160' cruza la de 'n120'.
+[02:05:29]    ok ú 8/8 cotas autovalidadas ú 7,1 s
+[02:05:29] BRI-S-0024 (semilla 1644091320)
+[02:05:32]     [colocaci¢n] Layout de cotas optimizado: coste 2460  2460 en 10 pasada(s), 0 de 6 cota(s) movida(s).
+[02:05:33]     reparaci¢n: D1 2  0 (texto movido 19 mm)
+[02:05:33]     colocaci¢n global: 1/6 cotas movidas ú coste 2460  2460 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
+[02:05:34]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:05:34]       ú Warning/cruce-linea: La l¡nea de la cota 'n90' cruza la de 'n45'.
+[02:05:34]       ú Warning/cruce-linea: La l¡nea de la cota 'n90' cruza la de 'n65'.
+[02:05:34]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n65'.
+[02:05:36]    ok ú 10/10 cotas autovalidadas ú 7,1 s
+[02:05:36] BRI-S-0025 (semilla 752067214)
+[02:05:39]     [colocaci¢n] Layout de cotas optimizado: coste 4920  919 en 10 pasada(s), 2 de 4 cota(s) movida(s).
+[02:05:39]     colocaci¢n global: 2/4 cotas movidas ú coste 4920  919,1 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:05:41]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:05:41]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n60'.
+[02:05:42]    ok ú 8/8 cotas autovalidadas ú 6,4 s
+[02:05:42] BRI-S-0026 (semilla 263686510)
+[02:05:45]     [colocaci¢n] Layout de cotas optimizado: coste 2910  2899 en 11 pasada(s), 1 de 6 cota(s) movida(s).
+[02:05:46]     reparaci¢n: D1 2  0 (texto movido 32 mm)
+[02:05:46]     reparaci¢n: D3 2  0 (texto movido 14 mm)
+[02:05:46]     colocaci¢n global: 2/6 cotas movidas ú coste 2910  2899,4 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
+[02:05:47]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:05:47]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n55'.
+[02:05:47]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n115'.
+[02:05:47]       ú Warning/cruce-linea: La l¡nea de la cota 'n55' cruza la de 'n115'.
+[02:05:49]    ok ú 10/10 cotas autovalidadas ú 6,7 s
+[02:05:49] BRI-S-0027 (semilla 1872878465)
+[02:05:52]     [colocaci¢n] Layout de cotas optimizado: coste 4920  941 en 10 pasada(s), 2 de 4 cota(s) movida(s).
+[02:05:53]     colocaci¢n global: 2/4 cotas movidas ú coste 4920  940,7 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:05:54]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:05:54]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n60'.
+[02:05:56]    ok ú 8/8 cotas autovalidadas ú 6,9 s
+[02:05:56] BRI-S-0028 (semilla 759573407)
+[02:06:00]     [colocaci¢n] Layout de cotas optimizado: coste 860  859 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:06:00]     colocaci¢n global: 1/4 cotas movidas ú coste 860  859,1 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:06:02]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:06:02]       ú Warning/cruce-linea: La l¡nea de la cota 'n140' cruza la de 'n115'.
+[02:06:04]    ok ú 8/8 cotas autovalidadas ú 8,1 s
+[02:06:04] BRI-S-0029 (semilla 2129272756)
+[02:06:09]     [colocaci¢n] Layout de cotas optimizado: coste 860  814 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:06:09]     colocaci¢n global: 1/4 cotas movidas ú coste 860  814,4 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:06:12]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:06:12]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n85'.
+[02:06:14]    ok ú 8/8 cotas autovalidadas ú 10,1 s
+[02:06:14] BRI-S-0030 (semilla 1569009863)
+[02:06:19]     [colocaci¢n] Layout de cotas optimizado: coste 4920  941 en 10 pasada(s), 2 de 4 cota(s) movida(s).
+[02:06:19]     colocaci¢n global: 2/4 cotas movidas ú coste 4920  940,7 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:06:21]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:06:21]       ú Warning/cruce-linea: La l¡nea de la cota 'n120' cruza la de 'n75'.
+[02:06:23]    ok ú 8/8 cotas autovalidadas ú 8,2 s
+[02:06:23] BRI-S-0031 (semilla 472225806)
+[02:06:26]     [colocaci¢n] Layout de cotas optimizado: coste 2580  2580 en 10 pasada(s), 0 de 6 cota(s) movida(s).
+[02:06:27]     reparaci¢n: D1 2  0 (texto movido 19 mm)
+[02:06:27]     reparaci¢n: D3 2  0 (texto movido 11 mm)
+[02:06:27]     colocaci¢n global: 2/6 cotas movidas ú coste 2580  2580 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
+[02:06:29]     QA: 94/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
+[02:06:29]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n80'.
+[02:06:29]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n150'.
+[02:06:29]       ú Warning/cruce-linea: La l¡nea de la cota 'n80' cruza la de 'n150'.
+[02:06:29]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[02:06:31]    ok ú 10/10 cotas autovalidadas ú 8 s
+[02:06:31] BRI-S-0032 (semilla 1809027)
+[02:06:34]     [colocaci¢n] Layout de cotas optimizado: coste 1040  910 en 10 pasada(s), 2 de 4 cota(s) movida(s).
+[02:06:34]     colocaci¢n global: 2/4 cotas movidas ú coste 1040  910,4 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:06:36]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:06:36]       ú Warning/cruce-linea: La l¡nea de la cota 'n100' cruza la de 'n55'.
+[02:06:36]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '25', '8' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:06:38]    ok ú 8/8 cotas autovalidadas ú 7,3 s
+[02:06:38] BRI-S-0033 (semilla 1783313620)
+[02:06:41]     [colocaci¢n] Layout de cotas optimizado: coste 1040  987 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:06:42]     colocaci¢n global: 1/4 cotas movidas ú coste 1040  987,2 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:06:43]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:06:43]       ú Warning/cruce-linea: La l¡nea de la cota 'n200' cruza la de 'n140'.
+[02:06:45]    ok ú 8/8 cotas autovalidadas ú 6,9 s
+[02:06:45] BRI-S-0034 (semilla 880229152)
+[02:06:49]     [colocaci¢n] Layout de cotas optimizado: coste 6580  2526 en 10 pasada(s), 2 de 6 cota(s) movida(s).
+[02:06:50]     reparaci¢n: D1 2  0 (texto movido 19 mm)
+[02:06:50]     reparaci¢n: D3 2  0 (texto movido 8 mm)
+[02:06:50]     colocaci¢n global: 3/6 cotas movidas ú coste 6580  2526,3 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
+[02:06:53]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:06:53]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n55'.
+[02:06:53]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n145'.
+[02:06:53]       ú Warning/cruce-linea: La l¡nea de la cota 'n55' cruza la de 'n145'.
+[02:06:55]    ok ú 10/10 cotas autovalidadas ú 9,6 s
+[02:06:55] BRI-S-0035 (semilla 148651618)
+[02:06:59]     [colocaci¢n] Layout de cotas optimizado: coste 920  865 en 10 pasada(s), 2 de 4 cota(s) movida(s).
+[02:06:59]     colocaci¢n global: 2/4 cotas movidas ú coste 920  864,8 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:07:01]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:07:01]       ú Warning/cruce-linea: La l¡nea de la cota 'n200' cruza la de 'n120'.
+[02:07:01]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[02:07:03]    ok ú 8/8 cotas autovalidadas ú 8,5 s
+[02:07:03] BRI-S-0036 (semilla 705352819)
+[02:07:08]     [colocaci¢n] Layout de cotas optimizado: coste 2400  2400 en 10 pasada(s), 0 de 6 cota(s) movida(s).
+[02:07:09]     reparaci¢n: D1 2  0 (texto movido 19 mm)
+[02:07:09]     reparaci¢n: D3 2  0 (texto movido 8 mm)
+[02:07:09]     colocaci¢n global: 2/6 cotas movidas ú coste 2400  2400 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
+[02:07:12]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:07:12]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n55'.
+[02:07:12]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n95'.
+[02:07:12]       ú Warning/cruce-linea: La l¡nea de la cota 'n55' cruza la de 'n95'.
+[02:07:15]    ok ú 10/10 cotas autovalidadas ú 11,1 s
+[02:07:15] BRI-S-0037 (semilla 566576358)
+[02:07:17]     [colocaci¢n] Layout de cotas optimizado: coste 920  909 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:07:18]     colocaci¢n global: 1/4 cotas movidas ú coste 920  909,4 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:07:19]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:07:19]       ú Warning/cruce-linea: La l¡nea de la cota 'n150' cruza la de 'n70'.
+[02:07:21]    ok ú 8/8 cotas autovalidadas ú 6,7 s
+[02:07:21] BRI-S-0038 (semilla 336322734)
+[02:07:27]     [colocaci¢n] Layout de cotas optimizado: coste 4860  912 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:07:27]     colocaci¢n global: 1/4 cotas movidas ú coste 4860  911,9 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:07:30]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:07:30]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n80'.
+[02:07:30]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '14', 'n80' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:07:36]    ok ú 8/8 cotas autovalidadas ú 14,9 s
+[02:07:36] BRI-S-0039 (semilla 1995652473)
+[02:07:41]     [colocaci¢n] Layout de cotas optimizado: coste 920  867 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:07:41]     colocaci¢n global: 1/4 cotas movidas ú coste 920  867,2 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:07:42]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:07:42]       ú Warning/cruce-linea: La l¡nea de la cota 'n200' cruza la de 'n135'.
+[02:07:42]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '45', '16' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:07:45]    ok ú 8/8 cotas autovalidadas ú 8,8 s
+[02:07:45] BRI-S-0040 (semilla 409014894)
+[02:07:53]     [colocaci¢n] Layout de cotas optimizado: coste 2460  2414 en 11 pasada(s), 1 de 6 cota(s) movida(s).
+[02:07:54]     reparaci¢n: D1 2  0 (texto movido 18 mm)
+[02:07:54]     colocaci¢n global: 1/6 cotas movidas ú coste 2460  2414,4 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
+[02:07:58]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:07:58]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n45'.
+[02:07:58]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n70'.
+[02:07:58]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n70'.
+[02:08:01]    ok ú 10/10 cotas autovalidadas ú 15,9 s
+[02:08:01] BRI-S-0041 (semilla 803720086)
+[02:08:06]     [colocaci¢n] Layout de cotas optimizado: coste 4860  905 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:08:06]     colocaci¢n global: 1/4 cotas movidas ú coste 4860  904,7 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:08:08]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:08:08]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n130'.
+[02:08:08]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[02:08:11]    ok ú 8/8 cotas autovalidadas ú 9,9 s
+[02:08:11] BRI-S-0042 (semilla 719503793)
+[02:08:16]     [colocaci¢n] Layout de cotas optimizado: coste 4800  845 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:08:17]     colocaci¢n global: 1/4 cotas movidas ú coste 4800  844,7 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:08:19]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:08:19]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n65'.
+[02:08:19]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[02:08:23]    ok ú 8/8 cotas autovalidadas ú 11,6 s
+[02:08:23] BRI-S-0043 (semilla 377463099)
+[02:08:27]     [colocaci¢n] Layout de cotas optimizado: coste 980  980 en 9 pasada(s), 0 de 4 cota(s) movida(s).
+[02:08:28]     colocaci¢n global: 0/4 cotas movidas ú coste 980  980 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:08:31]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[02:08:31]       ú Warning/cruce-linea: La l¡nea de la cota 'n180' cruza la de 'n145'.
+[02:08:31]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '50', '14' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[02:08:34]    ok ú 8/8 cotas autovalidadas ú 11,5 s
+[02:08:34] BRI-S-0044 (semilla 521801456)
+[02:08:42]     [colocaci¢n] Layout de cotas optimizado: coste 4860  866 en 10 pasada(s), 2 de 4 cota(s) movida(s).
+[02:08:42]     colocaci¢n global: 2/4 cotas movidas ú coste 4860  866,3 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:08:46]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:08:46]       ú Warning/cruce-linea: La l¡nea de la cota 'n120' cruza la de 'n75'.
+[02:08:49]    ok ú 8/8 cotas autovalidadas ú 15 s
+[02:08:49] BRI-S-0045 (semilla 961175142)
+[02:08:55]     [colocaci¢n] Layout de cotas optimizado: coste 920  874 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:08:56]     colocaci¢n global: 1/4 cotas movidas ú coste 920  874,4 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:08:59]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:08:59]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n89'.
+[02:09:02]    ok ú 8/8 cotas autovalidadas ú 12,5 s
+[02:09:02] BRI-S-0046 (semilla 1803644124)
+[02:09:06]     [colocaci¢n] Layout de cotas optimizado: coste 2580  2580 en 10 pasada(s), 0 de 6 cota(s) movida(s).
+[02:09:07]     reparaci¢n: D1 2  0 (texto movido 19 mm)
+[02:09:08]     reparaci¢n: D3 2  0 (texto movido 9 mm)
+[02:09:08]     colocaci¢n global: 2/6 cotas movidas ú coste 2580  2580 ú cruces 3 ú reparadas 2 ú con violaci¢n dura 0
+[02:09:11]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:09:11]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n70'.
+[02:09:11]       ú Warning/cruce-linea: La l¡nea de la cota 'n190' cruza la de 'n145'.
+[02:09:11]       ú Warning/cruce-linea: La l¡nea de la cota 'n70' cruza la de 'n145'.
+[02:09:13]    ok ú 10/10 cotas autovalidadas ú 10,7 s
+[02:09:13] BRI-S-0047 (semilla 279583740)
+[02:09:18]     [colocaci¢n] Layout de cotas optimizado: coste 2640  2496 en 11 pasada(s), 2 de 6 cota(s) movida(s).
+[02:09:18]     reparaci¢n: D1 2  0 (texto movido 21 mm)
+[02:09:18]     colocaci¢n global: 2/6 cotas movidas ú coste 2640  2496 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
+[02:09:21]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:09:21]       ú Warning/cruce-linea: La l¡nea de la cota 'n200' cruza la de 'n65'.
+[02:09:21]       ú Warning/cruce-linea: La l¡nea de la cota 'n200' cruza la de 'n100'.
+[02:09:21]       ú Warning/cruce-linea: La l¡nea de la cota 'n65' cruza la de 'n100'.
+[02:09:23]    ok ú 10/10 cotas autovalidadas ú 10,1 s
+[02:09:23] BRI-S-0048 (semilla 62236888)
+[02:09:56]     [colocaci¢n] Layout de cotas optimizado: coste 2640  2562 en 10 pasada(s), 2 de 6 cota(s) movida(s).
+[02:09:59]     reparaci¢n: D1 2  0 (texto movido 28 mm)
+[02:09:59]     colocaci¢n global: 2/6 cotas movidas ú coste 2640  2562,3 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
+[02:10:03]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:10:03]       ú Warning/cruce-linea: La l¡nea de la cota 'n140' cruza la de 'n45'.
+[02:10:03]       ú Warning/cruce-linea: La l¡nea de la cota 'n140' cruza la de 'n90'.
+[02:10:03]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n90'.
+[02:10:05]    ok ú 10/10 cotas autovalidadas ú 41,8 s
+[02:10:05] BRI-S-0049 (semilla 384307080)
+[02:10:10]     [colocaci¢n] Layout de cotas optimizado: coste 4800  852 en 10 pasada(s), 1 de 4 cota(s) movida(s).
+[02:10:10]     colocaci¢n global: 1/4 cotas movidas ú coste 4800  851,9 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[02:10:11]     QA: 98/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[02:10:11]       ú Warning/cruce-linea: La l¡nea de la cota 'n170' cruza la de 'n135'.
+[02:10:13]    ok ú 8/8 cotas autovalidadas ú 8,1 s
+[02:10:13] BRI-S-0050 (semilla 1347913224)
+[02:10:18]     [colocaci¢n] Layout de cotas optimizado: coste 2460  2414 en 10 pasada(s), 1 de 6 cota(s) movida(s).
+[02:10:18]     reparaci¢n: D1 2  0 (texto movido 18 mm)
+[02:10:18]     colocaci¢n global: 1/6 cotas movidas ú coste 2460  2414,4 ú cruces 3 ú reparadas 1 ú con violaci¢n dura 0
+[02:10:20]     QA: 94/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[02:10:20]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n45'.
+[02:10:20]       ú Warning/cruce-linea: La l¡nea de la cota 'n110' cruza la de 'n70'.
+[02:10:20]       ú Warning/cruce-linea: La l¡nea de la cota 'n45' cruza la de 'n70'.
+[02:10:22]    ok ú 10/10 cotas autovalidadas ú 9 s
+[02:10:22] Lote Brida o disco: 50 ok, 0 fallidas, 0 ya hechas

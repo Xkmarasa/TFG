@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-05 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-025 · **Última sesión:** 2026-10-05 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-026 · **Última sesión:** 2026-10-06 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -80,7 +80,7 @@ Por orden de impacto en el TFG:
 | # | Tarea | Depende de | Esfuerzo |
 |---|---|---|---|
 | D1 | **Etapa 2 de la migración:** colocación de ejes, bridas, casquillos y escuadras en el `Colocador` (anclas, lado, fila), como en las placas | — | Medio-alto |
-| D2 | **Calibrar la caja orientada del texto de los Ø** (PLA-S-0001: el inicio del texto toca el agujero y el QA da 100) y resolver los 16 planos con violación dura restante (placas pequeñas a 1:2 con agujero H7: escala o composición de hoja) | — | Medio |
+| D2 | ✅ Texto de Ø y radios horizontal (E-026). **Queda:** R-G3 con líneas de centros circulares y notas; escala o composición de PLA-S-0074 | — | Medio |
 | D2b | Ø concéntricos de las bridas: acotarlos en el corte y no en la vista circular (se cruzan en el centro en 50/50 planos) | — | Bajo-medio |
 | D2c | Medir también texto y directriz de las NOTAS sobre líneas (R-G3 completa) | — | Bajo |
 | D3 | **Validador A completo (V1):** reglas R-* con apartado UNE, informe por categorías para cada versión en `benchmark/results/` | A4 | Medio |
@@ -90,59 +90,49 @@ Por orden de impacto en el TFG:
 | D7 | Fases de ML del plan (necesidad, tipo, vista, prioridad de cota) con el dataset sintético + las referencias | D3, D4 | Alto |
 | D8 | Mejoras del generador: escalas mayores recolocando vistas; notas de taladro asociativas en español; nuevas familias (carcasas o bloques) | — | Medio |
 
-## 4. Resultados A/B de la acción 5 (definitivos, 2026-10-01)
+## 4. Resultados A/B de la acción 5 (definitivos, 2026-10-06)
 
-Mismas semillas; los planos v0.9 se re-midieron con el QA final (`--reqa`), así que las dos versiones se miden con las mismas reglas, incluida R-G3 («ningún número sobre líneas ni otros elementos»).
+Mismas semillas; v0.9 re-medida con el QA final. La v1.0 escribe horizontal el texto de los Ø y los radios.
 
 | Familia | Planos | v0.9 | v1.0 | Mejor / igual / peor |
 |---|---|---|---|---|
-| Placas | 80 | 92,0 | 99,3 | 52 / 27 / 1 |
-| Ejes | 50 | 94,8 | 99,2 | 38 / 12 / 0 |
+| Placas | 80 | 92,0 | 99,3 | 51 / 28 / 1 |
+| Ejes | 50 | 94,8 | 99,6 | 43 / 7 / 0 |
 | Bridas | 50 | 91,7 | 96,1 | 33 / 17 / 0 |
 | Casquillos | 20 | 96,0 | 100,0 | 14 / 6 / 0 |
 | Escuadras | 40 | 97,0 | 97,0 | 0 / 40 / 0 |
-| **Total** | **240** | **93,7** | **98,3** | **137 / 102 / 1** |
+| **Total** | **240** | **93,7** | **98,4** | **141 / 98 / 1** |
 
-| Planos con algún caso de… | v0.9 | v1.0 |
-|---|---|---|
-| Número sobre líneas (R-G3) | 77 | 8 |
-| Texto sobre geometría | 95 | 4 |
-| Cruce de líneas de cota | 130 | 67 (50 son las bridas, por un problema estructural: D2b) |
-| Medida repetida en dos vistas | 41 | 41 (40 son las escuadras, por la cota Z duplicada: D6) |
+- **Números sobre líneas (R-G3):** de 77 planos a 2.
+- **Texto sobre geometría:** de 95 a 3.
+- **Planos con violación dura tras la reparación:** 5.
+- **Defectos estructurales:** Ø concéntricos de las bridas (D2b) y cota Z duplicada en las escuadras (D6).
+- **Detalle:** `output/AB_v09_v10.md` y `benchmark/results/v1.0/`.
 
-- **Colocación:** 228 cotas movidas, 7 movimientos deshechos por la guardia, 73 reparadas y 16 planos con violación dura restante.
-- **Comprobaciones del dataset:** completitud 240/240, autovalidación 3.145/3.145 y 20/20 pruebas.
-- **Detalle:** `output/AB_v09_v10.md`, `benchmark/results/v1.0/` y `output/decisiones_v09_v10.md`.
+## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06)
 
-⚠️ **Cifras optimistas en los Ø:** la caja orientada del texto de los Ø todavía subestima su longitud. En PLA-S-0001 el texto toca el agujero y el QA da 100 (D2).
+**No hay nada en ejecución.** El dataset tiene 240 piezas, todas con SyntheticGen 1.0 y el texto de Ø y radios horizontal. Pasan 20 de 20 pruebas. La documentación está al día hasta E-026.
 
-## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-05)
-
-**No hay nada en ejecución.** El dataset está completo y homogéneo:
-
-- 240 piezas con **SyntheticGen 1.0**;
-- intenciones con los campos del `DrawingIntent` formal.
-
-| Qué | Estado |
-|---|---|
-| Código v1.0 (capa de intención, `Medidor` con R-G3, guardia, reparación, `--reqa`, `--intenciones`, `--huella`) | ✅ Compilado; 20/20 pruebas |
-| `dataset/synthetic` (240) | ✅ v1.0 definitiva |
-| `output/ab_v09` (240) | ✅ Referencia v0.9, re-medida con el QA final |
-| Completitud, estadísticas, scorecard y comparación por decisiones | ✅ Regenerados |
-| `verificacion_planos.xlsx` y `qa_metricas.csv` | ⏸️ **Sin regenerar**: siguen en v0.9. La hoja necesita `--force` tras comprobar que no tiene correcciones del autor; `qa_metricas.csv` se regenera con `--qa` (unos 12 min con Inventor) |
-| Documentación | ✅ Bitácora E-021 a E-025; memoria (capítulos 4–7); criterios (R-G3); `ARBOL_DECISION_ACOTACION.md`; `DRAWING_INTENT.md`; este documento |
+**Repositorio:** https://github.com/Xkmarasa/TFG. El commit inicial `e9c4749` está subido. Los cambios del 2026-10-06 están solo en un **commit local**: hay que preguntar al autor antes de cada push. El push lo hace el autor en su terminal, porque el token lo introduce él.
 
 **Para continuar, por orden:**
 
-1. D2: calibrar la caja orientada del texto de los Ø. Comprobarlo **mirando** PLA-S-0001, -0035, -0074 y -0077, no solo con la puntuación. Después, `--rehacer` de placas y A/B.
-2. D2b (Ø de bridas en el corte) y D6 (Z duplicada en escuadras).
-3. D1 (etapa 2 de la migración).
-4. Tareas del autor de §2, que siguen siendo las que más desbloquean: tutor, referencias GOLD y eje_001 a mano.
+1. **R-G3 completa:**
+   - medir las líneas de centros circulares (la circunferencia de taladros de las bridas);
+   - medir los textos de notas frente a textos de cota (EJE-S-0035).
+
+   Comprobarlo **mirando** BRI-S-0007 y EJE-S-0035.
+2. **Escala y composición** en placas pequeñas donde el Ø con tolerancia no cabe (PLA-S-0074).
+3. **D2b** (Ø de las bridas en el corte) y **D6** (Z duplicada en las escuadras).
+4. **D1** (etapa 2 de la migración).
+5. **Derivados sin regenerar:** la hoja de verificación (`--force`, tras comprobar que no tiene correcciones del autor) y `qa_metricas.csv` (`--qa`).
+6. **Tareas del autor de §2:** tutor, referencias GOLD y eje_001 acotado a mano.
 
 **Reglas de la sesión:**
 
-- Antes de lanzar un lote, comprobar que Inventor está abierto y en estado Ready, y que el autor no va a cerrar la tapa: la suspensión al cerrarla está activa.
-- Repositorio del proyecto: https://github.com/Xkmarasa/TFG. El 2026-10-05 se configuró como `origin` con `git init` local; **todavía no hay ningún commit ni push**. El primero debe confirmarlo el autor: unos 1.544 ficheros y 109 MB, incluido el dataset sintético. En ese chat, el acceso a GitHub quedó restringido a ese repositorio. Configurado `credential.useHttpPath=true` en el repositorio local, para que la credencial se guarde solo para `github.com/Xkmarasa/TFG`. **Pendiente del autor:** crear un *fine-grained token* limitado a TFG (Contents: Read and write, con caducidad) e introducirlo él mismo en el Administrador de credenciales de Git en el primer push.
+- **Inventor:** reiniciarlo antes de lotes largos y lanzar los lotes por familias. La tarea en segundo plano tiene límite de tiempo, pero los lotes son reanudables.
+- **Tapa:** está en "No hacer nada" (0x0), así que puede trabajar cerrada.
+- **GitHub:** solo el repositorio TFG.
 
 ## 5. Dónde está cada cosa
 

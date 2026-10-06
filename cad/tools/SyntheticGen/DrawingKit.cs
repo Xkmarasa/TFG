@@ -75,6 +75,12 @@ public sealed class DrawingKit
                 st.AngularTrailingZeroDisplay = false;
                 st.ToleranceTrailingZeroDisplay = false;
             }
+            // Texto de Ø y radios HORIZONTAL, en línea con la directriz (no inclinado a lo largo de ella). Es legible sin
+            // girar el plano y, sobre todo, Inventor da su caja exacta: con el texto inclinado la caja alineada con los ejes
+            // era mucho mayor que el texto y la regla R-G3 (ningún número sobre líneas) se medía mal (D2, 2026-10-06).
+            var radial = def.DiameterDimensionStyle;
+            radial.DiameterExternalTextOrientation = DimensionTextOrientationEnum.kInlineHorizontalDimensionText;
+            def.RadialDimensionStyle.RadialTextOrientation = DimensionTextOrientationEnum.kInlineHorizontalDimensionText;
         }
         catch (Exception ex) { _log($"    ✗ estilos: {ex.Message}"); }
     }

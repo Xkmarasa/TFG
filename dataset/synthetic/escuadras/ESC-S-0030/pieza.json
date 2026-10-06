@@ -3,7 +3,7 @@
   "familia": "Escuadra en L",
   "semilla": 2067339711,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T20:01:17",
+  "fecha": "2026-10-06T02:27:51",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -180,13 +180,13 @@
       "Regla": "R-L2 radio interior con R",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 7.762877641620119,
-      "TextoY": 20.637122358379877,
+      "TextoX": 8.656852359128003,
+      "TextoY": 20.73534165516272,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.196,
-      "RelY": 0.325,
+      "RelX": 0.286,
+      "RelY": 0.338,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -1299,9 +1299,10 @@
   "qa_3ddescomposer": {
     "Puntuacion": 97,
     "Errores": 0,
-    "Avisos": 1,
+    "Avisos": 2,
     "Incidencias": [
-      "Warning/duplicados: 2 medida(s) repetidas en más de una vista con el mismo tipo y valor (la deduplicación por valor debería haber conservado una sola — revisar)."
+      "Warning/duplicados: 2 medida(s) repetidas en más de una vista con el mismo tipo y valor (la deduplicación por valor debería haber conservado una sola — revisar).",
+      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '110', 'R8' — un delineante las agruparía por tipo (PRO-03/04)."
     ],
     "Estadisticas": {
       "cobertura_agujeros_pct": "17",
@@ -1311,20 +1312,20 @@
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,49",
       "leaders": "1",
-      "leader_longitud_media_mm": "15,4",
-      "leader_longitud_max_mm": "15,4",
+      "leader_longitud_media_mm": "21,2",
+      "leader_longitud_max_mm": "21,2",
       "alineacion_pct": "46",
       "cruces_extension_contorno": "7",
-      "pro_avisos": "0",
+      "pro_avisos": "1",
       "cotas": "13",
       "cotas_angulares": "0",
       "vistas": "8",
-      "tiempo_analisis_ms": "1529",
+      "tiempo_analisis_ms": "6135",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 16,
   "estado": "ok",
-  "segundos": 8.1
+  "segundos": 31.9
 }

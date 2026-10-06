@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 1055139895,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:43:15",
+  "fecha": "2026-10-06T01:54:04",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -448,13 +448,13 @@
       "Regla": "R-P5 radios de cajera iguales en una sola cota 4× R",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 11.011704398012322,
-      "TextoY": 15.88806186016923,
+      "TextoX": 11.664449635696426,
+      "TextoY": 16.684774392356722,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.687,
-      "RelY": 0.09,
+      "RelX": 0.762,
+      "RelY": 0.213,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -462,7 +462,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 24.2
+      "MovidaMm": 16
     },
     {
       "Id": "R1",
@@ -475,15 +475,15 @@
       "Regla": "R-P6 radios iguales en una sola cota 4× R",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 3.96887490913413,
-      "TextoY": 15.233227613558807,
+      "TextoX": 3.062495281743998,
+      "TextoY": 15.260341653020681,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": -0.118,
-      "RelY": -0.01,
+      "RelX": -0.221,
+      "RelY": -0.006,
       "Zona": "inferior-izquierda",
-      "DistVistaMm": 10.3,
+      "DistVistaMm": 19.4,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 8 mm = esperada",
       "Grupo": null,
@@ -1511,8 +1511,8 @@
   "colocacion_global": {
     "Cotas": 16,
     "Movidas": 3,
-    "CosteInicial": 14800,
-    "CosteFinal": 87.9,
+    "CosteInicial": 12800,
+    "CosteFinal": 80.7,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
@@ -1522,10 +1522,8 @@
   "qa_3ddescomposer": {
     "Puntuacion": 100,
     "Errores": 0,
-    "Avisos": 3,
+    "Avisos": 1,
     "Incidencias": [
-      "Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial): '25', '4× R5', '37,5' — un delineante las agruparía por tipo (PRO-03/04).",
-      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+Radial): '20', '4× R8' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-estilo-lineas: Auxiliar de '3' de 0,15 cm (< 0,5) — línea raquítica (PRO-05)."
     ],
     "Estadisticas": {
@@ -1536,20 +1534,20 @@
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,19",
       "leaders": "2",
-      "leader_longitud_media_mm": "16,5",
-      "leader_longitud_max_mm": "21,9",
-      "alineacion_pct": "56",
+      "leader_longitud_media_mm": "22,0",
+      "leader_longitud_max_mm": "24,1",
+      "alineacion_pct": "12",
       "cruces_extension_contorno": "12",
-      "pro_avisos": "3",
+      "pro_avisos": "1",
       "cotas": "16",
       "cotas_angulares": "0",
       "vistas": "6",
-      "tiempo_analisis_ms": "754",
+      "tiempo_analisis_ms": "1132",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 18,
   "estado": "ok",
-  "segundos": 4.6
+  "segundos": 6.1
 }

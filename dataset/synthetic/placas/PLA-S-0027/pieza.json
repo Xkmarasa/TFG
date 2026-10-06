@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 944996778,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:41:20",
+  "fecha": "2026-10-06T01:52:08",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -420,13 +420,13 @@
       "Regla": "R-P5 radios de cajera iguales en una sola cota 4× R",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 14.096970355042295,
-      "TextoY": 19.62339068571641,
+      "TextoX": 15.139449635696407,
+      "TextoY": 19.559774392356726,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.505,
-      "RelY": 0.542,
+      "RelX": 0.563,
+      "RelY": 0.532,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -434,7 +434,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 1.8
+      "MovidaMm": 0
     },
     {
       "Id": "E1",
@@ -1352,9 +1352,9 @@
   ],
   "colocacion_global": {
     "Cotas": 14,
-    "Movidas": 3,
-    "CosteInicial": 10800,
-    "CosteFinal": 95.1,
+    "Movidas": 2,
+    "CosteInicial": 8860,
+    "CosteFinal": 132.6,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
@@ -1364,10 +1364,8 @@
   "qa_3ddescomposer": {
     "Puntuacion": 100,
     "Errores": 0,
-    "Avisos": 4,
+    "Avisos": 2,
     "Incidencias": [
-      "Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '40', '55' — un delineante las agruparía por tipo (PRO-03/04).",
-      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): '4× R6', '180', '40' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-estilo-lineas: Auxiliar de '180' de 18,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
       "Warning/pro-estilo-lineas: Auxiliar de '4' de 0,40 cm (< 0,5) — línea raquítica (PRO-05)."
     ],
@@ -1379,21 +1377,20 @@
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,18",
       "leaders": "1",
-      "leader_longitud_media_mm": "23,6",
-      "leader_longitud_max_mm": "23,6",
-      "alineacion_pct": "29",
+      "leader_longitud_media_mm": "32,8",
+      "leader_longitud_max_mm": "32,8",
+      "alineacion_pct": "14",
       "cruces_extension_contorno": "9",
-      "pro_avisos": "4",
+      "pro_avisos": "2",
       "cotas": "14",
       "cotas_angulares": "0",
       "vistas": "6",
-      "tiempo_analisis_ms": "739",
+      "tiempo_analisis_ms": "1295",
       "cobertura_falsos_positivos_descartados": "1",
-      "invade_vista_falsos_positivos_caja": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 16,
   "estado": "ok",
-  "segundos": 4.6
+  "segundos": 6.7
 }

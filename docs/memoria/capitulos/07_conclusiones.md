@@ -5,7 +5,7 @@
 ## Conclusiones parciales
 
 1. **Los datos sintéticos resuelven el problema del enlace cota↔modelo.** Los planos manuales no conservan qué característica 3D define cada cota (riesgo R6). El generador lo registra por construcción, en 3.145 cotas de 240 piezas, y cada una se autovalida midiendo el modelo.
-2. **Separar la intención de la presentación funciona y se puede verificar.** La capa de intención, independiente del CAD, reproduce exactamente las decisiones de la versión anterior y permite cambiar la colocación sin alterar qué se acota. Con esa separación, y midiendo ambas versiones con las mismas reglas, la puntuación media de los 240 planos sube de 93,7 a 98,3. Los planos con números sobre líneas bajan de 77 a 8.
+2. **Separar la intención de la presentación funciona y se puede verificar.** La capa de intención, independiente del CAD, reproduce exactamente las decisiones de la versión anterior y permite cambiar la colocación sin alterar qué se acota. Con esa separación, y midiendo ambas versiones con las mismas reglas, la puntuación media de los 240 planos sube de 93,7 a 98,4. Los planos con números sobre líneas bajan de 77 a 2.
 3. **El código reutilizado no debe arrastrar calibraciones ajenas.** El optimizador de colocación, calibrado para el estilo de otra empresa, empeoraba los planos hasta que se parametrizó con la norma del proyecto.
 4. **Un validador también debe validarse.** El analizador reutilizado produjo tres tipos de falso positivo que se identificaron y documentaron:
    - taladros definidos por nota «N× Ø»;
@@ -16,7 +16,7 @@
 5. **Medir bien es tan difícil como colocar bien.** Los tres avances más importantes en legibilidad llegaron por mejorar la medida, no la colocación:
    - alinear el optimizador con el analizador;
    - incorporar la regla del autor;
-   - medir el texto con su caja orientada.
+   - medir el texto con su caja real, poniendo horizontal el texto de los Ø y los radios.
 
    La revisión humana detectó dos defectos que ningún control automático veía.
 6. **Separar restricción, heurística y estilo** delimita qué puede aprenderse de los datos sintéticos y qué exige planos de referencia.

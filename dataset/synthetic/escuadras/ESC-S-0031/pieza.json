@@ -3,7 +3,7 @@
   "familia": "Escuadra en L",
   "semilla": 1981070298,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T20:01:25",
+  "fecha": "2026-10-06T02:28:23",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -178,13 +178,13 @@
       "Regla": "R-L2 radio interior con R",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 7.5158859899888615,
-      "TextoY": 21.88411401001114,
+      "TextoX": 8.406852359127981,
+      "TextoY": 21.98108720809929,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.312,
-      "RelY": 0.364,
+      "RelX": 0.474,
+      "RelY": 0.38,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -1147,12 +1147,13 @@
   "qa_3ddescomposer": {
     "Puntuacion": 97,
     "Errores": 0,
-    "Avisos": 4,
+    "Avisos": 5,
     "Incidencias": [
       "Warning/duplicados: 1 medida(s) repetidas en más de una vista con el mismo tipo y valor (la deduplicación por valor debería haber conservado una sola — revisar).",
       "Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '110', '20' — un delineante las agruparía por tipo (PRO-03/04).",
+      "Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R5', '105' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '20', '120' — un delineante las agruparía por tipo (PRO-03/04).",
-      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R5', '70' — un delineante las agruparía por tipo (PRO-03/04)."
+      "Warning/pro-agrupacion-familias: … y 1 caso(s) más de pro-agrupacion-familias."
     ],
     "Estadisticas": {
       "cobertura_agujeros_pct": "25",
@@ -1162,20 +1163,20 @@
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,48",
       "leaders": "1",
-      "leader_longitud_media_mm": "19,8",
-      "leader_longitud_max_mm": "19,8",
-      "alineacion_pct": "82",
+      "leader_longitud_media_mm": "26,6",
+      "leader_longitud_max_mm": "26,6",
+      "alineacion_pct": "73",
       "cruces_extension_contorno": "6",
-      "pro_avisos": "3",
+      "pro_avisos": "4",
       "cotas": "11",
       "cotas_angulares": "0",
       "vistas": "8",
-      "tiempo_analisis_ms": "1914",
+      "tiempo_analisis_ms": "7368",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 14,
   "estado": "ok",
-  "segundos": 8.5
+  "segundos": 39.2
 }

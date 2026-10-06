@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 339000953,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:41:30",
+  "fecha": "2026-10-06T01:52:18",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -257,21 +257,21 @@
       "Regla": "R-P4 Ø con ajuste H7",
       "Norma": "UNE-EN ISO 286-1",
       "Ok": true,
-      "TextoX": 8.611995911332592,
-      "TextoY": 20.57380831869106,
+      "TextoX": 15.053203230275518,
+      "TextoY": 15.90000000000001,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "VIEW1",
-      "RelX": 0.578,
-      "RelY": 0.596,
-      "Zona": "interior",
-      "DistVistaMm": 0,
+      "RelX": 1.609,
+      "RelY": -0.071,
+      "Zona": "inferior-derecha",
+      "DistVistaMm": 38.4,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 25 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 27.4
+      "MovidaMm": 48
     },
     {
       "Id": "S1",
@@ -1109,44 +1109,45 @@
   "colocacion_global": {
     "Cotas": 10,
     "Movidas": 1,
-    "CosteInicial": 6600,
-    "CosteFinal": 761.4,
+    "CosteInicial": 4660,
+    "CosteFinal": 688.8,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
-    "Reparadas": 0,
-    "ConViolacionDura": 2
+    "Reparadas": 1,
+    "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 95,
-    "Errores": 1,
-    "Avisos": 1,
+    "Puntuacion": 96,
+    "Errores": 0,
+    "Avisos": 3,
     "Incidencias": [
-      "Warning/pro-jerarquia-invertida: '70' (menor) quedó por FUERA de '125' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02).",
-      "Error/texto-sobre-linea: El texto de 'n25' queda sobre una línea de la cota '62,5'."
+      "Warning/cruce-linea: La línea de la cota '70' cruza la de 'n25'.",
+      "Warning/cruce-linea: La línea de la cota '125' cruza la de 'n25'.",
+      "Warning/pro-jerarquia-invertida: '70' (menor) quedó por FUERA de '125' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02)."
     ],
     "Estadisticas": {
       "cobertura_agujeros_pct": "20",
       "envolvente_mm": "140",
       "cota_mayor_mm": "140",
       "distancia_min_texto_texto_cm": "0,41",
-      "distancia_min_texto_vista_cm": "0,00",
+      "distancia_min_texto_vista_cm": "0,69",
       "distancia_min_texto_borde_cm": "0,18",
       "leaders": "1",
-      "leader_longitud_media_mm": "6,2",
-      "leader_longitud_max_mm": "6,2",
+      "leader_longitud_media_mm": "74,0",
+      "leader_longitud_max_mm": "74,0",
       "alineacion_pct": "20",
-      "cruces_extension_contorno": "6",
+      "cruces_extension_contorno": "7",
       "pro_avisos": "1",
       "cotas": "10",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "661",
+      "tiempo_analisis_ms": "873",
       "cobertura_falsos_positivos_descartados": "1",
-      "texto_sobre_linea": "1"
+      "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 13,
   "estado": "ok",
-  "segundos": 6.8
+  "segundos": 6.1
 }

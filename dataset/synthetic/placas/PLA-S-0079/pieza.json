@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 1325318324,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:45:20",
+  "fecha": "2026-10-06T01:56:49",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -285,21 +285,21 @@
       "Regla": "R-P6 radios iguales en una sola cota 4× R",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 4.414743188803172,
-      "TextoY": 14.790096587257645,
+      "TextoX": 3.3998534644126837,
+      "TextoY": 16.459774392356724,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": -0.045,
-      "RelY": -0.148,
-      "Zona": "inferior-izquierda",
-      "DistVistaMm": 12.5,
+      "RelX": -0.123,
+      "RelY": 0.075,
+      "Zona": "izquierda",
+      "DistVistaMm": 16,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 10 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 16.4
+      "MovidaMm": 0
     },
     {
       "Id": "E1",
@@ -952,9 +952,9 @@
   ],
   "colocacion_global": {
     "Cotas": 9,
-    "Movidas": 1,
-    "CosteInicial": 4000,
-    "CosteFinal": 21.6,
+    "Movidas": 0,
+    "CosteInicial": 0,
+    "CosteFinal": 0,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
@@ -964,8 +964,10 @@
   "qa_3ddescomposer": {
     "Puntuacion": 100,
     "Errores": 0,
-    "Avisos": 1,
+    "Avisos": 3,
     "Incidencias": [
+      "Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): '4× R10', '20' — un delineante las agruparía por tipo (PRO-03/04).",
+      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealVertical): '4× R10', '10' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-estilo-lineas: Auxiliar de '130' de 13,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05)."
     ],
     "Estadisticas": {
@@ -973,23 +975,23 @@
       "envolvente_mm": "130",
       "cota_mayor_mm": "130",
       "distancia_min_texto_texto_cm": "0,63",
-      "distancia_min_texto_vista_cm": "0,16",
+      "distancia_min_texto_vista_cm": "0,68",
       "distancia_min_texto_borde_cm": "0,18",
       "leaders": "1",
-      "leader_longitud_media_mm": "16,5",
-      "leader_longitud_max_mm": "16,5",
-      "alineacion_pct": "0",
+      "leader_longitud_media_mm": "16,8",
+      "leader_longitud_max_mm": "16,8",
+      "alineacion_pct": "33",
       "cruces_extension_contorno": "8",
-      "pro_avisos": "1",
+      "pro_avisos": "3",
       "cotas": "9",
       "cotas_angulares": "0",
       "vistas": "6",
-      "tiempo_analisis_ms": "1046",
+      "tiempo_analisis_ms": "1214",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 11,
   "estado": "ok",
-  "segundos": 5.4
+  "segundos": 5.1
 }

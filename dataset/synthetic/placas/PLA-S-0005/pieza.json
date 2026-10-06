@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 1213211769,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-01T19:39:46",
+  "fecha": "2026-10-06T01:50:19",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -257,21 +257,21 @@
       "Regla": "R-P4 Ø con ajuste H7",
       "Norma": "UNE-EN ISO 286-1",
       "Ok": true,
-      "TextoX": 6.884595440721512,
-      "TextoY": 21.200000000000003,
+      "TextoX": 4.692612584328651,
+      "TextoY": 15.8,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "VIEW1",
-      "RelX": 0.377,
-      "RelY": 0.662,
-      "Zona": "interior",
-      "DistVistaMm": 0,
+      "RelX": -0.061,
+      "RelY": -0.169,
+      "Zona": "inferior-izquierda",
+      "DistVistaMm": 11.4,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 50 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 28
+      "MovidaMm": 102.4
     },
     {
       "Id": "S1",
@@ -1109,8 +1109,8 @@
   "colocacion_global": {
     "Cotas": 10,
     "Movidas": 1,
-    "CosteInicial": 6660,
-    "CosteFinal": 775.8,
+    "CosteInicial": 2380,
+    "CosteFinal": 977.7,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
@@ -1120,33 +1120,32 @@
   "qa_3ddescomposer": {
     "Puntuacion": 100,
     "Errores": 0,
-    "Avisos": 2,
+    "Avisos": 1,
     "Incidencias": [
-      "Warning/pro-jerarquia-invertida: '65' (menor) quedó por FUERA de '105' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02).",
-      "Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'n50', '90' — un delineante las agruparía por tipo (PRO-03/04)."
+      "Warning/pro-jerarquia-invertida: '65' (menor) quedó por FUERA de '105' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02)."
     ],
     "Estadisticas": {
       "cobertura_agujeros_pct": "20",
       "envolvente_mm": "130",
       "cota_mayor_mm": "130",
       "distancia_min_texto_texto_cm": "0,44",
-      "distancia_min_texto_vista_cm": "0,00",
+      "distancia_min_texto_vista_cm": "0,64",
       "distancia_min_texto_borde_cm": "0,18",
       "leaders": "1",
-      "leader_longitud_media_mm": "23,8",
-      "leader_longitud_max_mm": "23,8",
-      "alineacion_pct": "30",
-      "cruces_extension_contorno": "6",
-      "pro_avisos": "2",
+      "leader_longitud_media_mm": "41,2",
+      "leader_longitud_max_mm": "41,2",
+      "alineacion_pct": "20",
+      "cruces_extension_contorno": "7",
+      "pro_avisos": "1",
       "cotas": "10",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "694",
+      "tiempo_analisis_ms": "578",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 13,
   "estado": "ok",
-  "segundos": 4.2
+  "segundos": 4.4
 }
