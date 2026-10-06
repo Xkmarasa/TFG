@@ -1,6 +1,16 @@
 {
  "LEISTER-107.254": {
-  "omitida": "falta el STEP o el PDF 2D"
+  "omitida": "no hay modelo 3D (el fabricante no lo publica)",
+  "cotas_del_plano": [
+   "Ø52,5",
+   "Ø50,5",
+   "Ø48",
+   "Ø70",
+   "4,5",
+   "60",
+   "22",
+   "45"
+  ]
  },
  "LEISTER-107.282": {
   "cotas_humanas": 7,
@@ -77,6 +87,7 @@
     "regla": "R-B5/R-C3 (desde la cara de referencia)"
    }
   ],
+  "plano": "LT_FlangeConnector_107_282_2D.pdf",
   "geometria": {
    "longitud": 25.0,
    "diametros": [
@@ -175,6 +186,7 @@
     "regla": "R-B2b/R-C2 (Ø coaxial interior, en el corte)"
    }
   ],
+  "plano": "LT_NozzleAdapter_117_955_2D.pdf",
   "geometria": {
    "longitud": 20.5,
    "diametros": [
@@ -269,6 +281,7 @@
     "regla": "R-B5/R-C3 (desde la cara de referencia)"
    }
   ],
+  "plano": "LT_NozzleAdapter_122_332_2D.pdf",
   "geometria": {
    "longitud": 97.0,
    "diametros": [
@@ -372,6 +385,7 @@
     "regla": "R-B5/R-C3 (desde la cara de referencia)"
    }
   ],
+  "plano": "LT_NozzleAdapter_122_924_2D.pdf",
   "geometria": {
    "longitud": 91.0,
    "diametros": [
@@ -459,6 +473,7 @@
     "regla": "R-B5/R-C3 (desde la cara de referencia)"
    }
   ],
+  "plano": "LT_FlangeConnector_125_317_2D.pdf",
   "geometria": {
    "longitud": 67.0,
    "diametros": [
@@ -538,6 +553,7 @@
     "regla": "R-B5/R-C3 (desde la cara de referencia)"
    }
   ],
+  "plano": "LT_FlangeConnector_125_318_2D.pdf",
   "geometria": {
    "longitud": 87.0,
    "diametros": [
@@ -617,6 +633,7 @@
     "regla": "R-B5/R-C3 (desde la cara de referencia)"
    }
   ],
+  "plano": "LT_FlangeConnector_125_319_2D.pdf",
   "geometria": {
    "longitud": 121.0,
    "diametros": [
@@ -701,6 +718,7 @@
     "regla": "R-B5/R-C3 (desde la cara de referencia)"
    }
   ],
+  "plano": "LT_NozzleAdapter_127_062_2D.pdf",
   "geometria": {
    "longitud": 110.0,
    "diametros": [
@@ -779,6 +797,7 @@
     "regla": "R-B5/R-C3 (desde la cara de referencia)"
    }
   ],
+  "plano": "LT_OutletFlange_152_372_2D.pdf",
   "geometria": {
    "longitud": 53.0,
    "diametros": [
@@ -885,6 +904,7 @@
     "regla": "R-B5/R-C3 (desde la cara de referencia)"
    }
   ],
+  "plano": "LT_NozzleAdapter_161_856_2D.pdf",
   "geometria": {
    "longitud": 25.0,
    "diametros": [
@@ -995,6 +1015,7 @@
     "regla": "R-B5/R-C3 (desde la cara de referencia)"
    }
   ],
+  "plano": "LT_InletFlange_170_998_2D.pdf",
   "geometria": {
    "longitud": 40.0,
    "diametros": [
@@ -1032,7 +1053,170 @@
   }
  },
  "LEISTER-179.537": {
-  "omitida": "falta el STEP o el PDF 2D"
+  "cotas_humanas": 5,
+  "cotas_reglas": 21,
+  "coinciden": 2,
+  "cobertura_reglas": 0.4,
+  "precision_reglas": 0.095,
+  "humanas": [
+   {
+    "cota": "65",
+    "clase": "Ø acotado sin símbolo (medida transversal)",
+    "regla": null
+   },
+   {
+    "cota": "49",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "78",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "50",
+    "clase": "Ø acotado sin símbolo (medida transversal)",
+    "regla": null
+   },
+   {
+    "cota": "44",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 44.0,
+    "tipo": "Ø",
+    "regla": "R-B2b/R-C2 (Ø coaxial interior, en el corte)"
+   },
+   {
+    "valor": 55.4,
+    "tipo": "Ø",
+    "regla": "R-B2b/R-C2 (Ø coaxial interior, en el corte)"
+   },
+   {
+    "valor": 62.5,
+    "tipo": "Ø",
+    "regla": "R-B2b/R-C2 (Ø coaxial interior, en el corte)"
+   },
+   {
+    "valor": 1.21,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 4.76,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 6.0,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 7.5,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 20.21,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 22.95,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 24.0,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 31.44,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 33.59,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 35.59,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 36.09,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 46.93,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 67.97,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 77.0,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "plano": "LT_NozzleAdapter_179_537_2D.dxf",
+  "geometria": {
+   "longitud": 77.97,
+   "diametros": [
+    [
+     44.0,
+     "int"
+    ],
+    [
+     50.0,
+     "ext"
+    ],
+    [
+     55.4,
+     "int"
+    ],
+    [
+     62.5,
+     "int"
+    ],
+    [
+     65.0,
+     "ext"
+    ]
+   ],
+   "taladros": [],
+   "conos": [
+    [
+     52.23,
+     55.4
+    ],
+    [
+     52.23,
+     55.4
+    ],
+    [
+     49.53,
+     50.0
+    ],
+    [
+     51.01,
+     63.99
+    ]
+   ]
+  }
  },
  "LEISTER-125.316": {
   "cotas_humanas": 6,
@@ -1084,6 +1268,7 @@
     "regla": "R-B5/R-C3 (desde la cara de referencia)"
    }
   ],
+  "plano": "Flange connection 125.316.pdf",
   "geometria": {
    "longitud": 53.0,
    "diametros": [

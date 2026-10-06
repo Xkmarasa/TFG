@@ -26,8 +26,8 @@
         "Ø22",
         "45"
       ],
-      "grade": "INCOMPLETO",
-      "reason": "Falta el STEP (solo hay plano 2D y hoja de datos). Volver a descargar el modelo 3D."
+      "grade": "SOLO-PLANO",
+      "reason": "El fabricante no publica el STEP (comprobado por el autor). Sus cotas se extraen del PDF, pero no se pueden comparar con las reglas."
     },
     {
       "piece_id": "LEISTER-107.282",
@@ -263,8 +263,15 @@
       "drawing_dxf": "LT_NozzleAdapter_179_537_2D.dxf",
       "dxf_entidades_cota": 5,
       "cotas_pdf": [],
-      "grade": "GOLD-A (sin PDF 2D)",
-      "reason": "STEP correcto; el plano está solo en DXF, con 5 entidades de cota reales. Falta el PDF 2D."
+      "grade": "GOLD-A (plano en DXF)",
+      "reason": "El fabricante no publica el PDF 2D (comprobado por el autor). El DXF tiene 5 cotas reales (65, 49, 78, 50, 44) y se compara desde él.",
+      "cotas_dxf": [
+        "65",
+        "49",
+        "78",
+        "50",
+        "44"
+      ]
     }
   ]
 }

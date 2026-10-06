@@ -86,24 +86,26 @@ Para reforzar las referencias humanas se probaron tres piezas de TraceParts, des
 
 El plano de Leister acota todos los Ø concéntricos en el corte longitudinal, igual que la regla R-B2b del generador. También muestra que un plano de fabricante para el cliente no es completo: no acota el espesor del ala ni el tramo cónico y no tiene tolerancias. Por eso estas piezas sirven para contrastar reglas, no como planos de taller. Los planos de los fabricantes no se reproducen aquí por sus derechos de autor.
 
-Con el mismo criterio se reunieron 13 piezas de la web de Leister (E-033): conexiones de brida, bridas de entrada y salida y adaptadores de boquilla, todas de revolución. Cada STEP se abrió en Inventor y su caja real se comparó con las cotas del plano. 11 piezas son GOLD-A; a una le falta el PDF 2D (tiene el DXF) y a otra el modelo 3D. Dos estilos de plano conviven en el mismo fabricante: uno con las cotas explotadas como texto y otro con entidades de cota reales en el DXF.
+Con el mismo criterio se reunieron 13 piezas de la web de Leister (E-033): conexiones de brida, bridas de entrada y salida y adaptadores de boquilla, todas de revolución. Cada STEP se abrió en Inventor y su caja real se comparó con las cotas del plano. 11 piezas son GOLD-A. Para 179.537 el fabricante no publica el PDF 2D (se usa su DXF) y para 107.254 no publica el modelo 3D; el autor lo comprobó en la web. Dos estilos de plano conviven en el mismo fabricante: uno con las cotas explotadas como texto y otro con entidades de cota reales en el DXF.
 
-**Comparación con las reglas (E-034).** Para 12 de esas piezas se leyó la geometría del STEP, se extrajeron las cotas del PDF y se generaron las cotas que pondrían las reglas del generador para la misma geometría. El emparejamiento es por valor.
+**Comparación con las reglas (E-034, ampliada en E-035).** Para 13 de esas piezas se leyó la geometría del STEP, se extrajeron las cotas del plano (12 del PDF y una, 179.537, de las entidades de cota del DXF) y se generaron las cotas que pondrían las reglas del generador para la misma geometría. El emparejamiento es por valor: primero con la tolerancia de la geometría y, si no encaja, con la del redondeo de la cota mostrada (un «78» admite de 77,5 a 78,5).
 
 | Medida | Valor |
 |---|---|
-| Cotas del delineante / de las reglas | 79 / 102 |
-| Coinciden | 57 |
-| Cotas del delineante que las reglas reproducen | 72 % (86 % contando formas equivalentes) |
-| Cotas de las reglas que el delineante pone | 56 % |
+| Cotas del delineante / de las reglas | 84 / 123 |
+| Coinciden | 59 |
+| Cotas del delineante que las reglas reproducen | 70 % (87 % contando formas equivalentes) |
+| Cotas de las reglas que el delineante pone | 48 % |
 
-- El delineante acota todos los Ø concéntricos en la vista en corte longitudinal, como R-B2b/R-C2.
-- Las longitudes van desde una misma cara (cotas en paralelo), como R-B5/R-C3; en 7 casos usa otra cara de referencia (misma información).
-- No acota el espesor del ala (1–1,5 mm) ni las posiciones intermedias de chaflanes y escalones pequeños: son planos para el cliente, no de taller. Las reglas sí lo acotarían (30 longitudes de más).
+- El delineante acota todos los Ø concéntricos en la vista longitudinal, como R-B2b/R-C2.
+- Las longitudes van desde una misma cara (cotas en paralelo), como R-B5/R-C3; en 8 casos usa otra cara de referencia (misma información).
+- No acota el espesor del ala (1–1,5 mm) ni las posiciones intermedias de chaflanes y escalones pequeños: son planos para el cliente, no de taller. Las reglas sí lo acotarían (44 longitudes de más, 17 de ellas en la boquilla 179.537, de forma compleja).
 - Trata casos que las reglas no cubren: Ø de los extremos de un cono (4), entrecaras de hexágono «SW 17», contorno cuadrado «□66,8» y separación de taladros en cuadrado «□50,8» en lugar de la circunferencia de taladros, espesor de pared, y la designación de rosca «G 1/4"» en lugar del Ø.
-- A veces acota un Ø como cota lineal sin símbolo en la vista circular (4 casos).
+- A veces acota un Ø como cota lineal sin símbolo (6 casos).
 
-La conclusión es doble: las reglas de bridas y casquillos coinciden con la práctica del delineante en lo esencial (dónde y desde dónde se acotan los Ø y las longitudes), y la comparación señala qué falta para piezas reales (conos, hexágonos, contornos cuadrados, roscas) y qué sobra en un plano para cliente. El emparejamiento por valor puede confundir dos cotas de igual valor; es una limitación aceptada para esta escala.
+**Colocación (E-035).** Una revisión visual de los planos (`experiments/referencias_externas/colocacion.md`) muestra que coinciden el apilado por magnitud de los Ø y de las longitudes y las longitudes en paralelo desde una cara. Difieren cuatro decisiones: el delineante coloca cada Ø junto al extremo de la pieza donde está su elemento (el generador, todos a un lado del corte); escribe el texto alineado con la línea de cota (el generador, horizontal en Ø y radios); pone a veces cotas en huecos interiores del corte (el QA del generador lo prohíbe); y añade una vista isométrica. No se cambia el generador hasta consultarlo con el tutor (`docs/DUDAS_TUTOR.md`).
+
+La conclusión es doble: las reglas de bridas y casquillos coinciden con la práctica del delineante en lo esencial (qué se acota y desde dónde), y la comparación señala qué falta para piezas reales (conos, hexágonos, contornos cuadrados, roscas) y qué sobra en un plano para cliente. El emparejamiento por valor puede confundir dos cotas de igual valor (por ejemplo, el «44» de 179.537 puede ser un Ø o una longitud); es una limitación aceptada para esta escala.
 
 ## Primeros modelos de aprendizaje automático (Fase 6)
 

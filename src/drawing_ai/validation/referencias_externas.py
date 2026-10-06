@@ -19,7 +19,14 @@ import math
 import re
 from dataclasses import dataclass, field
 
-TOL = 0.06  # mm: los planos redondean a 0,1 o 0,5
+TOL = 0.06  # mm: tolerancia entre valores de la geometría
+
+
+def _tol_cota(texto: str) -> float:
+    """Media unidad de la última cifra mostrada: «78» admite 77,5–78,5; «52,5», 52,45–52,55."""
+    m = re.search(r"\d+(?:[.,](\d+))?\s*$", texto)
+    dec = len(m.group(1)) if m and m.group(1) else 0
+    return 0.5 * 10 ** -dec + 0.01
 
 # ───────────────────────────── STEP ─────────────────────────────
 
@@ -103,18 +110,18 @@ def superficies_step(texto: str) -> list[Superficie]:
         r = _refs(a)
         surf = r[-1]
         sentido = a.strip().endswith(".T.")
-        st, sa = ents[surf]
-        sr = _refs(sa)
-        o, d = _placement(ents, sr[0])
-        n = _nums(sa.split(")", 0)[0])
+        st, sa = ents.get(surf, ("COMPLEJA", ""))  # B-splines como entidad compleja: no se analizan
+        if st not in ("CYLINDRICAL_SURFACE", "CONICAL_SURFACE", "PLANE"):
+            caras.append(Superficie("otra", (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), 0.0, sentido))
+            caras[-1].puntos = _puntos_cara(ents, r[:-1])
+            continue
+        o, d = _placement(ents, _refs(sa)[0])
         if st == "CYLINDRICAL_SURFACE":
             caras.append(Superficie("cil", o, _unit(d), _nums(sa)[-1], sentido))
         elif st == "CONICAL_SURFACE":
             caras.append(Superficie("cono", o, _unit(d), _nums(sa)[-2], sentido))
-        elif st == "PLANE":
-            caras.append(Superficie("plano", o, _unit(d), 0.0, sentido))
         else:
-            caras.append(Superficie("otra", o, _unit(d), 0.0, sentido))
+            caras.append(Superficie("plano", o, _unit(d), 0.0, sentido))
         caras[-1].puntos = _puntos_cara(ents, r[:-1])
     return caras
 
@@ -190,6 +197,7 @@ class CotaHumana:
     simbolo: str   # '', 'Ø', '□', 'SW' (entrecaras), 'rosca'
     texto: str
     bbox: tuple
+    dir: tuple | None = None   # sentido de lectura del texto en el PDF (las cotas van alineadas con su línea)
 
 
 def cotas_pdf(ruta: str) -> list[CotaHumana]:
@@ -225,7 +233,46 @@ def cotas_pdf(ruta: str) -> list[CotaHumana]:
             if cerca:
                 sim = {"O": "Ø", "Ø": "Ø", "q": "□", "SW": "SW"}[st]
                 break
-        cotas.append(CotaHumana(float(t.replace(",", ".")), sim, (sim + " " if sim == "SW" else sim) + t, bb))
+        cotas.append(CotaHumana(float(t.replace(",", ".")), sim, (sim + " " if sim == "SW" else sim) + t, bb, dr))
+    return cotas
+
+
+def cotas_dxf(ruta: str) -> list[CotaHumana]:
+    """Cotas de un DXF con entidades DIMENSION (cuando el fabricante no da el PDF 2D).
+
+    El valor mostrado está en el bloque anónimo de la cota (``DMBLKn``); el símbolo, en el texto
+    sustituto de la entidad (``%%C`` = Ø; ``q`` en la fuente de símbolos = □).
+    """
+    import io as _io
+    lineas = _io.open(ruta, encoding="latin-1").read().splitlines()
+    pares = [(lineas[i].strip(), lineas[i + 1].rstrip()) for i in range(0, len(lineas) - 1, 2)]
+    seccion, ent, bloque, textos, dims, actual = None, None, None, {}, [], None
+    for c, v in pares:
+        if c == "0" and v == "SECTION":
+            seccion = "?"; continue
+        if c == "2" and seccion == "?":
+            seccion = v; continue
+        if c == "0":
+            ent = v
+            if seccion == "ENTITIES" and v == "DIMENSION":
+                actual = {}; dims.append(actual)
+            continue
+        if seccion == "BLOCKS":
+            if c == "2" and ent == "BLOCK":
+                bloque = v
+            elif c == "1" and ent in ("TEXT", "MTEXT") and bloque:
+                textos.setdefault(bloque, []).append(v)
+        elif seccion == "ENTITIES" and ent == "DIMENSION" and c in ("1", "2"):
+            actual[c] = v
+    cotas = []
+    for d in dims:
+        nums = [t for t in textos.get(d.get("2", ""), []) if _NUM.match(t.strip())]
+        if not nums:
+            continue
+        sust = d.get("1", "")
+        sim = "Ø" if "%%C" in sust.upper() else "□" if ";q}" in sust else ""
+        t = nums[0].strip()
+        cotas.append(CotaHumana(float(t.replace(",", ".")), sim, sim + t, ()))
     return cotas
 
 
@@ -265,38 +312,51 @@ def comparar(g: Geometria, humanas: list[CotaHumana]) -> dict:
     filas = []
     difs = {round(abs(a - b), 2) for a in g.posiciones for b in g.posiciones if a != b}
     diam = [D for D, _, _ in g.diametros]
-    for h in humanas:
-        clase, regla = "no explicada por la geometría", None
+    # dirección de las cotas de Ø del plano: un número sin símbolo escrito igual es más probable que sea un Ø
+    dirs_o = [tuple(abs(x) for x in h.dir) for h in humanas if h.simbolo == "Ø" and h.dir]
+    dir_o = max(set(dirs_o), key=dirs_o.count) if dirs_o else None
+
+    def clasificar(h, tol):
+        """Devuelve (clase, índice de la regla que cubre la cota o None); None si no encaja con esta tolerancia."""
+        cerca = lambda a, b: abs(a - b) <= tol
+        libre = lambda cand: next((j for j in cand if j not in usadas), cand[0]) if cand else None
         if h.simbolo == "rosca":
-            cand = [i for i, r in enumerate(reglas) if r.tipo == "Ø" and abs(r.valor - h.valor) <= 0.1]
-        else:
-            cand = [i for i, r in enumerate(reglas) if _igual(r.valor, h.valor)
-                    and ((h.simbolo == "Ø") == r.tipo.startswith("Ø") or r.tipo == "Ø circ. taladros")]
-        if cand:
-            i = next((j for j in cand if j not in usadas), cand[0])
-            usadas.add(i); regla = reglas[i].regla
-            clase = "coincide con las reglas"
-            if h.simbolo == "rosca":
-                regla += "; el delineante pone la designación de la rosca en lugar del Ø"
-        elif h.simbolo == "SW":
-            clase = "entrecaras de hexágono (las reglas no lo tratan)"
-        elif h.simbolo == "rosca":
-            clase = "rosca sin Ø coaxial reconocido"
-        elif h.simbolo == "Ø" and any(_igual(h.valor, c) for c0, c1, _ in g.conos for c in (c0, c1)):
-            clase = "Ø de un cono (las reglas no tratan conos)"
-        elif h.simbolo == "" and any(_igual(h.valor, D) for D in diam + [t[0] for t in g.taladros]):
-            clase = "Ø acotado sin símbolo (medida transversal)"
-            libre = [j for j, r in enumerate(reglas) if j not in usadas and r.tipo.startswith("Ø") and _igual(r.valor, h.valor)]
-            if libre:
-                usadas.add(libre[0])  # es la misma cota que la regla, escrita como lineal
-        elif h.simbolo == "" and any(_igual(h.valor, v) for v in difs):
-            clase = "longitud desde otra referencia (cadena)"
-        elif h.simbolo == "" and any(_igual(h.valor, abs(a - b) / 2) for a in diam for b in diam if a != b):
-            clase = "espesor de pared (las reglas lo dejan implícito en los Ø)"
-        elif h.simbolo == "□" and any(_igual(h.valor, pcd / math.sqrt(2)) for _, pcd, n in g.taladros if n == 4):
-            clase = "separación de taladros en cuadrado (las reglas dan la circunferencia)"
-        elif h.simbolo == "□":
-            clase = "contorno cuadrado (las familias de revolución no lo tienen)"
+            k = libre([i for i, r in enumerate(reglas) if r.tipo == "Ø" and abs(r.valor - h.valor) <= 0.1])
+            return ("coincide con las reglas", k) if k is not None else ("rosca sin Ø coaxial reconocido", None)
+        if h.simbolo == "SW":
+            return "entrecaras de hexágono (las reglas no lo tratan)", None
+        k = libre([i for i, r in enumerate(reglas) if cerca(r.valor, h.valor)
+                   and ((h.simbolo == "Ø") == r.tipo.startswith("Ø") or r.tipo == "Ø circ. taladros")])
+        if k is not None:
+            return "coincide con las reglas", k
+        if h.simbolo == "Ø" and any(cerca(h.valor, c) for c0, c1, _ in g.conos for c in (c0, c1)):
+            return "Ø de un cono (las reglas no tratan conos)", None
+        es_cadena = h.simbolo == "" and any(cerca(h.valor, v) for v in difs)
+        es_diam = h.simbolo == "" and any(cerca(h.valor, D) for D in diam + [t[0] for t in g.taladros])
+        transversal = dir_o is not None and h.dir is not None and tuple(abs(x) for x in h.dir) == dir_o
+        if es_cadena and not (es_diam and transversal):
+            return "longitud desde otra referencia (cadena)", None
+        if es_diam:
+            # es la misma cota que la regla del Ø, escrita como lineal
+            k = libre([j for j, r in enumerate(reglas) if r.tipo.startswith("Ø") and cerca(r.valor, h.valor)])
+            return "Ø acotado sin símbolo (medida transversal)", k
+        if h.simbolo == "" and any(cerca(h.valor, abs(a - b) / 2) for a in diam for b in diam if a != b):
+            return "espesor de pared (las reglas lo dejan implícito en los Ø)", None
+        if h.simbolo == "□" and any(cerca(h.valor, pcd / math.sqrt(2)) for _, pcd, n in g.taladros if n == 4):
+            return "separación de taladros en cuadrado (las reglas dan la circunferencia)", None
+        if h.simbolo == "□":
+            return "contorno cuadrado (las familias de revolución no lo tienen)", None
+        return None
+
+    for h in humanas:
+        # primero con la tolerancia de la geometría; si no encaja, con la del redondeo de la cota mostrada
+        res = clasificar(h, TOL) or clasificar(h, _tol_cota(h.texto)) or ("no explicada por la geometría", None)
+        clase, k = res
+        regla = None
+        if k is not None:
+            usadas.add(k)
+            if clase == "coincide con las reglas":
+                regla = reglas[k].regla + ("; el delineante pone la designación de la rosca en lugar del Ø" if h.simbolo == "rosca" else "")
         filas.append({"cota": h.texto, "clase": clase, "regla": regla})
     faltan = [{"valor": r.valor, "tipo": r.tipo, "regla": r.regla} for i, r in enumerate(reglas) if i not in usadas]
     n = len(humanas)

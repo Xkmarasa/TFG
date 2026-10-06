@@ -1885,11 +1885,71 @@
         "tests/test_referencias_externas.py"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-035",
+      "fecha": "2026-10-06",
+      "titulo": "Piezas incompletas, colocación de las cotas en los planos de Leister y documento de dudas para el tutor",
+      "fase": "Validación — referencias humanas",
+      "contexto": "El autor comprobó que el fabricante no publica el STEP de 107.254 ni el PDF 2D de 179.537. Quedaban por estudiar la colocación de las cotas y las decisiones que conviene consultar con el tutor.",
+      "pasos": [
+        "Lector de cotas de DXF: el valor mostrado está en el bloque anónimo de cada entidad DIMENSION y el símbolo en su texto sustituto. Con él, 179.537 entra en la comparación (5 cotas).",
+        "107.254 queda como «solo plano»: se extraen sus 8 cotas del PDF, sin comparación con las reglas.",
+        "Tolerancia de emparejamiento en dos pasos: primero la de la geometría y, si no encaja, la del redondeo de la cota mostrada. La dirección del texto ayuda a distinguir un Ø escrito sin símbolo de una longitud.",
+        "Revisión visual de la colocación de las cotas frente al generador (experiments/referencias_externas/colocacion.md).",
+        "Documento de dudas para el tutor (docs/DUDAS_TUTOR.md y .docx): 17 dudas por prioridad, con contexto, propuesta y lo que depende de cada respuesta.",
+        "El generador de la memoria exporta su conversor de Markdown, y un script nuevo (generar_documento.js) genera documentos sueltos con el mismo formato."
+      ],
+      "decisiones": [
+        {
+          "decision": "Tolerancia del redondeo mostrado solo como segundo paso.",
+          "justificacion": "En el DXF de 179.537 las cotas están redondeadas al entero («49» para 49,13). Aplicarla siempre emparejaba de más: «38» (una longitud) pasaba a tomarse como el Ø38,5."
+        },
+        {
+          "decision": "Colocación revisada visualmente, sin automatizar.",
+          "justificacion": "Los planos usan plantillas distintas; separar vistas, cotas y rayados por el grosor de línea no daba resultados fiables. Se documenta como observación cualitativa."
+        },
+        {
+          "decision": "No cambiar el generador por las diferencias de colocación hasta consultarlo.",
+          "justificacion": "Son decisiones de estilo o de alcance (posición de los Ø, orientación del texto, cotas dentro de la vista, isométrica) que dependen del criterio de la asignatura."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El STEP de 179.537 tiene superficies B-spline como entidades compuestas, que el lector no reconocía.",
+          "solucion": "Se tratan como superficies no analíticas; los cilindros, conos y planos se siguen leyendo."
+        },
+        {
+          "problema": "El «44» de 179.537 es ambiguo (Ø o longitud) y en el DXF no hay símbolo que lo distinga.",
+          "solucion": "Se deja como limitación documentada del emparejamiento por valor."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Comparación con 13 planos.",
+          "resultado": "84 cotas del delineante y 123 de las reglas; coinciden 59. Las reglas reproducen el 70 % de lo que acota el delineante (87 % con formas equivalentes); el delineante pone el 48 % de lo que acotarían las reglas."
+        },
+        {
+          "prueba": "Colocación.",
+          "resultado": "Coinciden el apilado por magnitud y las longitudes en paralelo desde una cara. Difieren la posición de los Ø (junto a su elemento frente a todos a un lado), el texto alineado, las cotas dentro de la vista y la isométrica."
+        },
+        {
+          "prueba": "Pruebas y generadores.",
+          "resultado": "Python 8/8; la memoria se regenera igual que antes (12 capítulos); documento de dudas de 5 páginas."
+        }
+      ],
+      "referencias": [
+        "docs/DUDAS_TUTOR.md",
+        "experiments/referencias_externas/colocacion.md",
+        "experiments/referencias_externas/resultados.md",
+        "docs/memoria/generador/generar_documento.js"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
     "Estado y tareas priorizadas en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación).",
-    "Referencias externas: decidir con el tutor qué reglas nuevas se adoptan (Ø de conos, entrecaras, patrón cuadrado, rosca por designación) y si el espesor del ala se mantiene obligatorio; comparar también la colocación (vista y lado); volver a bajar el STEP de 107.254 y el PDF 2D de 179.537; buscar piezas prismáticas y ejes.",
+    "Reunión con el tutor con docs/DUDAS_TUTOR.docx; aplicar sus respuestas a las reglas, al QA y a la memoria.",
     "Desarrollo: recolocar NOTAS y símbolos cuando una línea auxiliar anclada los atraviesa (4 de los 5 planos restantes); cruce del Ø h6 con la cota del chavetero en el corte de los ejes; etapa 2 de la migración (D1); búsqueda bibliográfica sistemática.",
     "Autor: pasar el kit output/evaluacion_ciega_v09_v10 a 2–3 evaluadores (validador C) y git push de los commits locales.",
     "Desarrollo inmediato: casos que la colocación no resuelve (placas pequeñas a 1:2 con agujero con ajuste: escala y composición de hoja); Ø concéntricos de las bridas al corte; posición Z duplicada en escuadras; medir textos de notas sobre líneas.",
