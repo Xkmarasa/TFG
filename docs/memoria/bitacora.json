@@ -1796,11 +1796,50 @@
         "https://www.traceparts.com"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-033",
+      "fecha": "2026-10-06",
+      "titulo": "Referencias externas de Leister: 13 piezas ordenadas y validadas",
+      "fase": "Validación — referencias humanas",
+      "contexto": "La web de Leister ofrece por pieza STEP + plano 2D en PDF y DXF. El autor descargó a mano 13 piezas (la web tiene control antibots y no se automatiza).",
+      "pasos": [
+        "Ordenación por producto en dataset/externo/leister/<artículo>/ y de los ZIP de TraceParts en su carpeta; los ZIP se añaden al .gitignore.",
+        "Validación automática de cada archivo: STEP (esquema, unidad, número de sólidos), PDF (vectorial, cajetín, cotas extraíbles) y DXF (versión y entidades).",
+        "Correspondencia 3D ↔ plano: cada STEP se abrió en Inventor y su caja real se comparó con las cotas extraídas del PDF."
+      ],
+      "decisiones": [
+        {
+          "decision": "Validar la correspondencia con la caja medida en Inventor, no leyendo puntos del STEP.",
+          "justificacion": "En piezas de revolución los puntos del STEP no incluyen el radio de las circunferencias y la caja sale falsa; Inventor da la caja real del sólido."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Algunas cotas extraídas del PDF se asocian mal al símbolo Ø (p. ej. «Ø97» en una longitud).",
+          "solucion": "Para la extracción definitiva se usarán las posiciones del texto y de las líneas de cota, o las entidades DIMENSION del DXF cuando existan."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "13 piezas de Leister.",
+          "resultado": "11 GOLD-A: plano vectorial con valores, STEP de un sólido en mm y cotas del plano iguales a la caja del 3D. 179.537: STEP correcto, plano solo en DXF (5 cotas). 107.254: falta el STEP."
+        },
+        {
+          "prueba": "TraceParts.",
+          "resultado": "BEF 8 y BHF 16: la caja del 3D coincide con la tabla del catálogo (B, C, A/S). Leister 125.316: 53 x Ø62, como el plano."
+        }
+      ],
+      "referencias": [
+        "dataset/externo/leister/fichas.json",
+        "dataset/externo/traceparts/fichas.json"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
     "Estado y tareas priorizadas en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación).",
-    "Referencias externas: descargar a mano unas 15 piezas de la web de Leister (STEP + PDF/DXF), extraer sus cotas del PDF vectorial y compararlas con lo que propondrían las reglas; buscar el equivalente para piezas prismáticas y ejes.",
+    "Referencias externas: extraer las cotas de las 12 piezas válidas de Leister (posición en el PDF o DIMENSION del DXF), compararlas con lo que propondrían las reglas; volver a bajar el STEP de 107.254 y el PDF 2D de 179.537; buscar piezas prismáticas y ejes.",
     "Desarrollo: recolocar NOTAS y símbolos cuando una línea auxiliar anclada los atraviesa (4 de los 5 planos restantes); cruce del Ø h6 con la cota del chavetero en el corte de los ejes; etapa 2 de la migración (D1); búsqueda bibliográfica sistemática.",
     "Autor: pasar el kit output/evaluacion_ciega_v09_v10 a 2–3 evaluadores (validador C) y git push de los commits locales.",
     "Desarrollo inmediato: casos que la colocación no resuelve (placas pequeñas a 1:2 con agujero con ajuste: escala y composición de hoja); Ø concéntricos de las bridas al corte; posición Z duplicada en escuadras; medir textos de notas sobre líneas.",

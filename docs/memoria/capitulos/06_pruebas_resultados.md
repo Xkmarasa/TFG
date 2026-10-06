@@ -86,6 +86,8 @@ Para reforzar las referencias humanas se probaron tres piezas de TraceParts, des
 
 El plano de Leister acota todos los Ø concéntricos en el corte longitudinal, igual que la regla R-B2b del generador. También muestra que un plano de fabricante para el cliente no es completo: no acota el espesor del ala ni el tramo cónico y no tiene tolerancias. Por eso estas piezas sirven para contrastar reglas, no como planos de taller. Los planos de los fabricantes no se reproducen aquí por sus derechos de autor.
 
+Con el mismo criterio se reunieron 13 piezas de la web de Leister (E-033): conexiones de brida, bridas de entrada y salida y adaptadores de boquilla, todas de revolución. Cada STEP se abrió en Inventor y su caja real se comparó con las cotas del plano. 11 piezas son GOLD-A; a una le falta el PDF 2D (tiene el DXF) y a otra el modelo 3D. Dos estilos de plano conviven en el mismo fabricante: uno con las cotas explotadas como texto y otro con entidades de cota reales en el DXF.
+
 ## Primeros modelos de aprendizaje automático (Fase 6)
 
 Se entrenaron modelos pequeños para las decisiones del plan con las 240 piezas:

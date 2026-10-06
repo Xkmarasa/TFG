@@ -45,3 +45,4 @@ dataset/externo/**/*.step
 dataset/externo/**/*.ipt
 dataset/externo/**/*.dxf
 dataset/externo/**/*.dwg
+dataset/externo/**/*.zip

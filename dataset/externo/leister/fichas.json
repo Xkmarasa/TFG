@@ -1,0 +1,270 @@
+{
+  "descripcion": "Pares 3D ↔ plano de Leister Technologies (web del fabricante). Archivos fuera del repositorio (.gitignore). Validación: STEP abierto en Inventor (caja real) frente a las cotas extraídas del PDF vectorial.",
+  "notas": [
+    "Los *_3D.pdf son PDF 3D interactivos (o la misma lámina), no planos acotados: no se usan para comparar.",
+    "Dos estilos de autor: PDFCreator (DXF con cotas explotadas como texto) y PScript5 (152.372, 161.856, 170.998; DXF con entidades DIMENSION reales).",
+    "127.062: el PDF 2D está duplicado («(1)»), idéntico (mismo MD5).",
+    "Los planos de Leister prohíben su reproducción sin permiso: no se incluyen en la memoria."
+  ],
+  "piezas": [
+    {
+      "piece_id": "LEISTER-107.254",
+      "nombre": "Flange connector ø50 → ø70",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": null,
+      "caja_3d_mm": null,
+      "drawing_2d": "LT_FlangeConnector_107_254_2D.pdf",
+      "drawing_dxf": "LT_FlangeConnector_107_254_2D.dxf",
+      "dxf_entidades_cota": 0,
+      "cotas_pdf": [
+        "52,5",
+        "Ø50,5",
+        "Ø48",
+        "Ø70",
+        "Ø4,5",
+        "60",
+        "Ø22",
+        "45"
+      ],
+      "grade": "INCOMPLETO",
+      "reason": "Falta el STEP (solo hay plano 2D y hoja de datos). Volver a descargar el modelo 3D."
+    },
+    {
+      "piece_id": "LEISTER-107.282",
+      "nombre": "Flange connector",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": "LT_FlangeConnector_107_282_3D.stp",
+      "caja_3d_mm": "40 x 40 x 25",
+      "drawing_2d": "LT_FlangeConnector_107_282_2D.pdf",
+      "drawing_dxf": "LT_FlangeConnector_107_282_2D.dxf",
+      "dxf_entidades_cota": 0,
+      "cotas_pdf": [
+        "21,7",
+        "Ø23,7",
+        "Ø15",
+        "25",
+        "40",
+        "30",
+        "Ø4,4"
+      ],
+      "grade": "GOLD-A",
+      "reason": "Plano vectorial del fabricante con valores; STEP de un sólido y en mm; el plano coincide con el 3D (40 y 25)."
+    },
+    {
+      "piece_id": "LEISTER-117.955",
+      "nombre": "Nozzle adapter LE MINI → ø21,3",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": "LT_NozzleAdapter_117_955_3D.stp",
+      "caja_3d_mm": "21,5 x 21,5 x 20,5",
+      "drawing_2d": "LT_NozzleAdapter_117_955_2D.pdf",
+      "drawing_dxf": "LT_NozzleAdapter_117_955_2D.dxf",
+      "dxf_entidades_cota": 0,
+      "cotas_pdf": [
+        "17",
+        "21,5",
+        "Ø8,5",
+        "10",
+        "Ø18,5",
+        "20,5",
+        "14"
+      ],
+      "grade": "GOLD-A",
+      "reason": "Plano vectorial del fabricante con valores; STEP de un sólido y en mm; el plano coincide con el 3D (21,5 y 20,5)."
+    },
+    {
+      "piece_id": "LEISTER-122.332",
+      "nombre": "Nozzle adapter ø50 → ø62",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": "LT_NozzleAdapter_122_332_3D.stp",
+      "caja_3d_mm": "97 x 62 x 62",
+      "drawing_2d": "LT_NozzleAdapter_122_332_2D.pdf",
+      "drawing_dxf": "LT_NozzleAdapter_122_332_2D.dxf",
+      "dxf_entidades_cota": 0,
+      "cotas_pdf": [
+        "50,5",
+        "Ø52,5",
+        "Ø38",
+        "22",
+        "60",
+        "Ø62",
+        "Ø97"
+      ],
+      "grade": "GOLD-A",
+      "reason": "Plano vectorial del fabricante con valores; STEP de un sólido y en mm; el plano coincide con el 3D (97 y Ø62)."
+    },
+    {
+      "piece_id": "LEISTER-122.924",
+      "nombre": "Nozzle adapter ø50 → ø36,5",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": "LT_NozzleAdapter_122_924_3D.stp",
+      "caja_3d_mm": "61,3 x 52,5 x 91",
+      "drawing_2d": "LT_NozzleAdapter_122_924_2D.pdf",
+      "drawing_dxf": "LT_NozzleAdapter_122_924_2D.dxf",
+      "dxf_entidades_cota": 0,
+      "cotas_pdf": [
+        "35",
+        "Ø32,5",
+        "Ø36,5",
+        "Ø50,5",
+        "Ø52,5",
+        "Ø22",
+        "45",
+        "91"
+      ],
+      "grade": "GOLD-A",
+      "reason": "Plano vectorial del fabricante con valores; STEP de un sólido y en mm; el plano coincide con el 3D (91 y Ø52,5)."
+    },
+    {
+      "piece_id": "LEISTER-125.317",
+      "nombre": "Flange connection",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": "LT_FlangeConnector_125_317_3D.stp",
+      "caja_3d_mm": "67 x 90 x 90",
+      "drawing_2d": "LT_FlangeConnector_125_317_2D.pdf",
+      "drawing_dxf": "LT_FlangeConnector_125_317_2D.dxf",
+      "dxf_entidades_cota": 0,
+      "cotas_pdf": [
+        "62,5",
+        "Ø64,5",
+        "Ø60",
+        "Ø90",
+        "Ø54",
+        "67"
+      ],
+      "grade": "GOLD-A",
+      "reason": "Plano vectorial del fabricante con valores; STEP de un sólido y en mm; el plano coincide con el 3D (67 y Ø90)."
+    },
+    {
+      "piece_id": "LEISTER-125.318",
+      "nombre": "Flange connection",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": "LT_FlangeConnector_125_318_3D.stp",
+      "caja_3d_mm": "87 x 120 x 120",
+      "drawing_2d": "LT_FlangeConnector_125_318_2D.pdf",
+      "drawing_dxf": "LT_FlangeConnector_125_318_2D.dxf",
+      "dxf_entidades_cota": 0,
+      "cotas_pdf": [
+        "93",
+        "Ø95",
+        "Ø68",
+        "87",
+        "120",
+        "Ø90"
+      ],
+      "grade": "GOLD-A",
+      "reason": "Plano vectorial del fabricante con valores; STEP de un sólido y en mm; el plano coincide con el 3D (87 y 120)."
+    },
+    {
+      "piece_id": "LEISTER-125.319",
+      "nombre": "Flange connector ø161 → ø192",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": "LT_FlangeConnector_125_319_3D.stp",
+      "caja_3d_mm": "192 x 121 x 192",
+      "drawing_2d": "LT_FlangeConnector_125_319_2D.pdf",
+      "drawing_dxf": "LT_FlangeConnector_125_319_2D.dxf",
+      "dxf_entidades_cota": 0,
+      "cotas_pdf": [
+        "164",
+        "Ø161",
+        "Ø192",
+        "Ø162",
+        "Ø121",
+        "105"
+      ],
+      "grade": "GOLD-A",
+      "reason": "Plano vectorial del fabricante con valores; STEP de un sólido y en mm; el plano coincide con el 3D (Ø192 y 121)."
+    },
+    {
+      "piece_id": "LEISTER-127.062",
+      "nombre": "Nozzle adapter ø62 → ø60",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": "LT_NozzleAdapter_127_062_3D.stp",
+      "caja_3d_mm": "64,5 x 110 x 64,5",
+      "drawing_2d": "LT_NozzleAdapter_127_062_2D.pdf",
+      "drawing_dxf": "LT_NozzleAdapter_127_062_2D.dxf",
+      "dxf_entidades_cota": 0,
+      "cotas_pdf": [
+        "60",
+        "Ø62,5",
+        "Ø64,5",
+        "Ø62",
+        "Ø46",
+        "110"
+      ],
+      "grade": "GOLD-A",
+      "reason": "Plano vectorial del fabricante con valores; STEP de un sólido y en mm; el plano coincide con el 3D (110 y Ø64,5)."
+    },
+    {
+      "piece_id": "LEISTER-152.372",
+      "nombre": "Outlet flange DN60",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": "LT_OutletFlange_152_372_3D.stp",
+      "caja_3d_mm": "92,5 x 92,5 x 53",
+      "drawing_2d": "LT_OutletFlange_152_372_2D.pdf",
+      "drawing_dxf": "LT_OutletFlange_152_372_2D.dxf",
+      "dxf_entidades_cota": 4,
+      "cotas_pdf": [
+        "62",
+        "Ø53",
+        "92,5",
+        "80",
+        "6,4"
+      ],
+      "grade": "GOLD-A",
+      "reason": "Plano vectorial del fabricante con valores; STEP de un sólido y en mm; el plano coincide con el 3D (92,5 y 53)."
+    },
+    {
+      "piece_id": "LEISTER-161.856",
+      "nombre": "Nozzle adapter ø36,5",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": "LT_NozzleAdapter_161_856_3D.stp",
+      "caja_3d_mm": "66,8 x 25 x 66,8",
+      "drawing_2d": "LT_NozzleAdapter_161_856_2D.pdf",
+      "drawing_dxf": "LT_NozzleAdapter_161_856_2D.dxf",
+      "dxf_entidades_cota": 7,
+      "cotas_pdf": [
+        "66,8",
+        "50,8",
+        "36,5",
+        "Ø25",
+        "8,4",
+        "Ø0,75"
+      ],
+      "grade": "GOLD-A",
+      "reason": "Plano vectorial del fabricante con valores; STEP de un sólido y en mm; el plano coincide con el 3D (66,8 y Ø25)."
+    },
+    {
+      "piece_id": "LEISTER-170.998",
+      "nombre": "Inlet flange ø38",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": "LT_InletFlange_170_998_3D.stp",
+      "caja_3d_mm": "66,8 x 40 x 66,8",
+      "drawing_2d": "LT_InletFlange_170_998_2D.pdf",
+      "drawing_dxf": "LT_InletFlange_170_998_2D.dxf",
+      "dxf_entidades_cota": 7,
+      "cotas_pdf": [
+        "66,8",
+        "50,8",
+        "38",
+        "Ø40",
+        "8,4",
+        "Ø1,2"
+      ],
+      "grade": "GOLD-A",
+      "reason": "Plano vectorial del fabricante con valores; STEP de un sólido y en mm; el plano coincide con el 3D (66,8 y Ø40)."
+    },
+    {
+      "piece_id": "LEISTER-179.537",
+      "nombre": "Nozzle adapter",
+      "source": "web de Leister (descarga manual del autor, 2026-10-06)",
+      "model_3d": "LT_NozzleAdapter_179_537_3D.stp",
+      "caja_3d_mm": "65 x 77,97 x 65",
+      "drawing_2d": null,
+      "drawing_dxf": "LT_NozzleAdapter_179_537_2D.dxf",
+      "dxf_entidades_cota": 5,
+      "cotas_pdf": [],
+      "grade": "GOLD-A (sin PDF 2D)",
+      "reason": "STEP correcto; el plano está solo en DXF, con 5 entidades de cota reales. Falta el PDF 2D."
+    }
+  ]
+}

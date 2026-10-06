@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-032 · **Última sesión:** 2026-10-06 (trabajo autónomo) · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-033 · **Última sesión:** 2026-10-06 (trabajo autónomo) · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -75,7 +75,7 @@ Por orden de impacto en el TFG:
 | A8 | Limpiar las carpetas `OldVersions` de `dataset/synthetic` | Ocupan cientos de MB | Borrarlas desde el Explorador (el generador no las necesita) |
 | A9 | ~~Restaurar «Suspender» al cerrar la tapa~~ ✅ **Hecho y verificado el 2026-09-30** (0x00000001 enchufado y con batería) | — | Para volver a trabajar desatendido: README, «Trabajo desatendido», punto 1 |
 
-**Referencias externas (E-032):** piloto con 3 piezas de TraceParts, descargadas a mano por el autor (`dataset/externo/`). Leister 125.316: GOLD-A. HepcoMotion: SILVER-catálogo. ANR: solo 3D. Siguiente: unas 15 piezas de la web de Leister (tarea del autor: descargarlas; desarrollo: extraer las cotas del PDF y compararlas con las reglas).
+**Referencias externas (E-032):** piloto con 3 piezas de TraceParts, descargadas a mano por el autor (`dataset/externo/`). Leister 125.316: GOLD-A. HepcoMotion: SILVER-catálogo. ANR: solo 3D. **Leister (E-033):** 13 piezas en `dataset/externo/leister/`, 11 GOLD-A validadas. Autor: volver a bajar el STEP de 107.254 y el PDF 2D de 179.537. Desarrollo: extraer las cotas y compararlas con las reglas; buscar piezas prismáticas y ejes.
 
 ## 3. Trabajo de DESARROLLO pendiente (por orden)
 

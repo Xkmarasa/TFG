@@ -1,0 +1,10 @@
+﻿"Symbol";"Value";"Unit";
+"TraceParts.PartNumber";"10-14052019-118715";"";
+"REFERENCE";"BEF 8";"";
+"TraceParts.PartTitle";"BEF Bearing Housings - Supported End";"";
+"TraceParts.InstanceId";"10-14052019-118715AFQG7MR4T70OQ7KDCNHN68CIU";"";
+"SUPPLIER";"HepcoMotion";"";
+"DESIGN";"BEF Bearing Housings - Supported End : BEF 8";"";
+"TRACEPARTS";"TRACEPARTS";"";
+"TraceParts.PartLanguage";"en";"";
+"TraceParts.PartVersion";"1.2.1";"";
