@@ -37,3 +37,11 @@ benchmark/references/**/*.idw
 benchmark/references/**/*.pdf
 benchmark/references/**/*.dwg
 benchmark_privado/
+
+# Modelos y planos de terceros (licencia del fabricante): no se publican
+dataset/externo/**/*.pdf
+dataset/externo/**/*.stp
+dataset/externo/**/*.step
+dataset/externo/**/*.ipt
+dataset/externo/**/*.dxf
+dataset/externo/**/*.dwg

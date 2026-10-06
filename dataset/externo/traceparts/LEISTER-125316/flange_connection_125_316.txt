@@ -1,0 +1,13 @@
+﻿"Symbol";"Value";"Unit";
+"TraceParts.PartNumber";"50-16112012-077515";"";
+"REFERENCE";"Flange connection 125.316";"";
+"TraceParts.ClassPath";"/F_Leister/Leister.050/Leister.050.020/";"";
+"TraceParts.PartVersion";"1.2.2";"";
+"TraceParts.InstanceId";"50-16112012-077515399P1XYRUSXKSAPW5YHIE0YNP";"";
+"TraceParts.PartLanguage";"en";"";
+"TraceParts.PartTitle";"Flange connection 125.316";"";
+"SUPPLIER";"Leister Technologies Ltd.";"";
+"DESIGN";"Leister Technologies Flange connection 125.316";"";
+"TRACEPARTS";"TRACEPARTS";"";
+"TraceParts.PartStatus";"Published";"";
+"TraceParts.PartStatusId";"";"";

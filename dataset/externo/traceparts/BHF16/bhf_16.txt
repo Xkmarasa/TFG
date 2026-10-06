@@ -1,0 +1,10 @@
+﻿"Symbol";"Value";"Unit";
+"TraceParts.PartNumber";"10-14052019-118705";"";
+"REFERENCE";"BHF 16";"";
+"TraceParts.PartTitle";"BHF Bearing Housings - Fixed End";"";
+"TraceParts.InstanceId";"10-14052019-118705759ZL56RFP94579SO5FPW8KPQ";"";
+"SUPPLIER";"HepcoMotion";"";
+"DESIGN";"BHF Bearing Housings - Fixed End : BHF 16";"";
+"TRACEPARTS";"TRACEPARTS";"";
+"TraceParts.PartLanguage";"en";"";
+"TraceParts.PartVersion";"1.1.8";"";

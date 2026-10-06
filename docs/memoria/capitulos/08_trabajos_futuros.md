@@ -2,6 +2,7 @@
 
 **A corto plazo (dentro del TFG):**
 
+0. **Referencias externas:** ampliar el piloto con unas 15 piezas de Leister (STEP + PDF vectorial) y comparar sus cotas con las de las reglas; buscar el equivalente para piezas prismáticas y ejes [PENDIENTE: fuentes].
 0. **Casos pendientes de colocación:**
    - recolocar notas y símbolos cuando una línea auxiliar anclada los atraviesa;
    - el cruce del Ø con la cota del chavetero en el corte de los ejes.

@@ -1738,10 +1738,69 @@
           "pie": "EJE-S-0001: la línea de corte sale por fuera de las series y sus etiquetas «A / .B3» quedan libres; la cota del chavetero se aparta de la línea de corte."
         }
       ]
+    },
+    {
+      "id": "E-032",
+      "fecha": "2026-10-06",
+      "titulo": "Piloto de referencias externas: pares 3D ↔ plano de fabricante (TraceParts)",
+      "fase": "Validación — referencias humanas",
+      "contexto": "Las referencias humanas (GOLD) eran el punto más débil de la validación: solo eje_001 y el tutor. Se evaluó una propuesta externa de reunir pares 3D ↔ plano acotado de fabricantes (TraceParts, workflows CAD públicos) con una escala de calidad GOLD/SILVER/DESCARTAR.",
+      "pasos": [
+        "Revisión crítica de la propuesta: la idea de pares 3D ↔ plano es correcta, pero varios candidatos no estaban verificados y un plano de catálogo no equivale a un plano de taller.",
+        "TraceParts bloquea el acceso automatizado con CAPTCHA (el navegador integrado ni siquiera lo carga); el autor descargó a mano el STEP y la documentación 2D de tres piezas piloto.",
+        "Análisis de cada plano (formato, vistas, cotas, tolerancias, cajetín) y ficha por pieza en dataset/externo/traceparts/fichas.json, con grado y motivo.",
+        "Búsqueda de más piezas del mismo estilo: la web de Leister ofrece por pieza STEP + 2D en PDF y DXF (conexiones de brida, bridas de entrada y salida, adaptadores de boquilla)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Escala de grados GOLD-A / SILVER-catálogo / SOLO-3D.",
+          "justificacion": "Distingue un plano real con valores (Leister) de un plano de catálogo con letras rasterizado (HepcoMotion) y de una pieza sin plano (ANR). Cada grado responde a una pregunta distinta de la validación."
+        },
+        {
+          "decision": "Uso para evaluar reglas, no para entrenar.",
+          "justificacion": "Con decenas de piezas no hay muestra para entrenar; sí para contrastar las reglas del generador con decisiones humanas reales. Además, el generador aún no acota geometría arbitraria (requiere reconocimiento de features)."
+        },
+        {
+          "decision": "Archivos del fabricante fuera del repositorio y sin reproducir en la memoria.",
+          "justificacion": "El cajetín de Leister prohíbe la reproducción sin permiso escrito; en el repositorio solo van las fichas."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "CAPTCHA de TraceParts; el navegador integrado bloquea su servicio.",
+          "solucion": "Descarga manual por el autor desde su navegador; no se automatiza."
+        },
+        {
+          "problema": "Los planos de HepcoMotion son imágenes GIF impresas a PDF, con cotas como letras.",
+          "solucion": "Se califican SILVER-catálogo; los valores se toman de la tabla de la ficha web."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Leister 125.316 (brida tubular).",
+          "resultado": "PDF vectorial A3 3:1 con cajetín y primer diedro; una sola vista ortogonal (corte longitudinal) + isométrica; 6 cotas (Ø62, Ø35, Ø37, Ø38,5, 38, 53). Todos los Ø en el corte, como la regla R-B2b del generador; Ø interiores a un lado y exteriores al otro. Sin tolerancias y sin acotar espesor del ala ni tramo cónico (plano de cliente). Grado GOLD-A."
+        },
+        {
+          "prueba": "HepcoMotion BHF 16 y BEF 8 (soportes de rodamiento).",
+          "resultado": "Plano de catálogo rasterizado; 3–4 vistas (dos cortes), cotas con letras, tolerancias solo en las cotas funcionales de montaje (±0,02), simetría con «=». Grado SILVER-catálogo."
+        },
+        {
+          "prueba": "ANR CYEN01050109 (brida, S355J0).",
+          "resultado": "Solo STEP y metadatos; sin plano. Grado SOLO-3D."
+        }
+      ],
+      "referencias": [
+        "dataset/externo/traceparts/fichas.json",
+        "dataset/externo/README.md",
+        "https://www.leister.com/en/product/Flanged-connection/125-316",
+        "https://www.traceparts.com"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
     "Estado y tareas priorizadas en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación).",
+    "Referencias externas: descargar a mano unas 15 piezas de la web de Leister (STEP + PDF/DXF), extraer sus cotas del PDF vectorial y compararlas con lo que propondrían las reglas; buscar el equivalente para piezas prismáticas y ejes.",
     "Desarrollo: recolocar NOTAS y símbolos cuando una línea auxiliar anclada los atraviesa (4 de los 5 planos restantes); cruce del Ø h6 con la cota del chavetero en el corte de los ejes; etapa 2 de la migración (D1); búsqueda bibliográfica sistemática.",
     "Autor: pasar el kit output/evaluacion_ciega_v09_v10 a 2–3 evaluadores (validador C) y git push de los commits locales.",
     "Desarrollo inmediato: casos que la colocación no resuelve (placas pequeñas a 1:2 con agujero con ajuste: escala y composición de hoja); Ø concéntricos de las bridas al corte; posición Z duplicada en escuadras; medir textos de notas sobre líneas.",

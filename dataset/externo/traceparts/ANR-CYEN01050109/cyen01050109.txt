@@ -1,0 +1,13 @@
+﻿"Symbol";"Value";"Unit";
+"TraceParts.PartNumber";"10-01042020-092453";"";
+"MATERIAL";"STEEL S355J0(Fe510C)";"";
+"TraceParts.ClassPath";"";"";
+"TraceParts.PartVersion";"1.0.1";"";
+"TraceParts.InstanceId";"10-01042020-0924531BVTYT1255CE9EXCHXXZZREIZ";"";
+"TraceParts.PartLanguage";"en";"";
+"TraceParts.PartTitle";"Flange";"";
+"SUPPLIER";"ANR Engineering";"";
+"DESIGN";"Flange CYEN01050109";"";
+"TRACEPARTS";"TRACEPARTS";"";
+"TraceParts.PartStatus";"Published";"";
+"TraceParts.PartStatusId";"";"";

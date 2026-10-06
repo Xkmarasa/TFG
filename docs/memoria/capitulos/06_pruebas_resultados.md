@@ -74,6 +74,18 @@ Las mismas piezas (mismas semillas) se generaron con v0.9 y con v1.0 y se midier
 - **5 planos con una violación dura.** En 4 de ellos, una línea auxiliar anclada a la pieza pasa sobre el texto de una nota, un símbolo o una etiqueta de corte. Para resolverlos habría que mover la nota o la etiqueta, no la cota.
 - **Un caso que la medida no cubre:** en el corte de un eje, la línea de un Ø cruza la cota de profundidad del chavetero.
 
+## Piloto de referencias externas (pares 3D ↔ plano de fabricante)
+
+Para reforzar las referencias humanas se probaron tres piezas de TraceParts, descargadas a mano por el autor (E-032). Cada una se califica con una escala propia:
+
+| Pieza | Plano | Vistas | Cotas | Grado |
+|---|---|---|---|---|
+| Leister 125.316 (brida tubular) | PDF vectorial, A3, cajetín | Corte longitudinal + isométrica | 6, con valor (4 Ø en el corte) | GOLD-A |
+| HepcoMotion BHF 16 / BEF 8 (soportes) | Imagen de catálogo | 3–4 (dos cortes) | Letras + tabla; ±0,02 solo en cotas de montaje | SILVER-catálogo |
+| ANR CYEN01050109 (brida) | No hay | — | — | SOLO-3D |
+
+El plano de Leister acota todos los Ø concéntricos en el corte longitudinal, igual que la regla R-B2b del generador. También muestra que un plano de fabricante para el cliente no es completo: no acota el espesor del ala ni el tramo cónico y no tiene tolerancias. Por eso estas piezas sirven para contrastar reglas, no como planos de taller. Los planos de los fabricantes no se reproducen aquí por sus derechos de autor.
+
 ## Primeros modelos de aprendizaje automático (Fase 6)
 
 Se entrenaron modelos pequeños para las decisiones del plan con las 240 piezas:

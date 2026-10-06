@@ -1,0 +1,63 @@
+{
+  "descripcion": "Piloto de referencias externas (pares 3D ↔ plano del fabricante) descargadas a mano por el autor desde TraceParts el 2026-10-06. Los archivos del fabricante (PDF, STEP) NO se publican (.gitignore); aquí solo se guarda la ficha.",
+  "escala_grados": {
+    "GOLD-A": "3D + plano real del fabricante, vectorial, cotas con valor, correspondencia inequívoca",
+    "SILVER-catalogo": "3D + plano de catálogo (cotas con letras y tabla de valores, imagen rasterizada)",
+    "SOLO-3D": "sin plano asociado: no sirve como par; se puede usar como geometría de prueba"
+  },
+  "piezas": [
+    {
+      "piece_id": "LEISTER-125316",
+      "source": "https://www.traceparts.com/en/product/leister-technologies-flange-connection-125316?CatalogPath=TRACEPARTS%3ATP02006004018&Product=50-16112012-077515",
+      "manufacturer": "Leister Technologies",
+      "license_provenance": "Propiedad de Leister; el cajetín prohíbe la reproducción sin permiso escrito. Uso interno de evaluación; no se reproduce en la memoria.",
+      "model_3d": "flange_connection_125_316.stp", "model_format": "STEP", "native_cad_available": true,
+      "drawing_2d": "Flange connection 125.316.pdf", "drawing_format": "PDF vectorial (texto extraíble)", "drawing_pages": 1,
+      "sheet": "A3, escala 3:1, cajetín, revisión A, símbolo de proyección del primer diedro",
+      "views_count": 2, "views": ["corte longitudinal completo (única vista ortogonal)", "isométrica 1:1"],
+      "dimensions_visible": ["Ø62", "Ø35", "Ø37", "Ø38,5", "38", "53"],
+      "tolerances_visible": false, "holes_dimensioned": false, "threads_dimensioned": false,
+      "overall_dimensions": "Ø62 y 53", "datum_strategy": "longitudes desde la cara del ala", "section_views": 1, "detail_views": 0,
+      "observaciones": [
+        "Todos los Ø concéntricos se acotan en el corte longitudinal, como la regla R-B2b del generador.",
+        "Ø interiores a un lado de la vista y exteriores al otro; longitudes arriba y abajo.",
+        "Texto de los Ø alineado con la línea de cota (el generador lo escribe horizontal; ambas formas son habituales).",
+        "Incompleto para fabricar: no acota el espesor del ala ni la longitud del tramo cónico; sin tolerancias. Es un plano para el cliente."
+      ],
+      "human_style_confidence": "alta", "manufacturing_relevance": "media",
+      "grade": "GOLD-A", "reason": "Plano real del fabricante, vectorial y con valores; cotas extraíbles automáticamente."
+    },
+    {
+      "piece_id": "HEPCO-BHF16",
+      "source": "https://www.traceparts.com/en/product/hepcomotion-bhf-bearing-housings-fixed-end?CatalogPath=TRACEPARTS%3ATP01004003004004&Product=10-14052019-118705",
+      "manufacturer": "HepcoMotion",
+      "license_provenance": "Documentación de catálogo del fabricante vía TraceParts. Uso interno.",
+      "model_3d": "bhf_16.stp", "model_format": "STEP", "native_cad_available": true,
+      "drawing_2d": "drawing_BHF.pdf", "drawing_format": "imagen GIF 984×426 impresa a PDF (sin texto extraíble)", "drawing_pages": 1,
+      "views_count": 3, "views": ["Section A-A (lateral)", "alzado", "Section B-B"],
+      "dimensions_visible": ["A", "B", "B1±0.02", "C", "D", "E", "F", "G±0.02", "H", "J", "ØK", "ØL", "M", "ØN", "ØP", "Q", "R A/F", "S", "T", "="],
+      "dimension_values": "tabla de la ficha web; fila BHF 16: A25 B60 B1 30 C43 D35 E34 F46 G25 H13 J18 ØK6,6 ØL10,8 M6 ØN5,5 ØP12 Q M12x1 R19 S34 T26",
+      "tolerances_visible": true, "tolerances_note": "solo cotas funcionales de montaje (G y B1 ±0,02)",
+      "holes_dimensioned": true, "threads_dimensioned": true,
+      "overall_dimensions": "B, C, D", "datum_strategy": "B1 y G desde el eje del rodamiento (cotas funcionales); simetría con «=»", "section_views": 2, "detail_views": 0,
+      "observaciones": ["Plano de catálogo genérico para toda la serie (BHF 16–50): las cotas son letras.", "Útil para la selección de vistas (dos cortes) y para saber qué cotas son funcionales."],
+      "human_style_confidence": "alta", "manufacturing_relevance": "baja",
+      "grade": "SILVER-catalogo", "reason": "Rasterizado y con letras: no hay valores en el plano ni extracción automática."
+    },
+    {
+      "piece_id": "HEPCO-BEF8",
+      "source": "https://www.traceparts.com/en/product/hepcomotion-bef-bearing-housings-supported-end?CatalogPath=TRACEPARTS%3ATP01004003004004&Product=10-14052019-118715",
+      "manufacturer": "HepcoMotion",
+      "model_3d": "pendiente (bef_8.zip está en Descargas, sin copiar)", "drawing_2d": "BHF16/drawing_BEF.pdf (guardado en la carpeta de BHF16)",
+      "drawing_format": "imagen GIF 967×381 impresa a PDF", "views_count": 4,
+      "grade": "SILVER-catalogo", "reason": "Mismo estilo que BHF; falta mover el STEP a su carpeta."
+    },
+    {
+      "piece_id": "ANR-CYEN01050109",
+      "source": "https://www.traceparts.com/en/product/anr-engineering-flange?CatalogPath=ANR_Engineering%3AANR_Engineering_010&Product=10-01042020-092453",
+      "manufacturer": "ANR Engineering", "material": "S355J0 (Fe510C)",
+      "model_3d": "cyen01050109.stp", "model_format": "STEP", "drawing_2d": null,
+      "grade": "SOLO-3D", "reason": "La ficha no ofrece plano 2D; no sirve como par 3D ↔ plano."
+    }
+  ]
+}

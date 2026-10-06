@@ -180,6 +180,10 @@ Así, «Ø20, Ø30 y Ø50 en el mismo eje, apiladas» y «las mismas tres cotas 
 | Soportes | 5 |
 | Bloques / carcasas | 3 |
 
+### 6.1 Piloto de referencias externas (2026-10-06, E-032)
+
+Fichas en `dataset/externo/traceparts/fichas.json`. Escala: **GOLD-A** (plano real del fabricante, vectorial, con valores), **SILVER-catálogo** (letras + tabla, imagen), **SOLO-3D**. Resultado: Leister 125.316 GOLD-A; HepcoMotion BHF 16 y BEF 8 SILVER-catálogo; ANR SOLO-3D. Fuente con más piezas del estilo GOLD-A: la web de Leister (STEP + PDF + DXF por pieza). Los archivos no se publican.
+
 ## 7. Plan de implantación
 
 | Fase | Contenido | Depende de | Esfuerzo |
