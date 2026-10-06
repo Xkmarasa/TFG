@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-026 · **Última sesión:** 2026-10-06 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-030 · **Última sesión:** 2026-10-06 (trabajo autónomo) · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -80,59 +80,92 @@ Por orden de impacto en el TFG:
 | # | Tarea | Depende de | Esfuerzo |
 |---|---|---|---|
 | D1 | **Etapa 2 de la migración:** colocación de ejes, bridas, casquillos y escuadras en el `Colocador` (anclas, lado, fila), como en las placas | — | Medio-alto |
-| D2 | ✅ Texto de Ø y radios horizontal (E-026). **Queda:** R-G3 con líneas de centros circulares y notas; escala o composición de PLA-S-0074 | — | Medio |
-| D2b | Ø concéntricos de las bridas: acotarlos en el corte y no en la vista circular (se cruzan en el centro en 50/50 planos) | — | Bajo-medio |
-| D2c | Medir también texto y directriz de las NOTAS sobre líneas (R-G3 completa) | — | Bajo |
+| D2 | ✅ Texto de Ø y radios horizontal; R-G3 completa (centros circulares y directrices); composición por escala; ancho de la cajera. **Queda:** etiquetas de corte; Ø h6 frente a la cota del chavetero | — | Bajo |
+| D2b | ✅ Ø concéntricos de las bridas en el corte (cruces de 50 a 0) | — | — |
 | D3 | **Validador A completo (V1):** reglas R-* con apartado UNE, informe por categorías para cada versión en `benchmark/results/` | A4 | Medio |
 | D4 | **Comparador B (V2) sobre referencias reales:** leer `links.json`, emparejar por feature y comparar la huella (`DocumentComparator`, `LayoutComparator`) | A2/A3/A6 | Medio |
 | D5 | Protocolo ciego (V4): generador de pares anónimos, hoja de evaluación, α de Krippendorff | D4, A7 | Medio |
-| D6 | Menores del análisis: ángulo del patrón de bridas como cota angular; situación Z repetida en escuadras; separación < 2 mm (CAS-S-0020, PLA-S-0075) | — | Bajo |
+| D6 | ✅ Situación Z de escuadras: no es redundante (falso positivo documentado). **Queda:** ángulo del patrón de bridas como cota angular; situación Z repetida en escuadras; separación < 2 mm (CAS-S-0020, PLA-S-0075) | — | Bajo |
 | D7 | Fases de ML del plan (necesidad, tipo, vista, prioridad de cota) con el dataset sintético + las referencias | D3, D4 | Alto |
 | D8 | Mejoras del generador: escalas mayores recolocando vistas; notas de taladro asociativas en español; nuevas familias (carcasas o bloques) | — | Medio |
 
-## 4. Resultados A/B de la acción 5 (definitivos, 2026-10-06)
+## 4. Resultados (definitivos, 2026-10-06)
 
-Mismas semillas; v0.9 re-medida con el QA final. La v1.0 escribe horizontal el texto de los Ø y los radios.
+**A/B de calidad de planos.** Mismas semillas; v0.9 re-medida con el QA final, que incluye la R-G3 completa.
 
 | Familia | Planos | v0.9 | v1.0 | Mejor / igual / peor |
 |---|---|---|---|---|
-| Placas | 80 | 92,0 | 99,3 | 51 / 28 / 1 |
-| Ejes | 50 | 94,8 | 99,6 | 43 / 7 / 0 |
-| Bridas | 50 | 91,7 | 96,1 | 33 / 17 / 0 |
-| Casquillos | 20 | 96,0 | 100,0 | 14 / 6 / 0 |
-| Escuadras | 40 | 97,0 | 97,0 | 0 / 40 / 0 |
-| **Total** | **240** | **93,7** | **98,4** | **141 / 98 / 1** |
+| Placas | 80 | 91,4 | 99,7 | 52 / 28 / 0 |
+| Ejes | 50 | 94,6 | 99,3 | 39 / 11 / 0 |
+| Bridas | 50 | 90,1 | 99,9 | 50 / 0 / 0 |
+| Casquillos | 20 | 95,7 | 100,0 | 14 / 6 / 0 |
+| Escuadras | 40 | 99,2 | 99,2 | 0 / 40 / 0 |
+| **Total** | **240** | **93,5** | **99,6** | **155 / 85 / 0** |
 
-- **Números sobre líneas (R-G3):** de 77 planos a 2.
-- **Texto sobre geometría:** de 95 a 3.
-- **Planos con violación dura tras la reparación:** 5.
-- **Defectos estructurales:** Ø concéntricos de las bridas (D2b) y cota Z duplicada en las escuadras (D6).
-- **Detalle:** `output/AB_v09_v10.md` y `benchmark/results/v1.0/`.
+- **Planos con incidencias:**
+  - números sobre líneas (R-G3): de 86 a 2;
+  - texto sobre geometría: de 95 a 0;
+  - cruces de líneas de cota: de 130 a 26 (bridas de 50 a 0).
+- **Composición:** 18 placas pasan de escala 1:2 a 1:1.
+- **Planos con violación dura restante:** 2.
 
-## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06)
+**Primeros modelos (Fase 6, `experiments/ml_v0/`).** Validación cruzada agrupada por pieza; reaprenden las reglas del generador.
 
-**No hay nada en ejecución.** El dataset tiene 240 piezas, todas con SyntheticGen 1.0 y el texto de Ø y radios horizontal. Pasan 20 de 20 pruebas. La documentación está al día hasta E-026.
+- Necesidad de cota: F1 1,0 con el árbol y 0,992 con XGBoost, frente a 0,979 de la regla.
+- Tipo de cota: 0,995.
+- Vista: 0,945.
+- Importancia: 0,996.
+- Lado de colocación (estilo): 0,897, con F1 macro 0,709.
 
-**Repositorio:** https://github.com/Xkmarasa/TFG. El commit inicial `e9c4749` está subido. Los cambios del 2026-10-06 están solo en un **commit local**: hay que preguntar al autor antes de cada push. El push lo hace el autor en su terminal, porque el token lo introduce él.
+**Evaluación ciega (V4):** kit preparado en `output/evaluacion_ciega_v09_v10` (12 casos).
 
-**Para continuar, por orden:**
+**Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
-1. **R-G3 completa:**
-   - medir las líneas de centros circulares (la circunferencia de taladros de las bridas);
-   - medir los textos de notas frente a textos de cota (EJE-S-0035).
+## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
 
-   Comprobarlo **mirando** BRI-S-0007 y EJE-S-0035.
-2. **Escala y composición** en placas pequeñas donde el Ø con tolerancia no cabe (PLA-S-0074).
-3. **D2b** (Ø de las bridas en el corte) y **D6** (Z duplicada en las escuadras).
-4. **D1** (etapa 2 de la migración).
-5. **Derivados sin regenerar:** la hoja de verificación (`--force`, tras comprobar que no tiene correcciones del autor) y `qa_metricas.csv` (`--qa`).
-6. **Tareas del autor de §2:** tutor, referencias GOLD y eje_001 acotado a mano.
+**No hay nada en ejecución.** El dataset tiene 240 piezas, todas con SyntheticGen 1.0, con estos cambios:
 
-**Reglas de la sesión:**
+- composición de la hoja elegida por escala;
+- Ø de las bridas en el corte;
+- R-G3 completa.
 
-- **Inventor:** reiniciarlo antes de lotes largos y lanzar los lotes por familias. La tarea en segundo plano tiene límite de tiempo, pero los lotes son reanudables.
-- **Tapa:** está en "No hacer nada" (0x0), así que puede trabajar cerrada.
-- **GitHub:** solo el repositorio TFG.
+Están regenerados la hoja de verificación, las estadísticas, la completitud y el scorecard. Pasan 21/21 pruebas C# y 6/6 de Python. La documentación llega hasta E-030.
+
+**Repositorio:** los commits de esta sesión están solo en local. El autor hace el `git push` desde su terminal.
+
+**Hecho sin el autor en esta sesión:**
+
+- R-G3 completa;
+- composición de la hoja;
+- R-B2b en bridas;
+- falso positivo de duplicados en escuadras;
+- ancho de la cajera;
+- estado del arte;
+- primeros modelos de aprendizaje automático;
+- kit de evaluación ciega.
+
+**Para continuar (desarrollo):**
+
+1. Medir las **etiquetas de las líneas de corte** como obstáculo (PLA-S-0020: la directriz de «4× R8» llega a «A / .B5»).
+2. Resolver el **cruce del Ø h6 con la cota de profundidad del chavetero** en el corte de los ejes (EJE-S-0001).
+3. **D1:** etapa 2 de la migración (colocación de ejes, bridas, casquillos y escuadras en el `Colocador`).
+4. **Aprendizaje automático:** candidatas a partir de todas las aristas del modelo (desbalance real) y rasgos de composición para el lado de colocación.
+5. **Bibliografía:** búsqueda sistemática desde la UPV y completar los [verificar] de `referencias.bib`.
+6. **Opcional:** más piezas o familias nuevas (bloques, carcasas).
+
+**Lo que solo puede hacer el autor:**
+
+- pasar el kit de evaluación ciega a 2–3 evaluadores;
+- reunión con el tutor y referencias GOLD;
+- acotar a mano eje_001;
+- contrastar las reglas con las normas UNE;
+- `git push`.
+
+**Reglas:**
+
+- Reiniciar Inventor antes de lotes largos y lanzarlos por familias.
+- La tapa está en "No hacer nada".
+- GitHub: solo el repositorio TFG.
 
 ## 5. Dónde está cada cosa
 

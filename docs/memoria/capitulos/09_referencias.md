@@ -1,6 +1,24 @@
 # Referencias
 
-[PENDIENTE: completar con la bibliografía científica de la revisión del estado del arte y unificar el formato de cita (p. ej. IEEE o APA, según indique el tutor).]
+[PENDIENTE: unificar el formato de cita (p. ej. IEEE o APA, según indique el tutor) y ampliar con la búsqueda sistemática.]
+
+**Trabajos científicos (estado del arte):**
+
+- Chen, K.-Z., Feng, X.-A. y Lu, Q.-S. (2001). Intelligent dimensioning for mechanical parts based on feature extraction. *Computer-Aided Design*, 33(13), 949–965.
+- Christensen, J., Marks, J. y Shieber, S. (1995). An empirical study of algorithms for point-feature label placement. *ACM Transactions on Graphics*, 14(3), 203–232.
+- Heidari, N. e Iosifidis, A. (2024). Geometric Deep Learning for Computer-Aided Design: A Survey. arXiv:2402.17695.
+- Jayaraman, P. K. et al. (2021). UV-Net: Learning from Boundary Representations. *CVPR 2021*.
+- Kakoulis, K. G. y Siozos, A. (2017). On the Automatic Dimensioning of Technical Drawings. *AMRE 2017*, Roma, 30–34. doi:10.15224/978-1-63248-140-5-41.
+- Kakoulis, K. G. et al. (2023). A system for automatic dimensioning of mechanical drawings. *International Journal of Modern Manufacturing Technologies*, 15(3). [PENDIENTE: verificar coautores.]
+- Koch, S. et al. (2019). ABC: A Big CAD Model Dataset for Geometric Deep Learning. *CVPR 2019*, 9601–9611.
+- Lambourne, J. G. et al. (2021). BRepNet: A Topological Message Passing System for Solid Models. *CVPR 2021*.
+- Li, G. y Yang, P. (2020). Automated Dimensioning Method of Engineering Drawings for Mechanical Products Based on Curve Chain. *Computers, Materials & Continua*, 65(1), 847–863. doi:10.32604/cmc.2020.011398.
+- Villena Toro, J., Wiberg, A. y Tarkian, M. (2023). Optical character recognition on engineering drawings to achieve automation in production quality control. *Frontiers in Manufacturing Technology*, 3. doi:10.3389/fmtec.2023.1154132.
+- Willis, K. D. D. et al. (2021). Fusion 360 Gallery: A Dataset and Environment for Programmatic CAD Construction from Human Design Sequences. *ACM Transactions on Graphics* (SIGGRAPH 2021).
+- Wu, R., Xiao, C. y Zheng, C. (2021). DeepCAD: A Deep Generative Network for Computer-Aided Design Models. *ICCV 2021*.
+- Drawing2CAD: Sequence-to-Sequence Learning for CAD Generation from Vectorized Drawings (2025). arXiv:2508.18733. [PENDIENTE: autores.]
+- Text2CAD: Text to 3D CAD Generation via Technical Drawings (2024). arXiv:2411.06206. [PENDIENTE: autores.]
+- Ortho2CAD: 3D CAD generation from orthographic drawings using vision language models (2026). arXiv:2607.08891. [PENDIENTE: autores.]
 
 **Normas técnicas** (consultables en AENORmás, Biblioteca UPV):
 

@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 339000953,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T01:52:18",
+  "fecha": "2026-10-06T03:03:30",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -40,20 +40,20 @@
     {
       "Nombre": "VIEW1",
       "Tipo": "Standard",
-      "Izq": 5,
-      "Der": 11.25,
-      "Inf": 16.400000000000002,
-      "Sup": 23.400000000000002,
-      "Escala": 0.5
+      "Izq": 8.600000000000001,
+      "Der": 21.1,
+      "Inf": 13,
+      "Sup": 27,
+      "Escala": 1
     },
     {
       "Nombre": "VIEW2",
       "Tipo": "Projected",
-      "Izq": 5,
-      "Der": 11.25,
-      "Inf": 12.9,
-      "Sup": 13.400000000000002,
-      "Escala": 0.5
+      "Izq": 24.200000000000006,
+      "Der": 25.200000000000006,
+      "Inf": 13,
+      "Sup": 27,
+      "Escala": 1
     }
   ],
   "cotas": [
@@ -68,20 +68,20 @@
       "Regla": "R-P2 cotas en paralelo desde el canto izquierdo",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 5.5,
-      "TextoY": 24.93477439612858,
+      "TextoX": 9.600000000000001,
+      "TextoY": 12.13477439612858,
       "Prioridad": "P0",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
       "RelX": 0.08,
-      "RelY": 1.219,
-      "Zona": "superior",
-      "DistVistaMm": 15.3,
+      "RelY": -0.062,
+      "Zona": "inferior",
+      "DistVistaMm": 8.7,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 20 mm = esperada",
       "Grupo": "serie-x",
       "Fila": 0,
-      "Lado": "Arriba",
+      "Lado": "Abajo",
       "MovidaMm": 0
     },
     {
@@ -95,20 +95,20 @@
       "Regla": "R-P2 cotas en paralelo desde el canto izquierdo",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 6.5625,
-      "TextoY": 25.77462447767854,
+      "TextoX": 11.725000000000001,
+      "TextoY": 11.374624477678537,
       "Prioridad": "P0",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
       "RelX": 0.25,
-      "RelY": 1.339,
-      "Zona": "superior",
-      "DistVistaMm": 23.7,
+      "RelY": -0.116,
+      "Zona": "inferior",
+      "DistVistaMm": 16.3,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 62,5 mm = esperada",
       "Grupo": "serie-x",
       "Fila": 1,
-      "Lado": "Arriba",
+      "Lado": "Abajo",
       "MovidaMm": 0
     },
     {
@@ -122,20 +122,20 @@
       "Regla": "R-P2 cotas en paralelo desde el canto izquierdo",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 7.625,
-      "TextoY": 26.5346325817775,
+      "TextoX": 13.850000000000001,
+      "TextoY": 10.534632581777498,
       "Prioridad": "P0",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
       "RelX": 0.42,
-      "RelY": 1.448,
-      "Zona": "superior",
-      "DistVistaMm": 31.3,
+      "RelY": -0.176,
+      "Zona": "inferior",
+      "DistVistaMm": 24.7,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 105 mm = esperada",
       "Grupo": "serie-x",
       "Fila": 2,
-      "Lado": "Arriba",
+      "Lado": "Abajo",
       "MovidaMm": 0
     },
     {
@@ -149,20 +149,20 @@
       "Regla": "R-P2 cotas en paralelo desde el canto inferior",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 12.118345534496381,
-      "TextoY": 16.775000000000002,
+      "TextoX": 7.068345534496383,
+      "TextoY": 13.75,
       "Prioridad": "P0",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 1.139,
+      "RelX": -0.123,
       "RelY": 0.054,
-      "Zona": "derecha",
-      "DistVistaMm": 8.7,
+      "Zona": "izquierda",
+      "DistVistaMm": 15.3,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 15 mm = esperada",
       "Grupo": "serie-y",
       "Fila": 0,
-      "Lado": "Derecha",
+      "Lado": "Izquierda",
       "MovidaMm": 0
     },
     {
@@ -176,20 +176,20 @@
       "Regla": "R-P2 cotas en paralelo desde el canto inferior",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 12.915367418222502,
-      "TextoY": 18.150000000000002,
+      "TextoX": 6.265367418222503,
+      "TextoY": 16.5,
       "Prioridad": "P0",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 1.266,
+      "RelX": -0.187,
       "RelY": 0.25,
-      "Zona": "derecha",
-      "DistVistaMm": 16.7,
+      "Zona": "izquierda",
+      "DistVistaMm": 23.3,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 70 mm = esperada",
       "Grupo": "serie-y",
       "Fila": 1,
-      "Lado": "Derecha",
+      "Lado": "Izquierda",
       "MovidaMm": 0
     },
     {
@@ -203,20 +203,20 @@
       "Regla": "R-P2 cotas en paralelo desde el canto inferior",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 13.71522560387142,
-      "TextoY": 19.525000000000002,
+      "TextoX": 5.4652256038714215,
+      "TextoY": 19.25,
       "Prioridad": "P0",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 1.394,
+      "RelX": -0.251,
       "RelY": 0.446,
-      "Zona": "derecha",
-      "DistVistaMm": 24.7,
+      "Zona": "izquierda",
+      "DistVistaMm": 31.3,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 125 mm = esperada",
       "Grupo": "serie-y",
       "Fila": 2,
-      "Lado": "Derecha",
+      "Lado": "Izquierda",
       "MovidaMm": 0
     },
     {
@@ -230,15 +230,15 @@
       "Regla": "R-P3 nota de taladros iguales N× Ø",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 16.05,
-      "TextoY": 24.200000000000003,
+      "TextoX": 22.300000000000004,
+      "TextoY": 27.8,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "VIEW1",
-      "RelX": 1.768,
-      "RelY": 1.114,
+      "RelX": 1.096,
+      "RelY": 1.057,
       "Zona": "superior-derecha",
-      "DistVistaMm": 48.7,
+      "DistVistaMm": 14.4,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 13,5 mm = esperada",
       "Grupo": null,
@@ -257,21 +257,21 @@
       "Regla": "R-P4 Ø con ajuste H7",
       "Norma": "UNE-EN ISO 286-1",
       "Ok": true,
-      "TextoX": 15.053203230275518,
-      "TextoY": 15.90000000000001,
+      "TextoX": 11.14261258432865,
+      "TextoY": 21.905255888325765,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "VIEW1",
-      "RelX": 1.609,
-      "RelY": -0.071,
-      "Zona": "inferior-derecha",
-      "DistVistaMm": 38.4,
+      "RelX": 0.203,
+      "RelY": 0.636,
+      "Zona": "interior",
+      "DistVistaMm": 0,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 25 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 48
+      "MovidaMm": 100.4
     },
     {
       "Id": "S1",
@@ -284,13 +284,13 @@
       "Regla": "R-G2 Ra 1,6 en agujeros con ajuste",
       "Norma": "UNE-EN ISO 1302",
       "Ok": true,
-      "TextoX": 6.625,
-      "TextoY": 17.275000000000002,
+      "TextoX": 16.865254326381663,
+      "TextoY": 22.015254326381662,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "VIEW1",
-      "RelX": 0.26,
-      "RelY": 0.125,
+      "RelX": 0.661,
+      "RelY": 0.644,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -311,20 +311,20 @@
       "Regla": "R-P2 cotas en paralelo desde el canto izquierdo",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 8.125,
-      "TextoY": 27.334774396128584,
+      "TextoX": 14.850000000000001,
+      "TextoY": 9.734774396128579,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
       "RelX": 0.5,
-      "RelY": 1.562,
-      "Zona": "superior",
-      "DistVistaMm": 39.3,
+      "RelY": -0.233,
+      "Zona": "inferior",
+      "DistVistaMm": 32.7,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 125 mm = esperada",
       "Grupo": "serie-x",
       "Fila": 3,
-      "Lado": "Arriba",
+      "Lado": "Abajo",
       "MovidaMm": 0
     },
     {
@@ -338,20 +338,20 @@
       "Regla": "R-P2 cotas en paralelo desde el canto inferior",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 14.515367418222503,
-      "TextoY": 19.900000000000002,
+      "TextoX": 4.665367418222502,
+      "TextoY": 20,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 1.522,
+      "RelX": -0.315,
       "RelY": 0.5,
-      "Zona": "derecha",
-      "DistVistaMm": 32.7,
+      "Zona": "izquierda",
+      "DistVistaMm": 39.3,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 140 mm = esperada",
       "Grupo": "serie-y",
       "Fila": 3,
-      "Lado": "Derecha",
+      "Lado": "Izquierda",
       "MovidaMm": 0
     },
     {
@@ -365,20 +365,20 @@
       "Regla": "R-P7 espesor en la vista inferior",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 3.665367418222502,
-      "TextoY": 13.150000000000002,
+      "TextoX": 24.700000000000006,
+      "TextoY": 12.334632581777498,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW2",
-      "RelX": -0.214,
-      "RelY": 0.5,
-      "Zona": "izquierda",
-      "DistVistaMm": 13.3,
+      "RelX": 0.5,
+      "RelY": -0.048,
+      "Zona": "inferior",
+      "DistVistaMm": 6.7,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 10 mm = esperada",
       "Grupo": null,
       "Fila": null,
-      "Lado": "Izquierda",
+      "Lado": "Abajo",
       "MovidaMm": 0
     },
     {
@@ -416,15 +416,15 @@
       "EsCorte": false,
       "Motivo": "vista principal: cara con los taladros (§6)",
       "LadosOcupados": [
-        1
+        3
       ]
     },
     {
       "Rol": "alzado",
       "EsCorte": false,
-      "Motivo": "ninguna intención exige corte: vista proyectada para el espesor (§32)",
+      "Motivo": "vista lateral A LA DERECHA de la planta: permite mayor escala (§73–74)",
       "LadosOcupados": [
-        0
+        2
       ]
     }
   ],
@@ -442,7 +442,7 @@
       "Orientacion": "Horizontal",
       "Anclas": [
         "arista x=0",
-        "centro (20, 125) Ø13,5"
+        "centro (20, 15) Ø13,5"
       ],
       "Grupo": "serie-x",
       "Referencia": "canto izquierdo",
@@ -450,7 +450,7 @@
         "planta"
       ],
       "Vista": "planta",
-      "Lado": "Arriba",
+      "Lado": "Abajo",
       "Fila": 0,
       "DistanciaCm": 1.2,
       "Estado": "Validada",
@@ -458,7 +458,7 @@
       "Historial": [
         "Candidata→Aceptada: vista natural «planta»",
         "Aceptada→Colocada: creada en «planta»",
-        "Colocada→Colocada: Lineal en «planta», lado Arriba, fila 0",
+        "Colocada→Colocada: Lineal en «planta», lado Abajo, fila 0",
         "Colocada→Validada: medida en el modelo 20 mm = esperada"
       ],
       "Representacion": "cota",
@@ -502,7 +502,7 @@
         "planta"
       ],
       "Vista": "planta",
-      "Lado": "Arriba",
+      "Lado": "Abajo",
       "Fila": 1,
       "DistanciaCm": 2,
       "Estado": "Validada",
@@ -510,7 +510,7 @@
       "Historial": [
         "Candidata→Aceptada: vista natural «planta»",
         "Aceptada→Colocada: creada en «planta»",
-        "Colocada→Colocada: Lineal en «planta», lado Arriba, fila 1",
+        "Colocada→Colocada: Lineal en «planta», lado Abajo, fila 1",
         "Colocada→Validada: medida en el modelo 62,5 mm = esperada"
       ],
       "Representacion": "cota",
@@ -546,7 +546,7 @@
       "Orientacion": "Horizontal",
       "Anclas": [
         "arista x=0",
-        "centro (105, 125) Ø13,5"
+        "centro (105, 15) Ø13,5"
       ],
       "Grupo": "serie-x",
       "Referencia": "canto izquierdo",
@@ -554,7 +554,7 @@
         "planta"
       ],
       "Vista": "planta",
-      "Lado": "Arriba",
+      "Lado": "Abajo",
       "Fila": 2,
       "DistanciaCm": 2.8,
       "Estado": "Validada",
@@ -562,7 +562,7 @@
       "Historial": [
         "Candidata→Aceptada: vista natural «planta»",
         "Aceptada→Colocada: creada en «planta»",
-        "Colocada→Colocada: Lineal en «planta», lado Arriba, fila 2",
+        "Colocada→Colocada: Lineal en «planta», lado Abajo, fila 2",
         "Colocada→Validada: medida en el modelo 105 mm = esperada"
       ],
       "Representacion": "cota",
@@ -606,7 +606,7 @@
         "planta"
       ],
       "Vista": "planta",
-      "Lado": "Arriba",
+      "Lado": "Abajo",
       "Fila": 3,
       "DistanciaCm": 3.6000000000000005,
       "Estado": "Validada",
@@ -614,7 +614,7 @@
       "Historial": [
         "Candidata→Aceptada: vista natural «planta»",
         "Aceptada→Colocada: creada en «planta»",
-        "Colocada→Colocada: Lineal en «planta», lado Arriba, fila 3",
+        "Colocada→Colocada: Lineal en «planta», lado Abajo, fila 3",
         "Colocada→Validada: medida en el modelo 125 mm = esperada"
       ],
       "Representacion": "cota",
@@ -650,7 +650,7 @@
       "Orientacion": "Vertical",
       "Anclas": [
         "arista y=0",
-        "centro (105, 15) Ø13,5"
+        "centro (20, 15) Ø13,5"
       ],
       "Grupo": "serie-y",
       "Referencia": "canto inferior",
@@ -658,7 +658,7 @@
         "planta"
       ],
       "Vista": "planta",
-      "Lado": "Derecha",
+      "Lado": "Izquierda",
       "Fila": 0,
       "DistanciaCm": 1.2,
       "Estado": "Validada",
@@ -666,7 +666,7 @@
       "Historial": [
         "Candidata→Aceptada: vista natural «planta»",
         "Aceptada→Colocada: creada en «planta»",
-        "Colocada→Colocada: Lineal en «planta», lado Derecha, fila 0",
+        "Colocada→Colocada: Lineal en «planta», lado Izquierda, fila 0",
         "Colocada→Validada: medida en el modelo 15 mm = esperada"
       ],
       "Representacion": "cota",
@@ -710,7 +710,7 @@
         "planta"
       ],
       "Vista": "planta",
-      "Lado": "Derecha",
+      "Lado": "Izquierda",
       "Fila": 1,
       "DistanciaCm": 2,
       "Estado": "Validada",
@@ -718,7 +718,7 @@
       "Historial": [
         "Candidata→Aceptada: vista natural «planta»",
         "Aceptada→Colocada: creada en «planta»",
-        "Colocada→Colocada: Lineal en «planta», lado Derecha, fila 1",
+        "Colocada→Colocada: Lineal en «planta», lado Izquierda, fila 1",
         "Colocada→Validada: medida en el modelo 70 mm = esperada"
       ],
       "Representacion": "cota",
@@ -754,7 +754,7 @@
       "Orientacion": "Vertical",
       "Anclas": [
         "arista y=0",
-        "centro (105, 125) Ø13,5"
+        "centro (20, 125) Ø13,5"
       ],
       "Grupo": "serie-y",
       "Referencia": "canto inferior",
@@ -762,7 +762,7 @@
         "planta"
       ],
       "Vista": "planta",
-      "Lado": "Derecha",
+      "Lado": "Izquierda",
       "Fila": 2,
       "DistanciaCm": 2.8,
       "Estado": "Validada",
@@ -770,7 +770,7 @@
       "Historial": [
         "Candidata→Aceptada: vista natural «planta»",
         "Aceptada→Colocada: creada en «planta»",
-        "Colocada→Colocada: Lineal en «planta», lado Derecha, fila 2",
+        "Colocada→Colocada: Lineal en «planta», lado Izquierda, fila 2",
         "Colocada→Validada: medida en el modelo 125 mm = esperada"
       ],
       "Representacion": "cota",
@@ -814,7 +814,7 @@
         "planta"
       ],
       "Vista": "planta",
-      "Lado": "Derecha",
+      "Lado": "Izquierda",
       "Fila": 3,
       "DistanciaCm": 3.6000000000000005,
       "Estado": "Validada",
@@ -822,7 +822,7 @@
       "Historial": [
         "Candidata→Aceptada: vista natural «planta»",
         "Aceptada→Colocada: creada en «planta»",
-        "Colocada→Colocada: Lineal en «planta», lado Derecha, fila 3",
+        "Colocada→Colocada: Lineal en «planta», lado Izquierda, fila 3",
         "Colocada→Validada: medida en el modelo 140 mm = esperada"
       ],
       "Representacion": "cota",
@@ -1008,7 +1008,7 @@
       "Regla": "R-P7 espesor en la vista inferior",
       "Norma": "UNE-EN ISO 129-1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
-      "Orientacion": "Vertical",
+      "Orientacion": "Horizontal",
       "Anclas": [
         "cara_superior",
         "cara_inferior"
@@ -1020,7 +1020,7 @@
         "corte A-A"
       ],
       "Vista": "alzado",
-      "Lado": "Izquierda",
+      "Lado": "Abajo",
       "Fila": 0,
       "DistanciaCm": 1.2,
       "Estado": "Validada",
@@ -1028,7 +1028,7 @@
       "Historial": [
         "Candidata→Aceptada: vista natural «alzado»",
         "Aceptada→Colocada: creada en «alzado»",
-        "Colocada→Colocada: Lineal en «alzado», lado Izquierda, fila 0",
+        "Colocada→Colocada: Lineal en «alzado», lado Abajo, fila 0",
         "Colocada→Validada: medida en el modelo 10 mm = esperada"
       ],
       "Representacion": "cota",
@@ -1110,7 +1110,7 @@
     "Cotas": 10,
     "Movidas": 1,
     "CosteInicial": 4660,
-    "CosteFinal": 688.8,
+    "CosteFinal": 761.4,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
@@ -1118,36 +1118,36 @@
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 96,
+    "Puntuacion": 100,
     "Errores": 0,
     "Avisos": 3,
     "Incidencias": [
-      "Warning/cruce-linea: La línea de la cota '70' cruza la de 'n25'.",
-      "Warning/cruce-linea: La línea de la cota '125' cruza la de 'n25'.",
-      "Warning/pro-jerarquia-invertida: '70' (menor) quedó por FUERA de '125' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02)."
+      "Warning/pro-jerarquia-invertida: '70' (menor) quedó por FUERA de '125' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02).",
+      "Warning/pro-estilo-lineas: Auxiliar de '125' de 12,5 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
+      "Warning/pro-estilo-lineas: Auxiliar de '140' de 14,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05)."
     ],
     "Estadisticas": {
       "cobertura_agujeros_pct": "20",
       "envolvente_mm": "140",
       "cota_mayor_mm": "140",
-      "distancia_min_texto_texto_cm": "0,41",
-      "distancia_min_texto_vista_cm": "0,69",
-      "distancia_min_texto_borde_cm": "0,18",
+      "distancia_min_texto_texto_cm": "0,44",
+      "distancia_min_texto_vista_cm": "0,00",
+      "distancia_min_texto_borde_cm": "2,48",
       "leaders": "1",
-      "leader_longitud_media_mm": "74,0",
-      "leader_longitud_max_mm": "74,0",
+      "leader_longitud_media_mm": "30,0",
+      "leader_longitud_max_mm": "30,0",
       "alineacion_pct": "20",
-      "cruces_extension_contorno": "7",
-      "pro_avisos": "1",
+      "cruces_extension_contorno": "6",
+      "pro_avisos": "3",
       "cotas": "10",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "873",
+      "tiempo_analisis_ms": "1819",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 13,
   "estado": "ok",
-  "segundos": 6.1
+  "segundos": 9.1
 }

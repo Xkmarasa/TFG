@@ -3,7 +3,7 @@
   "familia": "Eje escalonado",
   "semilla": 566252233,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T01:57:11",
+  "fecha": "2026-10-06T03:19:09",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -535,21 +535,21 @@
       "Regla": "R-E6 profundidad del chavetero como d − t1 en el corte",
       "Norma": "DIN 6885-1 / UNE 17102-1",
       "Ok": true,
-      "TextoX": 29.575517336672554,
+      "TextoX": 31.975517336672553,
       "TextoY": 16.099999999999998,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "A",
-      "RelX": -0.191,
+      "RelX": 1.221,
       "RelY": 0.5,
-      "Zona": "izquierda",
-      "DistVistaMm": 3.2,
+      "Zona": "derecha",
+      "DistVistaMm": 3.8,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 9,5 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": null,
-      "MovidaMm": 24
+      "MovidaMm": 0
     },
     {
       "Id": "RG",
@@ -1510,25 +1510,26 @@
   ],
   "colocacion_global": {
     "Cotas": 15,
-    "Movidas": 1,
+    "Movidas": 0,
     "CosteInicial": 860,
     "CosteFinal": 146.4,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
-    "Revertidas": 0,
+    "Revertidas": 1,
     "Reparadas": 0,
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 100,
+    "Puntuacion": 98,
     "Errores": 0,
-    "Avisos": 5,
+    "Avisos": 6,
     "Incidencias": [
+      "Warning/cruce-linea: La línea de la cota 'n12' cruza la de '9,5'.",
       "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+LinealHorizontal): 'Ø17', '205' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-estilo-lineas: Auxiliar de '140' de 14,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
       "Warning/pro-estilo-lineas: Auxiliar de '205' de 20,5 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
       "Warning/pro-estilo-lineas: Auxiliar de '280' de 28,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
-      "Warning/pro-estilo-lineas: … y 2 caso(s) más de pro-estilo-lineas."
+      "Warning/pro-estilo-lineas: … y 1 caso(s) más de pro-estilo-lineas."
     ],
     "Estadisticas": {
       "cobertura_agujeros_pct": "0",
@@ -1541,17 +1542,17 @@
       "leader_longitud_media_mm": "27,4",
       "leader_longitud_max_mm": "43,8",
       "alineacion_pct": "67",
-      "cruces_extension_contorno": "8",
+      "cruces_extension_contorno": "9",
       "pro_avisos": "5",
       "cotas": "15",
       "cotas_angulares": "0",
       "vistas": "8",
-      "tiempo_analisis_ms": "834",
+      "tiempo_analisis_ms": "3876",
       "cobertura_falsos_positivos_descartados": "2",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 19,
   "estado": "ok",
-  "segundos": 4.5
+  "segundos": 22.1
 }

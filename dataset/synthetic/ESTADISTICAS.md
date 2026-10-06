@@ -15,13 +15,13 @@ Versiones del generador: SyntheticGen 1.0 (2026-09-30) (240)
 
 **Variantes:** disco plano (28), con cubo (22), 6 taladros (21), 4 taladros (14), 8 taladros (9), taladros cajeados (9), 3 taladros (6)
 
-**Cotas por tipo:** diametro 122, lineal 122, nota 100, rugosidad 100
+**Cotas por tipo:** lineal 194, nota 100, rugosidad 100, diametro 50
 
-**Cotas por regla:** R-B2 72, R-B3 50, R-B4 91, R-B5 72, R-B6 50, R-B7 9, R-G1 50, R-G2 50
+**Cotas por regla:** R-B2b 72, R-B3 50, R-B4 91, R-B5 72, R-B6 50, R-B7 9, R-G1 50, R-G2 50
 
 **Por prioridad:** P0 200, P1 194, P3 50
 
-**Por zona respecto a su vista:** interior 104, derecha 102, superior 89, inferior-derecha 50, inferior-izquierda 20, inferior 14, izquierda 13, superior-derecha 2
+**Por zona respecto a su vista:** derecha 124, superior 89, interior 75, izquierda 54, inferior-derecha 50, superior-derecha 2
 
 ## casquillos
 
@@ -45,7 +45,7 @@ Versiones del generador: SyntheticGen 1.0 (2026-09-30) (240)
 
 **Por prioridad:** P0 219, P1 615, P3 50
 
-**Por zona respecto a su vista:** superior 371, interior 189, inferior 84, izquierda 66, superior-derecha 39, superior-izquierda 33, inferior-izquierda 32, derecha 20
+**Por zona respecto a su vista:** superior 371, interior 188, inferior 85, izquierda 52, superior-derecha 39, inferior-izquierda 36, superior-izquierda 33, derecha 30
 
 ## escuadras
 
@@ -69,7 +69,7 @@ Versiones del generador: SyntheticGen 1.0 (2026-09-30) (240)
 
 **Por prioridad:** P0 614, P1 350, P3 80
 
-**Por zona respecto a su vista:** superior 380, derecha 295, interior 89, izquierda 89, superior-derecha 84, inferior-izquierda 22, inferior-derecha 3, inferior 2
+**Por zona respecto a su vista:** superior 293, derecha 222, izquierda 137, interior 122, inferior 92, superior-derecha 80, inferior-izquierda 16, inferior-derecha 1, superior-izquierda 1
 
 ## Cotas por norma de referencia
 

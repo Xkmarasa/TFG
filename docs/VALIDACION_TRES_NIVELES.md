@@ -184,11 +184,25 @@ Así, «Ø20, Ø30 y Ø50 en el mismo eje, apiladas» y «las mismas tres cotas 
 
 | Fase | Contenido | Depende de | Esfuerzo |
 |---|---|---|---|
-| **V0** | Esqueleto `benchmark/`, JSON Schema de `metadata.json` y de `links.json`, extractor de **huella** (JSON por plano: vistas, tipos de cota, `DimensioningDna`, métricas de `FeatureExtractor`, QA por categorías) común a generados y referencias | nada | Bajo-medio |
-| **V1** | **Validador A** unificado: autovalidación + `DrawingQualityAnalyzer` (con filtro de falsos positivos documentado) + completitud + reglas R-* con su apartado UNE → `results/<versión>/scorecard.csv` | V0; contraste de normas en AENORmás (autor) | Medio |
-| **V2** | **Comparador por intención**: emparejamiento, *Recall/Precision*, acuerdo de decisiones por eje, composición y estilo. Se prueba primero comparando **v0.9 con v1.0** del propio generador (mismas intenciones, colocación distinta: recall 100 %, el acuerdo de decisiones muestra qué cambió) | V0 | Medio |
+| **V0** ✅ | Esqueleto `benchmark/`, JSON Schema de `metadata.json` y de `links.json`, extractor de **huella** (JSON por plano: vistas, tipos de cota, `DimensioningDna`, métricas de `FeatureExtractor`, QA por categorías) común a generados y referencias | nada | Bajo-medio |
+| **V1** 🟡 (scorecard y QA por categorías; falta el contraste UNE) | **Validador A** unificado: autovalidación + `DrawingQualityAnalyzer` (con filtro de falsos positivos documentado) + completitud + reglas R-* con su apartado UNE → `results/<versión>/scorecard.csv` | V0; contraste de normas en AENORmás (autor) | Medio |
+| **V2** 🟡 (prototipo sobre pieza.json; falta `links.json` de referencias reales) | **Comparador por intención**: emparejamiento, *Recall/Precision*, acuerdo de decisiones por eje, composición y estilo. Se prueba primero comparando **v0.9 con v1.0** del propio generador (mismas intenciones, colocación distinta: recall 100 %, el acuerdo de decisiones muestra qué cambió) | V0 | Medio |
 | **V3** | Primeros casos de referencia: eje_001 (autor), ejercicios de la universidad, Sample Files. Etiquetado de `links.json` | autor / tutor | Alto (tiempo de terceros) |
-| **V4** | Protocolo ciego: generador de pares anonimizados, hoja de evaluación, cálculo de α de Krippendorff | V3 | Medio |
+| **V4** ✅ preparada (`src/drawing_ai/validation/evaluacion_ciega.py`) | Protocolo ciego: generador de pares anonimizados, hoja de evaluación, cálculo de α de Krippendorff | V3 | Medio |
+
+**Estado a 2026-10-06:**
+
+- **V0:** completa.
+- **V1:**
+  - scorecard por dimensiones (`scripts/validacion/scorecard.py`);
+  - QA con la regla R-G3;
+  - re-medición `--reqa`.
+- **V2:** comparador por decisiones (`scripts/validacion/comparar_decisiones.py`) probado entre versiones del generador.
+- **V4:**
+  - `evaluacion_ciega.py preparar` genera pares anónimos, la clave aparte y la hoja Excel con instrucciones;
+  - `evaluacion_ciega.py analizar` calcula preferencia, correcciones por tipo, aceptación y α de Krippendorff, nominal y ordinal;
+  - la implementación reproduce el ejemplo publicado por Krippendorff (α = 0,743).
+- **Kit de prueba:** `output/evaluacion_ciega_v09_v10/`, con 12 casos que comparan v0.9 y v1.0 a ciegas. Se puede usar ya con evaluadores para medir si la mejora automática la percibe una persona.
 
 Cada versión del generador se ejecuta contra el benchmark y deja su scorecard en `results/`. Así, «v1.1 es mejor que v1.0» se demuestra con datos y no a ojo.
 

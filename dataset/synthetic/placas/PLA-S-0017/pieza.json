@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 1702096926,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T01:51:18",
+  "fecha": "2026-10-06T03:00:52",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -257,13 +257,13 @@
       "Regla": "R-P4 Ø con ajuste H7",
       "Norma": "UNE-EN ISO 286-1",
       "Ok": true,
-      "TextoX": 7.491650690005309,
-      "TextoY": 18.650000000000002,
+      "TextoX": 13.598076211353316,
+      "TextoY": 17.900000000000002,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "VIEW1",
-      "RelX": 0.208,
-      "RelY": 0.406,
+      "RelX": 0.717,
+      "RelY": 0.313,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -271,7 +271,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 75.6
+      "MovidaMm": 54.7
     },
     {
       "Id": "S1",
@@ -1198,10 +1198,9 @@
   "qa_3ddescomposer": {
     "Puntuacion": 100,
     "Errores": 0,
-    "Avisos": 3,
+    "Avisos": 2,
     "Incidencias": [
       "Warning/pro-jerarquia-invertida: '120' (menor) quedó por FUERA de '220' (mayor) en el mismo lado — jerarquía del delineante invertida (PRO-01/02).",
-      "Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'n30', '140' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-estilo-lineas: Auxiliar de '240' de 12,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05)."
     ],
     "Estadisticas": {
@@ -1212,20 +1211,20 @@
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,05",
       "leaders": "2",
-      "leader_longitud_media_mm": "26,4",
-      "leader_longitud_max_mm": "30,4",
-      "alineacion_pct": "18",
+      "leader_longitud_media_mm": "24,4",
+      "leader_longitud_max_mm": "26,4",
+      "alineacion_pct": "0",
       "cruces_extension_contorno": "6",
-      "pro_avisos": "3",
+      "pro_avisos": "2",
       "cotas": "11",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "1116",
+      "tiempo_analisis_ms": "3929",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 14,
   "estado": "ok",
-  "segundos": 6.6
+  "segundos": 21.2
 }

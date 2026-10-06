@@ -3,7 +3,7 @@
   "familia": "Eje escalonado",
   "semilla": 724342476,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T01:58:53",
+  "fecha": "2026-10-06T03:25:27",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -450,21 +450,21 @@
       "Regla": "R-E6 profundidad del chavetero como d − t1 en el corte",
       "Norma": "DIN 6885-1 / UNE 17102-1",
       "Ok": true,
-      "TextoX": 14.518912800049781,
+      "TextoX": 16.91891280004978,
       "TextoY": 16.74991087706545,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "A",
-      "RelX": -0.154,
+      "RelX": 1.446,
       "RelY": 0.498,
-      "Zona": "izquierda",
-      "DistVistaMm": 2.3,
+      "Zona": "derecha",
+      "DistVistaMm": 6.7,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 12 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": null,
-      "MovidaMm": 24
+      "MovidaMm": 0
     },
     {
       "Id": "RG",
@@ -1281,23 +1281,23 @@
   ],
   "colocacion_global": {
     "Cotas": 12,
-    "Movidas": 1,
+    "Movidas": 0,
     "CosteInicial": 860,
     "CosteFinal": 146.4,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
-    "Revertidas": 0,
+    "Revertidas": 1,
     "Reparadas": 0,
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 100,
+    "Puntuacion": 98,
     "Errores": 0,
     "Avisos": 3,
     "Incidencias": [
+      "Warning/cruce-linea: La línea de la cota 'n15' cruza la de '12'.",
       "Warning/pro-estilo-lineas: Auxiliar de '135' de 13,5 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
-      "Warning/pro-estilo-lineas: Auxiliar de '155' de 15,5 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
-      "Warning/pro-estilo-lineas: Auxiliar de '12' de 0,10 cm (< 0,5) — línea raquítica (PRO-05)."
+      "Warning/pro-estilo-lineas: Auxiliar de '155' de 15,5 cm (> 10) — la cota vive lejos de su elemento (PRO-05)."
     ],
     "Estadisticas": {
       "cobertura_agujeros_pct": "100",
@@ -1310,16 +1310,16 @@
       "leader_longitud_media_mm": "29,1",
       "leader_longitud_max_mm": "43,8",
       "alineacion_pct": "58",
-      "cruces_extension_contorno": "9",
-      "pro_avisos": "3",
+      "cruces_extension_contorno": "8",
+      "pro_avisos": "2",
       "cotas": "12",
       "cotas_angulares": "0",
       "vistas": "8",
-      "tiempo_analisis_ms": "980",
+      "tiempo_analisis_ms": "2340",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 16,
   "estado": "ok",
-  "segundos": 5
+  "segundos": 14
 }

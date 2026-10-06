@@ -91,6 +91,10 @@ Tras el optimizador actúan dos pasos que **miden la posición real en Inventor*
 
 Entre las restricciones duras está la regla del autor: **ningún número sobre líneas ni otros elementos** (R-G3). El texto se mide con su caja orientada y no con la caja alineada con los ejes que da Inventor, que para un texto en diagonal es mucho mayor que el propio texto.
 
+### Composición de la hoja
+
+Antes de crear las vistas se comparan las composiciones posibles y se elige la que permite la escala normalizada mayor (§73–74 de la especificación). En las placas sin corte, la vista lateral puede ir debajo de la planta o a su derecha. Con la vista a la derecha, las series cambian de lado según la regla general: horizontales abajo y verticales al lado libre.
+
 ## Datos: dataset sintético
 
 Cada pieza sintética se guarda en su carpeta con:
@@ -122,5 +126,5 @@ El resultado se informa **por dimensiones**, sin una nota única de «profesiona
 | Adaptador CAD y generador | C# (.NET 8) con la API COM de Inventor 2027 |
 | Capa de intención y pruebas | C# (.NET 8), biblioteca sin dependencias de Inventor |
 | Código reutilizado | 3DDescomposer: lector de hojas, extractor de métricas, optimizador de colocación, analizador de calidad |
-| Métricas, verificación y futuro aprendizaje automático | Python 3.11: pandas, scikit-learn, xgboost, jsonschema, PyMuPDF |
+| Métricas, verificación y aprendizaje automático | Python 3.11: pandas, scikit-learn, xgboost, jsonschema, PyMuPDF (`src/drawing_ai`: modelos de la Fase 6 y evaluación ciega) |
 | Documentación | Markdown; bitácora y memoria en Word generadas con docx (Node.js) |

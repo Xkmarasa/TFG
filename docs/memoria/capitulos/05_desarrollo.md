@@ -80,6 +80,18 @@ La lección tiene valor metodológico: **el estilo de una referencia no es la no
 
 **Texto horizontal (E-026).** Estimar la caja de un texto inclinado no resultó fiable: un plano daba 100 con el texto tocando el agujero. La solución fue eliminar la causa y escribir el texto de los Ø y los radios horizontal, con lo que la caja de Inventor es exacta. Con ese cambio, los planos con números sobre líneas bajaron a 2 de 240.
 
+**Trabajo autónomo (E-027 a E-030).** A petición del autor se completaron sin su intervención estos pasos:
+
+- la regla R-G3, con líneas de centros circulares y directrices de notas;
+- la elección de la composición de la hoja por escala;
+- las cotas Ø concéntricas de las bridas, que pasaron al corte;
+- el falso positivo de duplicados de las escuadras;
+- la cota del ancho de las cajeras;
+- el A/B final;
+- la primera revisión del estado del arte;
+- los primeros modelos de aprendizaje automático;
+- el kit de evaluación humana a ciegas.
+
 **Repositorio.** El proyecto se publicó en https://github.com/Xkmarasa/TFG con una credencial de mínimo privilegio: un token limitado a ese repositorio y guardado solo para él.
 
 **Árbol de decisión y `DrawingIntent` formal.** Se documentó el árbol de decisión del programa (`docs/ARBOL_DECISION_ACOTACION.md`). A partir de una revisión del autor, la intención se formalizó con niveles de decisión (restricción, heurística o estilo), importancia separada de prioridad de colocación, vistas candidatas y representación (capítulo 4).

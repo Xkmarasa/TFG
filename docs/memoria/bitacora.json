@@ -1500,11 +1500,192 @@
           "pie": "PLA-S-0001 con el texto de Ø horizontal: el Ø20 H7 queda en un hueco sin líneas, encima de la placa, y el símbolo Ra 1,6 en un hueco libre."
         }
       ]
+    },
+    {
+      "id": "E-027",
+      "fecha": "2026-10-06",
+      "titulo": "Regla R-G3 completa, composición de la hoja, Ø de bridas en el corte y A/B final",
+      "fase": "Dataset — QA y composición",
+      "contexto": "Trabajo autónomo pedido por el autor («haz todo lo que puedas hacer sin mí»). Primeros pasos: cerrar los defectos vistos a ojo en E-026 y los incumplimientos estructurales que confirmaba el QA.",
+      "pasos": [
+        "R-G3 completa: el Medidor incluye las líneas de centros CIRCULARES (circunferencia de taladros de las bridas, discretizada) y las directrices de las notas y de los símbolos de rugosidad (polilínea por sus nodos). Caso real: en EJE-S-0035 la directriz de la nota de chaflán atravesaba la tolerancia del Ø12 h6.",
+        "Composición de la hoja en placas: se evalúan la vista lateral debajo de la planta y a su derecha, y se elige la que permite la escala normalizada mayor (§73–74). Con la vista a la derecha las series X van abajo (lado preferente §10) y las Y a la izquierda; el espesor se acota en horizontal. Con cajera (corte A-A) se mantiene debajo.",
+        "Bridas (R-B2b): el Ø exterior y el Ø del cubo se acotan en el corte longitudinal como cotas paralelas, en filas por magnitud junto con el Ø H7 del agujero (§11); en la vista circular sus líneas se cruzaban en el centro (50/50 planos).",
+        "Escuadras: la cota Z «duplicada» no es redundante (sitúa taladros distintos de cada ala, con el mismo valor); se documenta y se filtra el falso positivo del analizador, que solo compara valores.",
+        "Cajera: el ancho se coloca desde el borde real del hueco (el tramo recto de la arista acaba antes por el radio de la esquina); el «95» de PLA-S-0020 quedaba sobre el borde.",
+        "Regeneración por familias (la tarea en segundo plano tiene límite de tiempo), re-medición de v0.9 con el QA final y A/B."
+      ],
+      "decisiones": [
+        {
+          "decision": "Elegir la composición por la escala que permite.",
+          "justificacion": "La especificación pide no usar escalas conservadoras cuando una recolocación de vistas permite una mayor (§73–74); es una decisión de composición, no de acotación, y se toma antes de crear nada."
+        },
+        {
+          "decision": "No eliminar la cota Z de las escuadras pese al aviso del analizador.",
+          "justificacion": "Eliminarla dejaría sin situar los taladros de un ala; el aviso compara solo tipo y valor. Se documenta como falso positivo con su criterio (todas las parejas de igual valor en vistas distintas corresponden a features distintas)."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "La tarea en segundo plano se detuvo por límite de tiempo durante la regeneración (ejes 26 a 50 pendientes).",
+          "solucion": "Lotes por familia y relanzamiento solo de lo pendiente; los lotes son reanudables."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B final, 240 planos, v0.9 re-medida con el mismo QA.",
+          "resultado": "Puntuación media 93,5 → 99,6; mejor / igual / peor: 155 / 85 / 0. Bridas 90,1 → 99,9; placas 91,4 → 99,7; ejes 94,6 → 99,3; casquillos 95,7 → 100; escuadras 99,2 → 99,2."
+        },
+        {
+          "prueba": "Planos con incidencias (v0.9 → v1.0).",
+          "resultado": "Número sobre líneas (R-G3) 86 → 2; texto sobre geometría 95 → 0; cruces de líneas de cota 130 → 26 (bridas 50 → 0); solapes 0 → 0; fuera de hoja 0 → 0."
+        },
+        {
+          "prueba": "Composición de las placas.",
+          "resultado": "20 placas con la vista lateral a la derecha; 18 pasan de 1:2 a 1:1 (placas a 1:2: 39 → 23)."
+        },
+        {
+          "prueba": "Colocación global en el dataset final.",
+          "resultado": "254 de 2.353 cotas movidas; 19 movimientos deshechos por la guardia; 51 reparadas; 2 planos con violación dura restante."
+        },
+        {
+          "prueba": "Revisión visual de PLA-S-0020, -0035, -0074, BRI-S-0007, EJE-S-0001 y EJE-S-0035.",
+          "resultado": "Correctos salvo dos casos que el control aún no mide: la directriz de la nota «4× R8» llega a la etiqueta de la línea de corte (A / .B5) y, en el corte de un eje, la línea del Ø h6 cruza la cota de profundidad del chavetero."
+        },
+        {
+          "prueba": "Completitud, autovalidación y pruebas.",
+          "resultado": "240/240 (2.909 intenciones); 3.145/3.145; 21/21 pruebas C# y 6/6 de Python."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Medidor.cs",
+        "cad/tools/SyntheticGen/PlacaDrawing.cs (composición)",
+        "cad/tools/SyntheticGen/BridaDrawing.cs (R-B2b)",
+        "cad/tools/SyntheticGen/Pipeline.cs",
+        "output/AB_v09_v10.md"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-06_v10_PLA-S-0074_composicion.png",
+          "pie": "PLA-S-0074 con la vista lateral a la derecha: pasa de escala 1:2 a 1:1, las series van en el lado preferente y el Ø16 H7 queda limpio."
+        },
+        {
+          "ruta": "img/2026-10-06_v10_BRI-S-0007.png",
+          "pie": "BRI-S-0007: los Ø concéntricos se acotan en el corte, en filas por magnitud; la vista circular queda solo con el Ø primitivo y la nota de taladros."
+        }
+      ]
+    },
+    {
+      "id": "E-028",
+      "fecha": "2026-10-06",
+      "titulo": "Estado del arte: primera iteración con referencias comprobadas",
+      "fase": "Memoria — estado del arte",
+      "contexto": "El capítulo 2 de la memoria estaba vacío. Se hace una primera revisión con búsqueda web, comprobando cada referencia en su fuente.",
+      "pasos": [
+        "Búsqueda de trabajos de acotación automática, colocación de etiquetas, aprendizaje sobre CAD y comprensión de planos.",
+        "docs/estado_del_arte.md (tablas por bloque y análisis de huecos) y docs/referencias.bib (15 entradas; las dudosas marcadas [verificar]).",
+        "Capítulos 2 y 9 de la memoria actualizados."
+      ],
+      "decisiones": [
+        {
+          "decision": "Citar solo lo comprobado y marcar lo dudoso.",
+          "justificacion": "Varias páginas de editoriales no se pudieron leer automáticamente; antes que inventar autores o páginas, se marcan como [verificar] para completarlos desde la red de la UPV."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Algunas fuentes (ScienceDirect, ResearchGate, ACM) devolvían HTTP 403 a la consulta automática y se alcanzó el límite de búsquedas de la sesión.",
+          "solucion": "Datos tomados de los resúmenes de búsqueda coincidentes en varias fuentes; queda pendiente la búsqueda sistemática con protocolo desde la UPV."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Huecos identificados.",
+          "resultado": "La acotación automática desde el 3D es de reglas (Chen et al. 2001; Li y Yang 2020; Kakoulis 2017/2023); los conjuntos de datos CAD no incluyen planos acotados ni el enlace cota↔característica (ABC, Fusion 360 Gallery); la investigación con aprendizaje va casi toda del 2D al 3D (eDOCr, Drawing2CAD, Ortho2CAD). El TFG aporta datos enlazados, separación de decisiones, evaluación en tres niveles y medición fiel en el CAD."
+        }
+      ],
+      "referencias": [
+        "docs/estado_del_arte.md",
+        "docs/referencias.bib",
+        "docs/memoria/capitulos/02_estado_del_arte.md"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-029",
+      "fecha": "2026-10-06",
+      "titulo": "Primeros modelos de aprendizaje automático (Fase 6) sobre el dataset sintético",
+      "fase": "Aprendizaje automático",
+      "contexto": "Fase 6 del plan: modelos pequeños para decisiones concretas, comparados con líneas base. Con datos solo sintéticos los modelos aprenden las reglas del generador: el objetivo es dejar montado y verificado el circuito para cuando haya referencias.",
+      "pasos": [
+        "src/drawing_ai/ml/datos.py: tabla de intenciones con rasgos geométricos (clase del elemento deducida del modelo, magnitud relativa, familia, escala…) sin el texto de la regla; tabla de necesidad (placas) con todas las distancias entre posiciones notables de cada eje.",
+        "src/drawing_ai/ml/modelos.py: Modelo 1 necesidad (binario), 2 tipo, 3 vista, 4 importancia y lado de colocación (estilo); validación cruzada AGRUPADA por pieza (5 pliegues), líneas base mayoritaria y regla; árbol de decisión y XGBoost.",
+        "Pruebas de coherencia de las tablas (tests/test_ml_datos.py) y resultados en experiments/ml_v0/."
+      ],
+      "decisiones": [
+        {
+          "decision": "Validación cruzada agrupada por pieza.",
+          "justificacion": "Las intenciones de una misma pieza están correlacionadas; mezclarlas entre entrenamiento y prueba inflaría las métricas."
+        },
+        {
+          "decision": "Métricas según el problema.",
+          "justificacion": "PR-AUC, precision, recall y F1 en el Modelo 1 (clases desbalanceadas, como advierte el plan); exactitud y F1 macro en los multiclase; siempre frente a la clase mayoritaria y, cuando existe, frente a la regla."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Modelo 1 — necesidad de cota en placas (1.822 candidatas, 35 % positivas).",
+          "resultado": "Árbol: PR-AUC 1,0, F1 1,0; XGBoost: PR-AUC 0,984, F1 0,992; regla «desde el canto de origen»: F1 0,979; mayoritaria: F1 0. El árbol reencuentra la regla del generador, incluida su excepción en la cajera."
+        },
+        {
+          "prueba": "Modelos 2–4 y estilo (3.145 intenciones).",
+          "resultado": "Tipo de cota: exactitud 0,995 (mayoritaria 0,646); vista: 0,945 (0,346); importancia: 0,996 (0,47); lado de colocación (estilo): 0,897 con F1 macro 0,709. El lado es lo más difícil: depende de la composición de la hoja, que no está en los rasgos."
+        }
+      ],
+      "referencias": [
+        "src/drawing_ai/ml/",
+        "experiments/ml_v0/resultados.md",
+        "tests/test_ml_datos.py"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-030",
+      "fecha": "2026-10-06",
+      "titulo": "Kit de evaluación humana a ciegas (validador C, fase V4)",
+      "fase": "Evaluación / validación",
+      "contexto": "Fase V4 de la validación en tres niveles: preparar la evaluación ciega para cuando haya evaluadores, y dejarla usable ya para comparar versiones del generador.",
+      "pasos": [
+        "src/drawing_ai/validation/evaluacion_ciega.py preparar: casos estratificados por familia, PDF anónimos X/Y en orden aleatorio, clave aparte y hoja Excel con instrucciones y listas desplegables.",
+        "evaluacion_ciega.py analizar: preferencia por versión, correcciones por tipo (Human Correction Rate), aceptación y α de Krippendorff (nominal y ordinal) con faltantes.",
+        "Kit preparado: output/evaluacion_ciega_v09_v10 (12 casos, v0.9 frente a v1.0)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Implementar α de Krippendorff sin dependencias y validarlo con el ejemplo publicado por su autor.",
+          "justificacion": "Admite evaluadores que no puntúan todas las unidades y datos ordinales; la prueba reproduce α = 0,743 del ejemplo de referencia."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Pruebas de α de Krippendorff.",
+          "resultado": "Acuerdo perfecto = 1; desacuerdo sistemático < 0; ejemplo de referencia 0,743 (3/3)."
+        }
+      ],
+      "referencias": [
+        "src/drawing_ai/validation/evaluacion_ciega.py",
+        "tests/test_evaluacion_ciega.py",
+        "output/evaluacion_ciega_v09_v10/"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
     "Estado y tareas priorizadas en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación).",
-    "R-G3 incompleta: medir las líneas de centros CIRCULARES (circunferencia de taladros de las bridas) y los textos de notas frente a textos de cota (EJE-S-0035: tolerancia pegada a la nota de chaflán). PLA-S-0074: el Ø16 H7 no cabe a 1:2 (escala o composición).",
+    "Desarrollo: medir etiquetas de las líneas de corte como obstáculos (PLA-S-0020: directriz de «4× R8» sobre «A / .B5»); cruce del Ø h6 con la cota del chavetero en el corte de los ejes; etapa 2 de la migración (D1); búsqueda bibliográfica sistemática desde la UPV.",
+    "Autor: pasar el kit output/evaluacion_ciega_v09_v10 a 2–3 evaluadores (validador C) y git push de los commits locales.",
     "Desarrollo inmediato: casos que la colocación no resuelve (placas pequeñas a 1:2 con agujero con ajuste: escala y composición de hoja); Ø concéntricos de las bridas al corte; posición Z duplicada en escuadras; medir textos de notas sobre líneas.",
     "Desarrollo: etapa 2 de la migración (colocación de ejes, bridas, casquillos y escuadras en el Colocador); necesidad y redundancia como paso explícito; adecuación de vista desde la geometría.",
     "Regenerar la hoja de verificación (--force, tras comprobar que no tiene correcciones del autor) y qa_metricas.csv (--qa).",

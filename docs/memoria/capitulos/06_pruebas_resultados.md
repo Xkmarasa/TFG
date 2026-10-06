@@ -41,45 +41,62 @@ Medido con el extractor de métricas del proyecto previo sobre los 240 planos:
 
 Las mismas piezas (mismas semillas) se generaron con v0.9 y con v1.0 y se midieron con el **mismo** analizador de calidad reutilizado, cuya puntuación va de 0 a 100.
 
-**Resultado definitivo (240 planos, 2026-10-06).** Antes de comparar, los planos v0.9 se re-midieron con el QA final (modo `--reqa`), de modo que las dos versiones se puntúan con las mismas reglas, incluida la regla R-G3 del autor. La versión 1.0 escribe el texto de los Ø y los radios **horizontal**: así Inventor da su caja exacta y la regla se mide sin estimaciones.
+**Resultado definitivo (240 planos, 2026-10-06).** Los planos v0.9 se re-midieron con el QA final (`--reqa`), así que las dos versiones se puntúan con las mismas reglas. Esas reglas incluyen la R-G3 del autor completa: líneas de cota, auxiliares, directrices de notas y símbolos y líneas de centros rectas y circulares.
 
 | Familia | Planos | Puntuación v0.9 | Puntuación v1.0 | Mejor / igual / peor |
 |---|---|---|---|---|
-| Placas | 80 | 92,0 | 99,3 | 51 / 28 / 1 |
-| Ejes | 50 | 94,8 | 99,6 | 43 / 7 / 0 |
-| Bridas y discos | 50 | 91,7 | 96,1 | 33 / 17 / 0 |
-| Casquillos | 20 | 96,0 | 100,0 | 14 / 6 / 0 |
-| Escuadras | 40 | 97,0 | 97,0 | 0 / 40 / 0 |
-| **Total** | **240** | **93,7** | **98,4** | **141 / 98 / 1** |
+| Placas | 80 | 91,4 | 99,7 | 52 / 28 / 0 |
+| Ejes | 50 | 94,6 | 99,3 | 39 / 11 / 0 |
+| Bridas y discos | 50 | 90,1 | 99,9 | 50 / 0 / 0 |
+| Casquillos | 20 | 95,7 | 100,0 | 14 / 6 / 0 |
+| Escuadras | 40 | 99,2 | 99,2 | 0 / 40 / 0 |
+| **Total** | **240** | **93,5** | **99,6** | **155 / 85 / 0** |
 
 | Planos con al menos un caso de… | v0.9 | v1.0 |
 |---|---|---|
-| Número sobre líneas de otras cotas, de centros o de notas (R-G3) | 77 | 2 |
-| Texto sobre geometría de una vista | 95 | 3 |
-| Cruce de líneas de cota | 130 | 68 |
+| Número sobre líneas u otros elementos (R-G3) | 86 | 2 |
+| Texto sobre geometría de una vista | 95 | 0 |
+| Cruce de líneas de cota | 130 | 26 |
 | Solape de textos | 0 | 0 |
-| Texto fuera del borde útil | 0 | 1 |
-| Medida repetida en dos vistas | 41 | 41 |
+| Texto fuera del borde útil | 0 | 0 |
 
-En los 240 planos v1.0, el optimizador movió 227 de 2.353 cotas, la guardia deshizo 9 movimientos que empeoraban la posición real y la reparación recolocó 81 cotas. **5 planos conservan alguna violación dura.** El único plano que empeora (PLA-S-0074) es una placa pequeña a escala 1:2 donde el Ø16 H7 con tolerancia no cabe; su solución es de escala o composición, no de colocación. La comparación por decisiones confirma que la arquitectura v1.0 no cambia qué se acota: recall y precision del 100 %, misma vista y misma representación en el 100 % de las parejas.
+**Qué hay detrás de estas cifras:**
 
-Defectos reales que quedan:
+- **Bridas:** los Ø concéntricos pasaron al corte longitudinal. Los cruces bajaron de 50 planos a 0.
+- **Placas:** se elige la composición de la hoja (vista lateral debajo o a la derecha) por la escala que permite. 18 placas pasan de 1:2 a 1:1.
+- **Texto de Ø y radios:** se escribe horizontal.
+- **Optimizador:** movió 254 de 2.353 cotas; la guardia deshizo 19 movimientos y la reparación recolocó 51.
+- **Violaciones duras restantes:** 2 planos.
+- **Qué se acota:** no cambia. Recall y precision del 100 % en la comparación por decisiones.
 
-- en las bridas, las cotas Ø concéntricas de la vista circular se cruzan en el centro (50 de 50 planos);
-- en las escuadras, la posición Z se acota en dos vistas (40 de 40).
+La revisión visual encontró dos casos que la medida todavía no cubre:
 
-La revisión visual encontró además dos casos que la medida todavía no cubre:
+- la directriz de una nota que llega a la etiqueta de una línea de corte;
+- en el corte de un eje, la línea de un Ø que cruza la cota de profundidad del chavetero.
 
-- un texto Ø pegado a la circunferencia de centros de los taladros de una brida (línea de centros circular);
-- una tolerancia pegada a una nota de chaflán.
+## Primeros modelos de aprendizaje automático (Fase 6)
 
-[PENDIENTE: completar la regla R-G3 con líneas de centros circulares y con textos de notas frente a textos de cota.]
+Se entrenaron modelos pequeños para las decisiones del plan con las 240 piezas:
 
-La Figura 1 y la Figura 2 muestran el mismo plano en las dos versiones. En v0.9, las líneas auxiliares de las columnas de taladros parten de la fila inferior y cruzan toda la placa. En v1.0, el `Colocador` elige el taladro equivalente más cercano a la serie y las líneas auxiliares son cortas.
+- validación cruzada agrupada por pieza (5 pliegues);
+- rasgos geométricos sin el texto de las reglas;
+- comparación con líneas base.
+
+| Decisión | Línea base | Árbol de decisión | XGBoost |
+|---|---|---|---|
+| 1. ¿Necesita cota? (placas; PR-AUC / F1) | regla «desde el canto»: F1 0,979 | 1,0 / 1,0 | 0,984 / 0,992 |
+| 2. Tipo de cota (exactitud) | mayoritaria 0,646 | 0,978 | 0,995 |
+| 3. Vista (exactitud) | mayoritaria 0,346 | 0,941 | 0,945 |
+| 4. Importancia (exactitud) | mayoritaria 0,47 | 0,987 | 0,996 |
+| Lado de colocación, estilo (exactitud / F1 macro) | mayoritaria 0,668 | 0,89 / 0,69 | 0,897 / 0,709 |
+
+**Interpretación.** Con datos sintéticos los modelos **reaprenden las reglas del generador**. El árbol del Modelo 1 reencuentra por sí solo «se acota desde el canto de origen», con su excepción en la cajera. El circuito de datos, entrenamiento y evaluación queda **verificado**, pero estas cifras no miden calidad profesional. El lado de colocación es la decisión más difícil, porque depende de la composición de la hoja, que no está entre los rasgos. Es precisamente una decisión de estilo (nivel C), que solo podrán enseñar los planos de referencia.
+
+La Figura 1 muestra la placa PLA-S-0001 con v0.9: las líneas auxiliares de las columnas de taladros parten de la fila inferior y cruzan toda la placa. La Figura 2 muestra el resultado de v1.0 en una placa que además cambia de composición.
 
 ![Placa PLA-S-0001 generada con v0.9: las líneas auxiliares de la serie superior atraviesan la placa desde la fila inferior de taladros.](img/2026-09-30_v09_PLA-S-0001.png)
 
-![La misma placa generada con v1.0: anclas equivalentes en la fila superior, líneas auxiliares cortas, cotas en su fila, texto del Ø horizontal en un hueco sin líneas y símbolo de rugosidad en un hueco libre.](img/2026-10-06_v10_PLA-S-0001_horizontal.png)
+![Placa PLA-S-0074 con v1.0: la vista lateral a la derecha permite escala 1:1 (antes, 1:2), las series van en el lado preferente y el texto del Ø, horizontal, queda en un hueco sin líneas.](img/2026-10-06_v10_PLA-S-0074_composicion.png)
 
 ## Incidencias de los validadores
 
@@ -96,3 +113,15 @@ La comparación A/B reveló que el analizador reutilizado produce **falsos posit
 **La revisión humana encontró lo que no veía ningún control automático.** Al comparar planos a simple vista, el autor señaló un texto de cota sobre la línea auxiliar de otra cota, un caso que no comprobaba ningún validador; se convirtió en la regla dura R-G3. Más tarde, una regla de colocación que el control puntuaba con 100 resultó peor al mirar los planos (una directriz cruzaba el texto de un símbolo de rugosidad) y se retiró. **La puntuación automática no sustituye a mirar el plano.**
 
 Además, el primer intento de usar el optimizador reutilizado **empeoró** la calidad de 90 a 82, porque su configuración estaba calibrada para el estilo de otra empresa (capítulo 5). Estas incidencias respaldan la decisión de validar en tres niveles independientes (capítulo 4).
+
+## Evaluación humana a ciegas (preparada)
+
+El kit del validador C está listo (`src/drawing_ai/validation/evaluacion_ciega.py`):
+
+- pares de planos anónimos en orden aleatorio, con la clave guardada aparte;
+- una hoja de evaluación con preferencia, correcciones por tipo y aceptación;
+- análisis con α de Krippendorff, validado con el ejemplo publicado por su autor (α = 0,743).
+
+Hay un primer kit de 12 casos que compara v0.9 y v1.0 (`output/evaluacion_ciega_v09_v10`).
+
+[PENDIENTE: resultados con 2–3 evaluadores.]

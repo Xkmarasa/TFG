@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 1419717771,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T01:54:30",
+  "fecha": "2026-10-06T12:14:19",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -352,7 +352,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Interior",
-      "MovidaMm": 24
+      "MovidaMm": 20
     },
     {
       "Id": "K3",
@@ -1273,8 +1273,8 @@
   "colocacion_global": {
     "Cotas": 13,
     "Movidas": 3,
-    "CosteInicial": 14860,
-    "CosteFinal": 109.5,
+    "CosteInicial": 14060,
+    "CosteFinal": 102.3,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
@@ -1305,12 +1305,12 @@
       "cotas": "13",
       "cotas_angulares": "0",
       "vistas": "6",
-      "tiempo_analisis_ms": "965",
+      "tiempo_analisis_ms": "3700",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 15,
   "estado": "ok",
-  "segundos": 5.4
+  "segundos": 17.9
 }

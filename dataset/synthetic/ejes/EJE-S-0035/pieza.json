@@ -3,7 +3,7 @@
   "familia": "Eje escalonado",
   "semilla": 2027282564,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T01:59:54",
+  "fecha": "2026-10-06T11:26:57",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -194,20 +194,20 @@
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
       "TextoX": 28.738655842861533,
-      "TextoY": 22.95764343473129,
+      "TextoY": 21.357643434731287,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
       "RelX": 0.945,
-      "RelY": 0.387,
-      "Zona": "interior",
-      "DistVistaMm": 0,
+      "RelY": -0.554,
+      "Zona": "inferior",
+      "DistVistaMm": 9.4,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 12 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": null,
-      "MovidaMm": 40
+      "MovidaMm": 43.1
     },
     {
       "Id": "S3",
@@ -967,7 +967,7 @@
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
-    "Reparadas": 0,
+    "Reparadas": 1,
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
@@ -988,17 +988,17 @@
       "leaders": "2",
       "leader_longitud_media_mm": "21,7",
       "leader_longitud_max_mm": "22,2",
-      "alineacion_pct": "75",
+      "alineacion_pct": "62",
       "cruces_extension_contorno": "2",
       "pro_avisos": "2",
       "cotas": "8",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "725",
+      "tiempo_analisis_ms": "2331",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 12,
   "estado": "ok",
-  "segundos": 3.7
+  "segundos": 10.4
 }

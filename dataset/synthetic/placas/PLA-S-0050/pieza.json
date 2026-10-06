@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 1218820668,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T01:54:10",
+  "fecha": "2026-10-06T12:13:54",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -338,21 +338,21 @@
       "Regla": "R-P5 cajera: ancho",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 14.468345534496382,
+      "TextoX": 14.368345534496383,
       "TextoY": 19.150000000000002,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 1.052,
+      "RelX": 1.041,
       "RelY": 0.5,
       "Zona": "derecha",
-      "DistVistaMm": 4.7,
+      "DistVistaMm": 3.7,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 15 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": "Interior",
-      "MovidaMm": 28
+      "MovidaMm": 24
     },
     {
       "Id": "K3",
@@ -1352,7 +1352,7 @@
     "Cotas": 14,
     "Movidas": 3,
     "CosteInicial": 10800,
-    "CosteFinal": 72,
+    "CosteFinal": 64.8,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
@@ -1383,12 +1383,12 @@
       "cotas": "14",
       "cotas_angulares": "0",
       "vistas": "6",
-      "tiempo_analisis_ms": "1670",
+      "tiempo_analisis_ms": "5412",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 16,
   "estado": "ok",
-  "segundos": 7.7
+  "segundos": 23.8
 }

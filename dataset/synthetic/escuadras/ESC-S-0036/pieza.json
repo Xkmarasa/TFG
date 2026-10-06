@@ -3,7 +3,7 @@
   "familia": "Escuadra en L",
   "semilla": 1818603752,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T02:31:46",
+  "fecha": "2026-10-06T11:50:51",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -1448,11 +1448,10 @@
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 97,
+    "Puntuacion": 100,
     "Errores": 0,
-    "Avisos": 4,
+    "Avisos": 3,
     "Incidencias": [
-      "Warning/duplicados: 3 medida(s) repetidas en más de una vista con el mismo tipo y valor (la deduplicación por valor debería haber conservado una sola — revisar).",
       "Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '25', '180' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) — línea raquítica (PRO-05).",
       "Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) — línea raquítica (PRO-05)."
@@ -1473,12 +1472,13 @@
       "cotas": "15",
       "cotas_angulares": "0",
       "vistas": "8",
-      "tiempo_analisis_ms": "6957",
+      "tiempo_analisis_ms": "2771",
+      "duplicados_features_distintas_descartados": "1",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 18,
   "estado": "ok",
-  "segundos": 33.3
+  "segundos": 15.1
 }

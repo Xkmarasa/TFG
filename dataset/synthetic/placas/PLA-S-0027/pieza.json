@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 944996778,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T01:52:08",
+  "fecha": "2026-10-06T12:12:47",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -366,13 +366,13 @@
       "Regla": "R-P5 cajera: ancho",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 15.86522560387142,
-      "TextoY": 20.950000000000003,
+      "TextoX": 16.46522560387142,
+      "TextoY": 19.75,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.604,
-      "RelY": 0.746,
+      "RelX": 0.637,
+      "RelY": 0.562,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -380,7 +380,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Interior",
-      "MovidaMm": 16
+      "MovidaMm": 4
     },
     {
       "Id": "K3",
@@ -1353,8 +1353,8 @@
   "colocacion_global": {
     "Cotas": 14,
     "Movidas": 2,
-    "CosteInicial": 8860,
-    "CosteFinal": 132.6,
+    "CosteInicial": 6860,
+    "CosteFinal": 111,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
@@ -1364,8 +1364,9 @@
   "qa_3ddescomposer": {
     "Puntuacion": 100,
     "Errores": 0,
-    "Avisos": 2,
+    "Avisos": 3,
     "Incidencias": [
+      "Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): '4× R6', '25' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-estilo-lineas: Auxiliar de '180' de 18,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
       "Warning/pro-estilo-lineas: Auxiliar de '4' de 0,40 cm (< 0,5) — línea raquítica (PRO-05)."
     ],
@@ -1379,18 +1380,18 @@
       "leaders": "1",
       "leader_longitud_media_mm": "32,8",
       "leader_longitud_max_mm": "32,8",
-      "alineacion_pct": "14",
+      "alineacion_pct": "36",
       "cruces_extension_contorno": "9",
-      "pro_avisos": "2",
+      "pro_avisos": "3",
       "cotas": "14",
       "cotas_angulares": "0",
       "vistas": "6",
-      "tiempo_analisis_ms": "1295",
+      "tiempo_analisis_ms": "3687",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 16,
   "estado": "ok",
-  "segundos": 6.7
+  "segundos": 17.8
 }

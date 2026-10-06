@@ -10,7 +10,9 @@ public static class IntencionesPlaca
     const string N129 = "UNE-EN ISO 129-1";
     public const string Planta = "planta", Corte = "corte A-A", Alzado = "alzado";
 
-    public static List<DimensionIntent> Derivar(PlacaParams p)
+    /// <param name="alzadoDerecha">Composición con la vista del espesor a la DERECHA de la planta en lugar de debajo:
+    /// el espesor se ve entonces en horizontal (§73–74: se elige la composición que permite la escala mayor).</param>
+    public static List<DimensionIntent> Derivar(PlacaParams p, bool alzadoDerecha = false)
     {
         var l = new List<DimensionIntent>();
 
@@ -141,7 +143,8 @@ public static class IntencionesPlaca
         l.Add(new DimensionIntent
         {
             Id = "E1", Tipo = TipoCota.Lineal, Feature = "espesor", ValorMm = p.T, Prioridad = "P1", Regla = "R-P7 espesor en la vista inferior", Norma = N129,
-            Orientacion = Orientacion.Vertical, Anclas = { Ancla.CaraSuperior, Ancla.CaraInferior }, VistasPermitidas = { Alzado, Corte }, LadoPreferido = Lado.Izquierda,
+            Orientacion = alzadoDerecha ? Orientacion.Horizontal : Orientacion.Vertical, Anclas = { Ancla.CaraSuperior, Ancla.CaraInferior },
+            VistasPermitidas = { Alzado, Corte }, LadoPreferido = alzadoDerecha ? Lado.Abajo : Lado.Izquierda,
         });
 
         // R-G1: rugosidad general del plano.
@@ -157,12 +160,18 @@ public static class IntencionesPlaca
     /// Vistas necesarias, DERIVADAS de las intenciones (§32: una sección solo si aporta información que ninguna otra
     /// vista da). Planta siempre; debajo, el corte A-A si alguna intención solo se puede mostrar en él, si no el alzado.
     /// </summary>
-    public static List<VistaPlan> PlanVistas(IReadOnlyList<DimensionIntent> intents)
+    public static List<VistaPlan> PlanVistas(IReadOnlyList<DimensionIntent> intents, bool alzadoDerecha = false)
     {
         var soloCorte = intents.Where(i => i.VistasPermitidas.Count > 0 && i.VistasPermitidas.All(v => v.StartsWith("corte"))).Select(i => i.Id).ToList();
         var inferior = soloCorte.Count > 0
             ? new VistaPlan(Corte, true, $"necesario para {string.Join(", ", soloCorte)} (solo visible en corte)", new[] { Lado.Arriba })
             : new VistaPlan(Alzado, false, "ninguna intención exige corte: vista proyectada para el espesor (§32)", new[] { Lado.Arriba });
+        if (alzadoDerecha && !inferior.EsCorte)
+            return new List<VistaPlan>
+            {
+                new(Planta, false, "vista principal: cara con los taladros (§6)", new[] { Lado.Derecha }),
+                new(Alzado, false, "vista lateral A LA DERECHA de la planta: permite mayor escala (§73–74)", new[] { Lado.Izquierda }),
+            };
         return new List<VistaPlan>
         {
             new(Planta, false, "vista principal: cara con los taladros (§6)", new[] { Lado.Abajo }),

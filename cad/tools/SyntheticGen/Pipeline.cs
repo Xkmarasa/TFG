@@ -204,7 +204,20 @@ public static class Pipeline
                                                // Circunferencia de la arista de un chaflán c×45° (Ø ± 2c): la define la nota del chaflán.
                                                || chaflanes.Any(c => diametros.Any(d => Math.Abs(Math.Abs(d - 2 * rr) - 2 * c) <= 0.2)))).ToList();
         foreach (var f in falsos) rep.Issues.Remove(f);
-        if (falsos.Count > 0) { DrawingQualityAnalyzer.Rescore(rep); rep.Statistics["cobertura_falsos_positivos_descartados"] = falsos.Count.ToString(); }
+        // Falso positivo de «duplicados» (el analizador compara solo tipo y valor entre vistas): en las escuadras la cota Z
+        // sitúa los taladros del ala horizontal en planta y la W los del ala VERTICAL en la lateral; comparten valor pero son
+        // elementos distintos, y quitar una dejaría sin situar los taladros de un ala. Solo se descarta si todas las parejas
+        // de igual valor en vistas distintas corresponden a features distintas.
+        var lineales = records.Where(r => r.Tipo == "lineal" && r.Ok).ToList();
+        var repetidas = lineales.GroupBy(r => Math.Round(r.ValorEsperadoMm, 3)).Where(g => g.Select(r => r.Vista).Distinct().Count() > 1).ToList();
+        if (repetidas.Count > 0 && repetidas.All(g => g.GroupBy(r => r.Vista).All(v => v.Count() == 1) && g.Select(r => r.Feature).Distinct().Count() == g.Count()))
+        {
+            var dup = rep.Issues.Where(i => i.Category == "duplicados").ToList();
+            foreach (var f in dup) rep.Issues.Remove(f);
+            if (dup.Count > 0) rep.Statistics["duplicados_features_distintas_descartados"] = dup.Count.ToString();
+        }
+        DrawingQualityAnalyzer.Rescore(rep);
+        if (falsos.Count > 0) { rep.Statistics["cobertura_falsos_positivos_descartados"] = falsos.Count.ToString(); }
         // REGLA PROPIA (el analizador reutilizado no la comprueba): ningún texto de cota sobre la línea de cota, las
         // auxiliares o la directriz de otra cota, ni sobre una línea de centros. Cada caso es un error y resta 5 puntos.
         string Etiqueta(GeneralDimension d) { try { return d.Text.Text; } catch { return "(cota)"; } }
@@ -219,7 +232,7 @@ public static class Pipeline
         if (falsosInvade.Count > 0) { DrawingQualityAnalyzer.Rescore(rep); rep.Statistics["invade_vista_falsos_positivos_caja"] = falsosInvade.Count.ToString(); }
         var sobre = medidor.TextosSobreLineas();
         foreach (var (texto, linea) in sobre)
-            rep.AddError("texto-sobre-linea", $"El texto de '{Etiqueta(texto)}' queda sobre " + (linea == null ? "una línea de centros." : $"una línea de la cota '{Etiqueta(linea)}'."));
+            rep.AddError("texto-sobre-linea", $"El texto de '{Etiqueta(texto)}' queda sobre " + (linea == null ? "una línea de centros o la directriz de una nota o símbolo." : $"una línea de la cota '{Etiqueta(linea)}'."));
         var sobreAnot = medidor.LineasSobreAnotaciones();
         foreach (var d in sobreAnot)
             rep.AddError("texto-sobre-linea", $"Una línea de la cota '{Etiqueta(d)}' pasa sobre el texto de una nota o de un símbolo.");

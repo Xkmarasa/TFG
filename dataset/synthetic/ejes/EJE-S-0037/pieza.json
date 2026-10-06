@@ -3,7 +3,7 @@
   "familia": "Eje escalonado",
   "semilla": 1766491927,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T02:00:02",
+  "fecha": "2026-10-06T11:27:16",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -450,21 +450,21 @@
       "Regla": "R-E6 profundidad del chavetero como d − t1 en el corte",
       "Norma": "DIN 6885-1 / UNE 17102-1",
       "Ok": true,
-      "TextoX": 23.325517336672547,
+      "TextoX": 25.72551733667255,
       "TextoY": 17.099999999999998,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "A",
-      "RelX": -0.283,
+      "RelX": 1.317,
       "RelY": 0.5,
-      "Zona": "izquierda",
-      "DistVistaMm": 4.2,
+      "Zona": "derecha",
+      "DistVistaMm": 4.8,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 9,5 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": null,
-      "MovidaMm": 24
+      "MovidaMm": 0
     },
     {
       "Id": "RG",
@@ -1281,23 +1281,23 @@
   ],
   "colocacion_global": {
     "Cotas": 12,
-    "Movidas": 1,
+    "Movidas": 0,
     "CosteInicial": 860,
     "CosteFinal": 146.4,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
-    "Revertidas": 0,
+    "Revertidas": 1,
     "Reparadas": 0,
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 100,
+    "Puntuacion": 98,
     "Errores": 0,
     "Avisos": 3,
     "Incidencias": [
+      "Warning/cruce-linea: La línea de la cota 'n12' cruza la de '9,5'.",
       "Warning/pro-estilo-lineas: Auxiliar de '170' de 17,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
-      "Warning/pro-estilo-lineas: Auxiliar de '4' de 0,40 cm (< 0,5) — línea raquítica (PRO-05).",
-      "Warning/pro-estilo-lineas: Auxiliar de '9,5' de 0,20 cm (< 0,5) — línea raquítica (PRO-05)."
+      "Warning/pro-estilo-lineas: Auxiliar de '4' de 0,40 cm (< 0,5) — línea raquítica (PRO-05)."
     ],
     "Estadisticas": {
       "cobertura_agujeros_pct": "0",
@@ -1310,17 +1310,17 @@
       "leader_longitud_media_mm": "29,1",
       "leader_longitud_max_mm": "43,8",
       "alineacion_pct": "50",
-      "cruces_extension_contorno": "7",
-      "pro_avisos": "3",
+      "cruces_extension_contorno": "8",
+      "pro_avisos": "2",
       "cotas": "12",
       "cotas_angulares": "0",
       "vistas": "8",
-      "tiempo_analisis_ms": "1513",
+      "tiempo_analisis_ms": "2013",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 16,
   "estado": "ok",
-  "segundos": 6.9
+  "segundos": 17.9
 }

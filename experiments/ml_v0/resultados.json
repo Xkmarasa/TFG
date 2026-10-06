@@ -1,0 +1,122 @@
+{
+  "modelo1_necesidad": {
+    "filas": 1822,
+    "positivas_pct": 35.3,
+    "mayoritaria": {
+      "pr_auc": 0.353,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "arbol": {
+      "pr_auc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "xgboost": {
+      "pr_auc": 0.984,
+      "precision": 0.985,
+      "recall": 1.0,
+      "f1": 0.992
+    },
+    "regla_desde_origen": {
+      "precision": 0.958,
+      "recall": 1.0,
+      "f1": 0.979
+    },
+    "arbol_explicado": "|--- a_tipo_canto <= 0.50\n|   |--- b_tipo_taladro <= 0.50\n|   |   |--- class: 0\n|   |--- b_tipo_taladro >  0.50\n|   |   |--- class: 0\n|--- a_tipo_canto >  0.50\n|   |--- b_tipo_cajera <= 0.50\n|   |   |--- class: 1\n|   |--- b_tipo_cajera >  0.50\n|   |   |--- b_rel <= 0.50\n|   |   |   |--- class: 1\n|   |   |--- b_rel >  0.50\n|   |   |   |--- class: 0\n"
+  },
+  "modelo2_tipo": {
+    "filas": 3145,
+    "clases": [
+      "Diametro",
+      "LineaCentros",
+      "Lineal",
+      "Nota",
+      "Radio",
+      "Rugosidad"
+    ],
+    "mayoritaria": {
+      "exactitud": 0.646,
+      "f1_macro": 0.131
+    },
+    "arbol": {
+      "exactitud": 0.978,
+      "f1_macro": 0.949
+    },
+    "xgboost": {
+      "exactitud": 0.995,
+      "f1_macro": 0.981
+    }
+  },
+  "modelo3_vista": {
+    "filas": 3145,
+    "clases": [
+      "alzado",
+      "corte A-A",
+      "frontal",
+      "general",
+      "lateral",
+      "perfil",
+      "planta",
+      "superior"
+    ],
+    "mayoritaria": {
+      "exactitud": 0.346,
+      "f1_macro": 0.064
+    },
+    "arbol": {
+      "exactitud": 0.941,
+      "f1_macro": 0.879
+    },
+    "xgboost": {
+      "exactitud": 0.945,
+      "f1_macro": 0.914
+    }
+  },
+  "modelo4_importancia": {
+    "filas": 3145,
+    "clases": [
+      "Fabricacion",
+      "Funcional",
+      "Informativa"
+    ],
+    "mayoritaria": {
+      "exactitud": 0.47,
+      "f1_macro": 0.213
+    },
+    "arbol": {
+      "exactitud": 0.987,
+      "f1_macro": 0.991
+    },
+    "xgboost": {
+      "exactitud": 0.996,
+      "f1_macro": 0.997
+    }
+  },
+  "estilo_lado": {
+    "filas": 3145,
+    "clases": [
+      "Abajo",
+      "Arriba",
+      "Derecha",
+      "Interior",
+      "Izquierda",
+      "Libre",
+      "—"
+    ],
+    "mayoritaria": {
+      "exactitud": 0.668,
+      "f1_macro": 0.114
+    },
+    "arbol": {
+      "exactitud": 0.89,
+      "f1_macro": 0.686
+    },
+    "xgboost": {
+      "exactitud": 0.897,
+      "f1_macro": 0.709
+    }
+  }
+}

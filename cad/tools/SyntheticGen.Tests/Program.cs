@@ -166,6 +166,17 @@ Caso("Casquillo con engrase: la intención C7 exige la vista superior (§7)", ()
     Check(pv.Select(v => v.Rol).SequenceEqual(new[] { "superior", "corte A-A" }), string.Join(",", pv.Select(v => v.Rol)));
 });
 
+Caso("Composición con la vista lateral a la derecha: series X abajo (§10), Y a la izquierda, espesor en horizontal", () =>
+{
+    var it = IntencionesPlaca.Derivar(simple, alzadoDerecha: true); var pv = IntencionesPlaca.PlanVistas(it, alzadoDerecha: true);
+    AsignadorVistas.Asignar(it, pv); Colocador.Colocar(it, pv, NormaDibujo.Defecto);
+    Check(it.Where(i => i.Grupo == "serie-x").All(i => i.Lado == Lado.Abajo), "la serie X debía ir abajo (lado preferente libre)");
+    Check(it.Where(i => i.Grupo == "serie-y").All(i => i.Lado == Lado.Izquierda), "la serie Y debía ir a la izquierda (derecha ocupada)");
+    var e1 = it.Single(i => i.Id == "E1");
+    Check(e1.Orientacion == Orientacion.Horizontal && e1.Vista == IntencionesPlaca.Alzado, "espesor horizontal en el alzado");
+    var conCorte = IntencionesPlaca.PlanVistas(IntencionesPlaca.Derivar(conCajera, true), true);
+    Check(conCorte.Any(v => v.EsCorte), "con cajera el corte se mantiene debajo (la composición a la derecha no aplica)");
+});
 Caso("DrawingIntent: importancia semántica y prioridad de colocación son independientes", () =>
 {
     var it = IntencionesPlaca.Derivar(conCentral);

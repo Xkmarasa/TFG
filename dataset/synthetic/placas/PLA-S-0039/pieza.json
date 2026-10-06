@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 1692982144,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T01:53:12",
+  "fecha": "2026-10-06T03:06:16",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -1220,12 +1220,12 @@
       "cotas": "11",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "1106",
+      "tiempo_analisis_ms": "2876",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 14,
   "estado": "ok",
-  "segundos": 5.5
+  "segundos": 17.9
 }

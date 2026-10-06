@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 1055139895,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T01:54:04",
+  "fecha": "2026-10-06T12:13:39",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -394,12 +394,12 @@
       "Regla": "R-P5 cajera: ancho",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 10.09391279190071,
+      "TextoX": 10.34391279190071,
       "TextoY": 18.95,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.582,
+      "RelX": 0.611,
       "RelY": 0.562,
       "Zona": "interior",
       "DistVistaMm": 0,
@@ -448,13 +448,13 @@
       "Regla": "R-P5 radios de cajera iguales en una sola cota 4× R",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 11.664449635696426,
-      "TextoY": 16.684774392356722,
+      "TextoX": 11.664449635696373,
+      "TextoY": 17.084774392356724,
       "Prioridad": "P1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
       "RelX": 0.762,
-      "RelY": 0.213,
+      "RelY": 0.275,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -462,7 +462,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 16
+      "MovidaMm": 12
     },
     {
       "Id": "R1",
@@ -1512,7 +1512,7 @@
     "Cotas": 16,
     "Movidas": 3,
     "CosteInicial": 12800,
-    "CosteFinal": 80.7,
+    "CosteFinal": 73.5,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
@@ -1520,34 +1520,35 @@
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 100,
+    "Puntuacion": 98,
     "Errores": 0,
-    "Avisos": 1,
+    "Avisos": 2,
     "Incidencias": [
+      "Warning/cruce-linea: La línea de la cota '55' cruza la de '4× R5'.",
       "Warning/pro-estilo-lineas: Auxiliar de '3' de 0,15 cm (< 0,5) — línea raquítica (PRO-05)."
     ],
     "Estadisticas": {
       "cobertura_agujeros_pct": "50",
       "envolvente_mm": "175",
       "cota_mayor_mm": "175",
-      "distancia_min_texto_texto_cm": "0,28",
+      "distancia_min_texto_texto_cm": "0,36",
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,19",
       "leaders": "2",
-      "leader_longitud_media_mm": "22,0",
-      "leader_longitud_max_mm": "24,1",
-      "alineacion_pct": "12",
+      "leader_longitud_media_mm": "21,5",
+      "leader_longitud_max_mm": "23,2",
+      "alineacion_pct": "25",
       "cruces_extension_contorno": "12",
       "pro_avisos": "1",
       "cotas": "16",
       "cotas_angulares": "0",
       "vistas": "6",
-      "tiempo_analisis_ms": "1132",
+      "tiempo_analisis_ms": "3435",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 18,
   "estado": "ok",
-  "segundos": 6.1
+  "segundos": 13.1
 }

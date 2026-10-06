@@ -17,10 +17,27 @@ public static class PlacaDrawing
     public static DrawingKit Build(Application app, PartDocument part, PlacaParams p, string id, Action<string> log, NormaDibujo? norma = null)
     {
         norma ??= NormaDibujo.Defecto;
-        var intents = IntencionesPlaca.Derivar(p);
-        var plan = IntencionesPlaca.PlanVistas(intents);
-        AsignadorVistas.Asignar(intents, plan);
-        Colocador.Colocar(intents, plan, norma);
+        // COMPOSICIÓN (§73–74): vista del espesor debajo de la planta (habitual) o a su derecha. Se evalúan las dos y se
+        // elige la que permite la escala normalizada MAYOR; a igual escala, debajo. Con corte A-A (cajera), siempre debajo.
+        (List<DimensionIntent> I, List<VistaPlan> P, (double Arriba, double Abajo, double Izquierda, double Derecha) R, double S) Componer(bool derecha)
+        {
+            var i0 = IntencionesPlaca.Derivar(p, derecha); var p0 = IntencionesPlaca.PlanVistas(i0, derecha);
+            AsignadorVistas.Asignar(i0, p0); Colocador.Colocar(i0, p0, norma);
+            var r0 = Colocador.Reserva(i0, IntencionesPlaca.Planta, norma);
+            var s0 = 0.2;
+            foreach (var cand in new[] { 2.0, 1.0, 0.5, 0.2 })
+            {
+                var w = derecha ? Cm(p.L) * cand + r0.Izquierda + r0.Derecha + 2.5 + Cm(p.T) * cand + 1.0 : Cm(p.L) * cand + r0.Izquierda + r0.Derecha + 0.5;
+                var h = derecha ? Cm(p.W) * cand + r0.Arriba + r0.Abajo + 0.9 : Cm(p.W) * cand + r0.Arriba + 3.5 + Cm(p.T) * cand + 0.9;
+                if (w <= 30 && h <= 21.5) { s0 = cand; break; }
+            }
+            return (i0, p0, r0, s0);
+        }
+        var debajo = Componer(false);
+        var aDerecha = debajo.P.Any(v => v.EsCorte) ? debajo : Componer(true);
+        var der = aDerecha.S > debajo.S;
+        var (intents, plan, res, s) = der ? aDerecha : debajo;
+        log($"    composición: vista lateral {(der ? "a la derecha" : "debajo")} · escala {DrawingKit.EscalaTexto(s)}" + (der ? $" (debajo sería {DrawingKit.EscalaTexto(debajo.S)})" : ""));
         foreach (var it in intents.Where(i => i.Estado == EstadoIntencion.Rechazada)) log($"    · {it.Id} rechazada: {it.Motivo}");
 
         var k = new DrawingKit(app, log) { Intenciones = intents, PlanVistas = plan };
@@ -28,21 +45,12 @@ public static class PlacaDrawing
         const string Planta = IntencionesPlaca.Planta;
         var inferior = plan.Single(v => v.Rol != Planta);
 
-        // Escala: la mayor normalizada con la que la planta, sus series reservadas y la vista inferior caben (UNE-EN ISO 5455).
-        var res = Colocador.Reserva(intents, Planta, norma);
-        double s = 1;
-        foreach (var cand in new[] { 2.0, 1.0, 0.5, 0.2 })
-        {
-            s = cand;
-            var w = Cm(p.L) * cand + res.Izquierda + res.Derecha + 0.5;
-            var h = Cm(p.W) * cand + res.Arriba + 3.5 + Cm(p.T) * cand + 0.9;
-            if (w <= 30 && h <= 21.5) break;
-        }
-        var cx = 5 + Cm(p.L) * s / 2;
+        var cx = 4.4 + res.Izquierda + Cm(p.L) * s / 2;
         var cy = 27.8 - res.Arriba - 0.2 - Cm(p.W) * s / 2;
         var front = sheet.DrawingViews.AddBaseView((_Document)part, tg.CreatePoint2d(cx, cy), s,
             ViewOrientationTypeEnum.kFrontViewOrientation, DrawingViewStyleEnum.kHiddenLineRemovedDrawingViewStyle);
-        var posInf = tg.CreatePoint2d(cx, cy - Cm(p.W) * s / 2 - 3.0 - Cm(p.T) * s / 2);
+        var posInf = der ? tg.CreatePoint2d(cx + Cm(p.L) * s / 2 + res.Derecha + 2.5 + Cm(p.T) * s / 2, cy)
+                         : tg.CreatePoint2d(cx, cy - Cm(p.W) * s / 2 - 3.0 - Cm(p.T) * s / 2);
         var wS = Cm(p.L) * s;
         DrawingView side = (inferior.EsCorte ? k.Section(front, tg.CreatePoint2d(cx - wS / 2 - 0.6, cy), tg.CreatePoint2d(cx + wS / 2 + 0.6, cy), posInf, "A") : null)
                            ?? sheet.DrawingViews.AddProjectedView(front, posInf, DrawingViewStyleEnum.kHiddenLineRemovedDrawingViewStyle);
@@ -74,7 +82,10 @@ public static class PlacaDrawing
             return enCentro.FirstOrDefault(c => Math.Abs(c.R - Cm(d / 2) * s) < 2e-3) ?? (p.Rosca != null && Math.Abs(d - p.DTaladro) < 1e-9 ? enCentro.OrderBy(c => c.R).FirstOrDefault() : null);
         }
         var sc = k.Curves(side); var sh = sc.Where(c => c.IsHorizontal()).ToList();
-        Seg? hi = sh.OrderByDescending(c => c.Y1).FirstOrDefault(), lo = sh.OrderBy(c => c.Y1).FirstOrDefault();
+        // Caras extremas del espesor: horizontales si la vista va debajo; verticales si va a la derecha.
+        var caras = der ? sc.Where(c => c.IsVertical()).ToList() : sh;
+        Seg? hi = der ? caras.OrderByDescending(c => c.X1).FirstOrDefault() : sh.OrderByDescending(c => c.Y1).FirstOrDefault();
+        Seg? lo = der ? caras.OrderBy(c => c.X1).FirstOrDefault() : sh.OrderBy(c => c.Y1).FirstOrDefault();
 
         Seg Curva(Ancla a, string vista)
         {
@@ -138,13 +149,15 @@ public static class PlacaDrawing
                                 // Junto al elemento (cajera): el largo dentro del hueco, bajo su arista superior; el ancho justo
                                 // FUERA de su arista derecha. Si los dos fueran dentro, sus líneas de cota se cruzarían siempre.
                                 _ => horiz ? k.P((Cx(a) + Cx(b)) / 2, Math.Min(a.MaxY, b.MaxY) - it.DistanciaCm)
-                                           : k.P(Math.Max(a.MaxX, b.MaxX) + norma.PasoFilaCm, (Cy(a) + Cy(b)) / 2),
+                                           : k.P(Math.Max(Math.Max(a.MaxX, b.MaxX), p.CajeraL is double clx ? SX(p.L / 2 + clx / 2) : double.MinValue) + norma.PasoFilaCm, (Cy(a) + Cy(b)) / 2),
+                                // ↑ desde el borde REAL de la cajera: el tramo recto de su arista acaba antes por el radio de la esquina
                             };
                         }
                         else
                         {
                             var ymid = (Cy(a) + Cy(b)) / 2;
-                            pt = it.Lado == Lado.Derecha ? k.P(Math.Max(a.MaxX, b.MaxX) + 1.0, ymid) : k.P(Math.Min(a.MinX, b.MinX) - 1.0, ymid);
+                            pt = horiz ? k.P((Cx(a) + Cx(b)) / 2, Math.Min(a.MinY, b.MinY) - 1.0)
+                               : it.Lado == Lado.Derecha ? k.P(Math.Max(a.MaxX, b.MaxX) + 1.0, ymid) : k.P(Math.Min(a.MinX, b.MinX) - 1.0, ymid);
                         }
                         creada = k.Linear(it.Id, nombreVista, pt, ia, ib, horiz ? DimensionTypeEnum.kHorizontalDimensionType : DimensionTypeEnum.kVerticalDimensionType,
                             it.ValorMm, it.Feature, it.Regla, it.Norma, it.Prefijo) != null;

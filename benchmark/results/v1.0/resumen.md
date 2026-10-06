@@ -4,10 +4,10 @@ Planos: `dataset\synthetic` · 240 planos. Sin nota única: cada columna es una 
 
 | Familia | Planos | Corrección geométrica | Completitud | Completitud P0 | Planos con texto sobre línea | con solape | con invasión de vista | con cruce | fuera de hoja | con redundancia | Puntuación QA media |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| bridas | 50 | 100.0 % | 100.0 % | 100.0 % | 1 | 0 | 0 | 50 | 0 | 0 | 96.1 |
+| bridas | 50 | 100.0 % | 100.0 % | 100.0 % | 1 | 0 | 0 | 0 | 0 | 0 | 99.9 |
 | casquillos | 20 | 100.0 % | 100.0 % | 100.0 % | 0 | 0 | 0 | 0 | 0 | 0 | 100.0 |
-| ejes | 50 | 100.0 % | 100.0 % | 100.0 % | 1 | 0 | 0 | 5 | 0 | 0 | 99.6 |
-| escuadras | 40 | 100.0 % | 100.0 % | 100.0 % | 0 | 0 | 0 | 1 | 0 | 0 | 97.0 |
-| placas | 80 | 100.0 % | 100.0 % | 100.0 % | 0 | 0 | 3 | 12 | 1 | 0 | 99.3 |
+| ejes | 50 | 100.0 % | 100.0 % | 100.0 % | 1 | 0 | 0 | 15 | 0 | 0 | 99.3 |
+| escuadras | 40 | 100.0 % | 100.0 % | 100.0 % | 0 | 0 | 0 | 1 | 0 | 0 | 99.2 |
+| placas | 80 | 100.0 % | 100.0 % | 100.0 % | 0 | 0 | 0 | 10 | 0 | 0 | 99.7 |
 
 La puntuación QA es la del `DrawingQualityAnalyzer` reutilizado, con el filtro de falsos positivos de cobertura por nota. Se muestra como referencia, no como nota final.

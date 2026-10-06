@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 1604466964,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T01:52:44",
+  "fecha": "2026-10-06T03:04:41",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -285,13 +285,13 @@
       "Regla": "R-P4 Ø con ajuste H7",
       "Norma": "UNE-EN ISO 286-1",
       "Ok": true,
-      "TextoX": 15.098076211353312,
-      "TextoY": 20.650000000000002,
+      "TextoX": 15.098076211353316,
+      "TextoY": 17.650000000000002,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "VIEW1",
       "RelX": 0.673,
-      "RelY": 0.676,
+      "RelY": 0.324,
       "Zona": "interior",
       "DistVistaMm": 0,
       "Estado": "Validada",
@@ -299,7 +299,7 @@
       "Grupo": null,
       "Fila": null,
       "Lado": "Libre",
-      "MovidaMm": 40
+      "MovidaMm": 44.4
     },
     {
       "Id": "S1",
@@ -1292,20 +1292,20 @@
       "distancia_min_texto_vista_cm": "0,00",
       "distancia_min_texto_borde_cm": "0,18",
       "leaders": "2",
-      "leader_longitud_media_mm": "19,4",
-      "leader_longitud_max_mm": "22,8",
+      "leader_longitud_media_mm": "20,3",
+      "leader_longitud_max_mm": "24,6",
       "alineacion_pct": "18",
       "cruces_extension_contorno": "9",
       "pro_avisos": "3",
       "cotas": "11",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "899",
+      "tiempo_analisis_ms": "3963",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 15,
   "estado": "ok",
-  "segundos": 6.3
+  "segundos": 26.6
 }

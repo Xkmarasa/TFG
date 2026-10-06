@@ -33,8 +33,37 @@ public sealed class Medidor
         _dims = dims; _obs = obs; _util = util; _anotaciones = anotaciones ?? Array.Empty<LayoutBox>();
         foreach (var d in dims) Refrescar(d);
         // Líneas de centros y marcas de centro: también son líneas sobre las que no debe caer un número.
+        // Líneas sobre las que no puede caer un número aunque no sean de cotas (R-G3):
+        //  · líneas de centros rectas y CIRCULARES (circunferencia de taladros de una brida), esta discretizada;
+        //  · directrices de las notas y de los símbolos de rugosidad (polilínea por sus nodos).
         foreach (Centerline c in sheet.Centerlines)
+        {
+            try
+            {
+                dynamic g = c.Geometry;
+                double r = g.Radius, cx = g.Center.X, cy = g.Center.Y;
+                for (var i = 0; i < 48; i++)
+                {
+                    double a0 = 2 * Math.PI * i / 48, a1 = 2 * Math.PI * (i + 1) / 48;
+                    LineasFijas.Add(new LayoutSegment(cx + r * Math.Cos(a0), cy + r * Math.Sin(a0), cx + r * Math.Cos(a1), cy + r * Math.Sin(a1)));
+                }
+                continue;
+            }
+            catch { }
             try { dynamic g = c; LineasFijas.Add(new LayoutSegment((double)g.StartPoint.X, (double)g.StartPoint.Y, (double)g.EndPoint.X, (double)g.EndPoint.Y)); } catch { }
+        }
+        void Directriz(dynamic leader)
+        {
+            try
+            {
+                var pts = new List<(double X, double Y)>();
+                foreach (dynamic nd in leader.AllNodes) pts.Add(((double)nd.Position.X, (double)nd.Position.Y));
+                for (var i = 0; i + 1 < pts.Count; i++) LineasFijas.Add(new LayoutSegment(pts[i].X, pts[i].Y, pts[i + 1].X, pts[i + 1].Y));
+            }
+            catch { }
+        }
+        foreach (LeaderNote n in sheet.DrawingNotes.LeaderNotes) Directriz(n.Leader);
+        foreach (SurfaceTextureSymbol t in sheet.SurfaceTextureSymbols) { try { Directriz(t.Leader); } catch { } }
     }
 
     /// <summary>Caja del texto ORIENTADA. Inventor solo da la caja alineada con los ejes (RangeBox); para un texto en

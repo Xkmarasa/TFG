@@ -1,0 +1,250 @@
+[11:24:26] Conectado a Inventor 2027.1 en marcha
+[11:24:26] Conectado a Inventor 2027.1 en marcha
+[11:24:26] EJE-S-0026 (semilla 807387146)
+[11:24:59]     [colocaci¢n] Layout de cotas optimizado: coste 860  161 en 12 pasada(s), 1 de 12 cota(s) movida(s).
+[11:24:59]     colocaci¢n global: 1/12 cotas movidas ú coste 860  160,8 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[11:25:02]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[11:25:02]       ú Warning/pro-estilo-lineas: Auxiliar de '85' de 17,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:25:02]       ú Warning/pro-estilo-lineas: Auxiliar de '140' de 28,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:25:05]    ok ú 16/16 cotas autovalidadas ú 38,7 s
+[11:25:05] EJE-S-0027 (semilla 246992587)
+[11:25:10]     [colocaci¢n] Layout de cotas optimizado: coste 8000  130 en 13 pasada(s), 2 de 11 cota(s) movida(s).
+[11:25:10]     reparaci¢n: D1 2  0 (texto movido 12 mm)
+[11:25:10]     colocaci¢n global: 2/11 cotas movidas ú coste 8000  129,6 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:25:13]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
+[11:25:13]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '225', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:25:13]       ú Warning/pro-estilo-lineas: Auxiliar de '155' de 15,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:25:13]       ú Warning/pro-estilo-lineas: Auxiliar de '225' de 22,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:25:13]       ú Warning/pro-estilo-lineas: Auxiliar de '260' de 26,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:25:15]    ok ú 15/15 cotas autovalidadas ú 9,8 s
+[11:25:15] EJE-S-0028 (semilla 1343273682)
+[11:25:19]     [colocaci¢n] Layout de cotas optimizado: coste 4000  65 en 12 pasada(s), 1 de 8 cota(s) movida(s).
+[11:25:20]     reparaci¢n: D1 2  0 (texto movido 12 mm)
+[11:25:20]     colocaci¢n global: 1/8 cotas movidas ú coste 4000  64,8 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:25:22]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[11:25:22]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal+LinealVertical): 'R0,5', '175', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:25:22]       ú Warning/pro-estilo-lineas: Auxiliar de '115' de 11,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:25:22]       ú Warning/pro-estilo-lineas: Auxiliar de '175' de 17,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:25:25]    ok ú 12/12 cotas autovalidadas ú 9,9 s
+[11:25:25] EJE-S-0029 (semilla 1215742650)
+[11:25:32]     [colocaci¢n] Layout de cotas optimizado: coste 8000  131 en 13 pasada(s), 2 de 14 cota(s) movida(s).
+[11:25:34]     reparaci¢n: G2 2  0 (texto movido 4 mm)
+[11:25:34]     colocaci¢n global: 2/14 cotas movidas ú coste 8000  131,1 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:25:38]     QA: 100/100 (0 errores, 7 avisos; texto sobre l¡nea: 0)
+[11:25:38]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+Radial): '25', 'R0,5' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:25:38]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R0,5', '237,7' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:25:38]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '1,3', '23,9' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:25:38]       ú Warning/pro-estilo-lineas: Auxiliar de '100' de 10,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:25:38]       ú Warning/pro-estilo-lineas: Auxiliar de '180' de 18,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:25:38]       ú Warning/pro-estilo-lineas: Auxiliar de '237,7' de 23,8 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:25:40]    ok ú 18/18 cotas autovalidadas ú 15,2 s
+[11:25:40] EJE-S-0030 (semilla 980156441)
+[11:25:48]     [colocaci¢n] Layout de cotas optimizado: coste 860  146 en 12 pasada(s), 1 de 15 cota(s) movida(s).
+[11:25:49]     colocaci¢n global: 1/15 cotas movidas ú coste 860  146,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[11:25:55]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[11:25:55]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '225', 'R1' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:25:55]       ú Warning/pro-estilo-lineas: Auxiliar de '170' de 17,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:25:55]       ú Warning/pro-estilo-lineas: Auxiliar de '225' de 22,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:25:57]    ok ú 19/19 cotas autovalidadas ú 16,5 s
+[11:25:57] EJE-S-0031 (semilla 28072387)
+[11:26:02]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 8 cota(s) movida(s).
+[11:26:03]     reparaci¢n: D3 2  0 (texto movido 8 mm)
+[11:26:03]     colocaci¢n global: 1/8 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:26:06]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[11:26:06]       ú Warning/pro-estilo-lineas: Auxiliar de '75' de 15,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:26:06]       ú Warning/pro-estilo-lineas: Auxiliar de '100' de 20,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:26:06]       ú Warning/pro-estilo-lineas: Auxiliar de '115' de 23,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:26:08]    ok ú 12/12 cotas autovalidadas ú 11,2 s
+[11:26:08] EJE-S-0032 (semilla 1027338790)
+[11:26:16]     [colocaci¢n] Layout de cotas optimizado: coste 4860  269 en 14 pasada(s), 3 de 21 cota(s) movida(s).
+[11:26:18]     reparaci¢n: G1 2  0 (texto movido 4 mm)
+[11:26:18]     colocaci¢n global: 4/21 cotas movidas ú coste 4860  268,8 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:26:23]     QA: 100/100 (0 errores, 7 avisos; texto sobre l¡nea: 0)
+[11:26:23]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '4,5', '1,1', '12' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:26:23]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R0,5', '95', '100' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:26:23]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '220', 'R0,5' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:26:23]       ú Warning/pro-estilo-lineas: Auxiliar de '4,5' de 0,45 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[11:26:23]       ú Warning/pro-estilo-lineas: Auxiliar de '145' de 14,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:26:23]       ú Warning/pro-estilo-lineas: Auxiliar de '220' de 22,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:26:25]    ok ú 25/25 cotas autovalidadas ú 17,3 s
+[11:26:25] EJE-S-0033 (semilla 11762687)
+[11:26:33]     [colocaci¢n] Layout de cotas optimizado: coste 860  132 en 13 pasada(s), 1 de 12 cota(s) movida(s).
+[11:26:33]     colocaci¢n global: 1/12 cotas movidas ú coste 860  132 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[11:26:38]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
+[11:26:38]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+Radial): '25', 'n17' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:26:38]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R0,5', '150' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:26:38]       ú Warning/pro-estilo-lineas: Auxiliar de '150' de 15,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:26:38]       ú Warning/pro-estilo-lineas: Auxiliar de '14' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[11:26:41]    ok ú 16/16 cotas autovalidadas ú 15,5 s
+[11:26:41] EJE-S-0034 (semilla 1249775991)
+[11:26:47]     [colocaci¢n] Layout de cotas optimizado: coste 12000  160 en 12 pasada(s), 2 de 14 cota(s) movida(s).
+[11:26:49]     reparaci¢n: L4 sin posici¢n mejor (2; 15 candidatas medidas)
+[11:26:49]     reparaci¢n: D4 sin posici¢n mejor (2; 0 candidatas medidas)
+[11:26:50]     colocaci¢n global: 2/14 cotas movidas ú coste 12000  159,9 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 2
+[11:26:55]     QA: 95/100 (1 errores, 6 avisos; texto sobre l¡nea: 1)
+[11:26:55]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '20', '12' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:26:55]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '230,4', '235', '15' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:26:55]       ú Warning/pro-estilo-lineas: Auxiliar de '155' de 15,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:26:55]       ú Warning/pro-estilo-lineas: Auxiliar de '230,4' de 23,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:26:55]       ú Warning/pro-estilo-lineas: Auxiliar de '235' de 23,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:26:55]       ú Warning/pro-estilo-lineas: . y 1 caso(s) m s de pro-estilo-lineas.
+[11:26:57]    ok ú 18/18 cotas autovalidadas ú 15,9 s
+[11:26:57] EJE-S-0035 (semilla 2027282564)
+[11:27:02]     [colocaci¢n] Layout de cotas optimizado: coste 6000  72 en 10 pasada(s), 1 de 8 cota(s) movida(s).
+[11:27:03]     reparaci¢n: D3 2  0 (texto movido 16 mm)
+[11:27:03]     colocaci¢n global: 1/8 cotas movidas ú coste 6000  72 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:27:06]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[11:27:06]       ú Warning/pro-estilo-lineas: Auxiliar de '130' de 13,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:27:06]       ú Warning/pro-estilo-lineas: Auxiliar de '185' de 18,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:27:07]    ok ú 12/12 cotas autovalidadas ú 10,4 s
+[11:27:07] EJE-S-0036 (semilla 539771047)
+[11:27:11]     [colocaci¢n] Layout de cotas optimizado: coste 4000  65 en 11 pasada(s), 1 de 8 cota(s) movida(s).
+[11:27:12]     reparaci¢n: D1 2  0 (texto movido 16 mm)
+[11:27:12]     colocaci¢n global: 1/8 cotas movidas ú coste 4000  64,8 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:27:14]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[11:27:14]       ú Warning/pro-estilo-lineas: Auxiliar de '145' de 14,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:27:14]       ú Warning/pro-estilo-lineas: Auxiliar de '245' de 24,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:27:16]    ok ú 12/12 cotas autovalidadas ú 8,5 s
+[11:27:16] EJE-S-0037 (semilla 1766491927)
+[11:27:27]     [colocaci¢n] Layout de cotas optimizado: coste 860  146 en 12 pasada(s), 1 de 12 cota(s) movida(s).
+[11:27:28]     guardia: 1 movimiento(s) deshecho(s) por empeorar la posici¢n real
+[11:27:28]     colocaci¢n global: 0/12 cotas movidas ú coste 860  146,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[11:27:31]     QA: 98/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[11:27:31]       ú Warning/cruce-linea: La l¡nea de la cota 'n12' cruza la de '9,5'.
+[11:27:31]       ú Warning/pro-estilo-lineas: Auxiliar de '170' de 17,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:27:31]       ú Warning/pro-estilo-lineas: Auxiliar de '4' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[11:27:34]    ok ú 16/16 cotas autovalidadas ú 17,9 s
+[11:27:34] EJE-S-0038 (semilla 1051545523)
+[11:27:42]     [colocaci¢n] Layout de cotas optimizado: coste 860  161 en 13 pasada(s), 1 de 18 cota(s) movida(s).
+[11:27:44]     guardia: 1 movimiento(s) deshecho(s) por empeorar la posici¢n real
+[11:27:44]     colocaci¢n global: 0/18 cotas movidas ú coste 860  160,8 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[11:27:50]     QA: 98/100 (0 errores, 7 avisos; texto sobre l¡nea: 0)
+[11:27:50]       ú Warning/cruce-linea: La l¡nea de la cota 'n35' cruza la de '30'.
+[11:27:50]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+Radial): '30', 'R1' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:27:50]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealVertical): 'n35', '40' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:27:50]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R1', '10', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:27:50]       ú Warning/pro-estilo-lineas: Auxiliar de '145' de 14,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:27:50]       ú Warning/pro-estilo-lineas: Auxiliar de '180' de 18,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:27:52]    ok ú 22/22 cotas autovalidadas ú 17,9 s
+[11:27:52] EJE-S-0039 (semilla 1858695732)
+[11:28:02]     [colocaci¢n] Layout de cotas optimizado: coste 860  132 en 13 pasada(s), 1 de 18 cota(s) movida(s).
+[11:28:03]     reparaci¢n: G1 2  0 (texto movido 4 mm)
+[11:28:03]     colocaci¢n global: 2/18 cotas movidas ú coste 860  132 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:28:07]     QA: 100/100 (0 errores, 7 avisos; texto sobre l¡nea: 0)
+[11:28:07]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+LinealHorizontal): '15', '65' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:28:07]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '140', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:28:07]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R0,5', '165' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:28:07]       ú Warning/pro-estilo-lineas: Auxiliar de '4,5' de 0,45 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[11:28:07]       ú Warning/pro-estilo-lineas: Auxiliar de '140' de 14,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:28:07]       ú Warning/pro-estilo-lineas: Auxiliar de '165' de 16,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:28:10]    ok ú 22/22 cotas autovalidadas ú 17,9 s
+[11:28:10] EJE-S-0040 (semilla 536818798)
+[11:28:15]     [colocaci¢n] Layout de cotas optimizado: coste 6000  88 en 11 pasada(s), 1 de 14 cota(s) movida(s).
+[11:28:15]     colocaci¢n global: 1/14 cotas movidas ú coste 6000  87,9 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[11:28:18]     QA: 100/100 (0 errores, 5 avisos; texto sobre l¡nea: 0)
+[11:28:18]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+Radial): '25', 'R0,5' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:28:18]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R0,5', '200' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:28:18]       ú Warning/pro-estilo-lineas: Auxiliar de '150' de 15,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:28:18]       ú Warning/pro-estilo-lineas: Auxiliar de '200' de 20,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:28:18]       ú Warning/pro-estilo-lineas: Auxiliar de '265' de 26,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:28:20]    ok ú 18/18 cotas autovalidadas ú 10,3 s
+[11:28:20] EJE-S-0041 (semilla 1477234864)
+[11:28:34]     [colocaci¢n] Layout de cotas optimizado: coste 4860  132 en 13 pasada(s), 1 de 18 cota(s) movida(s).
+[11:28:36]     reparaci¢n: D5 2  0 (texto movido 16 mm)
+[11:28:36]     colocaci¢n global: 2/18 cotas movidas ú coste 4860  132 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:28:40]     QA: 98/100 (0 errores, 6 avisos; texto sobre l¡nea: 0)
+[11:28:40]       ú Warning/cruce-linea: La l¡nea de la cota 'n20' cruza la de '16,5'.
+[11:28:40]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '225', '229', 'R1' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:28:40]       ú Warning/pro-estilo-lineas: Auxiliar de '100' de 10,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:28:40]       ú Warning/pro-estilo-lineas: Auxiliar de '160' de 16,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:28:40]       ú Warning/pro-estilo-lineas: Auxiliar de '225' de 22,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:28:40]       ú Warning/pro-estilo-lineas: . y 2 caso(s) m s de pro-estilo-lineas.
+[11:28:43]    ok ú 22/22 cotas autovalidadas ú 22,6 s
+[11:28:43] EJE-S-0042 (semilla 936374719)
+[11:28:59]     [colocaci¢n] Layout de cotas optimizado: coste 860  175 en 13 pasada(s), 1 de 18 cota(s) movida(s).
+[11:29:00]     guardia: 1 movimiento(s) deshecho(s) por empeorar la posici¢n real
+[11:29:00]     reparaci¢n: G1 2  0 (texto movido 4 mm)
+[11:29:01]     colocaci¢n global: 1/18 cotas movidas ú coste 860  175,2 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:29:05]     QA: 98/100 (0 errores, 8 avisos; texto sobre l¡nea: 0)
+[11:29:05]       ú Warning/cruce-linea: La l¡nea de la cota 'n20' cruza la de '16,5'.
+[11:29:05]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '1,3', '19' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:29:05]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '90', 'R0,5' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:29:05]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+LinealHorizontal): '30', '116,5' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:29:05]       ú Warning/pro-agrupacion-familias: . y 1 caso(s) m s de pro-agrupacion-familias.
+[11:29:05]       ú Warning/pro-estilo-lineas: Auxiliar de '155' de 15,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:29:08]    ok ú 22/22 cotas autovalidadas ú 24,7 s
+[11:29:08] EJE-S-0043 (semilla 1215474517)
+[11:29:15]     [colocaci¢n] Layout de cotas optimizado: coste 860  146 en 13 pasada(s), 1 de 12 cota(s) movida(s).
+[11:29:16]     colocaci¢n global: 1/12 cotas movidas ú coste 860  146,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[11:29:20]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[11:29:20]       ú Warning/pro-estilo-lineas: Auxiliar de '145' de 14,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:29:20]       ú Warning/pro-estilo-lineas: Auxiliar de '205' de 20,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:29:22]    ok ú 16/16 cotas autovalidadas ú 14,7 s
+[11:29:22] EJE-S-0044 (semilla 516465842)
+[11:29:28]     [colocaci¢n] Layout de cotas optimizado: coste 10000  124 en 13 pasada(s), 2 de 14 cota(s) movida(s).
+[11:29:28]     reparaci¢n: G2 2  0 (texto movido 4 mm)
+[11:29:28]     colocaci¢n global: 2/14 cotas movidas ú coste 10000  123,9 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:29:32]     QA: 100/100 (0 errores, 7 avisos; texto sobre l¡nea: 0)
+[11:29:32]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R0,5', '195' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:29:32]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealVertical): 'R0,5', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:29:32]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '1,1', '16,2' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:29:32]       ú Warning/pro-estilo-lineas: Auxiliar de '150' de 15,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:29:32]       ú Warning/pro-estilo-lineas: Auxiliar de '195' de 19,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:29:32]       ú Warning/pro-estilo-lineas: Auxiliar de '252,9' de 25,3 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:29:34]    ok ú 18/18 cotas autovalidadas ú 11,2 s
+[11:29:34] EJE-S-0045 (semilla 1693089162)
+[11:29:39]     [colocaci¢n] Layout de cotas optimizado: coste 860  146 en 11 pasada(s), 1 de 12 cota(s) movida(s).
+[11:29:39]     colocaci¢n global: 1/12 cotas movidas ú coste 860  146,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[11:29:42]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[11:29:42]       ú Warning/pro-estilo-lineas: Auxiliar de '115' de 11,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:29:42]       ú Warning/pro-estilo-lineas: Auxiliar de '170' de 17,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:29:44]    ok ú 16/16 cotas autovalidadas ú 10,4 s
+[11:29:44] EJE-S-0046 (semilla 1031315554)
+[11:29:48]     [colocaci¢n] Layout de cotas optimizado: coste 4000  65 en 10 pasada(s), 1 de 11 cota(s) movida(s).
+[11:29:49]     reparaci¢n: G2 2  0 (texto movido 8 mm)
+[11:29:49]     colocaci¢n global: 2/11 cotas movidas ú coste 4000  64,8 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:29:51]     QA: 100/100 (0 errores, 5 avisos; texto sobre l¡nea: 0)
+[11:29:51]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+LinealHorizontal): '16,2', '1,1' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:29:51]       ú Warning/pro-estilo-lineas: Auxiliar de '60' de 12,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:29:51]       ú Warning/pro-estilo-lineas: Auxiliar de '95,4' de 19,1 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:29:51]       ú Warning/pro-estilo-lineas: Auxiliar de '100' de 20,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:29:51]       ú Warning/pro-estilo-lineas: . y 1 caso(s) m s de pro-estilo-lineas.
+[11:29:53]    ok ú 15/15 cotas autovalidadas ú 8,7 s
+[11:29:53] EJE-S-0047 (semilla 888273784)
+[11:29:59]     [colocaci¢n] Layout de cotas optimizado: coste 4000  22 en 11 pasada(s), 1 de 14 cota(s) movida(s).
+[11:29:59]     colocaci¢n global: 1/14 cotas movidas ú coste 4000  21,6 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[11:30:03]     QA: 100/100 (0 errores, 5 avisos; texto sobre l¡nea: 0)
+[11:30:03]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+Radial): '16,2', 'R0,5' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:30:03]       ú Warning/pro-estilo-lineas: Auxiliar de '90' de 18,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:30:03]       ú Warning/pro-estilo-lineas: Auxiliar de '115' de 23,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:30:03]       ú Warning/pro-estilo-lineas: Auxiliar de '128,4' de 25,7 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:30:03]       ú Warning/pro-estilo-lineas: . y 2 caso(s) m s de pro-estilo-lineas.
+[11:30:05]    ok ú 18/18 cotas autovalidadas ú 11,8 s
+[11:30:05] EJE-S-0048 (semilla 1399372088)
+[11:30:09]     [colocaci¢n] Layout de cotas optimizado: coste 4000  65 en 13 pasada(s), 1 de 11 cota(s) movida(s).
+[11:30:10]     reparaci¢n: D1 2  0 (texto movido 12 mm)
+[11:30:10]     colocaci¢n global: 1/11 cotas movidas ú coste 4000  64,8 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[11:30:14]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
+[11:30:14]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '1,1', '15' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:30:14]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+Radial): '17', 'R0,5' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:30:14]       ú Warning/pro-estilo-lineas: Auxiliar de '210' de 21,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:30:14]       ú Warning/pro-estilo-lineas: Auxiliar de '1,1' de 0,11 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[11:30:15]    ok ú 15/15 cotas autovalidadas ú 10,6 s
+[11:30:15] EJE-S-0049 (semilla 2078378277)
+[11:30:28]     [colocaci¢n] Layout de cotas optimizado: coste 860  161 en 12 pasada(s), 1 de 12 cota(s) movida(s).
+[11:30:29]     colocaci¢n global: 1/12 cotas movidas ú coste 860  160,8 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[11:30:32]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[11:30:32]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R0,5', '47,5' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:30:32]       ú Warning/pro-estilo-lineas: Auxiliar de '95' de 19,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:30:34]    ok ú 16/16 cotas autovalidadas ú 19 s
+[11:30:34] EJE-S-0050 (semilla 1618573311)
+[11:30:40]     [colocaci¢n] Layout de cotas optimizado: coste 860  175 en 10 pasada(s), 1 de 12 cota(s) movida(s).
+[11:30:41]     guardia: 1 movimiento(s) deshecho(s) por empeorar la posici¢n real
+[11:30:41]     colocaci¢n global: 0/12 cotas movidas ú coste 860  175,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[11:30:44]     QA: 98/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
+[11:30:44]       ú Warning/cruce-linea: La l¡nea de la cota 'n20' cruza la de '16,5'.
+[11:30:44]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '130', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[11:30:44]       ú Warning/pro-estilo-lineas: Auxiliar de '90' de 18,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:30:44]       ú Warning/pro-estilo-lineas: Auxiliar de '130' de 26,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[11:30:46]    ok ú 16/16 cotas autovalidadas ú 11,4 s
+[11:30:46] Lote Eje escalonado: 25 ok, 0 fallidas, 0 ya hechas

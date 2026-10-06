@@ -3,7 +3,7 @@
   "familia": "Brida o disco",
   "semilla": 1376166177,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T02:03:19",
+  "fecha": "2026-10-06T11:31:45",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -47,33 +47,6 @@
     }
   ],
   "cotas": [
-    {
-      "Id": "D1",
-      "Tipo": "diametro",
-      "Vista": "frontal",
-      "ValorEsperadoMm": 130,
-      "ValorMedidoMm": 130,
-      "Texto": "n130",
-      "Feature": "diámetro exterior",
-      "Regla": "R-B2 diámetro en vista circular con Ø",
-      "Norma": "UNE-EN ISO 129-1",
-      "Ok": true,
-      "TextoX": 6.6837223911762225,
-      "TextoY": 9.208650005215407,
-      "Prioridad": "P1",
-      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
-      "VistaHoja": "VIEW1",
-      "RelX": -0.024,
-      "RelY": -0.061,
-      "Zona": "inferior-izquierda",
-      "DistVistaMm": 8.5,
-      "Estado": "Validada",
-      "Motivo": "medida en el modelo 130 mm = esperada",
-      "Grupo": null,
-      "Fila": null,
-      "Lado": null,
-      "MovidaMm": 0
-    },
     {
       "Id": "P1",
       "Tipo": "diametro",
@@ -166,7 +139,7 @@
       "Regla": "R-B3 agujero central con Ø y ajuste H7 en el corte",
       "Norma": "UNE-EN ISO 286-1",
       "Ok": true,
-      "TextoX": 22.523536709344388,
+      "TextoX": 22.52353670934439,
       "TextoY": 16.32499998807907,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
@@ -208,6 +181,33 @@
       "Fila": null,
       "Lado": null,
       "MovidaMm": null
+    },
+    {
+      "Id": "D1",
+      "Tipo": "lineal",
+      "Vista": "corte A-A",
+      "ValorEsperadoMm": 130,
+      "ValorMedidoMm": 130,
+      "Texto": "Ø130",
+      "Feature": "diámetro exterior",
+      "Regla": "R-B2b Ø concéntrico en el corte (en la vista circular se cruzarían)",
+      "Norma": "UNE-EN ISO 129-1",
+      "Ok": true,
+      "TextoX": 23.02456514204145,
+      "TextoY": 16.32783630117774,
+      "Prioridad": "P1",
+      "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+      "VistaHoja": "A",
+      "RelX": -2.48,
+      "RelY": 0.487,
+      "Zona": "izquierda",
+      "DistVistaMm": 29.8,
+      "Estado": "Validada",
+      "Motivo": "medida en el modelo 130 mm = esperada",
+      "Grupo": null,
+      "Fila": null,
+      "Lado": null,
+      "MovidaMm": 4
     },
     {
       "Id": "C1",
@@ -275,37 +275,38 @@
     {
       "Rol": "corte A-A",
       "EsCorte": true,
-      "Motivo": "exigida por D2, E1, S1, C1",
+      "Motivo": "exigida por D1, D2, E1, S1, C1",
       "LadosOcupados": []
     }
   ],
   "intenciones": [
     {
       "Id": "D1",
-      "Tipo": "Diametro",
-      "TipoFinal": "Diametro",
+      "Tipo": "Lineal",
+      "TipoFinal": "Lineal",
       "Feature": "diámetro exterior",
       "ValorMm": 130,
       "Prioridad": "P1",
-      "Regla": "R-B2 diámetro en vista circular con Ø",
+      "Regla": "R-B2b Ø concéntrico en el corte (en la vista circular se cruzarían)",
       "Norma": "UNE-EN ISO 129-1",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
-      "Orientacion": "Libre",
+      "Orientacion": "Vertical",
       "Anclas": [],
       "Grupo": null,
       "Referencia": null,
       "VistasPermitidas": [
+        "corte A-A",
         "frontal"
       ],
-      "Vista": "frontal",
+      "Vista": "corte A-A",
       "Lado": null,
       "Fila": 0,
       "DistanciaCm": 0,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 130 mm = esperada",
       "Historial": [
-        "Candidata→Aceptada: vista natural «frontal»",
-        "Aceptada→Colocada: creada en «frontal»",
+        "Candidata→Aceptada: vista natural «corte A-A»",
+        "Aceptada→Colocada: creada en «corte A-A»",
         "Colocada→Validada: medida en el modelo 130 mm = esperada"
       ],
       "Representacion": "cota",
@@ -314,12 +315,17 @@
       "CosteMovimiento": 1.5,
       "VistasCandidatas": [
         {
-          "Vista": "frontal",
+          "Vista": "corte A-A",
           "Adecuacion": 1,
           "Motivo": "vista natural"
+        },
+        {
+          "Vista": "frontal",
+          "Adecuacion": 0.7,
+          "Motivo": "admisible"
         }
       ],
-      "EstrategiaColocacion": "radial, en la dirección despejada",
+      "EstrategiaColocacion": "individual",
       "NivelesDecision": {
         "existencia": "Restriccion",
         "representacion": "Heuristica",
@@ -673,44 +679,44 @@
   ],
   "colocacion_global": {
     "Cotas": 4,
-    "Movidas": 0,
-    "CosteInicial": 920,
-    "CosteFinal": 888.8,
+    "Movidas": 1,
+    "CosteInicial": 2060,
+    "CosteFinal": 67.2,
     "ConflictosSinResolver": 0,
-    "Cruces": 1,
-    "Revertidas": 1,
+    "Cruces": 0,
+    "Revertidas": 0,
     "Reparadas": 0,
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 98,
+    "Puntuacion": 100,
     "Errores": 0,
     "Avisos": 1,
     "Incidencias": [
-      "Warning/cruce-linea: La línea de la cota 'n130' cruza la de 'n50'."
+      "Warning/pro-estilo-lineas: Auxiliar de 'Ø130' de 13,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05)."
     ],
     "Estadisticas": {
-      "cobertura_agujeros_pct": "12",
+      "cobertura_agujeros_pct": "0",
       "envolvente_mm": "130",
       "cota_mayor_mm": "130",
-      "distancia_min_texto_texto_cm": "1,69",
+      "distancia_min_texto_texto_cm": "0,27",
       "distancia_min_texto_vista_cm": "0,00",
-      "distancia_min_texto_borde_cm": "4,09",
-      "leaders": "2",
-      "leader_longitud_media_mm": "36,6",
+      "distancia_min_texto_borde_cm": "7,79",
+      "leaders": "1",
+      "leader_longitud_media_mm": "37,3",
       "leader_longitud_max_mm": "37,3",
-      "alineacion_pct": "0",
-      "cruces_extension_contorno": "3",
-      "pro_avisos": "0",
+      "alineacion_pct": "50",
+      "cruces_extension_contorno": "2",
+      "pro_avisos": "1",
       "cotas": "4",
       "cotas_angulares": "0",
       "vistas": "8",
-      "tiempo_analisis_ms": "672",
-      "cobertura_falsos_positivos_descartados": "2",
+      "tiempo_analisis_ms": "760",
+      "cobertura_falsos_positivos_descartados": "3",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 8,
   "estado": "ok",
-  "segundos": 6
+  "segundos": 6.3
 }

@@ -85,12 +85,14 @@ public static class IntencionesFamilias
     {
         var l = new List<DimensionIntent>
         {
-            I("D1", TipoCota.Diametro, p.D, "diámetro exterior", "R-B2 diámetro en vista circular con Ø", N129, "frontal"),
+            // R-B2b: los Ø CONCÉNTRICOS (exterior, cubo) en el corte longitudinal, como cotas paralelas; en la vista circular
+            // sus líneas de cota se cruzan en el centro (§16; detectado en 50/50 bridas). La vista circular queda como alternativa.
+            I("D1", TipoCota.Lineal, p.D, "diámetro exterior", "R-B2b Ø concéntrico en el corte (en la vista circular se cruzarían)", N129, "corte A-A", o: Orientacion.Vertical, vistaAlt: "frontal"),
             // Agujero central: en el corte (con sus paredes y la rugosidad); si Inventor no permite el corte, en la frontal.
             I("D2", TipoCota.Lineal, p.DAgujero, "agujero central (ajuste)", "R-B3 agujero central con Ø y ajuste H7 en el corte", "UNE-EN ISO 286-1", "corte A-A", vistaAlt: "frontal", ajusteAgujero: "H7"),
         };
         if (p.DCubo is double dh)
-            l.Add(I("D3", TipoCota.Diametro, dh, "diámetro del cubo", "R-B2 diámetro en vista circular con Ø", N129, "frontal"));
+            l.Add(I("D3", TipoCota.Lineal, dh, "diámetro del cubo", "R-B2b Ø concéntrico en el corte (en la vista circular se cruzarían)", N129, "corte A-A", o: Orientacion.Vertical, vistaAlt: "frontal"));
         l.Add(I("P1", TipoCota.Diametro, p.DPrimitivo, "circunferencia primitiva de taladros", "R-B4 Ø primitivo sobre línea de centros", N129, "frontal"));
         l.Add(p.DCajeado != null
             ? I("T1", TipoCota.Nota, p.DTaladro, $"taladros cajeados {p.N}×Ø{p.DTaladro}/Ø{p.DCajeado}", "R-B7 taladros cajeados por nota (Ø paso, Ø y profundidad de cajeado)", "DIN 974-1 / ISO 4762", "frontal")

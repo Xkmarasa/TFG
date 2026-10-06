@@ -48,7 +48,7 @@ public static class BridaDrawing
 
         // R-B2 exterior: texto arriba a la izquierda, fuera de la vista.
         var ext = Circ(p.D);
-        if (ext != null) k.Diameter("D1", "frontal", k.P(ext.Cx - ext.R * 0.9, ext.Cy - ext.R - 1.2), ext, p.D, "diámetro exterior", "R-B2 diámetro en vista circular con Ø", N129);
+        if (ext != null && !enCorte) k.Diameter("D1", "frontal", k.P(ext.Cx - ext.R * 0.9, ext.Cy - ext.R - 1.2), ext, p.D, "diámetro exterior", "R-B2 diámetro en vista circular con Ø", N129);
         else log("    ✗ D1: circunferencia exterior no encontrada");
 
         // R-B2/R-B3 agujero central con H7.
@@ -64,7 +64,7 @@ public static class BridaDrawing
         if (p.DCubo is double dh)
         {
             var hub = Circ(dh);
-            if (hub != null) k.Diameter("D3", "frontal", k.P(hub.Cx - hub.R * 0.7, hub.Cy - hub.R - 0.9), hub, dh, "diámetro del cubo", "R-B2 diámetro en vista circular con Ø", N129);
+            if (hub != null && !enCorte) k.Diameter("D3", "frontal", k.P(hub.Cx - hub.R * 0.7, hub.Cy - hub.R - 0.9), hub, dh, "diámetro del cubo", "R-B2 diámetro en vista circular con Ø", N129);
             else log("    ✗ D3: cubo no encontrado");
         }
 
@@ -130,12 +130,27 @@ public static class BridaDrawing
                 if (wUp != null && wDn != null)
                 {
                     var xOut = hubEnd != null ? hubEnd.X : fE.X;
-                    var dimB = k.Linear("D2", "corte A-A", k.P(xOut + (xOut > f0.X ? 1.2 : -1.2), cyS), k.Intent(wUp), k.Intent(wDn), DimensionTypeEnum.kVerticalDimensionType,
+                    var dimB = k.Linear("D2", "corte A-A", k.P(xOut > f0.X ? xOut + 1.2 : sc.Min(c => Math.Min(c.X1, c.X2)) - 1.2, cyS), k.Intent(wUp), k.Intent(wDn), DimensionTypeEnum.kVerticalDimensionType,
                         p.DAgujero, "agujero central (ajuste)", "R-B3 agujero central con Ø y ajuste H7 en el corte", "UNE-EN ISO 286-1", "Ø");
                     if (dimB != null) { try { dimB.Tolerance.SetToFits(ToleranceTypeEnum.kLimitsFitsShowTolerance, "H7", ""); dimB.TolerancePrecision = 3; } catch (Exception ex) { log($"    ✗ H7: {ex.Message}"); } }
                     k.Rugosidad("S1", "corte A-A", wUp, (wUp.X1 + wUp.X2) / 2 + (xOut > f0.X ? -1.4 : 1.4), wUp.Y1 + 1.2, 1.6, "agujero central H7", "R-G2 Ra 1,6 en agujeros con ajuste");
                 }
                 else log("    ✗ D2: paredes del agujero no encontradas en el corte");
+
+                // R-B2b: Ø exterior y Ø del cubo en el corte, a la izquierda, en filas por magnitud (§11): el menor más cerca.
+                var xMin = sc.Min(c => Math.Min(c.X1, c.X2));
+                Seg? Gen(double dmm, bool arriba) => sc.Where(c => c.IsHorizontal() && Math.Abs((arriba ? c.Y1 - cyS : cyS - c.Y1) - Cm(dmm / 2) * s) < 3e-3)
+                                                     .OrderByDescending(c => c.Length).FirstOrDefault();
+                // Si el agujero (Ø H7) se acotó en este mismo lado (cubo a la izquierda), ocupa la primera fila: el menor, más cerca.
+                var fila = (hubEnd != null ? hubEnd.X : fE.X) < f0.X ? 1 : 0;
+                foreach (var (idD, dmm, feat) in new[] { ("D3", p.DCubo ?? 0, "diámetro del cubo"), ("D1", p.D, "diámetro exterior") })
+                {
+                    if (dmm <= 0) continue;
+                    var gUp = Gen(dmm, true); var gDn = Gen(dmm, false);
+                    if (gUp == null || gDn == null) { log($"    ✗ {idD}: generatrices de Ø{dmm} no encontradas en el corte"); continue; }
+                    k.Linear(idD, "corte A-A", k.P(xMin - 1.2 - 0.8 * fila++, cyS), k.Intent(gUp), k.Intent(gDn), DimensionTypeEnum.kVerticalDimensionType,
+                        dmm, feat, "R-B2b Ø concéntrico en el corte (en la vista circular se cruzarían)", N129, "Ø");
+                }
             }
 
             // R-B6 chaflán: línea inclinada de la esquina exterior de la cara z=0.

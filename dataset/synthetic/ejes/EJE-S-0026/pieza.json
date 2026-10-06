@@ -3,7 +3,7 @@
   "familia": "Eje escalonado",
   "semilla": 807387146,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T01:59:13",
+  "fecha": "2026-10-06T11:24:26",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -1291,11 +1291,10 @@
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 97,
+    "Puntuacion": 100,
     "Errores": 0,
-    "Avisos": 3,
+    "Avisos": 2,
     "Incidencias": [
-      "Warning/duplicados: 1 medida(s) repetidas en más de una vista con el mismo tipo y valor (la deduplicación por valor debería haber conservado una sola — revisar).",
       "Warning/pro-estilo-lineas: Auxiliar de '85' de 17,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
       "Warning/pro-estilo-lineas: Auxiliar de '140' de 28,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05)."
     ],
@@ -1315,11 +1314,12 @@
       "cotas": "12",
       "cotas_angulares": "0",
       "vistas": "8",
-      "tiempo_analisis_ms": "667",
+      "tiempo_analisis_ms": "1715",
+      "duplicados_features_distintas_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 16,
   "estado": "ok",
-  "segundos": 4.4
+  "segundos": 38.7
 }

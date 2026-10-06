@@ -3,7 +3,7 @@
   "familia": "Escuadra en L",
   "semilla": 630888338,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T02:25:44",
+  "fecha": "2026-10-06T11:48:47",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -1221,11 +1221,10 @@
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
-    "Puntuacion": 97,
+    "Puntuacion": 100,
     "Errores": 0,
-    "Avisos": 3,
+    "Avisos": 2,
     "Incidencias": [
-      "Warning/duplicados: 2 medida(s) repetidas en más de una vista con el mismo tipo y valor (la deduplicación por valor debería haber conservado una sola — revisar).",
       "Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '110', '30' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '15', '25' — un delineante las agruparía por tipo (PRO-03/04)."
     ],
@@ -1245,12 +1244,13 @@
       "cotas": "12",
       "cotas_angulares": "0",
       "vistas": "8",
-      "tiempo_analisis_ms": "4539",
+      "tiempo_analisis_ms": "1321",
+      "duplicados_features_distintas_descartados": "1",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 15,
   "estado": "ok",
-  "segundos": 22.6
+  "segundos": 6.7
 }
