@@ -50,7 +50,10 @@ Aplicación en el generador (`Medidor.cs`), con las cajas y las líneas **reales
 | **Líneas de una cota sobre el texto de otra** | **Sí** | v1.0 (R-G3) |
 | **Líneas de una cota sobre el texto de una nota o de un símbolo de rugosidad** | **Sí** | v1.0 (R-G3) |
 | Símbolo de rugosidad en un hueco sin cotas, líneas ni geometría | Se coloca buscando hueco libre (placas) | v1.0 |
-| Texto o directriz de una NOTA sobre líneas de cota | ⏳ Pendiente de medir | — |
+| **Texto de cota sobre líneas de centros CIRCULARES** (circunferencia de taladros) | **Sí** | v1.0 (2026-10-06) |
+| **Texto de cota sobre la directriz de una nota o de un símbolo de rugosidad** | **Sí** | v1.0 (2026-10-06) |
+| **Texto de cota sobre la LÍNEA DE CORTE**, y líneas o textos sobre sus **etiquetas** («A / .B3») | **Sí** | v1.0 (2026-10-06). La API no da la caja de la etiqueta: se reserva una zona junto a cada extremo de la línea de corte. En los ejes, la línea de corte sale por fuera de las series de cotas para que sus etiquetas queden libres |
+| Texto de una nota sobre el texto de otra nota | ⏳ Pendiente (no se ha visto en los planos) | — |
 
 Cómo se cumple:
 
@@ -65,6 +68,16 @@ El QA cuenta cada caso restante como error `texto-sobre-linea` (−5 puntos).
 **Texto de Ø y radios horizontal (v1.0, 2026-10-06).** El texto de las cotas de diámetro y radio se escribe **horizontal, en línea con la directriz**, en lugar de inclinado a lo largo de ella (estilo `kInlineHorizontalDimensionText` de Inventor). Se lee sin girar el plano, y la práctica ISO admite ambas formas, así que es una decisión de **estilo** (nivel C). Sobre todo, con el texto horizontal la caja que da Inventor es exacta, y la regla R-G3 se mide sin estimaciones. La caja orientada solo sigue haciendo falta para medir planos ajenos con texto inclinado, como los v0.9.
 
 **Reparación de Ø y radios.** Las posiciones candidatas se generan en anillos alrededor del **centro del círculo** acotado (8 radios × 12 direcciones) y cada una se **aplica y se mide** en Inventor, porque el texto se reorienta al moverlo y ninguna predicción es fiable.
+
+## Composición de la hoja (v1.0, 2026-10-06)
+
+En las placas sin corte, la vista lateral puede ir **debajo** de la planta o a su **derecha**. Se elige la composición que permite la escala normalizada **mayor** (especificación §73–74); a igual escala, debajo. Con la vista a la derecha:
+
+- las cotas horizontales van **abajo**, el lado preferente (§10);
+- las verticales van a la **izquierda**;
+- el espesor se acota en horizontal.
+
+Resultado: 18 placas pasan de 1:2 a 1:1.
 
 ## Rugosidad superficial (todas las familias, v0.6)
 
@@ -95,6 +108,7 @@ El QA cuenta cada caso restante como error `texto-sobre-linea` (−5 puntos).
 | Regla | Descripción |
 |---|---|
 | R-B1 | Vista principal circular (muestra el patrón de taladros) + **corte A-A** por el eje |
+| R-B2b | Ø **concéntricos** (exterior, cubo) acotados en el **corte**, en filas por magnitud junto al Ø H7 del agujero (§11): en la vista circular sus líneas se cruzaban en el centro (v1.0) |
 | R-B2 | Diámetros exterior y de cubo en la vista circular con Ø |
 | R-B3 | Agujero central con Ø y ajuste **H7**, acotado en el corte |
 | R-B4 | Circunferencia de taladros como línea de centros con su Ø; nota «N× Ø… pasante, equidistantes» |

@@ -1680,11 +1680,69 @@
         "output/evaluacion_ciega_v09_v10/"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-031",
+      "fecha": "2026-10-06",
+      "titulo": "Líneas de corte y sus etiquetas en la regla R-G3; A/B final con la medida completa",
+      "fase": "Dataset — QA",
+      "contexto": "Pendientes de E-027 detectados mirando los planos: la directriz de una nota llegaba a la etiqueta de una línea de corte («A / .B5») y, en los ejes, las líneas del chavetero atravesaban la etiqueta inferior. Las etiquetas de corte no se medían.",
+      "pasos": [
+        "La API no expone la caja de la etiqueta de corte; la línea de corte es un boceto de la vista padre. Se reserva una zona junto a cada extremo (en líneas verticales, a la derecha, donde Inventor escribe la etiqueta) como obstáculo y como texto que ninguna línea de cota puede cruzar. La propia línea de corte pasa a ser una línea sobre la que no puede caer ningún número.",
+        "Ejes: la línea de corte sale por fuera de las series de cotas (arriba, por encima de la serie de longitudes; abajo, por debajo de las cotas del chavetero) para que sus etiquetas queden libres; la reparación aparta del corte los textos que caían sobre él (p. ej. el «28»).",
+        "Regeneración de las 240 piezas por tandas, re-medición de v0.9 con la medida completa y A/B; regenerados completitud, estadísticas, hoja de verificación, scorecard, modelos y kit de evaluación ciega."
+      ],
+      "decisiones": [
+        {
+          "decision": "Aproximar la zona de las etiquetas de corte a partir de los extremos de la línea.",
+          "justificacion": "Es la única información disponible por API; una zona demasiado amplia generaba falsos positivos a la izquierda del extremo, donde no hay etiqueta, y se ajustó a la derecha (verificado mirando los planos)."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Al alargar la línea de corte del eje, el texto «28» quedó sobre la propia línea de corte, que no se medía.",
+          "solucion": "La línea de corte se incorporó a las líneas medidas y la reparación aparta el texto."
+        },
+        {
+          "problema": "Inventor se cerró entre tandas (sesión del usuario).",
+          "solucion": "Se relanzó y se continuó por familias; los lotes son reanudables."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B final, 240 planos, v0.9 re-medida con la medida completa (R-G3 con notas, símbolos, centros circulares, líneas de corte y sus etiquetas).",
+          "resultado": "Puntuación media 91,7 → 99,5; mejor / igual / peor: 163 / 77 / 0. Placas 88,4 → 99,5; ejes 90,9 → 99,3; bridas 90,1 → 99,9; casquillos 95,7 → 100; escuadras 99,2 → 99,2."
+        },
+        {
+          "prueba": "Planos con incidencias (v0.9 → v1.0).",
+          "resultado": "Número sobre líneas u otros elementos 110 → 5; texto sobre geometría 102 → 0; cruces 130 → 28; solapes y fuera de hoja 0 → 0."
+        },
+        {
+          "prueba": "Colocación global.",
+          "resultado": "344 de 2.353 cotas movidas; 21 movimientos deshechos por la guardia; 123 reparadas; 5 planos con violación dura restante: en 4 de ellos, una línea auxiliar anclada a la pieza pasa sobre el texto de una nota, un símbolo o una etiqueta de corte (habría que mover la nota o la etiqueta, no la cota)."
+        },
+        {
+          "prueba": "Comprobaciones.",
+          "resultado": "Completitud 240/240; 3.145/3.145 autovalidadas; 21/21 pruebas C#; 6/6 pruebas Python; modelos de la Fase 6 sin cambios significativos."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Pipeline.cs (EtiquetasDeCorte)",
+        "cad/tools/SyntheticGen/Medidor.cs",
+        "cad/tools/SyntheticGen/EjeDrawing.cs",
+        "output/AB_v09_v10.md"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-06_v10_EJE-S-0001_corte.png",
+          "pie": "EJE-S-0001: la línea de corte sale por fuera de las series y sus etiquetas «A / .B3» quedan libres; la cota del chavetero se aparta de la línea de corte."
+        }
+      ]
     }
   ],
   "pendientes": [
     "Estado y tareas priorizadas en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación).",
-    "Desarrollo: medir etiquetas de las líneas de corte como obstáculos (PLA-S-0020: directriz de «4× R8» sobre «A / .B5»); cruce del Ø h6 con la cota del chavetero en el corte de los ejes; etapa 2 de la migración (D1); búsqueda bibliográfica sistemática desde la UPV.",
+    "Desarrollo: recolocar NOTAS y símbolos cuando una línea auxiliar anclada los atraviesa (4 de los 5 planos restantes); cruce del Ø h6 con la cota del chavetero en el corte de los ejes; etapa 2 de la migración (D1); búsqueda bibliográfica sistemática.",
     "Autor: pasar el kit output/evaluacion_ciega_v09_v10 a 2–3 evaluadores (validador C) y git push de los commits locales.",
     "Desarrollo inmediato: casos que la colocación no resuelve (placas pequeñas a 1:2 con agujero con ajuste: escala y composición de hoja); Ø concéntricos de las bridas al corte; posición Z duplicada en escuadras; medir textos de notas sobre líneas.",
     "Desarrollo: etapa 2 de la migración (colocación de ejes, bridas, casquillos y escuadras en el Colocador); necesidad y redundancia como paso explícito; adecuación de vista desde la geometría.",

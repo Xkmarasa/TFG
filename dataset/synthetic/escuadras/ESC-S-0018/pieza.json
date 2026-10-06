@@ -3,7 +3,7 @@
   "familia": "Escuadra en L",
   "semilla": 705027625,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T11:47:43",
+  "fecha": "2026-10-06T17:01:41",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -1245,7 +1245,7 @@
       "cotas": "12",
       "cotas_angulares": "0",
       "vistas": "8",
-      "tiempo_analisis_ms": "2338",
+      "tiempo_analisis_ms": "3744",
       "duplicados_features_distintas_descartados": "1",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
@@ -1253,5 +1253,5 @@
   },
   "n_cotas_autovalidadas": 15,
   "estado": "ok",
-  "segundos": 11
+  "segundos": 17.9
 }

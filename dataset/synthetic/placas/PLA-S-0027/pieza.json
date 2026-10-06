@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 944996778,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T12:12:47",
+  "fecha": "2026-10-06T12:36:53",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -178,12 +178,12 @@
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
       "TextoX": 25.46891279190071,
-      "TextoY": 18.85,
+      "TextoY": 17.650000000000002,
       "Prioridad": "P0",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
       "RelX": 1.137,
-      "RelY": 0.423,
+      "RelY": 0.238,
       "Zona": "derecha",
       "DistVistaMm": 24.7,
       "Estado": "Validada",
@@ -191,7 +191,7 @@
       "Grupo": "serie-y",
       "Fila": 2,
       "Lado": "Derecha",
-      "MovidaMm": 0
+      "MovidaMm": 12
     },
     {
       "Id": "T1",
@@ -1352,9 +1352,9 @@
   ],
   "colocacion_global": {
     "Cotas": 14,
-    "Movidas": 2,
-    "CosteInicial": 6860,
-    "CosteFinal": 111,
+    "Movidas": 3,
+    "CosteInicial": 10860,
+    "CosteFinal": 229.2,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
@@ -1385,13 +1385,13 @@
       "pro_avisos": "3",
       "cotas": "14",
       "cotas_angulares": "0",
-      "vistas": "6",
-      "tiempo_analisis_ms": "3687",
+      "vistas": "8",
+      "tiempo_analisis_ms": "3376",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 16,
   "estado": "ok",
-  "segundos": 17.8
+  "segundos": 13.3
 }

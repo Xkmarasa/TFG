@@ -62,6 +62,18 @@ public sealed class Medidor
             }
             catch { }
         }
+        // Líneas de corte (bocetos de las vistas): tampoco puede caer un número sobre ellas.
+        foreach (DrawingView v in sheet.DrawingViews)
+            try
+            {
+                foreach (DrawingSketch sk in v.Sketches)
+                    foreach (SketchLine ln in sk.SketchLines)
+                    {
+                        var a = sk.SketchToSheetSpace(ln.StartSketchPoint.Geometry); var b = sk.SketchToSheetSpace(ln.EndSketchPoint.Geometry);
+                        LineasFijas.Add(new LayoutSegment(a.X, a.Y, b.X, b.Y));
+                    }
+            }
+            catch { }
         foreach (LeaderNote n in sheet.DrawingNotes.LeaderNotes) Directriz(n.Leader);
         foreach (SurfaceTextureSymbol t in sheet.SurfaceTextureSymbols) { try { Directriz(t.Leader); } catch { } }
     }

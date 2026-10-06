@@ -6,8 +6,8 @@ Planos: `dataset\synthetic` · 240 planos. Sin nota única: cada columna es una 
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | bridas | 50 | 100.0 % | 100.0 % | 100.0 % | 1 | 0 | 0 | 0 | 0 | 0 | 99.9 |
 | casquillos | 20 | 100.0 % | 100.0 % | 100.0 % | 0 | 0 | 0 | 0 | 0 | 0 | 100.0 |
-| ejes | 50 | 100.0 % | 100.0 % | 100.0 % | 1 | 0 | 0 | 15 | 0 | 0 | 99.3 |
+| ejes | 50 | 100.0 % | 100.0 % | 100.0 % | 1 | 0 | 0 | 16 | 0 | 0 | 99.3 |
 | escuadras | 40 | 100.0 % | 100.0 % | 100.0 % | 0 | 0 | 0 | 1 | 0 | 0 | 99.2 |
-| placas | 80 | 100.0 % | 100.0 % | 100.0 % | 0 | 0 | 0 | 10 | 0 | 0 | 99.7 |
+| placas | 80 | 100.0 % | 100.0 % | 100.0 % | 3 | 0 | 0 | 11 | 0 | 0 | 99.5 |
 
 La puntuación QA es la del `DrawingQualityAnalyzer` reutilizado, con el filtro de falsos positivos de cobertura por nota. Se muestra como referencia, no como nota final.

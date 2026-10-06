@@ -2,7 +2,9 @@
 
 **A corto plazo (dentro del TFG):**
 
-0. **Casos que la medida aún no cubre:** etiquetas de las líneas de corte como obstáculo, y cruce del Ø con la cota del chavetero en el corte de los ejes.
+0. **Casos pendientes de colocación:**
+   - recolocar notas y símbolos cuando una línea auxiliar anclada los atraviesa;
+   - el cruce del Ø con la cota del chavetero en el corte de los ejes.
 1. **Etapa 2 de la arquitectura:** trasladar al `Colocador` la colocación de ejes, bridas, casquillos y escuadras, como ya se ha hecho en las placas.
 2. **Banco de referencia:** reunir los primeros 27 casos:
    - ejercicios de Expresión Gráfica u Oficina Técnica de la UPV corregidos por profesores (GOLD);

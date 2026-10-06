@@ -36,13 +36,41 @@ public static class Pipeline
         foreach (SurfaceTextureSymbol s in sheet.SurfaceTextureSymbols)
             try { var q = s.Position; obs.Add(new ViewObstacles(new LayoutBox(q.X - 0.6, q.X + 0.6, q.Y - 0.2, q.Y + 0.8), Array.Empty<LayoutSegment>())); } catch { }
         Caja(() => sheet.TitleBlock.RangeBox);
+        foreach (var e in EtiquetasDeCorte(sheet)) obs.Add(new ViewObstacles(e, Array.Empty<LayoutSegment>()));
         return obs;
     }
 
     /// <summary>Cajas de TEXTO de notas y símbolos de rugosidad (aproximada en estos últimos: la API no da su caja).</summary>
-    static List<LayoutBox> CajasAnotacion(Sheet sheet)
+    /// <summary>
+    /// Zonas de las ETIQUETAS de las líneas de corte («A / .B5»). La API no las expone, pero la línea de corte es un
+    /// boceto de la vista padre: sus extremos marcan dónde van las etiquetas. Se reserva una caja junto a cada extremo
+    /// (debajo o encima si la línea es horizontal; a los lados si es vertical). Sirve igual al generar y al re-medir.
+    /// </summary>
+    internal static List<LayoutBox> EtiquetasDeCorte(Sheet sheet)
     {
         var l = new List<LayoutBox>();
+        foreach (DrawingView v in sheet.DrawingViews)
+        {
+            try
+            {
+                foreach (DrawingSketch sk in v.Sketches)
+                    foreach (SketchLine ln in sk.SketchLines)
+                    {
+                        var a = sk.SketchToSheetSpace(ln.StartSketchPoint.Geometry); var b = sk.SketchToSheetSpace(ln.EndSketchPoint.Geometry);
+                        var horizontal = Math.Abs(b.X - a.X) >= Math.Abs(b.Y - a.Y);
+                        foreach (var q in new[] { a, b })
+                            l.Add(horizontal ? new LayoutBox(q.X - 1.7, q.X + 1.7, q.Y - 1.1, q.Y + 1.1)
+                                             : new LayoutBox(q.X - 0.3, q.X + 2.0, q.Y - 0.6, q.Y + 0.6));   // la etiqueta va a la derecha del extremo
+                    }
+            }
+            catch { }
+        }
+        return l;
+    }
+
+    static List<LayoutBox> CajasAnotacion(Sheet sheet)
+    {
+        var l = EtiquetasDeCorte(sheet);
         foreach (LeaderNote n in sheet.DrawingNotes.LeaderNotes) try { l.Add(InventorSheet.Box(n.RangeBox)); } catch { }
         foreach (SurfaceTextureSymbol s in sheet.SurfaceTextureSymbols)
             try { var q = s.Position; l.Add(new LayoutBox(q.X - 0.1, q.X + 1.6, q.Y - 0.1, q.Y + 0.7)); } catch { }

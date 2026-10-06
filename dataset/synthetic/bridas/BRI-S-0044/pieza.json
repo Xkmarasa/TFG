@@ -3,7 +3,7 @@
   "familia": "Brida o disco",
   "semilla": 521801456,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T11:39:05",
+  "fecha": "2026-10-06T13:05:59",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -710,13 +710,13 @@
       "pro_avisos": "1",
       "cotas": "4",
       "cotas_angulares": "0",
-      "vistas": "8",
-      "tiempo_analisis_ms": "1435",
+      "vistas": "10",
+      "tiempo_analisis_ms": "972",
       "cobertura_falsos_positivos_descartados": "3",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 8,
   "estado": "ok",
-  "segundos": 12.8
+  "segundos": 9.7
 }

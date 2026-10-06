@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-030 · **Última sesión:** 2026-10-06 (trabajo autónomo) · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-031 · **Última sesión:** 2026-10-06 (trabajo autónomo) · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -80,7 +80,7 @@ Por orden de impacto en el TFG:
 | # | Tarea | Depende de | Esfuerzo |
 |---|---|---|---|
 | D1 | **Etapa 2 de la migración:** colocación de ejes, bridas, casquillos y escuadras en el `Colocador` (anclas, lado, fila), como en las placas | — | Medio-alto |
-| D2 | ✅ Texto de Ø y radios horizontal; R-G3 completa (centros circulares y directrices); composición por escala; ancho de la cajera. **Queda:** etiquetas de corte; Ø h6 frente a la cota del chavetero | — | Bajo |
+| D2 | ✅ Texto de Ø y radios horizontal; R-G3 completa (centros circulares y directrices); composición por escala; ancho de la cajera. ✅ Líneas y etiquetas de corte (E-031). **Queda:** notas atravesadas por auxiliares ancladas; Ø h6 frente a la cota del chavetero | — | Bajo |
 | D2b | ✅ Ø concéntricos de las bridas en el corte (cruces de 50 a 0) | — | — |
 | D3 | **Validador A completo (V1):** reglas R-* con apartado UNE, informe por categorías para cada versión en `benchmark/results/` | A4 | Medio |
 | D4 | **Comparador B (V2) sobre referencias reales:** leer `links.json`, emparejar por feature y comparar la huella (`DocumentComparator`, `LayoutComparator`) | A2/A3/A6 | Medio |
@@ -91,23 +91,23 @@ Por orden de impacto en el TFG:
 
 ## 4. Resultados (definitivos, 2026-10-06)
 
-**A/B de calidad de planos.** Mismas semillas; v0.9 re-medida con el QA final, que incluye la R-G3 completa.
+**A/B de calidad de planos.** Mismas semillas; v0.9 re-medida con el QA final, que incluye la R-G3 completa con notas, símbolos, centros circulares, líneas de corte y sus etiquetas.
 
 | Familia | Planos | v0.9 | v1.0 | Mejor / igual / peor |
 |---|---|---|---|---|
-| Placas | 80 | 91,4 | 99,7 | 52 / 28 / 0 |
-| Ejes | 50 | 94,6 | 99,3 | 39 / 11 / 0 |
+| Placas | 80 | 88,4 | 99,5 | 52 / 28 / 0 |
+| Ejes | 50 | 90,9 | 99,3 | 47 / 3 / 0 |
 | Bridas | 50 | 90,1 | 99,9 | 50 / 0 / 0 |
 | Casquillos | 20 | 95,7 | 100,0 | 14 / 6 / 0 |
 | Escuadras | 40 | 99,2 | 99,2 | 0 / 40 / 0 |
-| **Total** | **240** | **93,5** | **99,6** | **155 / 85 / 0** |
+| **Total** | **240** | **91,7** | **99,5** | **163 / 77 / 0** |
 
 - **Planos con incidencias:**
-  - números sobre líneas (R-G3): de 86 a 2;
-  - texto sobre geometría: de 95 a 0;
-  - cruces de líneas de cota: de 130 a 26 (bridas de 50 a 0).
-- **Composición:** 18 placas pasan de escala 1:2 a 1:1.
-- **Planos con violación dura restante:** 2.
+  - números sobre líneas u otros elementos (R-G3): de 110 a 5;
+  - texto sobre geometría: de 102 a 0;
+  - cruces de líneas de cota: de 130 a 28.
+- **Composición:** 18 placas pasan de 1:2 a 1:1.
+- **Planos con violación dura restante:** 5 (BRI-S-0011, EJE-S-0034, PLA-S-0050, -0059 y -0068). En 4 de ellos, una línea auxiliar anclada pasa sobre una nota o una etiqueta.
 
 **Primeros modelos (Fase 6, `experiments/ml_v0/`).** Validación cruzada agrupada por pieza; reaprenden las reglas del generador.
 
@@ -129,11 +129,11 @@ Por orden de impacto en el TFG:
 - Ø de las bridas en el corte;
 - R-G3 completa.
 
-Están regenerados la hoja de verificación, las estadísticas, la completitud y el scorecard. Pasan 21/21 pruebas C# y 6/6 de Python. La documentación llega hasta E-030.
+Están regenerados la hoja de verificación, las estadísticas, la completitud y el scorecard. Pasan 21/21 pruebas C# y 6/6 de Python. La documentación llega hasta E-031.
 
 **Repositorio:** los commits de esta sesión están solo en local. El autor hace el `git push` desde su terminal.
 
-**Hecho sin el autor en esta sesión:**
+**Hecho sin el autor en esta sesión** (E-027 a E-031):
 
 - R-G3 completa;
 - composición de la hoja;
@@ -146,7 +146,7 @@ Están regenerados la hoja de verificación, las estadísticas, la completitud y
 
 **Para continuar (desarrollo):**
 
-1. Medir las **etiquetas de las líneas de corte** como obstáculo (PLA-S-0020: la directriz de «4× R8» llega a «A / .B5»).
+1. ✅ Etiquetas y líneas de corte medidas (E-031). **Nuevo:** recolocar notas y símbolos cuando una línea auxiliar anclada los atraviesa (4 de los 5 planos restantes).
 2. Resolver el **cruce del Ø h6 con la cota de profundidad del chavetero** en el corte de los ejes (EJE-S-0001).
 3. **D1:** etapa 2 de la migración (colocación de ejes, bridas, casquillos y escuadras en el `Colocador`).
 4. **Aprendizaje automático:** candidatas a partir de todas las aristas del modelo (desbalance real) y rasgos de composición para el lado de colocación.

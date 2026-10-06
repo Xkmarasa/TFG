@@ -3,7 +3,7 @@
   "familia": "Casquillo",
   "semilla": 178728281,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T11:43:58",
+  "fecha": "2026-10-06T13:09:43",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -692,12 +692,12 @@
       "pro_avisos": "0",
       "cotas": "4",
       "cotas_angulares": "0",
-      "vistas": "8",
-      "tiempo_analisis_ms": "1663",
+      "vistas": "10",
+      "tiempo_analisis_ms": "1775",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 8,
   "estado": "ok",
-  "segundos": 11.7
+  "segundos": 12.5
 }

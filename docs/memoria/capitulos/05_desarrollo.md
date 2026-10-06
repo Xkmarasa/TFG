@@ -90,7 +90,8 @@ La lección tiene valor metodológico: **el estilo de una referencia no es la no
 - el A/B final;
 - la primera revisión del estado del arte;
 - los primeros modelos de aprendizaje automático;
-- el kit de evaluación humana a ciegas.
+- el kit de evaluación humana a ciegas;
+- las líneas de corte y sus etiquetas incluidas en la regla R-G3 (E-031).
 
 **Repositorio.** El proyecto se publicó en https://github.com/Xkmarasa/TFG con una credencial de mínimo privilegio: un token limitado a ese repositorio y guardado solo para él.
 

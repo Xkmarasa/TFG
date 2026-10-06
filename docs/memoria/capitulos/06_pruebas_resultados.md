@@ -41,38 +41,38 @@ Medido con el extractor de métricas del proyecto previo sobre los 240 planos:
 
 Las mismas piezas (mismas semillas) se generaron con v0.9 y con v1.0 y se midieron con el **mismo** analizador de calidad reutilizado, cuya puntuación va de 0 a 100.
 
-**Resultado definitivo (240 planos, 2026-10-06).** Los planos v0.9 se re-midieron con el QA final (`--reqa`), así que las dos versiones se puntúan con las mismas reglas. Esas reglas incluyen la R-G3 del autor completa: líneas de cota, auxiliares, directrices de notas y símbolos y líneas de centros rectas y circulares.
+**Resultado definitivo (240 planos, 2026-10-06).** Los planos v0.9 se re-midieron con el QA final (`--reqa`), así que las dos versiones se puntúan con las mismas reglas. Esas reglas incluyen la R-G3 del autor completa: líneas de cota, auxiliares, directrices de notas y símbolos, líneas de centros rectas y circulares, y líneas de corte y sus etiquetas.
 
 | Familia | Planos | Puntuación v0.9 | Puntuación v1.0 | Mejor / igual / peor |
 |---|---|---|---|---|
-| Placas | 80 | 91,4 | 99,7 | 52 / 28 / 0 |
-| Ejes | 50 | 94,6 | 99,3 | 39 / 11 / 0 |
+| Placas | 80 | 88,4 | 99,5 | 52 / 28 / 0 |
+| Ejes | 50 | 90,9 | 99,3 | 47 / 3 / 0 |
 | Bridas y discos | 50 | 90,1 | 99,9 | 50 / 0 / 0 |
 | Casquillos | 20 | 95,7 | 100,0 | 14 / 6 / 0 |
 | Escuadras | 40 | 99,2 | 99,2 | 0 / 40 / 0 |
-| **Total** | **240** | **93,5** | **99,6** | **155 / 85 / 0** |
+| **Total** | **240** | **91,7** | **99,5** | **163 / 77 / 0** |
 
 | Planos con al menos un caso de… | v0.9 | v1.0 |
 |---|---|---|
-| Número sobre líneas u otros elementos (R-G3) | 86 | 2 |
-| Texto sobre geometría de una vista | 95 | 0 |
-| Cruce de líneas de cota | 130 | 26 |
+| Número sobre líneas u otros elementos (R-G3) | 110 | 5 |
+| Texto sobre geometría de una vista | 102 | 0 |
+| Cruce de líneas de cota | 130 | 28 |
 | Solape de textos | 0 | 0 |
 | Texto fuera del borde útil | 0 | 0 |
 
 **Qué hay detrás de estas cifras:**
 
 - **Bridas:** los Ø concéntricos pasaron al corte longitudinal. Los cruces bajaron de 50 planos a 0.
-- **Placas:** se elige la composición de la hoja (vista lateral debajo o a la derecha) por la escala que permite. 18 placas pasan de 1:2 a 1:1.
+- **Placas:** se elige la composición de la hoja por escala. 18 placas pasan de 1:2 a 1:1.
+- **Ejes:** la línea de corte sale por fuera de las series, para que sus etiquetas queden libres.
 - **Texto de Ø y radios:** se escribe horizontal.
-- **Optimizador:** movió 254 de 2.353 cotas; la guardia deshizo 19 movimientos y la reparación recolocó 51.
-- **Violaciones duras restantes:** 2 planos.
+- **Optimizador:** movió 344 de 2.353 cotas; la guardia deshizo 21 movimientos y la reparación recolocó 123.
 - **Qué se acota:** no cambia. Recall y precision del 100 % en la comparación por decisiones.
 
-La revisión visual encontró dos casos que la medida todavía no cubre:
+**Lo que queda:**
 
-- la directriz de una nota que llega a la etiqueta de una línea de corte;
-- en el corte de un eje, la línea de un Ø que cruza la cota de profundidad del chavetero.
+- **5 planos con una violación dura.** En 4 de ellos, una línea auxiliar anclada a la pieza pasa sobre el texto de una nota, un símbolo o una etiqueta de corte. Para resolverlos habría que mover la nota o la etiqueta, no la cota.
+- **Un caso que la medida no cubre:** en el corte de un eje, la línea de un Ø cruza la cota de profundidad del chavetero.
 
 ## Primeros modelos de aprendizaje automático (Fase 6)
 

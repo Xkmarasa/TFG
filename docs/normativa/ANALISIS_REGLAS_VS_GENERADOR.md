@@ -175,23 +175,17 @@ Medido con el analizador de calidad de 3DDescomposer, las mismas semillas y el f
 | Planos con cruces de líneas de cota | 48 | 5 |
 | Planos mejor / igual / peor | — | 52 / 28 / 0 |
 
-**Las 240 piezas (2026-10-06, final).** Incluye:
-
-- la regla R-G3 completa;
-- el texto de Ø y radios horizontal;
-- la composición por escala;
-- los Ø de las bridas en el corte;
-- las dos versiones re-medidas con el mismo QA.
+**Las 240 piezas (2026-10-06, final).** Incluye la regla R-G3 completa (con líneas de corte y sus etiquetas), el texto de Ø y radios horizontal, la composición por escala y los Ø de las bridas en el corte. Las dos versiones están re-medidas con el mismo QA.
 
 | Familia | v0.9 | v1.0 | Mejor / igual / peor |
 |---|---|---|---|
-| Placas | 91,4 | 99,7 | 52 / 28 / 0 |
-| Ejes | 94,6 | 99,3 | 39 / 11 / 0 |
+| Placas | 88,4 | 99,5 | 52 / 28 / 0 |
+| Ejes | 90,9 | 99,3 | 47 / 3 / 0 |
 | Bridas | 90,1 | 99,9 | 50 / 0 / 0 |
 | Casquillos | 95,7 | 100,0 | 14 / 6 / 0 |
 | Escuadras | 99,2 | 99,2 | 0 / 40 / 0 |
 
-Planos con número sobre líneas (R-G3): de 86 a 2. Texto sobre geometría: de 95 a 0. Cruces (§16): de 130 a 26; las bridas, de 50 a 0. Escalas (§73–74): 18 placas pasan de 1:2 a 1:1.
+Planos con número sobre líneas u otros elementos (R-G3): de 110 a 5. Texto sobre geometría: de 102 a 0. Cruces (§16): de 130 a 28. Escalas (§73–74): 18 placas pasan de 1:2 a 1:1.
 
 ## 5. Acciones propuestas (priorizadas)
 

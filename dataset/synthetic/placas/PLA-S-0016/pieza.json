@@ -3,7 +3,7 @@
   "familia": "Placa con taladros",
   "semilla": 356770203,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T12:11:30",
+  "fecha": "2026-10-06T12:34:25",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -150,12 +150,12 @@
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
       "TextoX": 17.96465834483728,
-      "TextoY": 18.400000000000002,
+      "TextoY": 17.200000000000003,
       "Prioridad": "P0",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
       "RelX": 1.235,
-      "RelY": 0.444,
+      "RelY": 0.311,
       "Zona": "derecha",
       "DistVistaMm": 24.6,
       "Estado": "Validada",
@@ -163,7 +163,7 @@
       "Grupo": "serie-y",
       "Fila": 2,
       "Lado": "Derecha",
-      "MovidaMm": 0
+      "MovidaMm": 12
     },
     {
       "Id": "T1",
@@ -1272,9 +1272,9 @@
   ],
   "colocacion_global": {
     "Cotas": 13,
-    "Movidas": 2,
-    "CosteInicial": 8060,
-    "CosteFinal": 111.9,
+    "Movidas": 3,
+    "CosteInicial": 12060,
+    "CosteFinal": 230.1,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
@@ -1284,9 +1284,8 @@
   "qa_3ddescomposer": {
     "Puntuacion": 100,
     "Errores": 0,
-    "Avisos": 3,
+    "Avisos": 2,
     "Incidencias": [
-      "Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial): '80', '4× R8' — un delineante las agruparía por tipo (PRO-03/04).",
       "Warning/pro-estilo-lineas: Auxiliar de '105' de 10,5 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
       "Warning/pro-estilo-lineas: Auxiliar de '3' de 0,30 cm (< 0,5) — línea raquítica (PRO-05)."
     ],
@@ -1300,18 +1299,18 @@
       "leaders": "1",
       "leader_longitud_media_mm": "33,8",
       "leader_longitud_max_mm": "33,8",
-      "alineacion_pct": "46",
+      "alineacion_pct": "31",
       "cruces_extension_contorno": "7",
-      "pro_avisos": "3",
+      "pro_avisos": "2",
       "cotas": "13",
       "cotas_angulares": "0",
-      "vistas": "6",
-      "tiempo_analisis_ms": "2902",
+      "vistas": "8",
+      "tiempo_analisis_ms": "3461",
       "cobertura_falsos_positivos_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 15,
   "estado": "ok",
-  "segundos": 14.5
+  "segundos": 18.9
 }

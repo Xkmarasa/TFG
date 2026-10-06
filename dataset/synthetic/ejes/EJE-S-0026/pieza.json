@@ -3,7 +3,7 @@
   "familia": "Eje escalonado",
   "semilla": 807387146,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T11:24:26",
+  "fecha": "2026-10-06T12:54:18",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -315,12 +315,12 @@
       "Regla": "R-E6 chavetero: longitud en la vista principal",
       "Norma": "UNE-EN ISO 129-1",
       "Ok": true,
-      "TextoX": 18,
+      "TextoX": 18.4,
       "TextoY": 19.327791831744033,
       "Prioridad": "P0",
       "FuenteRegla": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
       "VistaHoja": "VIEW1",
-      "RelX": 0.411,
+      "RelX": 0.425,
       "RelY": -0.373,
       "Zona": "inferior",
       "DistVistaMm": 12.7,
@@ -329,7 +329,7 @@
       "Grupo": "serie-chavetero",
       "Fila": 0,
       "Lado": null,
-      "MovidaMm": 0
+      "MovidaMm": 4
     },
     {
       "Id": "K2",
@@ -369,21 +369,21 @@
       "Regla": "R-E6 ancho del chavetero en el corte",
       "Norma": "DIN 6885-1 / UNE 17102-1",
       "Ok": true,
-      "TextoX": 18.000000000000004,
-      "TextoY": 17.03091177051807,
+      "TextoX": 17.200000000000003,
+      "TextoY": 16.630911770518072,
       "Prioridad": "P0",
       "FuenteRegla": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
       "VistaHoja": "A",
-      "RelX": 0.5,
-      "RelY": 1.358,
+      "RelX": 0.265,
+      "RelY": 1.241,
       "Zona": "superior",
-      "DistVistaMm": 12.2,
+      "DistVistaMm": 8.2,
       "Estado": "Validada",
       "Motivo": "medida en el modelo 5 mm = esperada",
       "Grupo": null,
       "Fila": null,
       "Lado": null,
-      "MovidaMm": 0
+      "MovidaMm": 8.9
     },
     {
       "Id": "D2",
@@ -1281,13 +1281,13 @@
   ],
   "colocacion_global": {
     "Cotas": 12,
-    "Movidas": 1,
-    "CosteInicial": 860,
-    "CosteFinal": 160.8,
+    "Movidas": 3,
+    "CosteInicial": 4860,
+    "CosteFinal": 189.6,
     "ConflictosSinResolver": 0,
     "Cruces": 0,
     "Revertidas": 0,
-    "Reparadas": 0,
+    "Reparadas": 2,
     "ConViolacionDura": 0
   },
   "qa_3ddescomposer": {
@@ -1308,18 +1308,18 @@
       "leaders": "3",
       "leader_longitud_media_mm": "29,1",
       "leader_longitud_max_mm": "43,8",
-      "alineacion_pct": "50",
-      "cruces_extension_contorno": "8",
+      "alineacion_pct": "33",
+      "cruces_extension_contorno": "11",
       "pro_avisos": "2",
       "cotas": "12",
       "cotas_angulares": "0",
-      "vistas": "8",
-      "tiempo_analisis_ms": "1715",
+      "vistas": "10",
+      "tiempo_analisis_ms": "3436",
       "duplicados_features_distintas_descartados": "1",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 16,
   "estado": "ok",
-  "segundos": 38.7
+  "segundos": 18.2
 }

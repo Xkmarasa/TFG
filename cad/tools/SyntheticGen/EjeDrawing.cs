@@ -194,7 +194,9 @@ public static class EjeDrawing
             else log($"    ✗ chavetero en alzado: extremos no encontrados ({iL != null}/{iR != null})");
 
             // Corte A-A por el centro del chavetero, bajo la vista principal.
-            var sec = k.Section(front, k.P(SX(xc), SY(r) + 0.5), k.P(SX(xc), SY(-r) - 0.5), k.P(SX(xc), topY), "A");
+            // Los extremos de la línea de corte salen por fuera de las series de cotas (arriba, la de longitudes; abajo, las del
+            // chavetero): las etiquetas «A / …» que Inventor escribe junto a cada extremo quedaban atravesadas por sus líneas (R-G3).
+            var sec = k.Section(front, k.P(SX(xc), yTop + 1.2 + 0.8 * (targets.Count - 1) + 0.9), k.P(SX(xc), yBot - 3.4), k.P(SX(xc), topY), "A");
             if (sec != null)
             {
                 var sc = k.Curves(sec);

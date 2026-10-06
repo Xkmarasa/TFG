@@ -5,7 +5,7 @@
 ## Conclusiones parciales
 
 1. **Los datos sintéticos resuelven el problema del enlace cota↔modelo.** Los planos manuales no conservan qué característica 3D define cada cota (riesgo R6). El generador lo registra por construcción, en 3.145 cotas de 240 piezas, y cada una se autovalida midiendo el modelo.
-2. **Separar la intención de la presentación funciona y se puede verificar.** La capa de intención, independiente del CAD, reproduce exactamente las decisiones de la versión anterior y permite cambiar la colocación sin alterar qué se acota. Con esa separación, y midiendo ambas versiones con las mismas reglas, la puntuación media de los 240 planos sube de 93,5 a 99,6 sin empeorar ningún plano. Los planos con números sobre líneas bajan de 86 a 2.
+2. **Separar la intención de la presentación funciona y se puede verificar.** La capa de intención, independiente del CAD, reproduce exactamente las decisiones de la versión anterior y permite cambiar la colocación sin alterar qué se acota. Con esa separación, y midiendo ambas versiones con las mismas reglas, la puntuación media de los 240 planos sube de 91,7 a 99,5 sin empeorar ningún plano. Los planos con números sobre líneas u otros elementos bajan de 110 a 5.
 3. **El código reutilizado no debe arrastrar calibraciones ajenas.** El optimizador de colocación, calibrado para el estilo de otra empresa, empeoraba los planos hasta que se parametrizó con la norma del proyecto.
 4. **Un validador también debe validarse.** El analizador reutilizado produjo tres tipos de falso positivo que se identificaron y documentaron:
    - taladros definidos por nota «N× Ø»;

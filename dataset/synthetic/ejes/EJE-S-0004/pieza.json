@@ -3,7 +3,7 @@
   "familia": "Eje escalonado",
   "semilla": 1639870063,
   "generador": "SyntheticGen 1.0 (2026-09-30)",
-  "fecha": "2026-10-06T03:19:55",
+  "fecha": "2026-10-06T12:50:04",
   "sintetico": true,
   "verificado_por_humano": false,
   "parametros": {
@@ -1225,11 +1225,11 @@
       "cotas": "11",
       "cotas_angulares": "0",
       "vistas": "7",
-      "tiempo_analisis_ms": "3946",
+      "tiempo_analisis_ms": "2467",
       "texto_sobre_linea": "0"
     }
   },
   "n_cotas_autovalidadas": 15,
   "estado": "ok",
-  "segundos": 18.4
+  "segundos": 9.6
 }

@@ -1,0 +1,385 @@
+[12:40:50] Conectado a Inventor 2027.1 en marcha
+[12:40:50] Conectado a Inventor 2027.1 en marcha
+[12:40:50] PLA-S-0041 (semilla 1347480188)
+[12:40:51]     composici¢n: vista lateral debajo ú escala 1:1
+[12:40:57]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 7 cota(s) movida(s).
+[12:40:57]     colocaci¢n global: 0/7 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:41:03]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[12:41:03]       ú Warning/pro-estilo-lineas: Auxiliar de '195' de 19,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:41:03]       ú Warning/pro-estilo-lineas: Auxiliar de '115' de 11,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:41:07]    ok ú 9/9 cotas autovalidadas ú 15,8 s
+[12:41:07] PLA-S-0042 (semilla 1599025970)
+[12:41:08]     composici¢n: vista lateral a la derecha ú escala 1:1 (debajo ser¡a 1:2)
+[12:41:14]     [colocaci¢n] Layout de cotas optimizado: coste 8660  1064 en 11 pasada(s), 1 de 10 cota(s) movida(s).
+[12:41:15]     colocaci¢n global: 1/10 cotas movidas ú coste 8660  1064,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:41:18]     QA: 98/100 (0 errores, 5 avisos; texto sobre l¡nea: 0)
+[12:41:18]       ú Warning/cruce-linea: La l¡nea de la cota '95' cruza la de 'n50'.
+[12:41:18]       ú Warning/pro-jerarquia-invertida: '60' (menor) qued¢ por FUERA de '100' (mayor) en el mismo lado - jerarqu¡a del delineante invertida (PRO-01/02).
+[12:41:18]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'n50', '15' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:41:18]       ú Warning/pro-estilo-lineas: Auxiliar de '110' de 11,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:41:18]       ú Warning/pro-estilo-lineas: Auxiliar de '120' de 12,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:41:22]    ok ú 14/14 cotas autovalidadas ú 15,1 s
+[12:41:22] PLA-S-0043 (semilla 2055703819)
+[12:41:23]     composici¢n: vista lateral debajo ú escala 1:1
+[12:41:31]     [colocaci¢n] Layout de cotas optimizado: coste 5460  715 en 11 pasada(s), 1 de 10 cota(s) movida(s).
+[12:41:34]     reparaci¢n: Y2 sin posici¢n mejor (2; 15 candidatas medidas)
+[12:41:35]     reparaci¢n: D1 2  0 (texto movido 3 mm)
+[12:41:35]     colocaci¢n global: 1/10 cotas movidas ú coste 5460  715,2 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[12:41:40]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
+[12:41:40]       ú Warning/pro-jerarquia-invertida: '85' (menor) qued¢ por FUERA de '160' (mayor) en el mismo lado - jerarqu¡a del delineante invertida (PRO-01/02).
+[12:41:40]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'n20', '65' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:41:40]       ú Warning/pro-estilo-lineas: Auxiliar de '32,5' de 10,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:41:40]       ú Warning/pro-estilo-lineas: Auxiliar de '170' de 17,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:41:45]    ok ú 13/13 cotas autovalidadas ú 22,8 s
+[12:41:45] PLA-S-0044 (semilla 1804466795)
+[12:41:46]     composici¢n: vista lateral a la derecha ú escala 1:1 (debajo ser¡a 1:2)
+[12:41:53]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 7 cota(s) movida(s).
+[12:41:53]     colocaci¢n global: 0/7 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:41:58]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[12:41:58]       ú Warning/pro-estilo-lineas: Auxiliar de '145' de 14,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:42:03]    ok ú 9/9 cotas autovalidadas ú 18,2 s
+[12:42:03] PLA-S-0045 (semilla 1166960443)
+[12:42:06]     composici¢n: vista lateral debajo ú escala 1:1
+[12:42:13]     [colocaci¢n] Layout de cotas optimizado: coste 2260  836 en 12 pasada(s), 1 de 12 cota(s) movida(s).
+[12:42:15]     reparaci¢n: X2 sin posici¢n mejor (2; 15 candidatas medidas)
+[12:42:17]     reparaci¢n: D1 2  0 (texto movido 27 mm)
+[12:42:17]     colocaci¢n global: 1/12 cotas movidas ú coste 2260  835,8 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[12:42:24]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[12:42:24]       ú Warning/pro-jerarquia-invertida: '77,5' (menor) qued¢ por FUERA de '95' (mayor) en el mismo lado - jerarqu¡a del delineante invertida (PRO-01/02).
+[12:42:24]       ú Warning/pro-estilo-lineas: Auxiliar de '155' de 15,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:42:29]    ok ú 15/15 cotas autovalidadas ú 26,1 s
+[12:42:29] PLA-S-0046 (semilla 1722182546)
+[12:42:32]     composici¢n: vista lateral debajo ú escala 1:1
+[12:42:38]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 8 cota(s) movida(s).
+[12:42:38]     colocaci¢n global: 0/8 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:42:41]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[12:42:41]       ú Warning/pro-estilo-lineas: Auxiliar de '250' de 25,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:42:46]    ok ú 10/10 cotas autovalidadas ú 16,1 s
+[12:42:46] PLA-S-0047 (semilla 1306172246)
+[12:42:48]     composici¢n: vista lateral debajo ú escala 1:2
+[12:43:01]     [colocaci¢n] Layout de cotas optimizado: coste 14060  222 en 14 pasada(s), 4 de 15 cota(s) movida(s).
+[12:43:02]     reparaci¢n: K2 2  0 (texto movido 4 mm)
+[12:43:03]     reparaci¢n: R2 2  0 (texto movido 7 mm)
+[12:43:03]     colocaci¢n global: 4/15 cotas movidas ú coste 14060  222 ú cruces 0 ú reparadas 2 ú con violaci¢n dura 0
+[12:43:13]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[12:43:13]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '50', '60' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:43:13]       ú Warning/pro-estilo-lineas: Auxiliar de '320' de 16,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:43:13]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[12:43:16]    ok ú 17/17 cotas autovalidadas ú 30,1 s
+[12:43:16] PLA-S-0048 (semilla 1230258109)
+[12:43:18]     composici¢n: vista lateral debajo ú escala 1:2
+[12:43:27]     [colocaci¢n] Layout de cotas optimizado: coste 2380  805 en 14 pasada(s), 1 de 13 cota(s) movida(s).
+[12:43:28]     guardia: 1 movimiento(s) deshecho(s) por empeorar la posici¢n real
+[12:43:29]     reparaci¢n: X5 sin posici¢n mejor (2; 15 candidatas medidas)
+[12:43:33]     reparaci¢n: D1 2  0 (texto movido 55 mm)
+[12:43:33]     colocaci¢n global: 1/13 cotas movidas ú coste 2380  805,2 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[12:43:38]     QA: 98/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[12:43:38]       ú Warning/cruce-linea: La l¡nea de la cota '122,5' cruza la de 'n50'.
+[12:43:38]       ú Warning/pro-jerarquia-invertida: '122,5' (menor) qued¢ por FUERA de '160' (mayor) en el mismo lado - jerarqu¡a del delineante invertida (PRO-01/02).
+[12:43:38]       ú Warning/pro-estilo-lineas: Auxiliar de '245' de 12,2 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:43:42]    ok ú 16/16 cotas autovalidadas ú 26,2 s
+[12:43:42] PLA-S-0049 (semilla 1055139895)
+[12:43:46]     composici¢n: vista lateral debajo ú escala 1:2
+[12:43:55]     [colocaci¢n] Layout de cotas optimizado: coste 16800  192 en 12 pasada(s), 4 de 16 cota(s) movida(s).
+[12:43:56]     colocaci¢n global: 4/16 cotas movidas ú coste 16800  191,7 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:44:00]     QA: 98/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[12:44:00]       ú Warning/cruce-linea: La l¡nea de la cota '55' cruza la de '4ž R5'.
+[12:44:00]       ú Warning/pro-estilo-lineas: Auxiliar de '3' de 0,15 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[12:44:02]    ok ú 18/18 cotas autovalidadas ú 19,9 s
+[12:44:02] PLA-S-0050 (semilla 1218820668)
+[12:44:03]     composici¢n: vista lateral debajo ú escala 1:1
+[12:44:10]     [colocaci¢n] Layout de cotas optimizado: coste 14800  156 en 14 pasada(s), 4 de 14 cota(s) movida(s).
+[12:44:12]     reparaci¢n: Y2 sin posici¢n mejor (2; 15 candidatas medidas)
+[12:44:12]     colocaci¢n global: 4/14 cotas movidas ú coste 14800  155,7 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 1
+[12:44:19]     QA: 95/100 (1 errores, 2 avisos; texto sobre l¡nea: 1)
+[12:44:19]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial): '85', '4ž R3' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:44:19]       ú Warning/pro-estilo-lineas: Auxiliar de '4' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[12:44:19]       ú Error/texto-sobre-linea: Una l¡nea de la cota '35' pasa sobre el texto de una nota o de un s¡mbolo.
+[12:44:20]    ok ú 16/16 cotas autovalidadas ú 17,8 s
+[12:44:20] PLA-S-0051 (semilla 933217467)
+[12:44:21]     composici¢n: vista lateral debajo ú escala 1:1
+[12:44:24]     [colocaci¢n] Layout de cotas optimizado: coste 1580  836 en 11 pasada(s), 1 de 10 cota(s) movida(s).
+[12:44:25]     colocaci¢n global: 1/10 cotas movidas ú coste 1580  835,8 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:44:28]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[12:44:28]       ú Warning/pro-jerarquia-invertida: '95' (menor) qued¢ por FUERA de '170' (mayor) en el mismo lado - jerarqu¡a del delineante invertida (PRO-01/02).
+[12:44:28]       ú Warning/pro-estilo-lineas: Auxiliar de '40' de 11,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:44:28]       ú Warning/pro-estilo-lineas: Auxiliar de '190' de 19,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:44:29]    ok ú 13/13 cotas autovalidadas ú 9 s
+[12:44:29] PLA-S-0052 (semilla 1651707802)
+[12:44:30]     composici¢n: vista lateral debajo ú escala 2:1
+[12:44:33]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 7 cota(s) movida(s).
+[12:44:33]     colocaci¢n global: 0/7 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:44:35]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[12:44:35]       ú Warning/pro-estilo-lineas: Auxiliar de '80' de 16,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:44:35]       ú Warning/pro-estilo-lineas: Auxiliar de '60' de 12,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:44:37]    ok ú 9/9 cotas autovalidadas ú 7,6 s
+[12:44:37] PLA-S-0053 (semilla 885119318)
+[12:44:37]     composici¢n: vista lateral debajo ú escala 1:1
+[12:44:40]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 8 cota(s) movida(s).
+[12:44:41]     colocaci¢n global: 0/8 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:44:43]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[12:44:43]       ú Warning/pro-estilo-lineas: Auxiliar de '120' de 12,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:44:44]    ok ú 10/10 cotas autovalidadas ú 7,7 s
+[12:44:44] PLA-S-0054 (semilla 1419717771)
+[12:44:46]     composici¢n: vista lateral debajo ú escala 1:2
+[12:44:50]     [colocaci¢n] Layout de cotas optimizado: coste 18060  244 en 12 pasada(s), 4 de 13 cota(s) movida(s).
+[12:44:51]     reparaci¢n: K2 2  0 (texto movido 12 mm)
+[12:44:52]     reparaci¢n: R2 2  0 (texto movido 20 mm)
+[12:44:52]     colocaci¢n global: 4/13 cotas movidas ú coste 18060  243,6 ú cruces 0 ú reparadas 2 ú con violaci¢n dura 0
+[12:44:55]     QA: 98/100 (0 errores, 5 avisos; texto sobre l¡nea: 0)
+[12:44:55]       ú Warning/cruce-linea: La l¡nea de la cota '50' cruza la de '70'.
+[12:44:55]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): '4ž R8', '110' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:44:55]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealVertical): '4ž R8', '70' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:44:55]       ú Warning/pro-estilo-lineas: Auxiliar de '3' de 0,15 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[12:44:55]       ú Warning/pro-estilo-lineas: Las auxiliares de '50' y '70' se cruzan (PRO-07).
+[12:44:57]    ok ú 15/15 cotas autovalidadas ú 12,2 s
+[12:44:57] PLA-S-0055 (semilla 210441235)
+[12:44:58]     composici¢n: vista lateral debajo ú escala 1:1
+[12:45:00]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 8 cota(s) movida(s).
+[12:45:01]     colocaci¢n global: 0/8 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:45:03]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[12:45:03]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): '4ž R8', '15' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:45:03]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealVertical): '4ž R8', '15' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:45:03]       ú Warning/pro-estilo-lineas: Auxiliar de '220' de 22,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:45:04]    ok ú 10/10 cotas autovalidadas ú 7 s
+[12:45:04] PLA-S-0056 (semilla 554818741)
+[12:45:05]     composici¢n: vista lateral debajo ú escala 1:2
+[12:45:10]     [colocaci¢n] Layout de cotas optimizado: coste 2380  836 en 11 pasada(s), 1 de 13 cota(s) movida(s).
+[12:45:11]     reparaci¢n: X2 sin posici¢n mejor (2; 10 candidatas medidas)
+[12:45:12]     reparaci¢n: D1 2  0 (texto movido 28 mm)
+[12:45:12]     colocaci¢n global: 1/13 cotas movidas ú coste 2380  835,8 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[12:45:16]     QA: 98/100 (0 errores, 5 avisos; texto sobre l¡nea: 0)
+[12:45:16]       ú Warning/cruce-linea: La l¡nea de la cota '210' cruza la de 'n50'.
+[12:45:16]       ú Warning/pro-jerarquia-invertida: '162,5' (menor) qued¢ por FUERA de '210' (mayor) en el mismo lado - jerarqu¡a del delineante invertida (PRO-01/02).
+[12:45:16]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '20', 'n50' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:45:16]       ú Warning/pro-estilo-lineas: Auxiliar de '55' de 10,1 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:45:16]       ú Warning/pro-estilo-lineas: Auxiliar de '325' de 16,2 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:45:18]    ok ú 16/16 cotas autovalidadas ú 14,1 s
+[12:45:18] PLA-S-0057 (semilla 967924802)
+[12:45:19]     composici¢n: vista lateral debajo ú escala 1:1
+[12:45:21]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 8 cota(s) movida(s).
+[12:45:21]     colocaci¢n global: 0/8 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:45:23]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[12:45:23]       ú Warning/pro-estilo-lineas: Auxiliar de '150' de 15,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:45:24]    ok ú 10/10 cotas autovalidadas ú 5,9 s
+[12:45:24] PLA-S-0058 (semilla 525570581)
+[12:45:25]     composici¢n: vista lateral debajo ú escala 1:2
+[12:45:30]     [colocaci¢n] Layout de cotas optimizado: coste 14060  192 en 14 pasada(s), 3 de 15 cota(s) movida(s).
+[12:45:30]     colocaci¢n global: 3/15 cotas movidas ú coste 14060  191,7 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:45:33]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[12:45:33]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial): '100', '4ž R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:45:33]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+Radial): '60', '4ž R8', '8' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:45:33]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[12:45:34]    ok ú 17/17 cotas autovalidadas ú 9,9 s
+[12:45:34] PLA-S-0059 (semilla 2060343286)
+[12:45:35]     composici¢n: vista lateral debajo ú escala 1:1
+[12:45:39]     [colocaci¢n] Layout de cotas optimizado: coste 12860  163 en 15 pasada(s), 4 de 13 cota(s) movida(s).
+[12:45:40]     reparaci¢n: Y2 sin posici¢n mejor (2; 12 candidatas medidas)
+[12:45:40]     colocaci¢n global: 4/13 cotas movidas ú coste 12860  162,9 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 1
+[12:45:43]     QA: 95/100 (1 errores, 3 avisos; texto sobre l¡nea: 1)
+[12:45:43]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '85', '100' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:45:43]       ú Warning/pro-estilo-lineas: Auxiliar de '230' de 23,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:45:43]       ú Warning/pro-estilo-lineas: Auxiliar de '2' de 0,20 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[12:45:43]       ú Error/texto-sobre-linea: Una l¡nea de la cota '32,5' pasa sobre el texto de una nota o de un s¡mbolo.
+[12:45:44]    ok ú 15/15 cotas autovalidadas ú 10,2 s
+[12:45:44] PLA-S-0060 (semilla 1874727701)
+[12:45:45]     composici¢n: vista lateral debajo ú escala 1:1
+[12:45:49]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 10 cota(s) movida(s).
+[12:45:49]     colocaci¢n global: 0/10 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:45:52]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[12:45:52]       ú Warning/pro-estilo-lineas: Auxiliar de '140' de 14,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:45:52]       ú Warning/pro-estilo-lineas: Auxiliar de '105' de 10,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:45:53]    ok ú 12/12 cotas autovalidadas ú 8,4 s
+[12:45:53] PLA-S-0061 (semilla 924242898)
+[12:45:53]     composici¢n: vista lateral a la derecha ú escala 1:1 (debajo ser¡a 1:2)
+[12:45:56]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 7 cota(s) movida(s).
+[12:45:56]     colocaci¢n global: 0/7 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:45:58]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[12:45:58]       ú Warning/pro-estilo-lineas: Auxiliar de '210' de 21,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:45:58]       ú Warning/pro-estilo-lineas: Auxiliar de '150' de 15,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:46:00]    ok ú 9/9 cotas autovalidadas ú 7,5 s
+[12:46:00] PLA-S-0062 (semilla 533075169)
+[12:46:01]     composici¢n: vista lateral a la derecha ú escala 1:1 (debajo ser¡a 1:2)
+[12:46:03]     [colocaci¢n] Layout de cotas optimizado: coste 4660  776 en 11 pasada(s), 1 de 10 cota(s) movida(s).
+[12:46:04]     colocaci¢n global: 1/10 cotas movidas ú coste 4660  775,8 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:46:05]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[12:46:05]       ú Warning/pro-jerarquia-invertida: '70' (menor) qued¢ por FUERA de '115' (mayor) en el mismo lado - jerarqu¡a del delineante invertida (PRO-01/02).
+[12:46:05]       ú Warning/pro-estilo-lineas: Auxiliar de '140' de 14,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:46:05]       ú Warning/pro-estilo-lineas: Auxiliar de '130' de 13,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:46:07]    ok ú 14/14 cotas autovalidadas ú 6,8 s
+[12:46:07] PLA-S-0063 (semilla 536272286)
+[12:46:08]     composici¢n: vista lateral debajo ú escala 1:1
+[12:46:09]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 7 cota(s) movida(s).
+[12:46:09]     colocaci¢n global: 0/7 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:46:10]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[12:46:10]       ú Warning/pro-estilo-lineas: Auxiliar de '225' de 22,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:46:12]    ok ú 9/9 cotas autovalidadas ú 4,9 s
+[12:46:12] PLA-S-0064 (semilla 317451057)
+[12:46:13]     composici¢n: vista lateral debajo ú escala 1:1
+[12:46:17]     [colocaci¢n] Layout de cotas optimizado: coste 860  236 en 14 pasada(s), 1 de 12 cota(s) movida(s).
+[12:46:19]     reparaci¢n: X2 sin posici¢n mejor (2; 15 candidatas medidas)
+[12:46:21]     reparaci¢n: D1 2  0 (texto movido 37 mm)
+[12:46:21]     colocaci¢n global: 1/12 cotas movidas ú coste 860  235,8 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[12:46:24]     QA: 98/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[12:46:24]       ú Warning/cruce-linea: La l¡nea de la cota '140' cruza la de 'n16'.
+[12:46:24]       ú Warning/pro-estilo-lineas: Auxiliar de '30' de 12,8 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:46:24]       ú Warning/pro-estilo-lineas: Auxiliar de '215' de 21,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:46:25]    ok ú 15/15 cotas autovalidadas ú 13,4 s
+[12:46:25] PLA-S-0065 (semilla 916511819)
+[12:46:26]     composici¢n: vista lateral debajo ú escala 1:2
+[12:46:30]     [colocaci¢n] Layout de cotas optimizado: coste 6260  744 en 11 pasada(s), 1 de 12 cota(s) movida(s).
+[12:46:31]     reparaci¢n: Y2 sin posici¢n mejor (2; 15 candidatas medidas)
+[12:46:32]     reparaci¢n: D1 2  0 (texto movido 11 mm)
+[12:46:32]     colocaci¢n global: 1/12 cotas movidas ú coste 6260  744 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[12:46:35]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[12:46:35]       ú Warning/pro-jerarquia-invertida: '150' (menor) qued¢ por FUERA de '195' (mayor) en el mismo lado - jerarqu¡a del delineante invertida (PRO-01/02).
+[12:46:35]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '70', 'n16' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:46:35]       ú Warning/pro-estilo-lineas: Auxiliar de '300' de 15,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:46:36]    ok ú 15/15 cotas autovalidadas ú 10,4 s
+[12:46:36] PLA-S-0066 (semilla 1311860097)
+[12:46:37]     composici¢n: vista lateral debajo ú escala 1:1
+[12:46:39]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 7 cota(s) movida(s).
+[12:46:39]     colocaci¢n global: 0/7 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:46:41]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[12:46:41]       ú Warning/pro-estilo-lineas: Auxiliar de '185' de 18,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:46:43]    ok ú 9/9 cotas autovalidadas ú 6,6 s
+[12:46:43] PLA-S-0067 (semilla 1160333991)
+[12:46:43]     composici¢n: vista lateral debajo ú escala 1:1
+[12:46:47]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 8 cota(s) movida(s).
+[12:46:47]     colocaci¢n global: 0/8 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:46:50]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[12:46:50]       ú Warning/pro-estilo-lineas: Auxiliar de '160' de 16,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:46:52]    ok ú 10/10 cotas autovalidadas ú 9 s
+[12:46:52] PLA-S-0068 (semilla 961432469)
+[12:46:54]     composici¢n: vista lateral debajo ú escala 1:2
+[12:47:00]     [colocaci¢n] Layout de cotas optimizado: coste 14860  236 en 13 pasada(s), 4 de 15 cota(s) movida(s).
+[12:47:02]     guardia: 1 movimiento(s) deshecho(s) por empeorar la posici¢n real
+[12:47:03]     reparaci¢n: Y2 sin posici¢n mejor (2; 9 candidatas medidas)
+[12:47:03]     reparaci¢n: K2 2  0 (texto movido 4 mm)
+[12:47:04]     reparaci¢n: R2 2  0 (texto movido 13 mm)
+[12:47:04]     colocaci¢n global: 3/15 cotas movidas ú coste 14860  236,4 ú cruces 0 ú reparadas 2 ú con violaci¢n dura 1
+[12:47:08]     QA: 93/100 (1 errores, 2 avisos; texto sobre l¡nea: 1)
+[12:47:08]       ú Warning/cruce-linea: La l¡nea de la cota '50' cruza la de '4ž R8'.
+[12:47:08]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[12:47:08]       ú Error/texto-sobre-linea: Una l¡nea de la cota '32,5' pasa sobre el texto de una nota o de un s¡mbolo.
+[12:47:10]    ok ú 17/17 cotas autovalidadas ú 18,7 s
+[12:47:10] PLA-S-0069 (semilla 1974626781)
+[12:47:11]     composici¢n: vista lateral debajo ú escala 1:1
+[12:47:13]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 7 cota(s) movida(s).
+[12:47:14]     colocaci¢n global: 0/7 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:47:16]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[12:47:16]       ú Warning/pro-estilo-lineas: Auxiliar de '105' de 10,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:47:16]       ú Warning/pro-estilo-lineas: Auxiliar de '115' de 11,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:47:17]    ok ú 9/9 cotas autovalidadas ú 6,8 s
+[12:47:17] PLA-S-0070 (semilla 1196850005)
+[12:47:18]     composici¢n: vista lateral a la derecha ú escala 1:1 (debajo ser¡a 1:2)
+[12:47:21]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 8 cota(s) movida(s).
+[12:47:21]     colocaci¢n global: 0/8 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:47:23]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[12:47:23]       ú Warning/pro-estilo-lineas: Auxiliar de '110' de 11,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:47:23]       ú Warning/pro-estilo-lineas: Auxiliar de '130' de 13,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:47:25]    ok ú 10/10 cotas autovalidadas ú 7,4 s
+[12:47:25] PLA-S-0071 (semilla 1672842007)
+[12:47:25]     composici¢n: vista lateral a la derecha ú escala 1:1 (debajo ser¡a 1:2)
+[12:47:29]     [colocaci¢n] Layout de cotas optimizado: coste 6400  2544 en 17 pasada(s), 2 de 10 cota(s) movida(s).
+[12:47:29]     colocaci¢n global: 2/10 cotas movidas ú coste 6400  2544 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:47:32]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[12:47:32]       ú Warning/pro-estilo-lineas: Auxiliar de '175' de 17,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:47:32]       ú Warning/pro-estilo-lineas: Auxiliar de '115' de 11,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:47:33]    ok ú 12/12 cotas autovalidadas ú 8,6 s
+[12:47:33] PLA-S-0072 (semilla 890160797)
+[12:47:34]     composici¢n: vista lateral a la derecha ú escala 1:1 (debajo ser¡a 1:2)
+[12:47:41]     [colocaci¢n] Layout de cotas optimizado: coste 31260  8100 en 12 pasada(s), 7 de 13 cota(s) movida(s).
+[12:47:41]     colocaci¢n global: 7/13 cotas movidas ú coste 31260  8099,8 ú cruces 2 ú reparadas 0 ú con violaci¢n dura 0
+[12:47:46]     QA: 96/100 (0 errores, 8 avisos; texto sobre l¡nea: 0)
+[12:47:46]       ú Warning/cruce-linea: La l¡nea de la cota '95' cruza la de '115'.
+[12:47:46]       ú Warning/cruce-linea: La l¡nea de la cota '135' cruza la de '115'.
+[12:47:46]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '55', '75', '15' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:47:46]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+LinealHorizontal): '25', '70' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:47:46]       ú Warning/pro-estilo-lineas: Auxiliar de '15' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[12:47:46]       ú Warning/pro-estilo-lineas: Auxiliar de '55' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[12:47:47]    ok ú 16/16 cotas autovalidadas ú 13,6 s
+[12:47:47] PLA-S-0073 (semilla 885629070)
+[12:47:48]     composici¢n: vista lateral debajo ú escala 1:1
+[12:47:51]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 12 pasada(s), 0 de 10 cota(s) movida(s).
+[12:47:52]     colocaci¢n global: 0/10 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:47:55]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[12:47:55]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): '4ž R10', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:47:55]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealVertical): '4ž R10', '10' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:47:55]       ú Warning/pro-estilo-lineas: Auxiliar de '130' de 13,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:47:56]    ok ú 12/12 cotas autovalidadas ú 9,1 s
+[12:47:56] PLA-S-0074 (semilla 919562781)
+[12:47:57]     composici¢n: vista lateral a la derecha ú escala 1:1 (debajo ser¡a 1:2)
+[12:48:00]     [colocaci¢n] Layout de cotas optimizado: coste 660  660 en 11 pasada(s), 0 de 10 cota(s) movida(s).
+[12:48:01]     colocaci¢n global: 0/10 cotas movidas ú coste 660  660 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:48:03]     QA: 100/100 (0 errores, 5 avisos; texto sobre l¡nea: 0)
+[12:48:03]       ú Warning/pro-jerarquia-invertida: '85' (menor) qued¢ por FUERA de '160' (mayor) en el mismo lado - jerarqu¡a del delineante invertida (PRO-01/02).
+[12:48:03]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '10', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:48:03]       ú Warning/pro-estilo-lineas: Auxiliar de '75' de 10,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:48:03]       ú Warning/pro-estilo-lineas: Auxiliar de '170' de 17,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:48:03]       ú Warning/pro-estilo-lineas: Auxiliar de '150' de 15,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:48:05]    ok ú 14/14 cotas autovalidadas ú 9 s
+[12:48:05] PLA-S-0075 (semilla 1178223049)
+[12:48:06]     composici¢n: vista lateral a la derecha ú escala 1:1 (debajo ser¡a 1:2)
+[12:48:10]     [colocaci¢n] Layout de cotas optimizado: coste 4660  956 en 11 pasada(s), 1 de 10 cota(s) movida(s).
+[12:48:15]     reparaci¢n: D1 2  0 (texto movido 0 mm)
+[12:48:15]     colocaci¢n global: 1/10 cotas movidas ú coste 4660  955,8 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[12:48:17]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[12:48:17]       ú Warning/pro-jerarquia-invertida: '65' (menor) qued¢ por FUERA de '120' (mayor) en el mismo lado - jerarqu¡a del delineante invertida (PRO-01/02).
+[12:48:17]       ú Warning/pro-estilo-lineas: Auxiliar de '130' de 13,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:48:19]    ok ú 13/13 cotas autovalidadas ú 13,6 s
+[12:48:19] PLA-S-0076 (semilla 1301277915)
+[12:48:20]     composici¢n: vista lateral debajo ú escala 1:1
+[12:48:23]     [colocaci¢n] Layout de cotas optimizado: coste 1580  956 en 12 pasada(s), 1 de 10 cota(s) movida(s).
+[12:48:24]     guardia: 1 movimiento(s) deshecho(s) por empeorar la posici¢n real
+[12:48:25]     reparaci¢n: X3 sin posici¢n mejor (2; 15 candidatas medidas)
+[12:48:26]     reparaci¢n: D1 4  0 (texto movido 25 mm)
+[12:48:26]     colocaci¢n global: 1/10 cotas movidas ú coste 1580  955,8 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[12:48:28]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[12:48:28]       ú Warning/pro-jerarquia-invertida: '67,5' (menor) qued¢ por FUERA de '115' (mayor) en el mismo lado - jerarqu¡a del delineante invertida (PRO-01/02).
+[12:48:28]       ú Warning/pro-estilo-lineas: Auxiliar de '135' de 13,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:48:29]    ok ú 13/13 cotas autovalidadas ú 10,3 s
+[12:48:29] PLA-S-0077 (semilla 1854353912)
+[12:48:31]     composici¢n: vista lateral debajo ú escala 1:2
+[12:48:36]     [colocaci¢n] Layout de cotas optimizado: coste 860  144 en 13 pasada(s), 1 de 12 cota(s) movida(s).
+[12:48:38]     reparaci¢n: Y2 sin posici¢n mejor (2; 15 candidatas medidas)
+[12:48:38]     reparaci¢n: D1 2  0 (texto movido 9 mm)
+[12:48:38]     colocaci¢n global: 1/12 cotas movidas ú coste 860  144 ú cruces 0 ú reparadas 1 ú con violaci¢n dura 0
+[12:48:44]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
+[12:48:44]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'n20', '85' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:48:44]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '165', 'n20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:48:44]       ú Warning/pro-estilo-lineas: Auxiliar de '42,5' de 10,2 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:48:44]       ú Warning/pro-estilo-lineas: Auxiliar de '330' de 16,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:48:47]    ok ú 15/15 cotas autovalidadas ú 17,2 s
+[12:48:47] PLA-S-0078 (semilla 344687313)
+[12:48:48]     composici¢n: vista lateral debajo ú escala 1:1
+[12:48:54]     [colocaci¢n] Layout de cotas optimizado: coste 660  660 en 10 pasada(s), 0 de 10 cota(s) movida(s).
+[12:48:54]     colocaci¢n global: 0/10 cotas movidas ú coste 660  660 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:48:56]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
+[12:48:56]       ú Warning/pro-jerarquia-invertida: '90' (menor) qued¢ por FUERA de '170' (mayor) en el mismo lado - jerarqu¡a del delineante invertida (PRO-01/02).
+[12:48:56]       ú Warning/pro-estilo-lineas: Auxiliar de '57,5' de 11,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:48:56]       ú Warning/pro-estilo-lineas: Auxiliar de '180' de 18,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:48:56]       ú Warning/pro-estilo-lineas: Auxiliar de '115' de 11,5 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:48:57]    ok ú 14/14 cotas autovalidadas ú 10,7 s
+[12:48:57] PLA-S-0079 (semilla 1325318324)
+[12:48:58]     composici¢n: vista lateral debajo ú escala 1:1
+[12:49:00]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 9 cota(s) movida(s).
+[12:49:01]     colocaci¢n global: 0/9 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[12:49:03]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[12:49:03]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): '4ž R10', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:49:03]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealVertical): '4ž R10', '10' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:49:03]       ú Warning/pro-estilo-lineas: Auxiliar de '130' de 13,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:49:04]    ok ú 11/11 cotas autovalidadas ú 7,1 s
+[12:49:04] PLA-S-0080 (semilla 341867923)
+[12:49:05]     composici¢n: vista lateral a la derecha ú escala 1:1 (debajo ser¡a 1:2)
+[12:49:10]     [colocaci¢n] Layout de cotas optimizado: coste 13260  7991 en 12 pasada(s), 5 de 13 cota(s) movida(s).
+[12:49:11]     colocaci¢n global: 5/13 cotas movidas ú coste 13260  7991,2 ú cruces 2 ú reparadas 0 ú con violaci¢n dura 0
+[12:49:15]     QA: 96/100 (0 errores, 8 avisos; texto sobre l¡nea: 0)
+[12:49:15]       ú Warning/cruce-linea: La l¡nea de la cota '115' cruza la de '115'.
+[12:49:15]       ú Warning/cruce-linea: La l¡nea de la cota '165' cruza la de '115'.
+[12:49:15]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '15', '65', '90' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:49:15]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+LinealHorizontal): '25', '70' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[12:49:15]       ú Warning/pro-estilo-lineas: Auxiliar de '180' de 18,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:49:15]       ú Warning/pro-estilo-lineas: Auxiliar de '140' de 14,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[12:49:17]    ok ú 16/16 cotas autovalidadas ú 12,4 s
+[12:49:17] Lote Placa con taladros: 40 ok, 0 fallidas, 0 ya hechas

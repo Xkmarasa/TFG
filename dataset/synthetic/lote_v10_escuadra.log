@@ -1,307 +1,307 @@
-[11:45:00] Conectado a Inventor 2027.1 en marcha
-[11:45:00] Conectado a Inventor 2027.1 en marcha
-[11:45:00] ESC-S-0001 (semilla 1628913514)
-[11:45:04]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 11 cota(s) movida(s).
-[11:45:05]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:45:08]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:45:08]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '140', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:45:08]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:45:08]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:45:10]    ok ú 14/14 cotas autovalidadas ú 9,4 s
-[11:45:10] ESC-S-0002 (semilla 67215950)
-[11:45:13]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 12 cota(s) movida(s).
-[11:45:13]     colocaci¢n global: 0/12 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:45:17]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[11:45:17]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '10', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:45:17]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '30', '140' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:45:19]    ok ú 15/15 cotas autovalidadas ú 9,4 s
-[11:45:19] ESC-S-0003 (semilla 692962671)
-[11:45:24]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 11 cota(s) movida(s).
-[11:45:24]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:45:27]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
-[11:45:28]    ok ú 14/14 cotas autovalidadas ú 9,1 s
-[11:45:28] ESC-S-0004 (semilla 662133165)
-[11:45:32]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 13 cota(s) movida(s).
-[11:45:33]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:45:36]     QA: 97/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:45:36]       ú Warning/duplicados: 2 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
-[11:45:36]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '25', '80' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:45:36]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '10', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:45:38]    ok ú 16/16 cotas autovalidadas ú 9,4 s
-[11:45:38] ESC-S-0005 (semilla 406149921)
-[11:45:41]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 10 cota(s) movida(s).
-[11:45:41]     colocaci¢n global: 0/10 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:45:43]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[11:45:43]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '190', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:45:43]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '25', '150' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:45:45]    ok ú 13/13 cotas autovalidadas ú 7 s
-[11:45:45] ESC-S-0006 (semilla 573454927)
-[11:45:49]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 9 cota(s) movida(s).
-[11:45:49]     colocaci¢n global: 0/9 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:45:51]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
-[11:45:51]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '50', '180' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:45:51]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '50', '130' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:45:51]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:45:51]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:45:52]    ok ú 12/12 cotas autovalidadas ú 7,9 s
-[11:45:52] ESC-S-0007 (semilla 2059575611)
-[11:45:57]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 13 cota(s) movida(s).
-[11:45:57]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:46:00]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:46:00]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R8', '110' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:00]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:46:00]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:46:02]    ok ú 16/16 cotas autovalidadas ú 9,6 s
-[11:46:02] ESC-S-0008 (semilla 318301304)
-[11:46:07]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 13 cota(s) movida(s).
-[11:46:08]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:46:10]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:46:10]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '150', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:10]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R8', '105' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:10]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '20', '120' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:11]    ok ú 16/16 cotas autovalidadas ú 9,2 s
-[11:46:11] ESC-S-0009 (semilla 1181294323)
-[11:46:15]     [colocaci¢n] Layout de cotas optimizado: coste 60  7 en 10 pasada(s), 1 de 11 cota(s) movida(s).
-[11:46:16]     colocaci¢n global: 0/11 cotas movidas ú coste 60  7,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:46:18]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:46:18]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '170', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:18]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R10', '115' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:18]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '20', '130' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:20]    ok ú 14/14 cotas autovalidadas ú 8,4 s
-[11:46:20] ESC-S-0010 (semilla 529105911)
-[11:46:24]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 12 pasada(s), 0 de 13 cota(s) movida(s).
-[11:46:25]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:46:28]     QA: 97/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[11:46:28]       ú Warning/duplicados: 2 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
-[11:46:28]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '90', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:29]    ok ú 16/16 cotas autovalidadas ú 9,3 s
-[11:46:29] ESC-S-0011 (semilla 1434435868)
-[11:46:32]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 10 cota(s) movida(s).
-[11:46:33]     colocaci¢n global: 0/10 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:46:35]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:46:35]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '150', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:35]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial): '90', 'R6' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:35]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '30', '150' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:37]    ok ú 13/13 cotas autovalidadas ú 7,3 s
-[11:46:37] ESC-S-0012 (semilla 718276545)
-[11:46:41]     [colocaci¢n] Layout de cotas optimizado: coste 60  7 en 13 pasada(s), 1 de 12 cota(s) movida(s).
-[11:46:42]     colocaci¢n global: 0/12 cotas movidas ú coste 60  7,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:46:45]     QA: 97/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:46:45]       ú Warning/duplicados: 1 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
-[11:46:45]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '140', '50' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:45]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R10', '125' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:46:46]    ok ú 15/15 cotas autovalidadas ú 9,8 s
-[11:46:46] ESC-S-0013 (semilla 1143534091)
-[11:46:51]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 12 pasada(s), 0 de 14 cota(s) movida(s).
-[11:46:51]     colocaci¢n global: 0/14 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:46:55]     QA: 97/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[11:46:55]       ú Warning/duplicados: 2 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
-[11:46:57]    ok ú 17/17 cotas autovalidadas ú 10,4 s
-[11:46:57] ESC-S-0014 (semilla 438740374)
-[11:47:02]     [colocaci¢n] Layout de cotas optimizado: coste 60  7 en 12 pasada(s), 1 de 11 cota(s) movida(s).
-[11:47:02]     colocaci¢n global: 0/11 cotas movidas ú coste 60  7,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:47:06]     QA: 97/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[11:47:06]       ú Warning/duplicados: 1 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
-[11:47:06]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '55', '70' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:47:08]    ok ú 14/14 cotas autovalidadas ú 10,9 s
-[11:47:08] ESC-S-0015 (semilla 2129078541)
-[11:47:13]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 13 cota(s) movida(s).
-[11:47:14]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:47:17]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[11:47:17]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '160', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:47:19]    ok ú 16/16 cotas autovalidadas ú 11,5 s
-[11:47:19] ESC-S-0016 (semilla 1398079985)
-[11:47:25]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 12 cota(s) movida(s).
-[11:47:25]     colocaci¢n global: 0/12 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:47:28]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[11:47:28]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:47:28]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:47:30]    ok ú 15/15 cotas autovalidadas ú 10,7 s
-[11:47:30] ESC-S-0017 (semilla 72991507)
-[11:47:35]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 12 pasada(s), 0 de 13 cota(s) movida(s).
-[11:47:36]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:47:41]     QA: 97/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:47:41]       ú Warning/duplicados: 2 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
-[11:47:41]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R5', '105' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:47:41]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '30', '120' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:47:43]    ok ú 16/16 cotas autovalidadas ú 12,5 s
-[11:47:43] ESC-S-0018 (semilla 705027625)
-[11:47:48]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 12 cota(s) movida(s).
-[11:47:48]     colocaci¢n global: 0/12 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:47:52]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:47:52]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '140', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:47:52]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:47:52]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:47:54]    ok ú 15/15 cotas autovalidadas ú 11 s
-[11:47:54] ESC-S-0019 (semilla 1981039548)
-[11:47:58]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 11 cota(s) movida(s).
-[11:47:59]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:48:03]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:48:03]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '130', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:03]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '20', '80' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:03]       ú Warning/pro-estilo-lineas: Auxiliar de '130' de 13,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
-[11:48:05]    ok ú 14/14 cotas autovalidadas ú 11 s
-[11:48:05] ESC-S-0020 (semilla 493008080)
-[11:48:09]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 11 cota(s) movida(s).
-[11:48:10]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:48:14]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:48:14]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '190', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:14]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '25', '150' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:14]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '115', 'R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:15]    ok ú 14/14 cotas autovalidadas ú 10,4 s
-[11:48:15] ESC-S-0021 (semilla 75620236)
-[11:48:20]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 13 cota(s) movida(s).
-[11:48:20]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:48:23]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
-[11:48:23]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '140', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:23]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial): '80', 'R4' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:23]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:48:23]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:48:25]    ok ú 16/16 cotas autovalidadas ú 9,1 s
-[11:48:25] ESC-S-0022 (semilla 708621648)
-[11:48:28]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 11 cota(s) movida(s).
-[11:48:29]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:48:31]     QA: 97/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:48:31]       ú Warning/duplicados: 2 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
-[11:48:31]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '130', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:31]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '15', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:32]    ok ú 14/14 cotas autovalidadas ú 6,9 s
-[11:48:32] ESC-S-0023 (semilla 1979181809)
-[11:48:35]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 11 cota(s) movida(s).
-[11:48:36]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:48:38]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[11:48:38]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R3', '50' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:38]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '25', '50' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:39]    ok ú 14/14 cotas autovalidadas ú 7,4 s
-[11:48:39] ESC-S-0024 (semilla 587475695)
-[11:48:43]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 13 pasada(s), 0 de 13 cota(s) movida(s).
-[11:48:43]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:48:45]     QA: 100/100 (0 errores, 5 avisos; texto sobre l¡nea: 0)
-[11:48:45]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '100', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:45]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R8', '95' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:45]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '100', 'R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:45]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:48:45]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:48:47]    ok ú 16/16 cotas autovalidadas ú 7,8 s
-[11:48:47] ESC-S-0025 (semilla 630888338)
-[11:48:50]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 12 cota(s) movida(s).
-[11:48:51]     colocaci¢n global: 0/12 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:48:52]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[11:48:52]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '110', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:52]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '15', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:48:54]    ok ú 15/15 cotas autovalidadas ú 6,7 s
-[11:48:54] ESC-S-0026 (semilla 2042831521)
-[11:48:57]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 11 cota(s) movida(s).
-[11:48:58]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:49:00]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:49:00]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '15', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:00]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '45', '60' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:00]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R5', '130' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:01]    ok ú 14/14 cotas autovalidadas ú 7,6 s
-[11:49:01] ESC-S-0027 (semilla 2839612)
-[11:49:06]     [colocaci¢n] Layout de cotas optimizado: coste 60  14 en 12 pasada(s), 1 de 13 cota(s) movida(s).
-[11:49:06]     colocaci¢n global: 1/13 cotas movidas ú coste 60  14,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:49:11]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[11:49:11]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '120', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:13]    ok ú 16/16 cotas autovalidadas ú 11,9 s
-[11:49:13] ESC-S-0028 (semilla 312419206)
-[11:49:17]     [colocaci¢n] Layout de cotas optimizado: coste 60  7 en 11 pasada(s), 1 de 10 cota(s) movida(s).
-[11:49:18]     colocaci¢n global: 0/10 cotas movidas ú coste 60  7,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:49:20]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:49:20]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '170', '35' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:20]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial): '100', 'R10' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:20]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '35', '100' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:21]    ok ú 13/13 cotas autovalidadas ú 8,2 s
-[11:49:21] ESC-S-0029 (semilla 242724774)
-[11:49:25]     [colocaci¢n] Layout de cotas optimizado: coste 800  800 en 12 pasada(s), 0 de 14 cota(s) movida(s).
-[11:49:26]     colocaci¢n global: 0/14 cotas movidas ú coste 800  800 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
-[11:49:28]     QA: 95/100 (0 errores, 7 avisos; texto sobre l¡nea: 0)
-[11:49:28]       ú Warning/cruce-linea: La l¡nea de la cota '20' cruza la de '60'.
-[11:49:28]       ú Warning/duplicados: 2 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
-[11:49:28]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '170', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:28]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '85', 'R3' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:28]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:49:28]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:49:30]    ok ú 17/17 cotas autovalidadas ú 8,1 s
-[11:49:30] ESC-S-0030 (semilla 2067339711)
-[11:49:33]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 13 cota(s) movida(s).
-[11:49:34]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:49:36]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[11:49:36]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '110', 'R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:39]    ok ú 16/16 cotas autovalidadas ú 9,6 s
-[11:49:39] ESC-S-0031 (semilla 1981070298)
-[11:49:47]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 11 cota(s) movida(s).
-[11:49:48]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:49:52]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
-[11:49:52]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '110', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:52]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R5', '105' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:52]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '20', '120' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:49:52]       ú Warning/pro-agrupacion-familias: . y 1 caso(s) m s de pro-agrupacion-familias.
-[11:49:56]    ok ú 14/14 cotas autovalidadas ú 16,2 s
-[11:49:56] ESC-S-0032 (semilla 1745952962)
-[11:50:02]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 14 cota(s) movida(s).
-[11:50:02]     colocaci¢n global: 0/14 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:50:06]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[11:50:06]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '15', '80' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:50:06]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial): '90', 'R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:50:09]    ok ú 17/17 cotas autovalidadas ú 12,9 s
-[11:50:09] ESC-S-0033 (semilla 677027461)
-[11:50:16]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 13 pasada(s), 0 de 15 cota(s) movida(s).
-[11:50:17]     colocaci¢n global: 0/15 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:50:21]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[11:50:21]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '90', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:50:24]    ok ú 18/18 cotas autovalidadas ú 15 s
-[11:50:24] ESC-S-0034 (semilla 1765246243)
-[11:50:30]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 12 cota(s) movida(s).
-[11:50:31]     colocaci¢n global: 0/12 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:50:35]     QA: 97/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:50:35]       ú Warning/duplicados: 1 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
-[11:50:35]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '15', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:50:35]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '15', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:50:38]    ok ú 15/15 cotas autovalidadas ú 14,3 s
-[11:50:38] ESC-S-0035 (semilla 213565498)
-[11:50:44]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 11 cota(s) movida(s).
-[11:50:44]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:50:48]     QA: 97/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[11:50:48]       ú Warning/duplicados: 1 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
-[11:50:48]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '60', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:50:51]    ok ú 14/14 cotas autovalidadas ú 12,5 s
-[11:50:51] ESC-S-0036 (semilla 1818603752)
-[11:50:58]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 15 cota(s) movida(s).
-[11:50:59]     colocaci¢n global: 0/15 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:51:03]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:51:03]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '25', '180' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:51:03]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:51:03]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:51:06]    ok ú 18/18 cotas autovalidadas ú 15,1 s
-[11:51:06] ESC-S-0037 (semilla 296662249)
-[11:51:12]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 13 cota(s) movida(s).
-[11:51:14]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:51:20]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
-[11:51:20]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:51:20]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:51:23]    ok ú 16/16 cotas autovalidadas ú 17,6 s
-[11:51:23] ESC-S-0038 (semilla 414727842)
-[11:51:30]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 12 cota(s) movida(s).
-[11:51:30]     colocaci¢n global: 0/12 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:51:33]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
-[11:51:33]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '150', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:51:33]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R5', '110' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:51:33]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '30', '110' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:51:36]    ok ú 15/15 cotas autovalidadas ú 12,4 s
-[11:51:36] ESC-S-0039 (semilla 56626890)
-[11:51:43]     [colocaci¢n] Layout de cotas optimizado: coste 60  7 en 12 pasada(s), 1 de 15 cota(s) movida(s).
-[11:51:43]     colocaci¢n global: 0/15 cotas movidas ú coste 60  7,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:51:49]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
-[11:51:49]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '20', '180' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:51:52]    ok ú 18/18 cotas autovalidadas ú 15,7 s
-[11:51:52] ESC-S-0040 (semilla 1884595104)
-[11:52:00]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 13 pasada(s), 0 de 15 cota(s) movida(s).
-[11:52:01]     colocaci¢n global: 0/15 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
-[11:52:04]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
-[11:52:04]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '85', 'R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:52:04]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '95', 'R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
-[11:52:04]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:52:04]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
-[11:52:05]    ok ú 18/18 cotas autovalidadas ú 13,7 s
-[11:52:05] Lote Escuadra en L: 40 ok, 0 fallidas, 0 ya hechas
+[16:57:43] Conectado a Inventor 2027.1 en marcha
+[16:57:43] Conectado a Inventor 2027.1 en marcha
+[16:57:43] ESC-S-0001 (semilla 1628913514)
+[16:57:54]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 11 cota(s) movida(s).
+[16:57:54]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[16:57:56]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[16:57:56]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '140', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:57:56]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[16:57:56]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[16:57:59]    ok ú 14/14 cotas autovalidadas ú 15,8 s
+[16:57:59] ESC-S-0002 (semilla 67215950)
+[16:58:02]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 12 cota(s) movida(s).
+[16:58:02]     colocaci¢n global: 0/12 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[16:58:03]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[16:58:03]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '10', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:58:03]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '30', '140' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:58:04]    ok ú 15/15 cotas autovalidadas ú 5,1 s
+[16:58:04] ESC-S-0003 (semilla 692962671)
+[16:58:06]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 11 cota(s) movida(s).
+[16:58:06]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[16:58:07]     QA: 100/100 (0 errores, 0 avisos; texto sobre l¡nea: 0)
+[16:58:08]    ok ú 14/14 cotas autovalidadas ú 4,4 s
+[16:58:08] ESC-S-0004 (semilla 662133165)
+[16:58:11]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 13 cota(s) movida(s).
+[16:58:11]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[16:58:13]     QA: 97/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[16:58:13]       ú Warning/duplicados: 2 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
+[16:58:13]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '25', '80' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:58:13]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '10', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:58:13]    ok ú 16/16 cotas autovalidadas ú 5,2 s
+[16:58:13] ESC-S-0005 (semilla 406149921)
+[16:58:16]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 10 cota(s) movida(s).
+[16:58:16]     colocaci¢n global: 0/10 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[16:58:17]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[16:58:17]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '190', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:58:17]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '25', '150' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:58:19]    ok ú 13/13 cotas autovalidadas ú 5,1 s
+[16:58:19] ESC-S-0006 (semilla 573454927)
+[16:58:22]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 9 cota(s) movida(s).
+[16:58:22]     colocaci¢n global: 0/9 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[16:58:24]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
+[16:58:24]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '50', '180' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:58:24]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '50', '130' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:58:24]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[16:58:24]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[16:58:25]    ok ú 12/12 cotas autovalidadas ú 6,8 s
+[16:58:25] ESC-S-0007 (semilla 2059575611)
+[16:58:30]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 13 cota(s) movida(s).
+[16:58:30]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[16:58:32]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[16:58:32]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R8', '110' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:58:32]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[16:58:32]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[16:58:35]    ok ú 16/16 cotas autovalidadas ú 9,7 s
+[16:58:35] ESC-S-0008 (semilla 318301304)
+[16:58:44]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 13 cota(s) movida(s).
+[16:58:44]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[16:58:47]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[16:58:47]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '150', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:58:47]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R8', '105' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:58:47]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '20', '120' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:58:49]    ok ú 16/16 cotas autovalidadas ú 13,5 s
+[16:58:49] ESC-S-0009 (semilla 1181294323)
+[16:59:02]     [colocaci¢n] Layout de cotas optimizado: coste 60  7 en 10 pasada(s), 1 de 11 cota(s) movida(s).
+[16:59:03]     colocaci¢n global: 0/11 cotas movidas ú coste 60  7,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[16:59:08]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[16:59:08]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '170', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:59:08]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R10', '115' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:59:08]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '20', '130' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:59:11]    ok ú 14/14 cotas autovalidadas ú 22,1 s
+[16:59:11] ESC-S-0010 (semilla 529105911)
+[16:59:22]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 12 pasada(s), 0 de 13 cota(s) movida(s).
+[16:59:23]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[16:59:30]     QA: 97/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[16:59:30]       ú Warning/duplicados: 2 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
+[16:59:30]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '90', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:59:33]    ok ú 16/16 cotas autovalidadas ú 22,5 s
+[16:59:33] ESC-S-0011 (semilla 1434435868)
+[16:59:40]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 10 cota(s) movida(s).
+[16:59:40]     colocaci¢n global: 0/10 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[16:59:44]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[16:59:44]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '150', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:59:44]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial): '90', 'R6' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:59:44]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '30', '150' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:59:46]    ok ú 13/13 cotas autovalidadas ú 12,3 s
+[16:59:46] ESC-S-0012 (semilla 718276545)
+[16:59:53]     [colocaci¢n] Layout de cotas optimizado: coste 60  7 en 13 pasada(s), 1 de 12 cota(s) movida(s).
+[16:59:54]     colocaci¢n global: 0/12 cotas movidas ú coste 60  7,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[16:59:58]     QA: 97/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[16:59:58]       ú Warning/duplicados: 1 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
+[16:59:58]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '140', '50' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[16:59:58]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R10', '125' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:00:01]    ok ú 15/15 cotas autovalidadas ú 14,6 s
+[17:00:01] ESC-S-0013 (semilla 1143534091)
+[17:00:10]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 12 pasada(s), 0 de 14 cota(s) movida(s).
+[17:00:11]     colocaci¢n global: 0/14 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:00:16]     QA: 97/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[17:00:16]       ú Warning/duplicados: 2 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
+[17:00:18]    ok ú 17/17 cotas autovalidadas ú 17,2 s
+[17:00:18] ESC-S-0014 (semilla 438740374)
+[17:00:24]     [colocaci¢n] Layout de cotas optimizado: coste 60  7 en 12 pasada(s), 1 de 11 cota(s) movida(s).
+[17:00:24]     colocaci¢n global: 0/11 cotas movidas ú coste 60  7,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:00:27]     QA: 97/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[17:00:27]       ú Warning/duplicados: 1 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
+[17:00:27]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '55', '70' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:00:30]    ok ú 14/14 cotas autovalidadas ú 11,7 s
+[17:00:30] ESC-S-0015 (semilla 2129078541)
+[17:00:39]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 13 cota(s) movida(s).
+[17:00:40]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:00:52]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[17:00:52]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '160', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:00:55]    ok ú 16/16 cotas autovalidadas ú 25,5 s
+[17:00:55] ESC-S-0016 (semilla 1398079985)
+[17:01:07]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 12 cota(s) movida(s).
+[17:01:08]     colocaci¢n global: 0/12 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:01:16]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[17:01:16]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:01:16]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:01:20]    ok ú 15/15 cotas autovalidadas ú 24,7 s
+[17:01:20] ESC-S-0017 (semilla 72991507)
+[17:01:30]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 12 pasada(s), 0 de 13 cota(s) movida(s).
+[17:01:31]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:01:38]     QA: 97/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[17:01:38]       ú Warning/duplicados: 2 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
+[17:01:38]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R5', '105' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:01:38]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '30', '120' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:01:41]    ok ú 16/16 cotas autovalidadas ú 20,5 s
+[17:01:41] ESC-S-0018 (semilla 705027625)
+[17:01:49]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 12 cota(s) movida(s).
+[17:01:50]     colocaci¢n global: 0/12 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:01:55]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[17:01:55]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '140', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:01:55]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:01:55]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:01:59]    ok ú 15/15 cotas autovalidadas ú 17,9 s
+[17:01:59] ESC-S-0019 (semilla 1981039548)
+[17:02:07]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 11 cota(s) movida(s).
+[17:02:08]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:02:13]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[17:02:13]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '130', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:02:13]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '20', '80' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:02:13]       ú Warning/pro-estilo-lineas: Auxiliar de '130' de 13,0 cm (> 10) - la cota vive lejos de su elemento (PRO-05).
+[17:02:16]    ok ú 14/14 cotas autovalidadas ú 17,4 s
+[17:02:16] ESC-S-0020 (semilla 493008080)
+[17:02:25]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 11 cota(s) movida(s).
+[17:02:27]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:02:33]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[17:02:33]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '190', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:02:33]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '25', '150' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:02:33]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '115', 'R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:02:37]    ok ú 14/14 cotas autovalidadas ú 21,3 s
+[17:02:37] ESC-S-0021 (semilla 75620236)
+[17:02:48]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 13 cota(s) movida(s).
+[17:02:49]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:02:55]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
+[17:02:55]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '140', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:02:55]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial): '80', 'R4' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:02:55]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:02:55]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:02:59]    ok ú 16/16 cotas autovalidadas ú 21,6 s
+[17:02:59] ESC-S-0022 (semilla 708621648)
+[17:03:07]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 11 cota(s) movida(s).
+[17:03:08]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:03:12]     QA: 97/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[17:03:12]       ú Warning/duplicados: 2 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
+[17:03:12]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '130', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:03:12]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '15', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:03:14]    ok ú 14/14 cotas autovalidadas ú 15,2 s
+[17:03:14] ESC-S-0023 (semilla 1979181809)
+[17:03:23]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 11 cota(s) movida(s).
+[17:03:23]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:03:27]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[17:03:27]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R3', '50' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:03:27]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '25', '50' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:03:30]    ok ú 14/14 cotas autovalidadas ú 15,8 s
+[17:03:30] ESC-S-0024 (semilla 587475695)
+[17:03:38]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 13 pasada(s), 0 de 13 cota(s) movida(s).
+[17:03:38]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:03:43]     QA: 100/100 (0 errores, 5 avisos; texto sobre l¡nea: 0)
+[17:03:43]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '100', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:03:43]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R8', '95' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:03:43]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '100', 'R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:03:43]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:03:43]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:03:45]    ok ú 16/16 cotas autovalidadas ú 14,9 s
+[17:03:45] ESC-S-0025 (semilla 630888338)
+[17:03:50]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 12 cota(s) movida(s).
+[17:03:51]     colocaci¢n global: 0/12 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:03:54]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[17:03:54]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '110', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:03:54]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '15', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:03:57]    ok ú 15/15 cotas autovalidadas ú 11,3 s
+[17:03:57] ESC-S-0026 (semilla 2042831521)
+[17:04:03]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 11 cota(s) movida(s).
+[17:04:04]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:04:07]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[17:04:07]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '15', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:04:07]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '45', '60' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:04:07]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R5', '130' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:04:10]    ok ú 14/14 cotas autovalidadas ú 12,9 s
+[17:04:10] ESC-S-0027 (semilla 2839612)
+[17:04:16]     [colocaci¢n] Layout de cotas optimizado: coste 60  14 en 12 pasada(s), 1 de 13 cota(s) movida(s).
+[17:04:17]     colocaci¢n global: 1/13 cotas movidas ú coste 60  14,4 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:04:21]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[17:04:21]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '120', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:04:25]    ok ú 16/16 cotas autovalidadas ú 14,9 s
+[17:04:25] ESC-S-0028 (semilla 312419206)
+[17:04:31]     [colocaci¢n] Layout de cotas optimizado: coste 60  7 en 11 pasada(s), 1 de 10 cota(s) movida(s).
+[17:04:32]     colocaci¢n global: 0/10 cotas movidas ú coste 60  7,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:04:35]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[17:04:35]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '170', '35' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:04:35]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial): '100', 'R10' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:04:35]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '35', '100' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:04:37]    ok ú 13/13 cotas autovalidadas ú 12,5 s
+[17:04:37] ESC-S-0029 (semilla 242724774)
+[17:04:43]     [colocaci¢n] Layout de cotas optimizado: coste 800  800 en 12 pasada(s), 0 de 14 cota(s) movida(s).
+[17:04:44]     colocaci¢n global: 0/14 cotas movidas ú coste 800  800 ú cruces 1 ú reparadas 0 ú con violaci¢n dura 0
+[17:04:49]     QA: 95/100 (0 errores, 7 avisos; texto sobre l¡nea: 0)
+[17:04:49]       ú Warning/cruce-linea: La l¡nea de la cota '20' cruza la de '60'.
+[17:04:49]       ú Warning/duplicados: 2 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
+[17:04:49]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '170', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:04:49]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '85', 'R3' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:04:49]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:04:49]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:04:51]    ok ú 17/17 cotas autovalidadas ú 13,8 s
+[17:04:51] ESC-S-0030 (semilla 2067339711)
+[17:04:55]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 13 cota(s) movida(s).
+[17:04:56]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:04:59]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[17:04:59]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '110', 'R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:05:01]    ok ú 16/16 cotas autovalidadas ú 9,8 s
+[17:05:01] ESC-S-0031 (semilla 1981070298)
+[17:05:07]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 11 cota(s) movida(s).
+[17:05:07]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:05:10]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
+[17:05:10]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '110', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:05:10]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R5', '105' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:05:10]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '20', '120' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:05:10]       ú Warning/pro-agrupacion-familias: . y 1 caso(s) m s de pro-agrupacion-familias.
+[17:05:12]    ok ú 14/14 cotas autovalidadas ú 11,4 s
+[17:05:12] ESC-S-0032 (semilla 1745952962)
+[17:05:17]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 14 cota(s) movida(s).
+[17:05:18]     colocaci¢n global: 0/14 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:05:21]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[17:05:21]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '15', '80' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:05:21]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+Radial): '90', 'R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:05:23]    ok ú 17/17 cotas autovalidadas ú 10,3 s
+[17:05:23] ESC-S-0033 (semilla 677027461)
+[17:05:28]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 13 pasada(s), 0 de 15 cota(s) movida(s).
+[17:05:29]     colocaci¢n global: 0/15 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:05:32]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[17:05:32]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '90', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:05:34]    ok ú 18/18 cotas autovalidadas ú 11,2 s
+[17:05:34] ESC-S-0034 (semilla 1765246243)
+[17:05:39]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 10 pasada(s), 0 de 12 cota(s) movida(s).
+[17:05:39]     colocaci¢n global: 0/12 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:05:42]     QA: 97/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[17:05:42]       ú Warning/duplicados: 1 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
+[17:05:42]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '15', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:05:42]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '15', '25' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:05:44]    ok ú 15/15 cotas autovalidadas ú 9,8 s
+[17:05:44] ESC-S-0035 (semilla 213565498)
+[17:05:47]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 11 cota(s) movida(s).
+[17:05:48]     colocaci¢n global: 0/11 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:05:50]     QA: 97/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[17:05:50]       ú Warning/duplicados: 1 medida(s) repetidas en m s de una vista con el mismo tipo y valor (la deduplicaci¢n por valor deber¡a haber conservado una sola - revisar).
+[17:05:50]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '60', '20' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:05:52]    ok ú 14/14 cotas autovalidadas ú 8 s
+[17:05:52] ESC-S-0036 (semilla 1818603752)
+[17:05:56]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 11 pasada(s), 0 de 15 cota(s) movida(s).
+[17:05:57]     colocaci¢n global: 0/15 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:06:00]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[17:06:00]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '25', '180' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:06:00]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:06:00]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:06:02]    ok ú 18/18 cotas autovalidadas ú 9,6 s
+[17:06:02] ESC-S-0037 (semilla 296662249)
+[17:06:05]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 13 cota(s) movida(s).
+[17:06:06]     colocaci¢n global: 0/13 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:06:09]     QA: 100/100 (0 errores, 2 avisos; texto sobre l¡nea: 0)
+[17:06:09]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:06:09]       ú Warning/pro-estilo-lineas: Auxiliar de '8' de 0,40 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:06:11]    ok ú 16/16 cotas autovalidadas ú 9,7 s
+[17:06:11] ESC-S-0038 (semilla 414727842)
+[17:06:15]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 9 pasada(s), 0 de 12 cota(s) movida(s).
+[17:06:15]     colocaci¢n global: 0/12 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:06:19]     QA: 100/100 (0 errores, 3 avisos; texto sobre l¡nea: 0)
+[17:06:19]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+LinealVertical): '150', '30' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:06:19]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (Radial+LinealVertical): 'R5', '110' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:06:19]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '30', '110' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:06:21]    ok ú 15/15 cotas autovalidadas ú 9,4 s
+[17:06:21] ESC-S-0039 (semilla 56626890)
+[17:06:27]     [colocaci¢n] Layout de cotas optimizado: coste 60  7 en 12 pasada(s), 1 de 15 cota(s) movida(s).
+[17:06:28]     colocaci¢n global: 0/15 cotas movidas ú coste 60  7,2 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:06:32]     QA: 100/100 (0 errores, 1 avisos; texto sobre l¡nea: 0)
+[17:06:32]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealVertical+LinealHorizontal): '20', '180' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:06:34]    ok ú 18/18 cotas autovalidadas ú 13,1 s
+[17:06:34] ESC-S-0040 (semilla 1884595104)
+[17:06:39]     [colocaci¢n] Layout de cotas optimizado: coste 0  0 en 13 pasada(s), 0 de 15 cota(s) movida(s).
+[17:06:39]     colocaci¢n global: 0/15 cotas movidas ú coste 0  0 ú cruces 0 ú reparadas 0 ú con violaci¢n dura 0
+[17:06:42]     QA: 100/100 (0 errores, 4 avisos; texto sobre l¡nea: 0)
+[17:06:42]       ú Warning/pro-agrupacion-familias: Fila con familias mezcladas (LinealHorizontal+Radial): '85', 'R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:06:42]       ú Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+Radial): '95', 'R8' - un delineante las agrupar¡a por tipo (PRO-03/04).
+[17:06:42]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:06:42]       ú Warning/pro-estilo-lineas: Auxiliar de '6' de 0,30 cm (< 0,5) - l¡nea raqu¡tica (PRO-05).
+[17:06:44]    ok ú 18/18 cotas autovalidadas ú 10,3 s
+[17:06:44] Lote Escuadra en L: 40 ok, 0 fallidas, 0 ya hechas
