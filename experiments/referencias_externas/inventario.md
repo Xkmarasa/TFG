@@ -4,12 +4,7 @@ Generado por `scripts/validacion/inventario_externo.py`. Los archivos de tercero
 
 | Fuente | Archivos | MB | Papeles | Piezas por grado |
 |---|---|---|---|---|
-| leister | 51 | 7 | 3d_neutro 12, plano_2d 39 | GOLD-A 12, SOLO-PLANO 1 |
-| traceparts | 17 | 2 | 3d_neutro 4, comprimido 5, documentacion 4, plano_2d 4 | - 1, GOLD-A 3, SOLO-3D 1 |
-| nist | 183 | 259 | 3d_nativo 92, 3d_neutro 44, documentacion 28, plano_2d 19 | - 1, GOLD-B 1, MBD-PMI 11 |
-| preciousplastic | 580 | 367 | 3d_nativo 4, 3d_neutro 175, comprimido 2, documentacion 7, plano_2d 392 | GOLD-A 91, SOLO-3D 12, SOLO-PLANO 77 |
-| modelmania | 38 | 33 | imagen 34, plano_2d 4 | SOLO-PLANO 21 |
-| autodesk | 1949 | 707 | 3d_nativo 1037, documentacion 40, ensamblaje 257, imagen 47, otro 456, plano_2d 75, plano_nativo 37 | - 223, GOLD-A 11, SOLO-3D 1025, SOLO-PLANO 31 |
+| preciousplastic | 601 | 371 | 3d_nativo 4, 3d_neutro 195, comprimido 2, documentacion 8, plano_2d 392 | GOLD-A 111, SOLO-3D 12, SOLO-PLANO 57 |
 
 ## Grados
 
@@ -32,60 +27,12 @@ Generado por `scripts/validacion/inventario_externo.py`. Los archivos de tercero
 - **comprimido:** ZIP sin extraer
 - **otro:** sin uso previsto
 
-## leister
-
-- PDF por clase: vectorial_texto 13, 3d 11, vectorial_trazos 2
-- Unidades de los STEP: mm 12
-- STEP con PMI semántica: 0
-- Piezas utilizables como par (GOLD-A, GOLD-B, MBD-PMI): 12
-  - `107.282` — GOLD-A: 3D (.stp) + plano legible (107.282/LT_FlangeConnector_107_282_2D.dxf)
-  - `117.955` — GOLD-A: 3D (.stp) + plano legible (117.955/LT_NozzleAdapter_117_955_2D.dxf)
-  - `122.332` — GOLD-A: 3D (.stp) + plano legible (122.332/LT_NozzleAdapter_122_332_2D.dxf)
-  - `122.924` — GOLD-A: 3D (.stp) + plano legible (122.924/LT_NozzleAdapter_122_924_2D.dxf)
-  - `125.317` — GOLD-A: 3D (.stp) + plano legible (125.317/LT_FlangeConnector_125_317_2D.dxf)
-  - `125.318` — GOLD-A: 3D (.stp) + plano legible (125.318/LT_FlangeConnector_125_318_2D.dxf)
-  - `125.319` — GOLD-A: 3D (.stp) + plano legible (125.319/LT_FlangeConnector_125_319_2D.dxf)
-  - `127.062` — GOLD-A: 3D (.stp) + plano legible (127.062/LT_NozzleAdapter_127_062_2D (1).pdf)
-  - `152.372` — GOLD-A: 3D (.stp) + plano legible (152.372/LT_OutletFlange_152_372_2D.dxf)
-  - `161.856` — GOLD-A: 3D (.stp) + plano legible (161.856/LT_NozzleAdapter_161_856_2D.dxf)
-  - `170.998` — GOLD-A: 3D (.stp) + plano legible (170.998/LT_InletFlange_170_998_2D.dxf)
-  - `179.537` — GOLD-A: 3D (.stp) + plano legible (179.537/LT_NozzleAdapter_179_537_2D.dxf)
-
-## traceparts
-
-- PDF por clase: vectorial_texto 4
-- Unidades de los STEP: mm 4
-- STEP con PMI semántica: 0
-- Piezas utilizables como par (GOLD-A, GOLD-B, MBD-PMI): 3
-  - `BEF8` — GOLD-A: 3D (.stp) + plano legible (BEF8/bef_8.pdf)
-  - `BHF16` — GOLD-A: 3D (.stp) + plano legible (BHF16/drawing_BHF.pdf)
-  - `LEISTER-125316` — GOLD-A: 3D (.stp) + plano legible (LEISTER-125316/Flange connection 125.316.pdf)
-
-## nist
-
-- PDF por clase: None 20, vectorial_trazos 12, 3d 6, raster 1
-- Unidades de los STEP: mm 25, pulgada 19
-- STEP con PMI semántica: 16
-- Piezas utilizables como par (GOLD-A, GOLD-B, MBD-PMI): 12
-  - `CTC-01` — MBD-PMI: STEP con 12 cotas y 16 tolerancias semánticas; vistas anotadas sin texto extraíble
-  - `CTC-02` — MBD-PMI: STEP con 7 cotas y 50 tolerancias semánticas; vistas anotadas sin texto extraíble
-  - `CTC-03` — MBD-PMI: STEP con 10 cotas y 30 tolerancias semánticas; vistas anotadas sin texto extraíble
-  - `CTC-04` — MBD-PMI: STEP con 10 cotas y 21 tolerancias semánticas; vistas anotadas sin texto extraíble
-  - `CTC-05` — MBD-PMI: STEP con 6 cotas y 12 tolerancias semánticas; vistas anotadas sin texto extraíble
-  - `FTC-06` — MBD-PMI: STEP con 24 cotas y 70 tolerancias semánticas; vistas anotadas sin texto extraíble
-  - `FTC-07` — MBD-PMI: STEP con 17 cotas y 67 tolerancias semánticas; vistas anotadas sin texto extraíble
-  - `FTC-08` — MBD-PMI: STEP con 10 cotas y 71 tolerancias semánticas; vistas anotadas sin texto extraíble
-  - `FTC-09` — MBD-PMI: STEP con 22 cotas y 78 tolerancias semánticas; vistas anotadas sin texto extraíble
-  - `FTC-10` — MBD-PMI: STEP con 26 cotas y 93 tolerancias semánticas; vistas anotadas sin texto extraíble
-  - `FTC-11` — MBD-PMI: STEP con 6 cotas y 12 tolerancias semánticas; vistas anotadas sin texto extraíble
-  - `HTC` — GOLD-B: 3D + plano con valores en trazos o imagen (HTC/NIST_HTC_20240531.pdf): requiere OCR o transcripción
-
 ## preciousplastic
 
 - PDF por clase: vectorial_texto 179, vectorial_trazos 56, vacio 3
-- Unidades de los STEP: mm 175
+- Unidades de los STEP: mm 195
 - STEP con PMI semántica: 0
-- Piezas utilizables como par (GOLD-A, GOLD-B, MBD-PMI): 91
+- Piezas utilizables como par (GOLD-A, GOLD-B, MBD-PMI): 111
   - `1. Shredder` — GOLD-A: 3D (.f3d) + plano legible (1. Shredder/Blueprints/00_laser files/3MM/Combined_laserfiles_3MM.dwg)
   - `2. Injection` — GOLD-A: 3D (.f3d) + plano legible (2. Injection/Bill-of-Materials-Injection.pdf)
   - `3. Compression` — GOLD-A: 3D (.f3d) + plano legible (3. Compression/Bill-of-Materials-Compression.pdf)
@@ -146,29 +93,4 @@ Generado por `scripts/validacion/inventario_externo.py`. Los archivos de tercero
   - `5. Shredder Pro/SHRPRO-V1 1200.03` — GOLD-A: 3D (.step) + plano legible (5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1200.03-A Right plate hopper.pdf)
   - `5. Shredder Pro/SHRPRO-V1 1300.01` — GOLD-A: 3D (.step) + plano legible (5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.01-A Hopper botton plate (1).pdf)
   - `5. Shredder Pro/SHRPRO-V1 1300.02` — GOLD-A: 3D (.step) + plano legible (5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.02-A Hopper front plate 1 (1).pdf)
-  - … y 31 más (ver `inventario.json`)
-
-## modelmania
-
-- PDF por clase: vectorial_texto 4
-- Unidades de los STEP: —
-- STEP con PMI semántica: 0
-- Piezas utilizables como par (GOLD-A, GOLD-B, MBD-PMI): 0
-
-## autodesk
-
-- PDF por clase: 3d 1
-- Unidades de los STEP: —
-- STEP con PMI semántica: 0
-- Piezas utilizables como par (GOLD-A, GOLD-B, MBD-PMI): 11
-  - `autodesk_inventor_2022_samples/Models/AEC Exchange/Water Heater/Water Heater` — GOLD-A: 3D (.ipt) + plano legible (autodesk_inventor_2022_samples/Models/AEC Exchange/Water Heater/Water Heater.dwg)
-  - `autodesk_inventor_2022_samples/Models/Assemblies/Personal Computer/PC Chassis/Back Bracket` — GOLD-A: 3D (.ipt) + plano legible (autodesk_inventor_2022_samples/Models/Assemblies/Personal Computer/PC Chassis/Back Bracket.dwg)
-  - `autodesk_inventor_2022_samples/Models/Assemblies/Personal Computer/PC Chassis/Hard Drive Bracket` — GOLD-A: 3D (.ipt) + plano legible (autodesk_inventor_2022_samples/Models/Assemblies/Personal Computer/PC Chassis/Hard Drive Bracket.dwg)
-  - `autodesk_inventor_2022_samples/Models/Parts/Flower/Flower` — GOLD-A: 3D (.ipt) + plano legible (autodesk_inventor_2022_samples/Models/Parts/Flower/Flower.dwg)
-  - `autodesk_inventor_2022_samples/Models/Parts/Hairdryer/Hairdryer` — GOLD-A: 3D (.ipt) + plano legible (autodesk_inventor_2022_samples/Models/Parts/Hairdryer/Hairdryer.dwg)
-  - `autodesk_inventor_2022_samples/Models/Parts/OilPan/Oil Pan` — GOLD-A: 3D (.ipt) + plano legible (autodesk_inventor_2022_samples/Models/Parts/OilPan/Oil Pan.dwg)
-  - `autodesk_inventor_2022_samples/Models/Parts/Plate/Vertical Plate` — GOLD-A: 3D (.ipt) + plano legible (autodesk_inventor_2022_samples/Models/Parts/Plate/Vertical Plate.dwg)
-  - `autodesk_inventor_2022_samples/Models/Parts/Rim/Rim` — GOLD-A: 3D (.ipt) + plano legible (autodesk_inventor_2022_samples/Models/Parts/Rim/Rim.dwg)
-  - `autodesk_inventor_2022_samples/Models/Parts/Speedometer/Speedometer` — GOLD-A: 3D (.ipt) + plano legible (autodesk_inventor_2022_samples/Models/Parts/Speedometer/Speedometer.dwg)
-  - `autodesk_inventor_2022_samples/Models/Sheet Metal/Mounting Bracket/Mounting Bracket` — GOLD-A: 3D (.ipt) + plano legible (autodesk_inventor_2022_samples/Models/Sheet Metal/Mounting Bracket/Mounting Bracket.dwg)
-  - `autodesk_inventor_2022_samples/Models/Translation/Arm Rest/Arm_Rest` — GOLD-A: 3D (.igs) + plano legible (autodesk_inventor_2022_samples/Models/Translation/Arm Rest/Arm_Rest.dwg)
+  - … y 51 más (ver `inventario.json`)

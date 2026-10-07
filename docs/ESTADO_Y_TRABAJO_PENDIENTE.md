@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-036 · **Última sesión:** 2026-10-06 (trabajo autónomo) · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-040 · **Última sesión:** 2026-10-07 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -70,8 +70,8 @@ Por orden de impacto en el TFG:
 | A3 | **Acotar a mano eje_001.idw** | Experimento R6 y primer caso de referencia (`EJE-R-001`, SILVER; GOLD si lo revisa un profesor) | `dataset/raw/propias/eje_001/eje_001.idw`. Crear `benchmark/references/ejes/EJE-R-001/metadata.json` |
 | A4 | **Contrastar las reglas con las normas UNE** en AENORmás | Pasar las reglas R-* de «heurística» a «norma contrastada» | PoliBuscador → «Aenormás» (VPN fuera del campus). Anotar el apartado en `benchmark/standards/referencias.md` |
 | A5 | **Revisar una muestra de planos** con `dataset/synthetic/verificacion_planos.xlsx` (p. ej. 5 ejes, 5 bridas y 10 placas) | Primera *Human Correction Rate* | Marcar en la hoja lo que corregiría |
-| A6 | ~~Descargar los Inventor Sample Files y leer su licencia~~ ✅ Leída el 2026-10-07: uso personal no comercial, sin modificar ni redistribuir (`autodesk/fichas.json`). **Queda: volver a descargar el zip a mano** (la web prohíbe la descarga con robots, §10) | 11 pares pieza + plano nativo (`.ipt` + `.idw`) | En el navegador, enlace de `autodesk/fichas.json` → «descarga»; dejar el zip en Descargas y avisar para extraerlo encima |
-| A6b | **Borrar de Descargas los 7 zips del NIST** (ya extraídos en `dataset/externo/nist/`; `NIST-PMI-STEP-Files (1).zip` es un duplicado) | Liberan unos 160 MB | Desde el Explorador |
+| A6 | ~~Descargar los Inventor Sample Files y leer su licencia~~ ✅ Leída el 2026-10-07: uso personal no comercial, sin modificar ni redistribuir (`autodesk/fichas.json`). ✅ Zip descargado a mano por el autor el 2026-10-07 (mismo MD5) y extraído encima; sus 37 `.idw` revisados en Inventor (E-037) | 10 planos de pieza útiles (placas, soportes de chapa, carcasas, placas de molde) | — |
+| A6b | ~~Borrar de Descargas los 7 zips del NIST~~ ✅ Hecho por el autor el 2026-10-07 | — | — |
 | A7 | **Buscar evaluadores** para la prueba ciega (2–3 profesores o compañeros) | Validador C | Cuando haya 10–15 pares de planos |
 | A8 | Limpiar las carpetas `OldVersions` de `dataset/synthetic` | Ocupan cientos de MB | Borrarlas desde el Explorador (el generador no las necesita) |
 | A9 | ~~Restaurar «Suspender» al cerrar la tapa~~ ✅ **Hecho y verificado el 2026-09-30** (0x00000001 enchufado y con batería) | — | Para volver a trabajar desatendido: README, «Trabajo desatendido», punto 1 |
@@ -80,10 +80,38 @@ Por orden de impacto en el TFG:
 
 **Nuevas fuentes (E-036)** en `dataset/externo/`, cada una con su `fichas.json` y su `inventario.json`:
 
-- **NIST MBE PMI** (`nist/`, dominio público): 11 piezas MBD-PMI. Son placas, caja y tapa, con STEP AP242 de cotas semánticas. Sus láminas son isométricas, no planos de vistas.
-- **Precious Plastic** (`preciousplastic/`, Creative Commons): 84 pares GOLD-A en primer diedro, mm e ISO 2768. Incluyen ejes con entrecaras y roscas y bridas.
+- **NIST MBE PMI** (`nist/`, dominio público): 11 piezas MBD-PMI, con STEP AP242 de cotas semánticas. Sus láminas son isométricas, no planos de vistas. Hay placas, bloques y carcasas, un soporte de chapa, una brida y un disco; unas están en mm y otras en pulgadas.
+- **Precious Plastic** (`preciousplastic/`, CC BY-SA 4.0): **104 pares GOLD-A** en primer diedro, mm e ISO 2768. Incluyen ejes con entrecaras, roscas y chaveteros, bridas, separadores y placas.
 - **Inventor Sample Files 2022** (`autodesk/`): 11 pares con `.idw`.
-- **Model Mania** (`modelmania/`): 21 planos de soportes sin 3D.
+- **Model Mania** (`modelmania/`): 21 planos sin 3D, en tercer diedro y mm. Los útiles son soportes (2001, 2003, 2022-2024), bloques (2011, 2025) y discos (2014, 2017, 2021).
+
+**Comparación con planos de taller (E-039):** 32 piezas de revolución de Precious Plastic (12 ejes y 20 discos), con `scripts/validacion/referencias_ejes.py` → `experiments/referencias_externas/ejes_pp.md`.
+
+- Las reglas reproducen el **70 %** de lo que acota el delineante (**86 %** con formas equivalentes).
+- El delineante acota igual el 66 % de las cotas distintas de las reglas (74 % por filas, frente al 48 % de Leister, que eran planos de cliente).
+- Ejes: 63 % / 53 %; discos: 76 % / 78 %.
+- Faltan en las reglas entrecaras (10) y chaveteros interiores (8).
+- Diferencias de convención: chavetero por centros y t1 en lugar de d − t1; Ø de agujeros dados como radio (10).
+
+**Placas (E-040):** 60 placas de Precious Plastic, con `scripts/validacion/referencias_placas.py` → `experiments/referencias_externas/placas_pp.md`.
+
+- Las reglas R-P reproducen el **67 %** de lo que acota el delineante (78 % con formas equivalentes).
+- El delineante acota solo el 30 % de las cotas de las reglas: 56 de las placas son de chapa o láser (ISO 2768-c). El plano no sitúa los taladros, que los define el DXF.
+- Las 3 placas mecanizadas (ISO 2768-m) dan el 75 % y el 56 %.
+- Dato de calidad de la fuente: 3 placas con «t=2» en el plano y 1,5 mm en el 3D.
+
+**Revisión en Inventor (E-037):** se automatizó con `scripts/inventor/referencias_externas.ps1`, que tiene dos modos:
+
+- **inspeccionar:** abrió sin guardar los 128 modelos, sin errores;
+- **separar:** exportó del conjunto `Extruder.STEP` las 20 piezas del Extrusion Pro que tienen plano, y sus pares pasaron de 6 a 26.
+
+La caja de Inventor frente a las cotas del plano (`scripts/validacion/pares_inventor.py` → `experiments/referencias_externas/inventor/pares.md`) da:
+
+- 76 piezas que coinciden (con la caja ajustada a las facetas, E-038; el husillo ya coincide);
+- 26 a revisar, casi todas engranajes, cuchillas, mallas y chapas;
+- 14 sin plano en PDF.
+
+Las fichas del NIST y de Model Mania ya no tienen ningún [verificar].
 
 El inventario se obtiene con `scripts/validacion/inventario_externo.py` (resumen en `experiments/referencias_externas/inventario.md`).
 
@@ -96,10 +124,16 @@ El inventario se obtiene con `scripts/validacion/inventario_externo.py` (resumen
 
 Pendiente:
 
-- abrir los candidatos en Inventor y completar los [verificar] de las fichas;
-- separar las piezas del conjunto `Extruder.STEP`;
-- un lector de PMI AP242;
-- extender el extractor de cotas a los planos de Precious Plastic.
+- ~~abrir los candidatos en Inventor y completar los [verificar]~~ ✅ E-037;
+- ~~separar las piezas de `Extruder.STEP`~~ ✅ E-037;
+- ~~descargar a mano el zip de Autodesk y revisar sus `.idw`~~ ✅ E-037;
+- revisar el husillo del Extrusion Pro (790 mm en el plano y 792,3 mm en el 3D);
+- ~~**validador B:** cotas por coordenadas y todas las hojas en la huella~~ ✅ E-038: el 40 % de las cotas de Autodesk eran por coordenadas; la huella cuenta ahora todas. Queda comprobar los conjuntos de línea base y cadena cuando un plano los use;
+- un lector de PMI (AP242 o las anotaciones 3D de los `.ipt` del NIST);
+- ~~extender el extractor de cotas a los planos de Precious Plastic y comparar las reglas con ellos~~ ✅ E-039 (32 ejes y discos);
+- ~~extender el lector de geometría a placas~~ ✅ E-040 (60 placas de Precious Plastic);
+- comparar las placas mecanizadas de Autodesk (Vertical Plate y placas de molde) con sus `.idw`, para tener más placas de taller (en Precious Plastic solo hay 3 mecanizadas);
+- modelar 3-5 soportes y bloques de Model Mania.
 
 ## 3. Trabajo de DESARROLLO pendiente (por orden)
 
@@ -109,7 +143,7 @@ Pendiente:
 | D2 | ✅ Texto de Ø y radios horizontal; R-G3 completa (centros circulares y directrices); composición por escala; ancho de la cajera. ✅ Líneas y etiquetas de corte (E-031). **Queda:** notas atravesadas por auxiliares ancladas; Ø h6 frente a la cota del chavetero | — | Bajo |
 | D2b | ✅ Ø concéntricos de las bridas en el corte (cruces de 50 a 0) | — | — |
 | D3 | **Validador A completo (V1):** reglas R-* con apartado UNE, informe por categorías para cada versión en `benchmark/results/` | A4 | Medio |
-| D4 | **Comparador B (V2) sobre referencias reales:** leer `links.json`, emparejar por feature y comparar la huella (`DocumentComparator`, `LayoutComparator`) | A2/A3/A6 | Medio |
+| D4 | **Comparador B (V2) sobre referencias reales:** leer `links.json`, emparejar por feature y comparar la huella (`DocumentComparator`, `LayoutComparator`). `SnapshotReader` ya lee las cotas por coordenadas y `--huella` todas las hojas (E-038) | A2/A3 (A6 ✅) | Medio |
 | D5 | Protocolo ciego (V4): generador de pares anónimos, hoja de evaluación, α de Krippendorff | D4, A7 | Medio |
 | D6 | ✅ Situación Z de escuadras: no es redundante (falso positivo documentado). **Queda:** ángulo del patrón de bridas como cota angular; situación Z repetida en escuadras; separación < 2 mm (CAS-S-0020, PLA-S-0075) | — | Bajo |
 | D7 | Fases de ML del plan (necesidad, tipo, vista, prioridad de cota) con el dataset sintético + las referencias | D3, D4 | Alto |

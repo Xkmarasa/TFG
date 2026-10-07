@@ -1,6 +1,6 @@
 # Dudas para consultar con el tutor
 
-TFG «IA para la automatización inteligente de planos de fabricación» · Grado en Ingeniería Informática (UPV) · Preparado el 2026-10-06
+TFG «IA para la automatización inteligente de planos de fabricación» · Grado en Ingeniería Informática (UPV) · Preparado el 2026-10-06 · actualizado el 2026-10-07 (E-039)
 
 Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada duda lleva el contexto, una propuesta del autor y lo que depende de la respuesta. Las marcadas como **prioridad alta** bloquean trabajo; las demás pueden esperar.
 
@@ -9,7 +9,9 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
 - **Generador de planos (Inventor 2027):** 240 piezas sintéticas de 5 familias (placas, ejes, bridas, casquillos, escuadras), cada una con su modelo, su plano acotado y las decisiones de acotación justificadas.
 - **Calidad de los planos:** con las mismas piezas, la puntuación media pasa de 91,7 (v0.9) a 99,5 (v1.0). Mejoran 163 planos, 77 quedan igual y ninguno empeora. Los planos con algún número sobre líneas pasan de 110 a 5.
 - **Aprendizaje automático:** los modelos reproducen las reglas del generador. Decidir si una cota es necesaria: F1 1,0 (árbol) y 0,992 (XGBoost), frente a 0,979 de la propia regla.
-- **Comparación con planos reales:** 13 planos de un fabricante (Leister). Las reglas reproducen el 70 % de lo que acota el delineante (87 % contando formas equivalentes de dar la misma cota), y el delineante pone el 48 % de lo que acotarían las reglas.
+- **Comparación con planos reales:** dos fuentes con su modelo 3D.
+  - **Leister**, 13 planos de cliente: las reglas reproducen el 70 % de lo que acota el delineante (87 % contando formas equivalentes), y el delineante pone el 48 % de lo que acotarían las reglas.
+  - **Precious Plastic**, 32 planos de taller de ejes y discos: 70 % (86 %) y 74 %.
 - **Documentación:** memoria en borrador (`docs/memoria/Memoria_TFG.docx`), bitácora y estado (`docs/ESTADO_Y_TRABAJO_PENDIENTE.md`).
 
 ## Resumen de las dudas
@@ -70,7 +72,13 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
 
 **Propuesta.** El objetivo del TFG es el plano de fabricación completo. Se mantiene el espesor del ala como obligatorio y la comparación con planos de cliente se interpreta con ese matiz.
 
-**Depende de la respuesta:** cómo se leen las cifras de la comparación (48 %) y si hace falta un «modo funcional» del generador.
+**Evidencia nueva (E-039).** En 32 planos de taller de Precious Plastic (ejes y discos, con tolerancias y ajustes), el delineante pone el 74 % de las cotas que propondrían las reglas, frente al 48 % de los planos de cliente de Leister. La parte de lo humano que reproducen las reglas es la misma en las dos fuentes (≈ 70 %). Apoya que el objetivo sea el plano de taller completo.
+
+**Placas de chapa (E-040).** En 56 placas de chapa cortada por láser de la misma fuente, el delineante acota solo el 28 % de lo que pondrían las reglas. La pieza la define su archivo de corte (DXF) y el plano no sitúa los taladros.
+
+**Pregunta adicional.** ¿Las piezas de chapa entran en el alcance? Si entran, ¿basta con un plano mínimo (contorno, espesor y distancias clave)?
+
+**Depende de la respuesta:** cómo se leen las cifras de la comparación (48 % y 74 %) y si hace falta un «modo funcional» del generador.
 
 ### 5. Reglas que faltan según los planos reales (prioridad alta)
 
@@ -81,9 +89,18 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
 - espesor de pared en piezas de chapa;
 - designación de rosca («G 1/4"») en lugar del Ø.
 
-**Propuesta.** Incorporar los conos, las entrecaras y la rosca por designación, que son habituales. El patrón cuadrado solo si se añade una familia de bridas cuadradas.
+La comparación con los planos de taller de Precious Plastic (E-039) confirma las entrecaras: hay 10 casos, en ejes hexagonales y en agujeros hexagonales de separadores. Añade otros dos asuntos:
 
-**Pregunta.** ¿Hay alguna norma o convención de la asignatura que indique cómo acotarlos?
+- **Chaveteros interiores en cubos de engranajes y separadores** (8 cotas): ancho y fondo medido desde el eje.
+- **Convenciones del chavetero** distintas de R-E6:
+  - el delineante lo sitúa y mide por los centros de sus extremos (7 cotas), y la regla lo hace por los extremos y la longitud total;
+  - da la profundidad t1 (3 cotas), y la regla da d − t1 en el corte.
+
+**Propuesta.** Incorporar los conos, las entrecaras (también de agujeros), el chavetero interior y la rosca por designación, que son habituales. El patrón cuadrado solo si se añade una familia de bridas cuadradas. Para el chavetero, mantener la norma de R-E6 salvo que la asignatura enseñe otra cosa.
+
+**Preguntas.**
+- ¿Hay alguna norma o convención de la asignatura que indique cómo acotarlos?
+- En el chavetero, ¿qué se enseña como correcto: extremos o centros, y t1 o d − t1?
 
 **Depende de la respuesta:** cambios en el generador y nuevas familias.
 

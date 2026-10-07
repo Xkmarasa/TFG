@@ -21,22 +21,119 @@
  "hallazgo": "Las láminas NO son planos ortográficos: son vistas isométricas del modelo con la PMI (MBD), ASME Y14.5 con GD&T, y el texto de las cotas está convertido en trazos (no se puede extraer). Sirven para comparar QUÉ se acota y tolera (las cotas están en el STEP AP242 enlazadas a las caras: equivalente al enlace N1 de pieza.json), no la colocación ni las vistas.",
  "grado": "MBD-PMI",
  "piezas": [
-  {"piece_id": "NIST-CTC-01", "forma": "placa mecanizada con cajeras, colisos y saliente hexagonal (entrecaras)", "familia_tfg": "placas", "unidad": "mm", "pmi_ap242": "12 cotas, 16 tolerancias", "grade": "MBD-PMI"},
-  {"piece_id": "NIST-CTC-02", "forma": "pieza prismática compleja (encaja con CTC-04)", "familia_tfg": "bloques/carcasas", "unidad": "mm", "pmi_ap242": "7 cotas, 50 tolerancias", "grade": "MBD-PMI"},
-  {"piece_id": "NIST-CTC-03", "forma": "[verificar al abrir]", "familia_tfg": "[verificar]", "unidad": "mm", "pmi_ap242": "10 cotas, 30 tolerancias", "grade": "MBD-PMI"},
-  {"piece_id": "NIST-CTC-04", "forma": "pieza prismática (encaja con CTC-02)", "familia_tfg": "[verificar]", "unidad": "mm", "pmi_ap242": "10 cotas, 21 tolerancias", "grade": "MBD-PMI"},
-  {"piece_id": "NIST-CTC-05", "forma": "[verificar al abrir]", "familia_tfg": "[verificar]", "unidad": "mm", "pmi_ap242": "6 cotas, 12 tolerancias", "grade": "MBD-PMI"},
-  {"piece_id": "NIST-FTC-06", "forma": "[verificar al abrir]", "familia_tfg": "[verificar]", "unidad": "pulgada (geometría); mm (AP242)", "pmi_ap242": "24 cotas, 70 tolerancias", "grade": "MBD-PMI"},
-  {"piece_id": "NIST-FTC-07", "forma": "caja (conjunto FTC 7-8-9-10)", "familia_tfg": "bloques/carcasas", "unidad": "[verificar]", "pmi_ap242": "17 cotas, 67 tolerancias", "grade": "MBD-PMI"},
-  {"piece_id": "NIST-FTC-08", "forma": "tapa (conjunto FTC 7-8-9-10)", "familia_tfg": "bloques/carcasas", "unidad": "[verificar]", "pmi_ap242": "10 cotas, 71 tolerancias", "grade": "MBD-PMI"},
-  {"piece_id": "NIST-FTC-09", "forma": "placa de chapa (11 GA, AISI 304) con taladros, colisos y ventana", "familia_tfg": "placas", "unidad": "pulgada (geometría); mm (AP242)", "pmi_ap242": "22 cotas, 78 tolerancias", "grade": "MBD-PMI"},
-  {"piece_id": "NIST-FTC-10", "forma": "pieza del conjunto FTC 7-8-9-10 [verificar]", "familia_tfg": "[verificar]", "unidad": "[verificar]", "pmi_ap242": "26 cotas, 93 tolerancias", "grade": "MBD-PMI"},
-  {"piece_id": "NIST-FTC-11", "forma": "[verificar al abrir]", "familia_tfg": "[verificar]", "unidad": "[verificar]", "pmi_ap242": "6 cotas, 12 tolerancias", "grade": "MBD-PMI"},
-  {"piece_id": "NIST-HTC", "forma": "probeta de taladros: pasantes, ciegos, abocardados y avellanados", "familia_tfg": "notas de taladro (R-B4)", "unidad": "[verificar]", "pmi_ap242": "sin STEP: solo CATIA, Creo y NX (Inventor los importa)", "grade": "MBD-PMI", "reason": "El inventario automático lo da como GOLD-B porque el PDF es una presentación en imagen; es una pieza MBD sin plano."}
+  {
+   "piece_id": "NIST-CTC-01",
+   "forma": "placa mecanizada con colisos, cajeras y saliente hexagonal (entrecaras)",
+   "familia_tfg": "placas",
+   "unidad": "mm",
+   "pmi_ap242": "12 cotas, 16 tolerancias",
+   "grade": "MBD-PMI",
+   "caja_inventor_mm": "800 × 450 × 150"
+  },
+  {
+   "piece_id": "NIST-CTC-02",
+   "forma": "bloque o carcasa mecanizada con salientes, cajeras y alojamiento (encaja con CTC-04)",
+   "familia_tfg": "bloques/carcasas",
+   "unidad": "mm",
+   "pmi_ap242": "7 cotas, 50 tolerancias",
+   "grade": "MBD-PMI",
+   "caja_inventor_mm": "860 × 680 × 400"
+  },
+  {
+   "piece_id": "NIST-CTC-03",
+   "forma": "soporte de chapa plegada con alas, colisos y taladros",
+   "familia_tfg": "soportes/escuadras (chapa)",
+   "unidad": "pulgada",
+   "pmi_ap242": "10 cotas, 30 tolerancias",
+   "grade": "MBD-PMI",
+   "caja_inventor_mm": "485 × 163 × 304"
+  },
+  {
+   "piece_id": "NIST-CTC-04",
+   "forma": "placa mecanizada con cajeras y taladros (encaja con CTC-02)",
+   "familia_tfg": "placas",
+   "unidad": "mm",
+   "pmi_ap242": "10 cotas, 21 tolerancias",
+   "grade": "MBD-PMI",
+   "caja_inventor_mm": "780 × 500 × 131"
+  },
+  {
+   "piece_id": "NIST-CTC-05",
+   "forma": "brida circular con círculo de taladros y columna central",
+   "familia_tfg": "bridas/soportes",
+   "unidad": "pulgada",
+   "pmi_ap242": "6 cotas, 12 tolerancias",
+   "grade": "MBD-PMI",
+   "caja_inventor_mm": "527 × 483 × 559"
+  },
+  {
+   "piece_id": "NIST-FTC-06",
+   "forma": "bloque mecanizado con salientes, taladros y ranuras",
+   "familia_tfg": "bloques",
+   "unidad": "pulgada",
+   "pmi_ap242": "24 cotas, 70 tolerancias",
+   "grade": "MBD-PMI",
+   "caja_inventor_mm": "305 × 98 × 248"
+  },
+  {
+   "piece_id": "NIST-FTC-07",
+   "forma": "caja (conjunto FTC 7-8-9-10)",
+   "familia_tfg": "bloques/carcasas",
+   "unidad": "pulgada",
+   "pmi_ap242": "17 cotas, 67 tolerancias",
+   "grade": "MBD-PMI",
+   "caja_inventor_mm": "312 × 136 × 223"
+  },
+  {
+   "piece_id": "NIST-FTC-08",
+   "forma": "tapa con marco y ventana (conjunto FTC 7-8-9-10)",
+   "familia_tfg": "bloques/carcasas",
+   "unidad": "pulgada",
+   "pmi_ap242": "10 cotas, 71 tolerancias",
+   "grade": "MBD-PMI",
+   "caja_inventor_mm": "312 × 48 × 223"
+  },
+  {
+   "piece_id": "NIST-FTC-09",
+   "forma": "placa de chapa (11 GA, AISI 304) con taladros, colisos y ventana",
+   "familia_tfg": "placas",
+   "unidad": "pulgada",
+   "pmi_ap242": "22 cotas, 78 tolerancias",
+   "grade": "MBD-PMI",
+   "caja_inventor_mm": "279 × 3 × 191"
+  },
+  {
+   "piece_id": "NIST-FTC-10",
+   "forma": "bloque con alojamientos cilíndricos y taladros (conjunto FTC 7-8-9-10)",
+   "familia_tfg": "bloques",
+   "unidad": "mm",
+   "pmi_ap242": "26 cotas, 93 tolerancias",
+   "grade": "MBD-PMI",
+   "caja_inventor_mm": "158 × 76 × 31"
+  },
+  {
+   "piece_id": "NIST-FTC-11",
+   "forma": "disco plano / arandela de 63 mm y 3 mm de espesor",
+   "familia_tfg": "bridas/discos",
+   "unidad": "mm",
+   "pmi_ap242": "6 cotas, 12 tolerancias",
+   "grade": "MBD-PMI",
+   "caja_inventor_mm": "63 × 63 × 3"
+  },
+  {
+   "piece_id": "NIST-HTC",
+   "forma": "bloque de prueba de taladros: pasantes, ciegos, abocardados y avellanados",
+   "familia_tfg": "bloques (notas de taladro, R-B4)",
+   "unidad": "pulgada",
+   "pmi_ap242": "sin STEP: solo CATIA, Creo y NX (Inventor los importa)",
+   "grade": "MBD-PMI",
+   "reason": "El inventario automático lo da como GOLD-B porque el PDF es una presentación en imagen; es una pieza MBD sin plano.",
+   "caja_inventor_mm": "102 × 152 × 38"
+  }
  ],
  "uso": "Validador B (V2) por intención: comparar las cotas y tolerancias de la PMI AP242 con las intenciones que derivaría el generador. No sirve para comparar vistas ni colocación (no hay plano ortográfico).",
  "pendiente": [
-  "Abrir cada .ipt en Inventor 2027 (2021/2024 → migración) y completar forma, familia y unidad marcadas [verificar].",
-  "Lector de PMI semántica AP242 (cota → cara) para el comparador por intención."
- ]
+  "Lector de PMI (anotaciones 3D del .ipt o STEP AP242 semántico) para el comparador por intención."
+ ],
+ "revision_inventor": "2026-10-07: cada .ipt (Inventor 2021; HTC desde NX) abierto en Inventor 2027 sin guardar; unidad del documento, caja RangeBox e imagen isométrica (scripts/inventor/referencias_externas.ps1, experiments/referencias_externas/inventor/). Los .ipt traen las anotaciones 3D (PMI) nativas de Inventor."
 }

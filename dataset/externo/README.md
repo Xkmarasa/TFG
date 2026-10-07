@@ -11,9 +11,9 @@ Uso previsto: evaluar las reglas del generador frente a decisiones humanas reale
 | `leister/` | 13 bridas y adaptadores de Leister (STEP + PDF + DXF) | A mano, el autor (web con control antibots) | Del fabricante; no reproducir | 12 GOLD-A (179.537 con su DXF: el fabricante no publica el PDF 2D); 107.254 solo plano (no publica el STEP) |
 | `traceparts/` | Piloto: Leister 125.316, HepcoMotion BHF 16 y BEF 8, ANR | A mano, el autor (CAPTCHA) | Del fabricante | 1 GOLD-A, 2 SILVER-catálogo |
 | `nist/` | 11 piezas de prueba MBE PMI (CTC 1-5, FTC 6-11) + STC + HTC | Zips del NIST bajados por el autor, ordenados por pieza (E-036) | **Dominio público** | 11 MBD-PMI |
-| `preciousplastic/` | Planos y CAD de las máquinas de Precious Plastic (v2.0 y Pro) | Descarga automática desde GitHub (E-036) | CC BY-SA 4.0 (documentación) y MIT (código) | 78 GOLD-A en el Shredder Pro + ejes y bridas del Extrusion Pro |
+| `preciousplastic/` | Planos y CAD de las máquinas de Precious Plastic (v2.0 y Pro) | Descarga automática desde GitHub (E-036) | CC BY-SA 4.0 (documentación) y MIT (código) | 104 GOLD-A (78 Shredder Pro + 26 Extrusion Pro, 20 de ellos separados del conjunto en Inventor, E-037) |
 | `modelmania/` | 38 planos del concurso SOLIDWORKS Model Mania (2001-2025) | Descarga automática desde el blog (E-036) | Uso no comercial; no reproducir | 21 SOLO-PLANO |
-| `autodesk/` | Inventor 2022 Sample Files (ipt + idw + dwg) | Descarga automática (E-036); se repite a mano (las condiciones de la web prohíben la descarga con robots) | Uso personal no comercial; sin modificar ni redistribuir (ni la información derivada) | 11 GOLD-A con plano nativo |
+| `autodesk/` | Inventor 2022 Sample Files (ipt + idw + dwg) | Descarga manual del autor (2026-10-07; la automática de E-036 se sustituyó porque la web prohíbe la descarga con robots) | Uso personal no comercial; sin modificar ni redistribuir (ni la información derivada) | 10 planos de pieza acotados (.ipt + .idw), E-037 |
 
 Detalle de cada una en su `fichas.json`. Inventario y grados automáticos: `python scripts/validacion/inventario_externo.py` → `*/inventario.json` y `experiments/referencias_externas/inventario.md`.
 
@@ -76,12 +76,12 @@ Una referencia útil es un **par**: el modelo 3D de una pieza y **su** plano de 
 
 | Familia | Cubierto | Falta buscar |
 |---|---|---|
-| Ejes | Precious Plastic (Shaft 1 y 2 GOLD-A; Coupling shaft y Screw tras separar el 3D) | Ejes con chaveteros y escalones en planos con texto (UNE/ISO) |
-| Bridas | Leister (12), Precious Plastic Extrusion Pro (4) | — |
-| Casquillos | Leister, separadores de Precious Plastic | — |
-| Placas | Precious Plastic (placas de la caja y laterales), NIST CTC-01 y FTC-09 (MBD), Autodesk Vertical Plate | Placas mecanizadas con plano de taller con texto |
-| Soportes / escuadras | Autodesk (3 de chapa), Model Mania (sin 3D), Precious Plastic (L profile) | **Escuadras mecanizadas con 3D + plano** (la familia más débil) |
-| Bloques / carcasas | NIST FTC-07/08 (MBD), Autodesk Engine Case | Bloques mecanizados con plano ortográfico |
+| Ejes | Precious Plastic: Shaft 1 y 2 (hexagonales), Coupling shaft (H9/g9, chavetero) y Barrel, GOLD-A y con la caja validada en Inventor (E-037); Screw a revisar | Cubierto: 12 ejes comparados con las reglas en E-039 (`experiments/referencias_externas/ejes_pp.md`) |
+| Bridas | Leister (12), Precious Plastic Extrusion Pro (5), NIST CTC-05 y FTC-11 (MBD), Model Mania 2014/2017/2021 (sin 3D) | — |
+| Casquillos | Leister, separadores de Precious Plastic (Shredder y Extrusion Pro) | — |
+| Placas | Precious Plastic: 60 placas comparadas con las reglas en E-040 (56 de chapa o láser, 3 mecanizadas); NIST CTC-01 y FTC-09 (MBD); Autodesk Vertical Plate y placas de molde | **Placas mecanizadas** con plano de taller con texto (solo hay 3) |
+| Soportes / escuadras | NIST CTC-03 (chapa, MBD), Autodesk (3 de chapa), Precious Plastic (L profile), Model Mania 2001/2003/2022-2024 (sin 3D: modelarlos) | **Escuadras mecanizadas con 3D + plano** (la familia más débil) |
+| Bloques / carcasas | NIST CTC-02, FTC-06/07/08/10 y HTC (MBD), Precious Plastic Bearing body, Autodesk Engine Case, Model Mania 2011/2025 (sin 3D) | Bloques mecanizados con plano ortográfico con texto |
 | Huecos de las reglas (E-034) | Entrecaras: Shaft 1 y 2, CTC-01; roscas por designación: Shaft 1; conos: Leister; taladros: NIST HTC | Patrón de taladros cuadrado |
 
 ### Cómo añadir una fuente
@@ -89,4 +89,8 @@ Una referencia útil es un **par**: el modelo 3D de una pieza y **su** plano de 
 1. Crear `dataset/externo/<fuente>/` con una carpeta por pieza (o nombres con código de pieza).
 2. Ejecutar `python scripts/validacion/inventario_externo.py <fuente>` y revisar los grados propuestos.
 3. Escribir `fichas.json`: origen (URL exacta), fecha, licencia, grado por pieza y motivo, familia del TFG.
-4. Validar la correspondencia 3D ↔ plano en Inventor (caja del sólido frente a las cotas generales, como en E-033).
+4. Validar la correspondencia 3D ↔ plano en Inventor, con Inventor abierto:
+   - `scripts/inventor/referencias_externas.ps1 inspeccionar <lista> <salida.jsonl> <carpeta_png>` mide la unidad, la caja y los cuerpos y guarda una imagen; no guarda los originales;
+   - `python scripts/validacion/pares_inventor.py` contrasta la caja con las cotas del plano (E-037). La caja se ajusta a las facetas del sólido, porque `RangeBox` se infla con las superficies B-spline (E-038);
+   - con planos nativos (`.idw`), el modo `planos` del mismo script cuenta las cotas por tipo, y `SyntheticGen --huella <carpeta> <salida>` saca su huella sin escribir junto a los originales. Cuenta también las cotas por coordenadas y todas las hojas (E-038).
+5. Si el 3D es un conjunto, separar las piezas con `referencias_externas.ps1 separar <conjunto.step> <codigos.txt> <carpeta>`. Cada línea de `codigos.txt` lleva el código y el nombre de salida, separados por un tabulador.

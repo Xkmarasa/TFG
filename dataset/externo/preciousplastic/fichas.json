@@ -5,11 +5,11 @@
  "estructura": {
   "1. Shredder … 4. Extrusion": "máquinas v2.0 (2016): planos por pieza en PDF A4/A3 con el texto convertido en trazos (requiere OCR o transcripción) y un único STEP del conjunto por máquina (hay que separar las piezas en Inventor)",
   "5. Shredder Pro": "un STEP por pieza (1. 3D CAD/STEP) + plano PDF por pieza (3. 2D blueprints) con el mismo código (SHRPRO-V1 nnnn.nn) + DXF y STEP de las piezas de corte por láser",
-  "6. Extrusion Pro": "planos PDF por pieza (EXTPRO-V1 nnnn.nn); el 3D es un único conjunto (1. 3D CAD/Extruder.STEP, extraído del ZIP); las bridas y la caja eléctrica tienen además STEP por pieza (corte por láser)",
+  "6. Extrusion Pro": "planos PDF por pieza (EXTPRO-V1 nnnn.nn); 3D: el conjunto 1. 3D CAD/Extruder.STEP (161 piezas) y, desde el 2026-10-07, 1. 3D CAD/piezas/ con 20 STEP separados del conjunto en Inventor (uno por plano, con el código en el nombre); las bridas y la caja eléctrica tienen además STEP de corte por láser",
   "7. Sheetpress": "planos PDF por pieza (SPR-V1 nnnn.nn) y un STEP del conjunto"
  },
  "estilo": "Planos Pro (2020): ISO, primer diedro, mm, tolerancias generales ISO 2768-m (mecanizado) o ISO 2768-c (chapa), lámina A3 con cajetín (máquina, material, peso, escala, revisión). Mismas convenciones que el TFG (UNE-EN ISO).",
- "grado": "GOLD-A (Shredder Pro y las piezas con STEP propio); GOLD-B (v2.0 y Extrusion Pro hasta separar el 3D del conjunto)",
+ "grado": "GOLD-A: 104 pares STEP + plano por pieza (78 Shredder Pro, 26 Extrusion Pro); v2.0 y Sheetpress, GOLD-B hasta separar el 3D del conjunto",
  "advertencias": [
   "Las piezas de chapa cortada por láser (p. ej. SHRPRO-V1 1410.03 Squad) tienen muy pocas cotas: la geometría la define el DXF. No son buena referencia de acotación.",
   "Algunos PDF son planos de conjunto (nnnn.00, «assembly»): no se comparan como pieza.",
@@ -17,44 +17,179 @@
  ],
  "candidatos_por_familia": {
   "ejes": [
-   {"piece_id": "PP-SHRPRO-1120.13", "nombre": "Shaft 1", "notas": "eje hexagonal (entrecaras 50) con muñones Ø45 g6, chavetero (corte A-A), roscas M50x1,5 (detalles B y C), cotas con tolerancia; 610 mm; GOLD-A", "plano": "5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.13-A Shaft 1.pdf", "modelo": "5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.13-A Shaft 1.step"},
-   {"piece_id": "PP-SHRPRO-1130.02", "nombre": "Shaft 2", "notas": "segundo eje de cuchillas; GOLD-A", "plano": "5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1130.02-A Shaft 2.pdf", "modelo": "5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1130.02-A Shaft 2.step"},
-   {"piece_id": "PP-EXTPRO-1120.02", "nombre": "Coupling shaft", "notas": "eje con alojamiento Ø47 H9, Ø30 g9, chavetero y rosca M10; 3D dentro del conjunto Extruder.STEP; GOLD-B hasta separar la pieza", "plano": "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1120.02-A Coupling shaft.PDF"},
-   {"piece_id": "PP-EXTPRO-1100.02", "nombre": "Screw", "notas": "husillo de extrusión; 3D en el conjunto", "plano": "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1100.02-A Screw.PDF"},
-   {"piece_id": "PP-SHR2-AXE", "nombre": "Shredding axe (v2.0)", "notas": "eje hexagonal (entrecaras 27), Ø20, 318 / 148±0,1 / 85; texto en trazos; 3D en el conjunto", "plano": "1. Shredder/Blueprints/03_shredding axe.pdf"}
+   {
+    "piece_id": "PP-SHRPRO-1120.13",
+    "nombre": "Shaft 1",
+    "notas": "eje hexagonal (entrecaras 50) con muñones Ø45 g6, chavetero (corte A-A), roscas M50x1,5 (detalles B y C), cotas con tolerancia; 610 mm; GOLD-A; caja en Inventor 610 × 57,7 (vértices del hexágono) × 50,4: coincide",
+    "plano": "5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.13-A Shaft 1.pdf",
+    "modelo": "5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.13-A Shaft 1.step"
+   },
+   {
+    "piece_id": "PP-SHRPRO-1130.02",
+    "nombre": "Shaft 2",
+    "notas": "segundo eje de cuchillas, hexagonal; 695 mm; GOLD-A; caja coincide",
+    "plano": "5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1130.02-A Shaft 2.pdf",
+    "modelo": "5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1130.02-A Shaft 2.step"
+   },
+   {
+    "piece_id": "PP-EXTPRO-1120.02",
+    "nombre": "Coupling shaft",
+    "notas": "eje con alojamiento Ø47 H9, Ø30 g9, chavetero y rosca M10; 270 × Ø60; GOLD-A (STEP separado del conjunto, caja 3/3 en el plano)",
+    "plano": "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1120.02-A Coupling shaft.PDF",
+    "modelo": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1120.02-A Coupling shaft.step"
+   },
+   {
+    "piece_id": "PP-EXTPRO-1100.02",
+    "nombre": "Screw",
+    "notas": "husillo de extrusión de 790 × Ø30 h9; STEP separado del conjunto; caja ajustada coincide (E-038)",
+    "plano": "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1100.02-A Screw.PDF",
+    "modelo": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1100.02-A Screw.step"
+   },
+   {
+    "piece_id": "PP-SHR2-AXE",
+    "nombre": "Shredding axe (v2.0)",
+    "notas": "eje hexagonal (entrecaras 27), Ø20, 318 / 148±0,1 / 85; texto en trazos; 3D en el conjunto",
+    "plano": "1. Shredder/Blueprints/03_shredding axe.pdf"
+   },
+   {
+    "piece_id": "PP-EXTPRO-1140.01",
+    "nombre": "Barrel",
+    "notas": "barril (tubo) de 578 × Ø40; GOLD-A; caja coincide",
+    "modelo": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1140.01-A Barrel.step"
+   }
   ],
   "bridas": [
-   {"piece_id": "PP-EXTPRO-1110.02", "nombre": "Screw side flange", "notas": "GOLD-A (STEP de corte por láser)"},
-   {"piece_id": "PP-EXTPRO-1110.03", "nombre": "Motor side flange", "notas": "GOLD-A"},
-   {"piece_id": "PP-EXTPRO-1130.03", "nombre": "Barrel flange 2", "notas": "GOLD-A"},
-   {"piece_id": "PP-EXTPRO-1140.02", "nombre": "Barrel flange", "notas": "GOLD-A"}
+   {
+    "piece_id": "PP-EXTPRO-1110.02",
+    "nombre": "Screw side flange",
+    "notas": "GOLD-A (STEP de corte por láser); caja coincide (139,7 × 139,7 × 8 o 70 × 70 × 8)"
+   },
+   {
+    "piece_id": "PP-EXTPRO-1110.03",
+    "nombre": "Motor side flange",
+    "notas": "GOLD-A (STEP de corte por láser); caja coincide (139,7 × 139,7 × 8 o 70 × 70 × 8)"
+   },
+   {
+    "piece_id": "PP-EXTPRO-1130.03",
+    "nombre": "Barrel flange 2",
+    "notas": "GOLD-A (STEP de corte por láser); caja coincide (139,7 × 139,7 × 8 o 70 × 70 × 8)"
+   },
+   {
+    "piece_id": "PP-EXTPRO-1140.02",
+    "nombre": "Barrel flange",
+    "notas": "GOLD-A (STEP de corte por láser); caja coincide (139,7 × 139,7 × 8 o 70 × 70 × 8)"
+   },
+   {
+    "piece_id": "PP-EXTPRO-1130.02",
+    "nombre": "Barrel flange 1",
+    "notas": "80 × 80 × 24; STEP separado del conjunto; caja coincide"
+   }
   ],
   "casquillos": [
-   {"piece_id": "PP-SHRPRO-1000.02", "nombre": "Bearing-coupling spacer 10mm"},
-   {"piece_id": "PP-SHRPRO-1100.05", "nombre": "Bearing housing spacer"},
-   {"piece_id": "PP-SHRPRO-1100.06", "nombre": "Bearing spacer 6mm 1"},
-   {"piece_id": "PP-SHRPRO-1120.14", "nombre": "Spacer 4mm"}
+   {
+    "piece_id": "PP-SHRPRO-1000.02",
+    "nombre": "Bearing-coupling spacer 10mm"
+   },
+   {
+    "piece_id": "PP-SHRPRO-1100.05",
+    "nombre": "Bearing housing spacer"
+   },
+   {
+    "piece_id": "PP-SHRPRO-1100.06",
+    "nombre": "Bearing spacer 6mm 1"
+   },
+   {
+    "piece_id": "PP-SHRPRO-1120.14",
+    "nombre": "Spacer 4mm"
+   },
+   {
+    "piece_id": "PP-EXTPRO-1120.01",
+    "nombre": "Seal bearing spacer",
+    "notas": "Ø54 × 19; caja coincide"
+   },
+   {
+    "piece_id": "PP-EXTPRO-1110.01",
+    "nombre": "Flange spacer",
+    "notas": "139,7 × 26; caja coincide"
+   }
   ],
   "placas": [
-   {"piece_id": "PP-SHRPRO-1000.04", "nombre": "Motor mounting plate"},
-   {"piece_id": "PP-SHRPRO-1110.01", "nombre": "Top plate box"},
-   {"piece_id": "PP-SHRPRO-1110.03", "nombre": "Fixed blades plate 1"},
-   {"piece_id": "PP-SHRPRO-1110.05", "nombre": "Bearing side plate 1", "notas": "serie 1110.05-1110.10: seis variantes"},
-   {"piece_id": "PP-SHRPRO-1420.10", "nombre": "Gusset plate"}
+   {
+    "piece_id": "PP-SHRPRO-1000.04",
+    "nombre": "Motor mounting plate"
+   },
+   {
+    "piece_id": "PP-SHRPRO-1110.01",
+    "nombre": "Top plate box"
+   },
+   {
+    "piece_id": "PP-SHRPRO-1110.03",
+    "nombre": "Fixed blades plate 1"
+   },
+   {
+    "piece_id": "PP-SHRPRO-1110.05",
+    "nombre": "Bearing side plate 1",
+    "notas": "serie 1110.05-1110.10: seis variantes"
+   },
+   {
+    "piece_id": "PP-SHRPRO-1420.10",
+    "nombre": "Gusset plate"
+   }
   ],
   "soportes_escuadras": [
-   {"piece_id": "PP-SHRPRO-1410.02", "nombre": "L profile"},
-   {"piece_id": "PP-SHRPRO-1410.03", "nombre": "Squad", "notas": "una sola cota (pieza de láser): mala referencia"},
-   {"piece_id": "PP-SHR2-BRACKET", "nombre": "Shredding bracket top / bottom (v2.0)", "notas": "texto en trazos", "plano": "1. Shredder/Blueprints/04_shredding bracket top.pdf"}
+   {
+    "piece_id": "PP-SHRPRO-1410.02",
+    "nombre": "L profile"
+   },
+   {
+    "piece_id": "PP-SHRPRO-1410.03",
+    "nombre": "Squad",
+    "notas": "una sola cota (pieza de láser): mala referencia"
+   },
+   {
+    "piece_id": "PP-SHR2-BRACKET",
+    "nombre": "Shredding bracket top / bottom (v2.0)",
+    "notas": "texto en trazos",
+    "plano": "1. Shredder/Blueprints/04_shredding bracket top.pdf"
+   }
   ],
   "bloques_carcasas": [
-   {"piece_id": "PP-SHRPRO-1420.01", "nombre": "Elec box front", "notas": "chapa plegada; serie 1420.01-1420.09"}
+   {
+    "piece_id": "PP-SHRPRO-1420.01",
+    "nombre": "Elec box front",
+    "notas": "chapa plegada; serie 1420.01-1420.09"
+   },
+   {
+    "piece_id": "PP-EXTPRO-1121.02",
+    "nombre": "Bearing body",
+    "notas": "cuerpo de rodamientos 80 × 80 × 73; caja coincide"
+   }
   ]
  },
  "inventario": "inventario.json (automático: scripts/validacion/inventario_externo.py)",
  "pendiente": [
-  "Abrir en Inventor los candidatos y confirmar familia, unidades y que el STEP coincide con el plano (como en E-033).",
-  "Separar en Inventor las piezas de los conjuntos (Extruder.STEP y los STEP v2.0) para los candidatos GOLD-B.",
-  "Extender el extractor de cotas del PDF a la fuente de estos planos (SolidWorks) y el lector de geometría a piezas no de revolución."
- ]
+  "Separar en Inventor las piezas de los conjuntos v2.0 y de la Sheetpress si hacen falta (mismo script, modo separar)."
+ ],
+ "validacion_inventor": {
+  "fecha": "2026-10-07",
+  "metodo": "Cada STEP abierto en Inventor 2027 sin guardar (scripts/inventor/referencias_externas.ps1); caja ajustada a las facetas del sólido (E-038; RangeBox se infla con las superficies B-spline) frente a los números del plano PDF (scripts/validacion/pares_inventor.py). Coincide si la mayor dimensión y otra más aparecen como cota (±0,6 mm o ±1 %).",
+  "resultado": "116 STEP por pieza, todos en mm; 113 de un solo cuerpo y 3 soldados de varios perfiles (SHRPRO-V1 1410.01 Frame, EXTPRO-V1 2000.01 Electronics box support y 3000.01 Main frame). 76 coinciden con su plano, 26 a revisar y 14 sin plano PDF (chapas de láser con solo DXF).",
+  "a_revisar": "Formas cuyo contorno no se acota como caja: 12 variantes de la cuchilla de 6 dientes, 2 engranajes (módulo y dientes), 3 mallas, chapas con el espesor en el cajetín, tolva cónica, bastidor soldado y 4 piezas sueltas. El husillo (EXTPRO-V1 1100.02), que con RangeBox salía 792,3 × 37,4 mm, mide 790 × 29,7 con la caja ajustada: coincide con el plano (790, Ø30 h9).",
+  "detalle": "experiments/referencias_externas/inventor/pares.md"
+ },
+ "comparacion_reglas": {
+  "entrada": "E-039",
+  "informe": "experiments/referencias_externas/ejes_pp.md",
+  "piezas": "32 de revolución (12 ejes y 20 discos), elegidas automáticamente; fuera el husillo (superficie helicoidal) y las piezas que no son de revolución completa",
+  "resultado": "243 cotas del delineante y 229 de las reglas. Las reglas reproducen el 70 % de lo humano (86 % con formas equivalentes). El delineante acota igual el 66 % de las cotas distintas de las reglas (74 % por filas, como en E-034; 70 % con equivalentes). Ejes: 63 % / 53 %; discos: 76 % / 78 %.",
+  "faltan_en_las_reglas": "entrecaras (10), chaveteros interiores (8) y radios de acuerdo (4)",
+  "convenciones_distintas": "longitudes en cadena (15), Ø dado como radio (10), chavetero por centros (7), t1 en lugar de d − t1 (3)"
+ },
+ "comparacion_placas": {
+  "entrada": "E-040",
+  "informe": "experiments/referencias_externas/placas_pp.md",
+  "piezas": "60 placas (56 ISO 2768-c, chapa o láser; 3 ISO 2768-m, mecanizadas; 1 sin tolerancia legible)",
+  "resultado": "255 cotas del delineante y 574 de las reglas. Las reglas reproducen el 67 % de lo humano (78 % con equivalentes). El delineante acota el 30 % de las cotas distintas de las reglas (chapa 28 %, mecanizadas 56 %).",
+  "observacion": "En chapa de láser el plano no sitúa los taladros ni las ventanas: los define el DXF. 3 placas de la tolva: «t=2» en el plano, 1,5 mm en el 3D."
+ }
 }

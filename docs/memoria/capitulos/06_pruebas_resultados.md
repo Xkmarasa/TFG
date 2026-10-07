@@ -114,8 +114,8 @@ La conclusión es doble: las reglas de bridas y casquillos coinciden con la prá
 
 | Fuente | Contenido | Licencia | Pares útiles |
 |---|---|---|---|
-| NIST MBE PMI | 11 piezas mecanizadas con GD&T: placas, caja y tapa | Dominio público | 11 MBD-PMI |
-| Precious Plastic | Máquinas de reciclaje de plástico de código abierto: STEP y plano por pieza | CC BY-SA 4.0 (documentación) | 84 GOLD-A |
+| NIST MBE PMI | 11 piezas mecanizadas con GD&T: placas, bloques, caja, tapa, soporte de chapa y disco | Dominio público | 11 MBD-PMI |
+| Precious Plastic | Máquinas de reciclaje de plástico de código abierto: STEP y plano por pieza | CC BY-SA 4.0 (documentación) | 104 GOLD-A (E-037) |
 | Inventor Sample Files 2022 | Piezas y planos nativos de Inventor | Uso personal no comercial, sin modificar ni redistribuir | 11 GOLD-A |
 | SOLIDWORKS Model Mania | Planos de concurso (2001-2025), sin 3D | Uso no comercial | 21 SOLO-PLANO |
 
@@ -131,7 +131,97 @@ Los planos del Shredder Pro de Precious Plastic siguen las convenciones del TFG:
 
 Se descartó McMaster-Carr: sus condiciones limitan los modelos a decidir una compra y prohíben guardar copias. También se descartaron los planos generados automáticamente desde el 3D, que no reflejan decisiones humanas. La guía de qué formatos buscar está en `dataset/externo/README.md`.
 
+**Revisión en Inventor (E-037).** Como con Leister, cada modelo se abrió en Inventor sin guardarlo. Para cada uno se midieron la unidad y la caja, y se comparó la caja con las cotas de su plano. El proceso se automatizó con un script sobre la API de Inventor:
+
+- 128 modelos se inspeccionaron en 13 minutos, sin errores.
+- De los 102 STEP de Precious Plastic que tienen plano en PDF, 76 coinciden con él (con la caja ajustada de E-038).
+- Los 26 restantes son, casi todos, formas cuyo contorno no se acota como caja: engranajes, cuchillas, mallas y chapas con el espesor en el cajetín.
+
+El 3D del Extrusion Pro solo existía como un conjunto de 161 piezas. El mismo script exportó las 20 piezas que tienen plano, y los pares del Extrusion Pro pasaron de 6 a 26. Entre ellas está un eje con alojamiento H9, apoyo g9 y chavetero, que coincide con su plano.
+
+Las fichas quedan completas:
+
+- **NIST:** unidades (unas piezas en mm, otras en pulgadas) y familias: placas, bloques y carcasas, un soporte de chapa, una brida y un disco.
+- **Model Mania:** todo en tercer diedro y mm. Sirven sobre todo para soportes y bloques, las familias con menos referencias.
+- **Autodesk:** de sus 37 planos nativos, 10 son planos de pieza acotados y útiles como pares: una placa, dos placas y dos insertos de molde, tres soportes de chapa y dos carcasas. El autor descargó el paquete a mano, porque las condiciones de la web prohíben descargarlo con robots, y solo se publican resultados agregados.
+
+**Dos correcciones de medida (E-038).** La revisión destapó dos fallos en las herramientas de medida.
+
+- **Cotas por coordenadas y hojas.** El lector de planos reutilizado solo contaba las cotas generales y la huella solo miraba la primera hoja. Por eso, en un inserto de molde contaba 4 cotas cuando el plano tiene 21.
+  - El lector lee ahora también las cotas por coordenadas, como lineales, y la huella añade las demás hojas.
+  - En los 37 planos de Autodesk hay 190 cotas por coordenadas frente a 288 generales: el 40 % era invisible.
+  - Ahora la huella cuenta exactamente las cotas de los 10 planos útiles.
+  - El generador no crea cotas por coordenadas y sus planos tienen una sola hoja. Una muestra de las cinco familias confirma que su medida no cambia.
+- **Caja ajustada.** La caja rápida de Inventor se infla con las superficies B-spline. El husillo daba 792,3 × 37 mm frente a 790 × Ø30 en el plano. Con la caja ajustada a las facetas del sólido mide 790 × 29,7 y coincide.
+
 ![Lámina del caso de prueba CTC-01 del NIST (dominio público): vista isométrica del modelo con cotas y tolerancias; no es un plano de vistas y el texto de las cotas está dibujado con trazos.](img/2026-10-06_nist_ctc01_mbd.png)
+
+### Comparación con planos de taller: ejes y discos (E-039)
+
+La comparación de E-034 se repitió con los planos de taller de Precious Plastic y, por primera vez, con ejes. Se usaron todas las piezas de revolución de los pares validados, elegidas automáticamente: 12 ejes y 20 discos (bridas, separadores y casquillos). Quedaron fuera el husillo de extrusión, cuya superficie helicoidal no tratan las reglas, y las piezas que no son de revolución completa.
+
+Las reglas para cada geometría son:
+
+- **ejes:** R-E2 a R-E6 (Ø de cada tramo, longitudes desde una cara, chaflanes y chavetero);
+- **discos:** R-B2b, R-B5 y R-C2 a R-C4;
+- **taladros:** R-B4.
+
+Como R-E3 mide «desde la cara izquierda», que depende de cómo se dibuje la pieza, cada pieza se compara desde sus dos extremos y se toma el que explica más cotas.
+
+Para leer estos planos hizo falta un extractor propio, porque SolidWorks no exporta el símbolo Ø como texto sino como un trazo junto al número. Además hubo que descartar las tolerancias, que aparecen como números sueltos, y reconocer los ajustes, los radios y las notas.
+
+| Medida | Leister (cliente, E-034/E-035) | Precious Plastic (taller, E-039) |
+|---|---|---|
+| Planos | 13 (bridas y casquillos) | 32 (12 ejes, 20 discos) |
+| Cotas del delineante / de las reglas | 84 / 123 | 243 / 229 |
+| Lo que acota el delineante y reproducen las reglas | 70 % (87 % con formas equivalentes) | 70 % (86 %) |
+| Lo que acotarían las reglas y acota el delineante (por filas) | 48 % | 74 % (66 % en cotas distintas; 70 % con equivalentes) |
+
+Por familias, los discos coinciden más (76 % y 78 %) que los ejes (63 % y 53 %).
+
+**Lectura.** Las reglas reproducen la misma parte de lo que acota el delineante en las dos fuentes. En cambio, en los planos de taller el delineante pone muchas más cotas de las que propondrían las reglas: el 74 %, frente al 48 % de Leister. La diferencia con Leister se debía, sobre todo, a que eran planos para el cliente. Es un argumento a favor de que el objetivo del generador sea el plano de taller completo (duda 4 para el tutor).
+
+Las diferencias se reparten en dos grupos:
+
+- **Misma información con otra forma** (39 cotas):
+  - longitudes en cadena desde otro escalón;
+  - Ø dados como radio, sobre todo los de los agujeros;
+  - Ø sin símbolo;
+  - el chavetero situado y medido por los centros de sus extremos;
+  - su profundidad dada como t1 en lugar de d − t1;
+  - cotas desde el eje.
+- **Casos que las reglas no tratan:**
+  - entrecaras de ejes hexagonales y de agujeros hexagonales (10);
+  - chaveteros interiores de cubos de engranajes y separadores (8);
+  - radios de acuerdo (4).
+
+Solo el 4 % de las cotas del delineante no se explica con la geometría. Lo que «sobra» en las reglas son, sobre todo:
+
+- posiciones de gargantas y salidas de rosca que el delineante acota en detalles o en cadena;
+- chaflanes que deja a la nota general;
+- la longitud total del chavetero, cuando él da la distancia entre centros.
+
+### Comparación con planos de placas (E-040)
+
+Las placas son la mitad del dataset sintético, pero el comparador solo leía piezas de revolución. Se añadió un lector de piezas planas que obtiene del STEP:
+
+- el espesor, el largo y el ancho, con la orientación de área mínima, porque algunas placas están giradas en su archivo;
+- los taladros, que son los contornos interiores circulares de la cara de la placa. Así no se confunden con los alivios de esquina de las muescas de corte por láser;
+- las ventanas y los radios del perfil.
+
+Las reglas comparadas son las de placas del generador: R-P2 (L, W y situación de taladros y ventanas desde una esquina), R-P3 (Ø por nota), R-P5, R-P6 y R-P7. Cada placa se prueba desde sus cuatro esquinas.
+
+| Placas de Precious Plastic | Planos | Lo humano que reproducen las reglas | Reglas distintas que acota el delineante |
+|---|---|---|---|
+| Chapa o corte por láser (ISO 2768-c) | 56 | 68 % | 28 % |
+| Mecanizadas (ISO 2768-m) | 3 | 75 % | 56 % |
+| Todas (incluida una sin tolerancia legible) | 60 | 67 % (78 % con formas equivalentes) | 30 % |
+
+Lo que acota el delineante lo reproducen las reglas en la misma proporción que en ejes y bridas (alrededor del 70 %). Lo contrario no se cumple: en chapa de corte por láser el delineante **no sitúa los taladros ni las ventanas**, porque la geometría la define el archivo de corte (DXF) y el plano solo da el largo, el ancho, el espesor y alguna distancia entre centros. Es un tipo de plano distinto del de taller. Por eso «sobran» en las reglas la situación de 148 taladros y 100 ventanas.
+
+Las tres placas mecanizadas dan el 56 %, en línea con los ejes y discos de taller, pero son pocas para concluir. Las placas mecanizadas de Autodesk (placa vertical y placas de molde) pueden completar esta parte.
+
+La comparación también detectó una discrepancia en la propia fuente: en tres placas de la tolva el plano indica 2 mm de espesor y el modelo, 1,5 mm.
 
 ## Primeros modelos de aprendizaje automático (Fase 6)
 

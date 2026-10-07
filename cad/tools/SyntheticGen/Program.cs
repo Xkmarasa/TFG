@@ -32,7 +32,7 @@ switch (mode)
         ReQa.Run(app, Path.GetFullPath(args[1]), Log);
         break;
     case "--huella":
-        Huella.Run(app, Path.GetFullPath(args[1]), Log);
+        Huella.Run(app, Path.GetFullPath(args[1]), Log, args.Length > 2 ? Path.GetFullPath(args[2]) : null);
         break;
     case "--probe-hole":
         ProbeHole.Run(app, Log);

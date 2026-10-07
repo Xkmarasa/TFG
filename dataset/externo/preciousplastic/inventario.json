@@ -3,13 +3,13 @@
  "roles": {
   "plano_2d": 392,
   "3d_nativo": 4,
-  "3d_neutro": 175,
+  "3d_neutro": 195,
   "comprimido": 2,
-  "documentacion": 7
+  "documentacion": 8
  },
  "grados": {
-  "GOLD-A": 91,
-  "SOLO-PLANO": 77,
+  "GOLD-A": 111,
+  "SOLO-PLANO": 57,
   "SOLO-3D": 12
  },
  "piezas": [
@@ -1132,6 +1132,7 @@
    "archivos": [
     "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/Extruder.STEP",
     "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/Extruder.STEP.zip",
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/_piezas_del_conjunto.txt",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/00_How-to-make-cone-hopper.pdf",
     "6. Extrusion Pro/Extrusion Pro Files/4. Schematic/Extruder Graphic Circuit Diagram.pdf",
     "6. Extrusion Pro/Extrusion Pro Files/5. BOM/Extruder BOM.xlsx",
@@ -1166,25 +1167,28 @@
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1100.01",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1100.01-A Nozzle.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1100.01-A Nozzle.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1100.01-A Nozzle.PDF"
    ]
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1100.02",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1100.02-A Screw.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1100.02-A Screw.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1100.02-A Screw.PDF"
    ]
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1100.03",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1100.03-A Screw tip.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1100.03-A Screw tip.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1100.03-A Screw tip.PDF"
    ]
   },
@@ -1198,9 +1202,10 @@
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1110.01",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1110.01-A - Flange spacer.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1110.01-A Flange spacer.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1110.01-A - Flange spacer.PDF"
    ]
   },
@@ -1234,17 +1239,19 @@
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1120.01",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1120.01-A Seal bearing spacer.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1120.01-A Seal bearing spacer.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1120.01-A Seal bearing spacer.PDF"
    ]
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1120.02",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1120.02-A Coupling shaft.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1120.02-A Coupling shaft.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1120.02-A Coupling shaft.PDF"
    ]
   },
@@ -1258,17 +1265,19 @@
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1121.01",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1121.01-A Transition Piece.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1121.01-A Transition Piece.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1121.01-A Transition Piece.PDF"
    ]
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1121.02",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1121.02-A Bearing body.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1121.02-A Bearing body.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1121.02-A Bearing body.PDF"
    ]
   },
@@ -1282,17 +1291,19 @@
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1130.01",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1130.01-A Barrel inlet.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1130.01-A Barrel inlet.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1130.01-A Barrel inlet.PDF"
    ]
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1130.02",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1130.02-A Barrel flange 1.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1130.02-A Barrel flange 1.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1130.02-A Barrel flange 1.PDF"
    ]
   },
@@ -1316,9 +1327,10 @@
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1140.01",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1140.01-A Barrel.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1140.01-A Barrel.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1140.01-A Barrel.PDF"
    ]
   },
@@ -1334,9 +1346,10 @@
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1140.03",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1140.03-A Barrel tip.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1140.03-A Barrel tip.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1140.03-A Barrel tip.PDF"
    ]
   },
@@ -1350,41 +1363,46 @@
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1200.01",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1200.01-A - Top.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1200.01-A Top.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1200.01-A - Top.PDF"
    ]
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1200.02",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1200.02-A - Bottom.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1200.02-A Bottom.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1200.02-A - Bottom.PDF"
    ]
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1200.03",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1200.03-A Insulation.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1200.03-A Insulation.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1200.03-A Insulation.PDF"
    ]
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 1200.04",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1200.04-A - Cone hopper.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1200.04-A Cone hopper.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1200.04-A - Cone hopper.PDF"
    ]
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 2000.01",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 2000.01-A Electronics box support.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 2000.01-A Electronics box support.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 2000.01-A Electronics box support.PDF"
    ]
   },
@@ -1460,25 +1478,28 @@
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 3000.01",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 3000.01-A Main frame.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 3000.01-A Main frame.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 3000.01-A Main frame.PDF"
    ]
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 3000.02",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 3000.02-A Top shelf.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 3000.02-A Top shelf.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 3000.02-A Top shelf.PDF"
    ]
   },
   {
    "pieza": "6. Extrusion Pro/EXTPRO-V1 3000.03",
-   "grado": "SOLO-PLANO",
-   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "grado": "GOLD-A",
+   "motivo": "3D (.step) + plano legible (6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 3000.03-A Bottom shelf.PDF)",
    "archivos": [
+    "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 3000.03-A Bottom shelf.step",
     "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 3000.03-A Bottom shelf.PDF"
    ]
   },
@@ -8029,6 +8050,353 @@
    "rol": "comprimido",
    "bytes": 31910688,
    "info": {}
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/_piezas_del_conjunto.txt",
+   "tipo": ".txt",
+   "rol": "documentacion",
+   "bytes": 2372,
+   "info": {}
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1100.01-A Nozzle.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 36598,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1100.02-A Screw.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 2227516,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1100.03-A Screw tip.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 26281,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1110.01-A Flange spacer.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 10836,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1120.01-A Seal bearing spacer.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 13903,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1120.02-A Coupling shaft.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 27517,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1121.01-A Transition Piece.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 126754,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1121.02-A Bearing body.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 47336,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1130.01-A Barrel inlet.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 24211,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1130.02-A Barrel flange 1.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 31796,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1140.01-A Barrel.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 10777,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1140.03-A Barrel tip.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 33712,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1200.01-A Top.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 24319,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1200.02-A Bottom.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 11468,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1200.03-A Insulation.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 82545,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1200.04-A Cone hopper.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 610627,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 2000.01-A Electronics box support.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 115431,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 10,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 3000.01-A Main frame.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 567833,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 24,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 3000.02-A Top shelf.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 31658,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 3000.03-A Bottom shelf.step",
+   "tipo": ".step",
+   "rol": "3d_neutro",
+   "bytes": 10764,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
   },
   {
    "ruta": "6. Extrusion Pro/Extrusion Pro Files/2. Laser cut files/DXF/Electronics box (1mm_CarbonSteel)/EXTPRO-V1 2100.01-A Cover - QTY_1.DXF",

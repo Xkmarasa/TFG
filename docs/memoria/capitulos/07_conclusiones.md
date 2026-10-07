@@ -22,6 +22,20 @@
 6. **Separar restricción, heurística y estilo** delimita qué puede aprenderse de los datos sintéticos y qué exige planos de referencia.
 7. **Con datos sintéticos, el aprendizaje automático solo reaprende las reglas del generador.** Los primeros modelos lo confirman: sirven para verificar el circuito, pero no miden calidad profesional. Las decisiones de estilo, como el lado de colocación, son las más difíciles y exigen planos de referencia.
 8. **La restricción de coste cero es viable** para un TFG de este tipo: licencia educativa, software libre y normas accesibles a través de la Biblioteca UPV.
+9. **Las reglas del generador coinciden con la práctica de delineantes reales en lo esencial.** Se compararon dos fuentes distintas con sus modelos 3D:
+   - Leister: 13 planos de cliente;
+   - Precious Plastic: 32 planos de taller de ejes y discos.
+
+   En las dos, las reglas reproducen alrededor del 70 % de lo que acota el delineante, y el 86–87 % si se cuentan las formas equivalentes de dar la misma información. En los planos de taller, además, el delineante pone el 74 % de las cotas que propondrían las reglas (el 48 % en los de cliente). En 60 placas (E-040) se repite el 67 % en un sentido, pero en el otro baja al 30 %. La razón es que la mayoría son de chapa cortada por láser: la define su archivo de corte y el plano no sitúa los taladros.
+
+Lo que falta en las reglas es concreto y abordable: entrecaras, chaveteros interiores, conos y roscas por designación. Además, el tipo de plano (de taller, de cliente o de chapa) decide qué cotas se esperan. [PENDIENTE: confirmar con el tutor qué se incorpora y qué tipo de plano es el objetivo (dudas 4 y 5).]
+10. **Las referencias externas exigen herramientas propias de lectura y de verificación.** Cada fuente codifica el plano de una forma distinta:
+    - texto con fuentes de símbolos en Solid Edge;
+    - símbolos dibujados en SolidWorks;
+    - cotas con texto en trazos o solo como PMI 3D en el NIST;
+    - cotas por coordenadas en Inventor.
+
+    Hubo que validar a mano cada extractor y corregir dos fallos de medida del validador antes de dar ninguna cifra.
 
 ## Relación con los estudios cursados
 
@@ -32,3 +46,4 @@
 - Medir antes de cambiar. Cada mejora se adoptó tras una comparación A/B con las mismas semillas.
 - Registrar cada paso en la bitácora desde el primer día. Esta memoria se ha podido redactar a partir de ella.
 - En la automatización de CAD, muchos errores son de estado: documentos que no han terminado de cargar, bocetos sobreacotados o documentos huérfanos tras un fallo. Conviene comprobar el estado antes de actuar y cerrar siempre lo que se abre.
+- Con datos de terceros hay que leer dos cosas antes de descargar nada: la licencia del archivo y las condiciones de la web. Las de Autodesk prohíben la descarga automática, y la copia obtenida así se sustituyó por una descarga manual.

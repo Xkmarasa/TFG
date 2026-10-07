@@ -1985,6 +1985,10 @@
         {
           "decision": "Licencia de Precious Plastic: CC BY-SA 4.0 para la documentación (planos) y MIT para el código.",
           "justificacion": "Lo declara el LICENSE.md de OneArmyWorld (2020) incluido en el Shredder Pro; la raíz del repositorio no tiene licencia. Permite el uso académico con atribución; reproducir una figura obliga a atribuirla y a mantener la misma licencia."
+        },
+        {
+          "decision": "Inventor Sample Files: uso local, sin modificar, sin redistribuir y solo resultados agregados en la memoria; su inventario no se sube al repositorio.",
+          "justificacion": "Las condiciones de la web de Autodesk (§5, revisadas por el autor el 2026-10-07, tarea A6) permiten descargar los materiales solo para uso personal, informativo y no comercial, sin modificarlos ni redistribuirlos, y los Terms of Use (§13) atribuyen a Autodesk la información derivada de sus materiales. La lista de archivos (inventario.json) se queda en local."
         }
       ],
       "problemas": [
@@ -2007,6 +2011,10 @@
         {
           "problema": "La descarga del paquete de Autodesk se cortaba a 232 MB y el servidor no admitía reanudar.",
           "solucion": "Descarga completa de nuevo por HTTP/1.1."
+        },
+        {
+          "problema": "Las condiciones de la web de Autodesk (§10) prohíben recuperar contenido con robots o herramientas de IA sin consentimiento escrito, y el zip de muestras se había descargado automáticamente.",
+          "solucion": "El autor vuelve a descargarlo a mano desde el navegador y se extrae encima de la copia; la guía «Qué buscar» pide leer también las condiciones de la web, no solo la licencia del archivo."
         }
       ],
       "pruebas": [
@@ -2043,6 +2051,331 @@
           "pie": "NIST CTC-01 (dominio público): lámina PMI con vista isométrica anotada; no es un plano ortográfico y el texto de las cotas está dibujado con trazos."
         }
       ]
+    },
+    {
+      "id": "E-037",
+      "fecha": "2026-10-07",
+      "titulo": "Referencias externas revisadas en Inventor: medidas, separación del Extrusion Pro, planos de Autodesk y fichas completas",
+      "fase": "Validación — referencias humanas",
+      "contexto": "Tras E-036 quedaban tareas: completar los campos [verificar] de las fichas (forma, familia y unidades) y comprobar que cada STEP corresponde a su plano, como se hizo con Leister en E-033. Además, el Extrusion Pro de Precious Plastic solo tenía el 3D como un conjunto de 161 piezas. El autor dejó Inventor 2027 abierto y borró los zips del NIST.",
+      "pasos": [
+        "Script scripts/inventor/referencias_externas.ps1 (C# sobre la API de Inventor, como eje_001_detalles.ps1) con dos modos. inspeccionar: abre cada modelo sin guardar, mide la unidad del documento, la caja (RangeBox), los cuerpos, el volumen y los tipos de cara, y guarda una imagen isométrica. separar: abre un STEP de conjunto y exporta a STEP cada pieza pedida por su código.",
+        "Separación del Extrusion Pro: de Extruder.STEP (161 piezas) se exportaron las 20 que tienen plano y no tenían STEP propio, con el código en el nombre (1. 3D CAD/piezas/). Tardó 2 min 18 s.",
+        "Inspección de 128 modelos: los 11 .ipt del NIST, el HTC (desde NX) y 116 STEP por pieza de Precious Plastic, en 13 minutos y sin errores.",
+        "Script scripts/validacion/pares_inventor.py: contrasta la caja de cada pieza con los números de su plano PDF. Una pieza coincide si la mayor dimensión y otra más aparecen como cota (±0,6 mm o ±1 %).",
+        "Revisión visual: las imágenes de las 12 piezas del NIST y los 38 planos de Model Mania (hojas de contacto), para anotar forma, familia y unidades en las fichas.",
+        "Se comprobó tras cada paso que Inventor no había escrito nada junto a los originales.",
+        "Autodesk: el autor volvió a descargar a mano el zip de muestras (mismo MD5 que la copia automática). Se extrajo encima de la anterior, que se eliminó.",
+        "Modo planos del script: abre cada .idw sin guardar y cuenta hojas, vistas por tipo, cotas, notas de taladro y globos; anota formato, escala y modelo referenciado. Se aplicó a los 37 planos de Autodesk.",
+        "SyntheticGen --huella acepta una carpeta de salida opcional (<plano>.huella.json). Así no escribe junto a planos de terceros, y los planos de una misma carpeta no se pisan. Se generaron las huellas de los 37 planos de Autodesk."
+      ],
+      "decisiones": [
+        {
+          "decision": "Exportar las piezas separadas a STEP con el código del plano en el nombre, y no como .ipt.",
+          "justificacion": "El inventario y el lector propio trabajan con STEP, y el código es la clave que empareja el modelo con su plano. No se guarda nada sobre el conjunto original."
+        },
+        {
+          "decision": "Validar la correspondencia con la caja de Inventor frente a los números del plano.",
+          "justificacion": "Es el criterio de E-033, ahora automático para 100 piezas. La caja RangeBox puede ser hasta ~0,5 mm mayor que la real; de ahí la tolerancia."
+        },
+        {
+          "decision": "Las piezas que no coinciden se clasifican, no se descartan.",
+          "justificacion": "Casi todas son formas cuyo contorno no se acota como caja (engranajes, cuchillas, mallas, chapas con el espesor en el cajetín). Descartarlas perdería piezas válidas."
+        },
+        {
+          "decision": "La salida bruta (inspeccion.jsonl, con rutas absolutas) y las imágenes se quedan en local; al repositorio van pares.json y pares.md.",
+          "justificacion": "Las imágenes son renders de modelos de terceros, y las rutas absolutas incluyen datos del equipo del autor."
+        },
+        {
+          "decision": "Carpeta de salida opcional en --huella, sin cambiar el comportamiento por defecto.",
+          "justificacion": "Las condiciones de Autodesk no permiten modificar sus materiales; además, huella.json junto a cada .idw se sobrescribía en carpetas con varios planos (PC Chassis tiene dos)."
+        },
+        {
+          "decision": "La salida derivada de Autodesk (planos.jsonl, huellas e imágenes) se queda en local.",
+          "justificacion": "Sus Terms of Use atribuyen a Autodesk la información derivada de sus materiales (A6)."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "En la clase C#, File y Path eran ambiguos entre System.IO e Inventor.",
+          "solucion": "Se cualificaron como System.IO.File, System.IO.Path y System.IO.Directory."
+        },
+        {
+          "problema": "La imagen de NIST FTC-07 salió casi vacía: el encuadre incluye las notas PMI, que están lejos de la pieza.",
+          "solucion": "La forma se tomó del nombre del caso (caja del conjunto FTC 7-8-9-10) y de su caja (312 × 136 × 223 mm)."
+        },
+        {
+          "problema": "La huella cuenta menos cotas que el plano: 4 frente a 21 en un inserto de molde y 6 frente a 35 en Hard Drive Bracket.",
+          "solucion": "SnapshotReader (reutilizado de 3DDescomposer) solo lee las cotas generales, sin las de coordenadas ni los conjuntos de línea base o cadena, y --huella solo mira la primera hoja. Queda como mejora pendiente del validador B; mientras tanto, el recuento completo es el del modo planos."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "NIST en Inventor.",
+          "resultado": "CTC-01, CTC-02, CTC-04, FTC-10 y FTC-11 están en mm; CTC-03, CTC-05, FTC-06 a FTC-09 y HTC, en pulgadas. Por familias: placas (CTC-01, CTC-04 y FTC-09), bloques y carcasas (CTC-02, FTC-06, FTC-07, FTC-08, FTC-10 y HTC), soporte de chapa (CTC-03), brida con columna (CTC-05) y disco (FTC-11). Los .ipt traen la PMI como anotaciones 3D nativas de Inventor."
+        },
+        {
+          "prueba": "Precious Plastic, caja frente a plano.",
+          "resultado": "116 STEP, todos en mm (113 de un cuerpo y 3 soldados). 75 coinciden, 27 a revisar y 14 sin plano PDF (chapas de láser con solo DXF). Coinciden los candidatos de ejes (Shaft 1, Shaft 2, Coupling shaft, Barrel), bridas (las cuatro de corte por láser y Barrel flange 1), separadores y placas. Caso dudoso: el husillo (3D 792,3 mm frente a 790 en el plano)."
+        },
+        {
+          "prueba": "Inventario tras la separación.",
+          "resultado": "Precious Plastic pasa de 84 a 104 pares GOLD-A por pieza: 78 del Shredder Pro y 26 del Extrusion Pro, que antes tenía 6."
+        },
+        {
+          "prueba": "Model Mania.",
+          "resultado": "21 años, todos en tercer diedro y mm. Útiles para las familias que faltan: soportes (2001, 2003, 2022, 2023 y 2024), bloques (2011 y 2025) y bridas o discos (2014, 2017 y 2021). Las formas libres (2004-2006) no sirven para las reglas."
+        },
+        {
+          "prueba": "Planos de Autodesk.",
+          "resultado": "37 .idw revisados sin errores. Útiles como pares 10 planos de pieza: Vertical Plate (placa, 20 cotas, tabla de taladros), dos placas de molde Switch (16 y 20 cotas, mm), dos insertos de molde Fan Cover (20-21 cotas por coordenadas), tres soportes de chapa (Hard Drive Bracket, Mounting Bracket y Back Bracket), Engine Case (carcasa, 4 hojas, 51 cotas) y Oil Pan. Flower, Hairdryer y Speedometer no tienen cotas. Estilo ANSI; unidades según el plano."
+        },
+        {
+          "prueba": "SyntheticGen tras el cambio en --huella.",
+          "resultado": "Compila sin errores; 21/21 pruebas (SyntheticGen.Tests). 37/37 huellas en 16,5 minutos, sin escribir nada en dataset/externo."
+        }
+      ],
+      "referencias": [
+        "scripts/inventor/referencias_externas.ps1",
+        "scripts/validacion/pares_inventor.py",
+        "experiments/referencias_externas/inventor/pares.md",
+        "dataset/externo/nist/fichas.json",
+        "dataset/externo/preciousplastic/fichas.json",
+        "dataset/externo/modelmania/fichas.json",
+        "dataset/externo/autodesk/fichas.json",
+        "cad/tools/SyntheticGen/Huella.cs"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-038",
+      "fecha": "2026-10-07",
+      "titulo": "Validador B: cotas por coordenadas y todas las hojas en la huella; caja ajustada de las referencias",
+      "fase": "Validación — referencias humanas",
+      "contexto": "E-037 dejó dos problemas de medida. (1) La huella de los planos de Autodesk contaba menos cotas que el plano: 4 de 21 en un inserto de molde. (2) La caja del husillo del Extrusion Pro no cuadraba con su plano: 792,3 mm frente a 790. Las dos afectan al validador B, que compara planos de referencia con los del generador.",
+      "pasos": [
+        "Diagnóstico con un desglose por tipo en el modo planos del script de Inventor: cotas generales, cotas por coordenadas y conjuntos de línea base, de cadena y de coordenadas, por hoja.",
+        "SnapshotReader (cad/src/Inventor): nueva ReadOrdinateDimensions, que lee la colección de cotas por coordenadas (OrdinateDimensions) con su valor, caja de texto, origen, ancla y texto. ReadDimensions reúne generales y por coordenadas.",
+        "SyntheticGen --huella: las hojas 2 y siguientes se añaden en hojas_adicionales cuando el plano tiene más de una. La hoja 1 sigue arriba.",
+        "Script de Inventor: caja ajustada a las facetas del sólido (SurfaceBody.CalculateFacets, tolerancia 0,1 mm) además de RangeBox. pares_inventor.py usa la ajustada.",
+        "Reinspección de los 128 modelos externos y nuevo contraste caja–plano; desglose y huella nuevos de los 37 planos de Autodesk.",
+        "A/B en planos sintéticos: desglose y huella nueva de un plano por familia (PLA-S-0001, EJE-S-0001, BRI-S-0007, CAS-S-0001 y ESC-S-0001)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Las cotas por coordenadas se registran como lineales (DimensionKind.Linear), sin añadir un tipo nuevo.",
+          "justificacion": "Miden la posición de un elemento desde el origen del conjunto, es decir, una distancia lineal. Un tipo nuevo obligaría a tocar los 12 consumidores de DimensionKind del código reutilizado, sin beneficio para los planos sintéticos, que no las usan."
+        },
+        {
+          "decision": "hojas_adicionales solo aparece si el plano tiene más de una hoja.",
+          "justificacion": "Los 240 planos sintéticos tienen una hoja: su huella no cambia y los consumidores existentes siguen leyendo la hoja 1 donde estaba."
+        },
+        {
+          "decision": "Caja ajustada por facetas como medida principal en el contraste con el plano.",
+          "justificacion": "RangeBox usa los puntos de control de las superficies B-spline y se infla en filetes helicoidales y superficies libres. Las facetas siguen la superficie real con 0,1 mm de tolerancia."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "SurfaceBody.CalculateFacets devolvía DISP_E_TYPEMISMATCH.",
+          "solucion": "La API COM necesita que los arrays de salida lleguen ya creados; se inicializan vacíos antes de la llamada."
+        },
+        {
+          "problema": "En los 37 planos de Autodesk no hay conjuntos de línea base ni de cadena.",
+          "solucion": "Queda sin comprobar si sus cotas aparecen en GeneralDimensions (lo esperado según la API). Se comprobará cuando haya un plano de referencia que los use."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Compilación y pruebas.",
+          "resultado": "SyntheticGen y la capa Inventor compilan con 0 errores y 0 advertencias. SyntheticGen.Tests 21/21, Core.Tests 87/87 bloques y Python 15/15."
+        },
+        {
+          "prueba": "A/B en planos sintéticos.",
+          "resultado": "Los 5 planos tienen una sola hoja, 0 cotas por coordenadas y 0 conjuntos. La huella nueva cuenta las mismas cotas que las generales del plano (10, 18, 6, 5 y 11) y no añade hojas_adicionales: para los sintéticos la medida no cambia, como se esperaba (el generador no crea cotas por coordenadas)."
+        },
+        {
+          "prueba": "Planos de Autodesk.",
+          "resultado": "37 planos: 288 cotas generales y 190 por coordenadas; el 40 % de las cotas era invisible para el lector. En los 10 planos útiles la huella cuenta ahora exactamente las cotas del plano. Por ejemplo: inserto Fan Cover IN1, 21 (4 + 17, antes 4); Hard Drive Bracket, 35 en 2 hojas (antes 6); Back Bracket y Oil Pan, todas por coordenadas (antes 0); Engine Case, 51 en 4 hojas."
+        },
+        {
+          "prueba": "Caja ajustada.",
+          "resultado": "128 modelos reinspeccionados sin errores, todos con caja por facetas. RangeBox estaba inflada más de 0,5 mm en 3 modelos: el husillo (7,7 mm), NIST FTC-10 (1,0 mm) y la tolva cónica (0,7 mm). El husillo mide 790 × 29,7 mm y coincide con su plano (790, Ø30 h9). Contraste caja–plano de Precious Plastic: 76 coinciden, 26 a revisar y 14 sin plano PDF."
+        }
+      ],
+      "referencias": [
+        "cad/src/Inventor/SnapshotReader.cs",
+        "cad/tools/SyntheticGen/Huella.cs",
+        "scripts/inventor/referencias_externas.ps1",
+        "scripts/validacion/pares_inventor.py",
+        "experiments/referencias_externas/inventor/pares.md"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-039",
+      "fecha": "2026-10-07",
+      "titulo": "Comparación de 32 planos de taller de Precious Plastic (ejes y discos) con las reglas del generador",
+      "fase": "Validación — referencias humanas",
+      "contexto": "E-034 comparó las reglas con 13 planos de Leister: bridas y casquillos, y planos para el cliente. Con los pares validados en E-037/E-038 se puede repetir con planos de taller (primer diedro, mm, ISO 2768, tolerancias y ajustes) y, por primera vez, con ejes: la familia del generador con más reglas propias (R-E1 a R-E9).",
+      "pasos": [
+        "Módulo src/drawing_ai/validation/referencias_ejes.py, que amplía el de E-034 sin cambiarlo. geometria_eje reconoce:",
+        "- chaflanes: conos coaxiales cortos a 45 grados que salen de una cara; los exteriores corresponden a R-E4 y los interiores a R-C4;",
+        "- profundidad de taladros ciegos: borde de la punta de broca;",
+        "- entrecaras: 4 o más planos paralelos al eje a la misma distancia;",
+        "- chaveteros: dos cilindros perpendiculares al eje con su fondo plano; de ahí b, longitud, situación, t1 y d − t1;",
+        "- roscas modeladas: escalones a menos de 1 mm, que se agrupan.",
+        "Extractor de cotas de los PDF de SolidWorks (cotas_pdf_solidworks). El Ø no es texto sino un trazo de unos 56 segmentos (9 × 11 pt) delante del número. Las tolerancias son números sueltos (se descartan los ≤ 0,1, los precedidos de signo y los apilados). Los ajustes van pegados («30 g9»), los radios con R y las notas en inglés («Chamfer 1x1 mm», «Keyway depth 4 mm», «M50 x 1,5»). Se ignoran el marco y el cajetín.",
+        "Reglas para la geometría (cotas_reglas_eje): R-E2 a R-E6 en ejes; R-B2b/R-B5 y R-C2 a R-C4 en discos y casquillos (más cortos que su Ø); R-B4 en taladros.",
+        "Comparación (comparar_eje) desde los dos extremos: R-E3 dice «desde la cara izquierda», que depende de cómo se dibuje la pieza. Se toma la referencia que más cotas explica. Emparejamiento por valor, como en E-034.",
+        "Selección automática de piezas de revolución entre los 104 pares (scripts/validacion/referencias_ejes.py), con tres condiciones: grado de revolución ≥ 0,6, sección transversal ≈ mayor Ø (0,8-1,25) y como máximo un 25 % de caras no analíticas. Salida: experiments/referencias_externas/ejes_pp.{json,md}.",
+        "Validación manual del extractor y de la clasificación en dos planos completos (Coupling shaft y Shaft 1), comparados con la imagen del plano."
+      ],
+      "decisiones": [
+        {
+          "decision": "Módulo nuevo en lugar de modificar el de Leister.",
+          "justificacion": "Los resultados de E-034/E-035 quedan reproducibles; se comprobó que el script de Leister da exactamente el mismo informe."
+        },
+        {
+          "decision": "Excluir el husillo de extrusión y las piezas que no son de revolución completa.",
+          "justificacion": "El husillo es una superficie helicoidal: el lector analítico ve tramos sueltos entre filetes y genera decenas de posiciones que ninguna regla del generador produciría. Las medias carcasas del calefactor y el asa doblada no son piezas de revolución."
+        },
+        {
+          "decision": "Clasificar las diferencias en formas equivalentes y en casos que las reglas no tratan.",
+          "justificacion": "Separa las variantes de estilo con la misma información (cota en cadena, Ø como radio, t1 en lugar de d − t1, chavetero por centros) de lo que falta en el generador (entrecaras, chavetero interior)."
+        },
+        {
+          "decision": "Dar la precisión con reglas distintas y también por filas, como en E-034.",
+          "justificacion": "Dos cotas iguales del plano (los dos Ø45 g6 de un eje) caen en la misma regla. Contar filas infla la cifra (74 %), y por reglas distintas es la medida correcta (66 %). Se dan las dos para poder compararlas con Leister."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El símbolo Ø no aparece en el texto del PDF.",
+          "solucion": "Se detecta su trazo vectorial justo antes del número, en el sentido de lectura de la cota."
+        },
+        {
+          "problema": "La punta de broca y el avellanado de un taladro se tomaban por chaflanes y borraban la profundidad del taladro.",
+          "solucion": "Un chaflán es un cono a 45° que sale de una cara. Un cono interior que no sale de una cara es una punta de broca: su borde más ancho da la profundidad."
+        },
+        {
+          "problema": "Los centros de las circunferencias, sobre el eje, daban radio 0 a los conos.",
+          "solucion": "Se descartan los puntos sobre el eje, como en el comparador de Leister."
+        },
+        {
+          "problema": "El delineante acota algunos agujeros por su radio («R22,6», «R22,5 G7») y el extractor no leía el prefijo R.",
+          "solucion": "Se leen; si el radio es la mitad de un Ø de la pieza, cuenta como la misma información."
+        },
+        {
+          "problema": "Las roscas interiores («M10», «M6-6H») no aparecen en el 3D con su Ø nominal.",
+          "solucion": "Se emparejan con el taladro previo, Ø nominal − paso (ISO 261)."
+        },
+        {
+          "problema": "Los Ø de las cotas en diagonal (con directriz) no se reconocían: el detector del glifo solo trataba textos horizontales y verticales, y 6 cotas salían como Ø sin símbolo.",
+          "solucion": "En diagonal, el glifo se busca proyectando sobre el sentido de lectura del texto. Los textos horizontales y verticales siguen igual. También se leen las notas de espesor «t=3» y las cotas «… TYP»."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "32 piezas (12 ejes y 20 discos): 243 cotas del delineante y 229 de las reglas.",
+          "resultado": "Las reglas reproducen el 70 % de lo que acota el delineante (86 % con formas equivalentes). El delineante acota igual el 66 % de las cotas distintas que pondrían las reglas (74 % contando filas, como en E-034; 70 % con formas equivalentes). Por familias: ejes 63 % / 53 %; discos 76 % / 78 %."
+        },
+        {
+          "prueba": "Clases de las 74 cotas que no coinciden.",
+          "resultado": "Misma información con otra forma (39): cadena 15, Ø dado como radio 10, chavetero por centros o desde su centro 7, profundidad t1 en lugar de d − t1 3, Ø sin símbolo 2, cota desde el eje 2. Casos que las reglas no tratan: entrecaras 10, chavetero interior 8 (ancho y fondo), radios de acuerdo 4. Además: espesor de pared 3, rosca 1 y sin explicar 9 (4 %)."
+        },
+        {
+          "prueba": "Cotas que las reglas añadirían y el delineante no pone.",
+          "resultado": "37 longitudes (posiciones de gargantas y salidas de rosca, longitudes que el delineante da en cadena), 9 chaflanes, 7 del chavetero (longitud total y d − t1), 6 Ø, 4 Ø de taladro, 4 Ø interiores y 1 circunferencia de taladros."
+        },
+        {
+          "prueba": "Comparación con Leister (E-034/E-035).",
+          "resultado": "La parte de lo humano que reproducen las reglas es la misma (70 % en las dos fuentes; 86 % y 87 % con equivalentes). En cambio, el delineante pone muchas más cotas de las reglas en estos planos de taller (74 % por filas frente a 48 %): la diferencia con Leister se debía sobre todo a que eran planos de cliente."
+        },
+        {
+          "prueba": "Pruebas y reproducibilidad.",
+          "resultado": "Python 20/20 (5 nuevas: extractor con Ø dibujado, tolerancias, ajuste, radio, rosca, chaflán y nota de chavetero; agrupación de roscas; rosca interior, radio y entrecaras; chavetero interior; geometría del casquillo). El informe de Leister no cambia."
+        }
+      ],
+      "referencias": [
+        "src/drawing_ai/validation/referencias_ejes.py",
+        "scripts/validacion/referencias_ejes.py",
+        "experiments/referencias_externas/ejes_pp.md",
+        "tests/test_referencias_ejes.py",
+        "docs/criterios_acotacion_sinteticos.md (reglas R-E, R-B, R-C)"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-040",
+      "fecha": "2026-10-07",
+      "titulo": "Comparación de 60 planos de placas de Precious Plastic con las reglas del generador (R-P)",
+      "fase": "Validación — referencias humanas",
+      "contexto": "Las placas son la mitad del dataset sintético (80 de 240) y no se habían comparado con planos reales: el comparador de E-034/E-039 solo lee piezas de revolución. Precious Plastic tiene decenas de placas con STEP y plano.",
+      "pasos": [
+        "Módulo src/drawing_ai/validation/referencias_placas.py. geometria_placa lee del STEP:",
+        "- el espesor: la normal de plano con menor extensión;",
+        "- el largo y el ancho: la orientación de área mínima entre las normales de los cantos;",
+        "- los taladros: contornos interiores circulares (FACE_BOUND) de las caras planas de la placa;",
+        "- las ventanas: contornos interiores con rectas;",
+        "- los radios de esquina: arcos convexos del perfil.",
+        "Reglas (cotas_reglas_placa): R-P2 (L y W, y situación de taladros y ventanas en paralelo desde la esquina de referencia), R-P3 (Ø por nota), R-P5 (ventanas como cajeras), R-P6 (radios de esquina) y R-P7 (espesor). comparar_placa prueba las cuatro esquinas.",
+        "El extractor de SolidWorks (E-039) se amplió con tres casos: Ø en cotas en diagonal (proyección sobre el sentido de lectura), notas de espesor «t=3» y cotas «… TYP». Se comprobó que en E-039 solo cambian las cotas en diagonal: 6 Ø que salían sin símbolo y 2 cotas «40 TYP.».",
+        "Script scripts/validacion/referencias_placas.py. Selecciona las piezas planas (espesor ≤ 15 % del ancho, caras perpendiculares al espesor en ≤ 4 niveles) que no son de revolución y separa los planos por su tolerancia general (ISO 2768-m, mecanizado; ISO 2768-c, chapa o láser). Salida: experiments/referencias_externas/placas_pp.{json,md}."
+      ],
+      "decisiones": [
+        {
+          "decision": "Taladros por los contornos interiores de la cara y no por los cilindros cóncavos.",
+          "justificacion": "Las placas de corte por láser tienen decenas de alivios de esquina (arcos Ø2) en las muescas del perfil, que también son cilindros cóncavos. Solo los contornos interiores son agujeros."
+        },
+        {
+          "decision": "Orientación de área mínima.",
+          "justificacion": "Algunas placas están giradas en su STEP: con la dirección de mayor extensión, una placa de 276 × 220 salía de 322 × 322."
+        },
+        {
+          "decision": "Separar los resultados por tolerancia general del cajetín.",
+          "justificacion": "Una placa de chapa o láser (ISO 2768-c) la define su DXF, y el plano solo da lo esencial; una mecanizada (ISO 2768-m) es un plano de taller. Mezclarlas ocultaría el motivo de las diferencias."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Un filtro heredado de E-039 (grado de revolución) excluía las placas con taladros: todos sus planos son paralelos o perpendiculares al eje de los taladros.",
+          "solucion": "Se eliminó: las piezas de revolución se excluyen por nombre (las comparadas en E-039)."
+        },
+        {
+          "problema": "En 3 placas de la tolva el plano dice «t=2» y el 3D mide 1,5 mm.",
+          "solucion": "Se deja como discrepancia de la fuente (clase «espesor distinto del 3D»); es un dato de calidad de las referencias."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "60 placas: 255 cotas del delineante y 574 de las reglas.",
+          "resultado": "Las reglas reproducen el 67 % de lo que acota el delineante (78 % con formas equivalentes: distancias entre taladros, situación desde otro canto). El delineante acota el 30 % de las cotas distintas de las reglas. Placas con taladros (26, sin la malla): 73 % / 31 %."
+        },
+        {
+          "prueba": "Por tolerancia general.",
+          "resultado": "ISO 2768-c (chapa o láser, 56 placas): 68 % / 28 %. ISO 2768-m (mecanizadas, 3 placas): 75 % / 56 %. Una, sin tolerancia legible."
+        },
+        {
+          "prueba": "Lo que las reglas añadirían y el delineante no pone.",
+          "resultado": "Situación de taladros (148) y de ventanas (100), tamaño de ventanas (67), radios de esquina (33), L y W en piezas de perfil (36) y Ø de taladros (16). En chapa de láser el plano no sitúa los taladros: los define el DXF."
+        },
+        {
+          "prueba": "Cotas del delineante que no coinciden (83).",
+          "resultado": "Distancia entre taladros en cadena 26; radios de perfiles y muescas no reconocidos 19; sin explicar 31 (12 %: perfiles de cuchillas, muescas, agujeros hexagonales que el lector toma como ventanas); espesor distinto del 3D 3; situación desde otro canto 2; otros 2."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "Python 22/22 (2 nuevas: placa girada 30° con un taladro, de la que se recupera 100 × 60 × 10 y su taladro Ø10; comparación con las cuatro esquinas, el espesor por nota y el Ø como radio)."
+        }
+      ],
+      "referencias": [
+        "src/drawing_ai/validation/referencias_placas.py",
+        "scripts/validacion/referencias_placas.py",
+        "experiments/referencias_externas/placas_pp.md",
+        "tests/test_referencias_placas.py"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

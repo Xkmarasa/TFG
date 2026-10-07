@@ -1,0 +1,2152 @@
+{
+ "SHRPRO-V1 1000.01-A Coupling cover": {
+  "referencia": "a_min",
+  "cotas_humanas": 5,
+  "cotas_reglas": 7,
+  "coinciden": 1,
+  "cobertura_reglas": 0.2,
+  "precision_reglas": 0.143,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "R125,00",
+    "clase": "Ø acotado como radio (misma información)",
+    "regla": null
+   },
+   {
+    "cota": "250,00",
+    "clase": "entrecaras (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "20,00",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "1,00",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "185,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 254.0,
+    "tipo": "Ø",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "valor": 140.0,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 4.0,
+    "tipo": "Ø taladro",
+    "regla": "R-B4 (nota 2× Ø)"
+   },
+   {
+    "valor": 353.73,
+    "tipo": "Ø circ. taladros",
+    "regla": "R-B4 (circunferencia de taladros)"
+   },
+   {
+    "valor": 8.0,
+    "tipo": "Ø taladro",
+    "regla": "R-B4 (nota 2× Ø)"
+   }
+  ],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1000.01-A Coupling cover.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1000.01-A Coupling cover.PDF"
+ },
+ "SHRPRO-V1 1000.02-A Bearing-coupling spacer 10mm": {
+  "referencia": "a_min",
+  "cotas_humanas": 5,
+  "cotas_reglas": 3,
+  "coinciden": 2,
+  "cobertura_reglas": 0.4,
+  "precision_reglas": 0.667,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "10",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "Ø65,2",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "15",
+    "clase": "chavetero interior: ancho (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "26,6",
+    "clase": "chavetero interior: fondo desde el eje (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "R22,6",
+    "clase": "Ø acotado como radio (misma información)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1000.02-A Bearing-coupling spacer 10mm.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1000.02-A Bearing-coupling spacer 10mm.pdf"
+ },
+ "SHRPRO-V1 1000.03-A Bearing-coupling spacer 1mm": {
+  "referencia": "a_min",
+  "cotas_humanas": 5,
+  "cotas_reglas": 3,
+  "coinciden": 2,
+  "cobertura_reglas": 0.4,
+  "precision_reglas": 0.667,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "1",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "Ø65,2",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "26,6",
+    "clase": "chavetero interior: fondo desde el eje (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "15",
+    "clase": "chavetero interior: ancho (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "R22,6",
+    "clase": "Ø acotado como radio (misma información)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1000.03-A Bearing-coupling spacer 1mm.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1000.03-A Bearing-coupling spacer 1mm.pdf"
+ },
+ "SHRPRO-V1 1100.03-A Spur Gears Hardened Module 6 18 teeth": {
+  "referencia": "a_min",
+  "cotas_humanas": 9,
+  "cotas_reglas": 6,
+  "coinciden": 3,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.5,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 6,
+  "humanas": [
+   {
+    "cota": "Ø80",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "60",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "80",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "R22,5",
+    "clase": "Ø acotado como radio (misma información)",
+    "regla": null
+   },
+   {
+    "cota": "14",
+    "clase": "chavetero interior: ancho (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "R60",
+    "clase": "Ø acotado como radio (misma información)",
+    "regla": null
+   },
+   {
+    "cota": "26,3",
+    "clase": "chavetero interior: fondo desde el eje (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "R48",
+    "clase": "Ø acotado como radio (misma información)",
+    "regla": null
+   },
+   {
+    "cota": "R54",
+    "clase": "radio de acuerdo o de contorno (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1100.03-A Spur Gears Hardened Module 6 18 teeth.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1100.03-A Spur Gears Hardened Module 6 18 teeth.pdf"
+ },
+ "SHRPRO-V1 1100.04-A Spur Gears Hardened Module 6 20 teeth": {
+  "referencia": "a_min",
+  "cotas_humanas": 9,
+  "cotas_reglas": 6,
+  "coinciden": 3,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.5,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 6,
+  "humanas": [
+   {
+    "cota": "Ø90",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "60",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "80",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "R66",
+    "clase": "Ø acotado como radio (misma información)",
+    "regla": null
+   },
+   {
+    "cota": "R22,5",
+    "clase": "Ø acotado como radio (misma información)",
+    "regla": null
+   },
+   {
+    "cota": "14",
+    "clase": "chavetero interior: ancho (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "26,3",
+    "clase": "chavetero interior: fondo desde el eje (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "R54",
+    "clase": "Ø acotado como radio (misma información)",
+    "regla": null
+   },
+   {
+    "cota": "R60",
+    "clase": "radio de acuerdo o de contorno (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1100.04-A Spur Gears Hardened Module 6 20 teeth.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1100.04-A Spur Gears Hardened Module 6 20 teeth.pdf"
+ },
+ "SHRPRO-V1 1100.05-A Bearing housing spacer": {
+  "referencia": "a_min",
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "Ø16,20",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "Ø19",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "15",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1100.05-A Bearing housing spacer.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1100.05-A Bearing housing spacer.pdf"
+ },
+ "SHRPRO-V1 1100.06-A Bearing spacer 6mm 1": {
+  "referencia": "a_min",
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "Ø65",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "Ø46",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "6",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1100.06-A Bearing spacer 6mm 1.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1100.06-A Bearing spacer 6mm 1.pdf"
+ },
+ "SHRPRO-V1 1100.07-A Bearing spacer 6mm 2": {
+  "referencia": "a_min",
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "Ø51",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "Ø65",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "6",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1100.07-A Bearing spacer 6mm 2.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1100.07-A Bearing spacer 6mm 2.pdf"
+ },
+ "SHRPRO-V1 1100.08-A Bearing spacer 1mm 1": {
+  "referencia": "a_min",
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "Ø65",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "Ø46",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "1",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1100.08-A Bearing spacer 1mm 1.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1100.08-A Bearing spacer 1mm 1.pdf"
+ },
+ "SHRPRO-V1 1110.13-A Tube box": {
+  "referencia": "a_min",
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 2,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 0.667,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "Ø18,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "14,00",
+    "clase": "Ø acotado sin símbolo (medida transversal)",
+    "regla": null
+   },
+   {
+    "cota": "200,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "eje",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.13-A Tube box.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.13-A Tube box.pdf"
+ },
+ "SHRPRO-V1 1110.14-A M12 Threaded rod box 1": {
+  "referencia": "a_min",
+  "cotas_humanas": 2,
+  "cotas_reglas": 3,
+  "coinciden": 2,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.667,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "Ø12,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "330,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 1.0,
+    "tipo": "chaflán",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   }
+  ],
+  "familia": "eje",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.14-A M12 Threaded rod box 1.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.14-A M12 Threaded rod box 1.pdf"
+ },
+ "SHRPRO-V1 1110.15-A M12 Threaded rod box 2": {
+  "referencia": "a_min",
+  "cotas_humanas": 2,
+  "cotas_reglas": 3,
+  "coinciden": 2,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.667,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "Ø12,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "240,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 1.0,
+    "tipo": "chaflán",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   }
+  ],
+  "familia": "eje",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.15-A M12 Threaded rod box 2.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.15-A M12 Threaded rod box 2.pdf"
+ },
+ "SHRPRO-V1 1120.13-A Shaft 1": {
+  "referencia": "a_min",
+  "cotas_humanas": 21,
+  "cotas_reglas": 18,
+  "coinciden": 9,
+  "cobertura_reglas": 0.429,
+  "precision_reglas": 0.5,
+  "reglas_coinciden": 6,
+  "reglas_cubiertas": 6,
+  "humanas": [
+   {
+    "cota": "50",
+    "clase": "entrecaras (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "610",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "230",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "56",
+    "clase": "chavetero por distancia entre centros (las reglas dan la longitud total)",
+    "regla": null
+   },
+   {
+    "cota": "Ø45 g6",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "Ø45 g6",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "22,5",
+    "clase": "mitad de un Ø (cota desde el eje)",
+    "regla": null
+   },
+   {
+    "cota": "300",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "80",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "90",
+    "clase": "situación del chavetero por el centro de su extremo (las reglas, por el extremo)",
+    "regla": null
+   },
+   {
+    "cota": "3x45°",
+    "clase": "coincide con las reglas",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   },
+   {
+    "cota": "50",
+    "clase": "entrecaras (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "14",
+    "clase": "coincide con las reglas",
+    "regla": "R-E6 (ancho b, en el corte A-A)"
+   },
+   {
+    "cota": "5,5",
+    "clase": "profundidad t1 del chavetero (las reglas dan d − t1)",
+    "regla": null
+   },
+   {
+    "cota": "4",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "Ø45",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "19",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "M50 x 1,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "19",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "4",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "M50 x 1,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 211.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 226.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 227.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 229.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 530.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 531.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 533.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 534.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 549.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 70.0,
+    "tipo": "chavetero",
+    "regla": "R-E6 (longitud del chavetero)"
+   },
+   {
+    "valor": 77.0,
+    "tipo": "longitud",
+    "regla": "R-E6 (situación del chavetero)"
+   },
+   {
+    "valor": 39.5,
+    "tipo": "chavetero",
+    "regla": "R-E6 (d − t1, en el corte A-A)"
+   }
+  ],
+  "familia": "eje",
+  "grado_revolucion": 0.96,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.13-A Shaft 1.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.13-A Shaft 1.pdf"
+ },
+ "SHRPRO-V1 1120.14-A Spacer 4mm": {
+  "referencia": "a_min",
+  "cotas_humanas": 3,
+  "cotas_reglas": 2,
+  "coinciden": 2,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "Ø91",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "50,1",
+    "clase": "entrecaras (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "4",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.14-A Spacer 4mm.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.14-A Spacer 4mm.pdf"
+ },
+ "SHRPRO-V1 1120.15-A Spacer 2,5mm": {
+  "referencia": "a_min",
+  "cotas_humanas": 3,
+  "cotas_reglas": 2,
+  "coinciden": 2,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "50,1",
+    "clase": "entrecaras (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "Ø91",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "2,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.15-A Spacer 2,5mm.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.15-A Spacer 2,5mm.pdf"
+ },
+ "SHRPRO-V1 1130.02-A Shaft 2": {
+  "referencia": "a_min",
+  "cotas_humanas": 23,
+  "cotas_reglas": 20,
+  "coinciden": 11,
+  "cobertura_reglas": 0.478,
+  "precision_reglas": 0.55,
+  "reglas_coinciden": 7,
+  "reglas_cubiertas": 7,
+  "humanas": [
+   {
+    "cota": "300",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "80",
+    "clase": "coincide con las reglas",
+    "regla": "R-E6 (longitud del chavetero)"
+   },
+   {
+    "cota": "315",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "90",
+    "clase": "situación del chavetero por el centro de su extremo (las reglas, por el extremo)",
+    "regla": null
+   },
+   {
+    "cota": "56",
+    "clase": "chavetero por distancia entre centros (las reglas dan la longitud total)",
+    "regla": null
+   },
+   {
+    "cota": "91",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "66",
+    "clase": "chavetero por distancia entre centros (las reglas dan la longitud total)",
+    "regla": null
+   },
+   {
+    "cota": "14",
+    "clase": "coincide con las reglas",
+    "regla": "R-E6 (ancho b, en el corte A-A)"
+   },
+   {
+    "cota": "22,5",
+    "clase": "mitad de un Ø (cota desde el eje)",
+    "regla": null
+   },
+   {
+    "cota": "695",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "Ø45 g6",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "Ø45 g6",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "50,00",
+    "clase": "entrecaras (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "5,50",
+    "clase": "profundidad t1 del chavetero (las reglas dan d − t1)",
+    "regla": null
+   },
+   {
+    "cota": "Ø45",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "19,00",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "4,00",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "M50 x 1,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "4",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "19",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "Ø45",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "M50 x 1,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "3x45°",
+    "clase": "coincide con las reglas",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 296.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 311.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 312.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 314.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 615.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 616.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 618.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 619.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 634.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 5.0,
+    "tipo": "longitud",
+    "regla": "R-E6 (situación del chavetero)"
+   },
+   {
+    "valor": 39.5,
+    "tipo": "chavetero",
+    "regla": "R-E6 (d − t1, en el corte A-A)"
+   },
+   {
+    "valor": 70.0,
+    "tipo": "chavetero",
+    "regla": "R-E6 (longitud del chavetero)"
+   },
+   {
+    "valor": 162.0,
+    "tipo": "longitud",
+    "regla": "R-E6 (situación del chavetero)"
+   }
+  ],
+  "familia": "eje",
+  "grado_revolucion": 0.93,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1130.02-A Shaft 2.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1130.02-A Shaft 2.pdf"
+ },
+ "EXTPRO-V1 1100.01-A Nozzle": {
+  "referencia": "a_max",
+  "cotas_humanas": 14,
+  "cotas_reglas": 16,
+  "coinciden": 12,
+  "cobertura_reglas": 0.857,
+  "precision_reglas": 0.75,
+  "reglas_coinciden": 10,
+  "reglas_cubiertas": 10,
+  "humanas": [
+   {
+    "cota": "41",
+    "clase": "entrecaras (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "4",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "14",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "17",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "22",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "54",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "Ø30",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "Ø33",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "Ø40",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "Ø10",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "Ø25",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "Ø27",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "14",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "17",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 20.0,
+    "tipo": "Ø",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "valor": 42.0,
+    "tipo": "Ø",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "valor": 53.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 49.5,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 37.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   }
+  ],
+  "familia": "eje",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1100.01-A Nozzle.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1100.01-A Nozzle.PDF"
+ },
+ "EXTPRO-V1 1100.03-A Screw tip": {
+  "referencia": "a_min",
+  "cotas_humanas": 10,
+  "cotas_reglas": 8,
+  "coinciden": 5,
+  "cobertura_reglas": 0.5,
+  "precision_reglas": 0.625,
+  "reglas_coinciden": 5,
+  "reglas_cubiertas": 5,
+  "humanas": [
+   {
+    "cota": "R5",
+    "clase": "Ø acotado como radio (misma información)",
+    "regla": null
+   },
+   {
+    "cota": "18",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "15",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "30",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "39",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "M12",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "Ø10",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "22",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "Ø26",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "R2",
+    "clase": "radio de acuerdo o de contorno (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 27.17,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 37.47,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 1.0,
+    "tipo": "chaflán",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   }
+  ],
+  "familia": "eje",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1100.03-A Screw tip.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1100.03-A Screw tip.PDF"
+ },
+ "EXTPRO-V1 1110.01-A Flange spacer": {
+  "referencia": "a_min",
+  "cotas_humanas": 3,
+  "cotas_reglas": 4,
+  "coinciden": 2,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 0.5,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "Ø139.7",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "3.6",
+    "clase": "espesor de pared (las reglas lo dejan implícito en los Ø)",
+    "regla": null
+   },
+   {
+    "cota": "26",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 132.5,
+    "tipo": "Ø interior",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "valor": 2.0,
+    "tipo": "chaflán",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   }
+  ],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1110.01-A Flange spacer.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1110.01-A - Flange spacer.PDF"
+ },
+ "EXTPRO-V1 1120.01-A Seal bearing spacer": {
+  "referencia": "a_max",
+  "cotas_humanas": 5,
+  "cotas_reglas": 8,
+  "coinciden": 5,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.625,
+  "reglas_coinciden": 5,
+  "reglas_cubiertas": 5,
+  "humanas": [
+   {
+    "cota": "Ø30",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "Ø54",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "10",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "19",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "Ø42",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 36.8,
+    "tipo": "Ø interior",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "valor": 7.2,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "valor": 3.0,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1120.01-A Seal bearing spacer.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1120.01-A Seal bearing spacer.PDF"
+ },
+ "EXTPRO-V1 1120.02-A Coupling shaft": {
+  "referencia": "a_max",
+  "cotas_humanas": 17,
+  "cotas_reglas": 17,
+  "coinciden": 15,
+  "cobertura_reglas": 0.882,
+  "precision_reglas": 0.882,
+  "reglas_coinciden": 13,
+  "reglas_cubiertas": 13,
+  "humanas": [
+   {
+    "cota": "Ø47",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "Ø60",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "213",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "222",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "270",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "Ø30 g9",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "20",
+    "clase": "coincide con las reglas",
+    "regla": "R-E6 (situación del chavetero)"
+   },
+   {
+    "cota": "75",
+    "clase": "coincide con las reglas",
+    "regla": "R-E6 (longitud del chavetero)"
+   },
+   {
+    "cota": "8",
+    "clase": "coincide con las reglas",
+    "regla": "R-E6 (ancho b, en el corte A-A)"
+   },
+   {
+    "cota": "Ø42",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "33",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "24,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "4 mm",
+    "clase": "profundidad t1 del chavetero (las reglas dan d − t1)",
+    "regla": null
+   },
+   {
+    "cota": "1x1 mm",
+    "clase": "coincide con las reglas",
+    "regla": "R-C4 (chaflán interior por nota)"
+   },
+   {
+    "cota": "Ø8,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "24,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "M10",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 237.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 3.0,
+    "tipo": "chaflán",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   },
+   {
+    "valor": 1.75,
+    "tipo": "chaflán",
+    "regla": "R-C4 (chaflán interior por nota)"
+   },
+   {
+    "valor": 26.0,
+    "tipo": "chavetero",
+    "regla": "R-E6 (d − t1, en el corte A-A)"
+   }
+  ],
+  "familia": "eje",
+  "grado_revolucion": 0.89,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1120.02-A Coupling shaft.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1120.02-A Coupling shaft.PDF"
+ },
+ "EXTPRO-V1 1121.01-A Transition Piece": {
+  "referencia": "a_min",
+  "cotas_humanas": 9,
+  "cotas_reglas": 10,
+  "coinciden": 6,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 0.6,
+  "reglas_coinciden": 4,
+  "reglas_cubiertas": 4,
+  "humanas": [
+   {
+    "cota": "Ø5",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (nota 12× Ø)"
+   },
+   {
+    "cota": "15",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "M6 - 6H",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (nota 12× Ø)"
+   },
+   {
+    "cota": "12",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "Ø71",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (circunferencia de taladros)"
+   },
+   {
+    "cota": "40 TYP.",
+    "clase": "entrecaras (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "40 TYP.",
+    "clase": "entrecaras (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "12",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "104",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 62.0,
+    "tipo": "Ø interior",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "valor": 67.5,
+    "tipo": "Ø interior",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "valor": 80.0,
+    "tipo": "Ø",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "valor": 52.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 99.0,
+    "tipo": "longitud",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "valor": 3.0,
+    "tipo": "chaflán",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   }
+  ],
+  "familia": "eje",
+  "grado_revolucion": 0.77,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1121.01-A Transition Piece.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1121.01-A Transition Piece.PDF"
+ },
+ "EXTPRO-V1 1121.02-A Bearing body": {
+  "referencia": "a_min",
+  "cotas_humanas": 15,
+  "cotas_reglas": 11,
+  "coinciden": 13,
+  "cobertura_reglas": 0.867,
+  "precision_reglas": 1.182,
+  "reglas_coinciden": 10,
+  "reglas_cubiertas": 10,
+  "humanas": [
+   {
+    "cota": "Ø80 h9",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "70",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (circunferencia de taladros)"
+   },
+   {
+    "cota": "Ø5",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (nota 8× Ø)"
+   },
+   {
+    "cota": "15",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "M6 - 6H",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (nota 8× Ø)"
+   },
+   {
+    "cota": "12",
+    "clase": "espesor de pared (las reglas lo dejan implícito en los Ø)",
+    "regla": null
+   },
+   {
+    "cota": "Ø67,5 h7",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "5",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "73",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "3x3 mm",
+    "clase": "coincide con las reglas",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   },
+   {
+    "cota": "Ø55",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "Ø55",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "24",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "24",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "Ø48",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 49.0,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "familia": "disco",
+  "grado_revolucion": 0.93,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1121.02-A Bearing body.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1121.02-A Bearing body.PDF"
+ },
+ "EXTPRO-V1 1130.01-A Barrel inlet": {
+  "referencia": "a_min",
+  "cotas_humanas": 6,
+  "cotas_reglas": 8,
+  "coinciden": 4,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 0.5,
+  "reglas_coinciden": 4,
+  "reglas_cubiertas": 4,
+  "humanas": [
+   {
+    "cota": "157",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "20",
+    "clase": "coincide con las reglas",
+    "regla": "R-E6 (ancho b, en el corte A-A)"
+   },
+   {
+    "cota": "48",
+    "clase": "situación del chavetero por el centro de su extremo (las reglas, por el extremo)",
+    "regla": null
+   },
+   {
+    "cota": "40",
+    "clase": "chavetero por distancia entre centros (las reglas dan la longitud total)",
+    "regla": null
+   },
+   {
+    "cota": "Ø40",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "Ø30",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 3.0,
+    "tipo": "chaflán",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   },
+   {
+    "valor": 60.0,
+    "tipo": "chavetero",
+    "regla": "R-E6 (longitud del chavetero)"
+   },
+   {
+    "valor": 37.5,
+    "tipo": "longitud",
+    "regla": "R-E6 (situación del chavetero)"
+   },
+   {
+    "valor": 30.0,
+    "tipo": "chavetero",
+    "regla": "R-E6 (d − t1, en el corte A-A)"
+   }
+  ],
+  "familia": "eje",
+  "grado_revolucion": 0.8,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1130.01-A Barrel inlet.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1130.01-A Barrel inlet.PDF"
+ },
+ "EXTPRO-V1 1130.02-A Barrel flange 1": {
+  "referencia": "a_min",
+  "cotas_humanas": 7,
+  "cotas_reglas": 8,
+  "coinciden": 7,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.875,
+  "reglas_coinciden": 7,
+  "reglas_cubiertas": 7,
+  "humanas": [
+   {
+    "cota": "Ø80",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "Ø71",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (circunferencia de taladros)"
+   },
+   {
+    "cota": "Ø62",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "12",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "24",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "Ø40",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "3 x 3 mm",
+    "clase": "coincide con las reglas",
+    "regla": "R-C4 (chaflán interior por nota)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 6.5,
+    "tipo": "Ø taladro",
+    "regla": "R-B4 (nota 12× Ø)"
+   }
+  ],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1130.02-A Barrel flange 1.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1130.02-A Barrel flange 1.PDF"
+ },
+ "EXTPRO-V1 1140.01-A Barrel": {
+  "referencia": "a_min",
+  "cotas_humanas": 5,
+  "cotas_reglas": 4,
+  "coinciden": 5,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.25,
+  "reglas_coinciden": 4,
+  "reglas_cubiertas": 4,
+  "humanas": [
+   {
+    "cota": "578",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "3 x 3 mm",
+    "clase": "coincide con las reglas",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   },
+   {
+    "cota": "3 x 3 mm",
+    "clase": "coincide con las reglas",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   },
+   {
+    "cota": "Ø40",
+    "clase": "coincide con las reglas",
+    "regla": "R-E2 (Ø de cada tramo)"
+   },
+   {
+    "cota": "Ø30",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "eje",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1140.01-A Barrel.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1140.01-A Barrel.PDF"
+ },
+ "EXTPRO-V1 1140.03-A Barrel tip": {
+  "referencia": "a_min",
+  "cotas_humanas": 13,
+  "cotas_reglas": 12,
+  "coinciden": 11,
+  "cobertura_reglas": 0.846,
+  "precision_reglas": 0.917,
+  "reglas_coinciden": 10,
+  "reglas_cubiertas": 10,
+  "humanas": [
+   {
+    "cota": "41",
+    "clase": "entrecaras (las reglas no lo tratan)",
+    "regla": null
+   },
+   {
+    "cota": "Ø30 k7",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "2",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "16",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "32",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "Ø40",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "3 x 3 mm",
+    "clase": "coincide con las reglas",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   },
+   {
+    "cota": "Ø10",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "Ø31",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "Ø33",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "8",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "11",
+    "clase": "longitud desde otra referencia (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "16",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 42.0,
+    "tipo": "Ø",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "valor": 21.0,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1140.03-A Barrel tip.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1140.03-A Barrel tip.PDF"
+ },
+ "EXTPRO-V1 1200.03-A Insulation": {
+  "referencia": "a_min",
+  "cotas_humanas": 6,
+  "cotas_reglas": 3,
+  "coinciden": 1,
+  "cobertura_reglas": 0.167,
+  "precision_reglas": 0.333,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "132,00",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "110,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-E3 (longitudes en paralelo desde la cara de referencia)"
+   },
+   {
+    "cota": "33,00",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "40,00",
+    "clase": "Ø acotado sin símbolo (medida transversal)",
+    "regla": null
+   },
+   {
+    "cota": "R10,00",
+    "clase": "radio de acuerdo o de contorno (no se reconoce en el 3D)",
+    "regla": null
+   },
+   {
+    "cota": "2,00",
+    "clase": "espesor de pared (las reglas lo dejan implícito en los Ø)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 44.0,
+    "tipo": "Ø",
+    "regla": "R-E2 (Ø de cada tramo)"
+   }
+  ],
+  "familia": "eje",
+  "grado_revolucion": 1.0,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1200.03-A Insulation.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1200.03-A Insulation.PDF"
+ },
+ "EXTPRO-V1 1110.02-A Screw side flange": {
+  "referencia": "a_max",
+  "cotas_humanas": 12,
+  "cotas_reglas": 12,
+  "coinciden": 12,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 11,
+  "reglas_cubiertas": 11,
+  "humanas": [
+   {
+    "cota": "Ø133 h11",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "3",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "8",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "2 x 2 mm",
+    "clase": "coincide con las reglas",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   },
+   {
+    "cota": "Ø7",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (nota 16× Ø)"
+   },
+   {
+    "cota": "Ø15",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (nota 12× Ø)"
+   },
+   {
+    "cota": "Ø140",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "Ø115",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (circunferencia de taladros)"
+   },
+   {
+    "cota": "Ø70",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (circunferencia de taladros)"
+   },
+   {
+    "cota": "2",
+    "clase": "coincide con las reglas",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   },
+   {
+    "cota": "Ø80",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "Ø55",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 6.0,
+    "tipo": "longitud",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/2. Laser cut files/STEP/Flanges (CarbonSteel)/EXTPRO-V1 1110.02-A Screw side flange - QTY_1.STEP",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1110.02-A - Screw side flange.PDF"
+ },
+ "EXTPRO-V1 1110.03-A Motor side flange": {
+  "referencia": "a_min",
+  "cotas_humanas": 7,
+  "cotas_reglas": 8,
+  "coinciden": 7,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.875,
+  "reglas_coinciden": 7,
+  "reglas_cubiertas": 7,
+  "humanas": [
+   {
+    "cota": "Ø95",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "Ø139,7",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "Ø9",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (nota 12× Ø)"
+   },
+   {
+    "cota": "Ø115",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (circunferencia de taladros)"
+   },
+   {
+    "cota": "Ø133 h9",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "3",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "8",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 2.0,
+    "tipo": "chaflán",
+    "regla": "R-E4 (chaflán por nota c×45°)"
+   }
+  ],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/2. Laser cut files/STEP/Flanges (CarbonSteel)/EXTPRO-V1 1110.03-A Motor side flange - QTY_1.STEP",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1110.03-A - Motor side flange.PDF"
+ },
+ "EXTPRO-V1 1130.03-A Barrel flange 2": {
+  "referencia": "a_min",
+  "cotas_humanas": 7,
+  "cotas_reglas": 6,
+  "coinciden": 6,
+  "cobertura_reglas": 0.857,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 6,
+  "reglas_cubiertas": 6,
+  "humanas": [
+   {
+    "cota": "Ø40",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "Ø70",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "Ø5",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (nota 24× Ø)"
+   },
+   {
+    "cota": "M6 - 6H",
+    "clase": "rosca sin Ø reconocido",
+    "regla": null
+   },
+   {
+    "cota": "Ø56",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (circunferencia de taladros)"
+   },
+   {
+    "cota": "8",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "3 x 3 mm",
+    "clase": "coincide con las reglas",
+    "regla": "R-C4 (chaflán interior por nota)"
+   }
+  ],
+  "solo_reglas": [],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/2. Laser cut files/STEP/Flanges (CarbonSteel)/EXTPRO-V1 1130.03-A Barrel flange 2 - QTY_1.STEP",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1130.03-A Barrel flange 2.PDF"
+ },
+ "EXTPRO-V1 1140.02-A Barrel flange": {
+  "referencia": "a_min",
+  "cotas_humanas": 5,
+  "cotas_reglas": 6,
+  "coinciden": 5,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.833,
+  "reglas_coinciden": 5,
+  "reglas_cubiertas": 5,
+  "humanas": [
+   {
+    "cota": "Ø70",
+    "clase": "coincide con las reglas",
+    "regla": "R-B2b/R-C2 (Ø coaxial exterior, en el corte)"
+   },
+   {
+    "cota": "Ø40",
+    "clase": "coincide con las reglas",
+    "regla": "R-C2/R-B3 (Ø interior)"
+   },
+   {
+    "cota": "56",
+    "clase": "coincide con las reglas",
+    "regla": "R-B4 (circunferencia de taladros)"
+   },
+   {
+    "cota": "8",
+    "clase": "coincide con las reglas",
+    "regla": "R-B5/R-C3 (desde la cara de referencia)"
+   },
+   {
+    "cota": "3 x 3 mm",
+    "clase": "coincide con las reglas",
+    "regla": "R-C4 (chaflán interior por nota)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 6.5,
+    "tipo": "Ø taladro",
+    "regla": "R-B4 (nota 24× Ø)"
+   }
+  ],
+  "familia": "disco",
+  "grado_revolucion": 1.0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/2. Laser cut files/STEP/Flanges (CarbonSteel)/EXTPRO-V1 1140.02-A Barrel flange - QTY_1.STEP",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1140.02-A Barrel flange.PDF"
+ }
+}

@@ -1,0 +1,4849 @@
+{
+ "SHRPRO-V1 1000.04-A Motor mounting plate": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 5,
+  "cotas_reglas": 7,
+  "coinciden": 4,
+  "cobertura_reglas": 0.8,
+  "precision_reglas": 0.571,
+  "reglas_coinciden": 4,
+  "reglas_cubiertas": 4,
+  "humanas": [
+   {
+    "cota": "100,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "180,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "140,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "Ø15,50",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "10,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 20.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 50.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 160.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 180.0,
+  "W": 100.0,
+  "t": 10.0,
+  "taladros": 2,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1000.04-A Motor mounting plate.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1000.04-A Motor mounting plate.PDF"
+ },
+ "SHRPRO-V1 1100.01-A Fixed blade 6 mm": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 4,
+  "cotas_reglas": 6,
+  "coinciden": 2,
+  "cobertura_reglas": 0.5,
+  "precision_reglas": 0.333,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "125",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "R46,5",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   },
+   {
+    "cota": "10,1",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "6",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 80.1,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 1.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 3.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 5.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 125.11,
+  "W": 80.1,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1100.01-A Fixed blade 6 mm.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1100.01-A Fixed blade 6 mm.pdf"
+ },
+ "SHRPRO-V1 1100.02-A Fixed blade 4 mm": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 4,
+  "cotas_reglas": 6,
+  "coinciden": 2,
+  "cobertura_reglas": 0.5,
+  "precision_reglas": 0.333,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "125",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "10,1",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "R46,5",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   },
+   {
+    "cota": "4",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 80.1,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 1.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 3.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 5.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 125.11,
+  "W": 80.1,
+  "t": 4.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1100.02-A Fixed blade 4 mm.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1100.02-A Fixed blade 4 mm.pdf"
+ },
+ "SHRPRO-V1 1110.01-A Top plate box": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 5,
+  "cotas_reglas": 38,
+  "coinciden": 3,
+  "cobertura_reglas": 0.6,
+  "precision_reglas": 0.079,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "356,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "575,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "306,50",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "256,00",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "10,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 20.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 336.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 150.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 276.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 396.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 555.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 12.5,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "valor": 11.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 20.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 38.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 19.85,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 117.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 217.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 315.95,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 327.7,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 276.0,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 48.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 375.4,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 122.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 212.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 51.1,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 10.1,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 405.45,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 305.95,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 94.0,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 214.0,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 420.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 71.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 25.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 523.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 55.4,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 128.73,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 202.07,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 275.4,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 575.0,
+  "W": 356.0,
+  "t": 10.0,
+  "taladros": 10,
+  "ventanas": 14,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.01-A Top plate box.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.01-A Top plate box.pdf"
+ },
+ "SHRPRO-V1 1110.02-A Bottom plate box": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 4,
+  "cotas_reglas": 28,
+  "coinciden": 3,
+  "cobertura_reglas": 0.75,
+  "precision_reglas": 0.107,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "356,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "575,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "256,00",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "10,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 20.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 336.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 178.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 298.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 425.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 555.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 12.5,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "valor": 11.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 40.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 39.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 100.4,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 215.4,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 51.1,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 10.1,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 119.95,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 39.95,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 305.95,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 20.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 188.4,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 57.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 167.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 277.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 337.7,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 276.1,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 198.4,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 575.0,
+  "W": 356.0,
+  "t": 10.0,
+  "taladros": 10,
+  "ventanas": 8,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.02-A Bottom plate box.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.02-A Bottom plate box.pdf"
+ },
+ "SHRPRO-V1 1110.03-A Fixed blades plate 1": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 4,
+  "cotas_reglas": 17,
+  "coinciden": 3,
+  "cobertura_reglas": 0.75,
+  "precision_reglas": 0.176,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "495,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "220,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "158,50",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "10,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 73.25,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 35.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 273.25,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 11.0,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "valor": 11.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 20.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 9.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 19.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 94.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 169.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 25.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 326.4,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 24.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 74.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 495.0,
+  "W": 220.0,
+  "t": 10.0,
+  "taladros": 2,
+  "ventanas": 5,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.03-A Fixed blades plate 1.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.03-A Fixed blades plate 1.pdf"
+ },
+ "SHRPRO-V1 1110.04-A Fixed blades plate 2": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 4,
+  "cotas_reglas": 17,
+  "coinciden": 3,
+  "cobertura_reglas": 0.75,
+  "precision_reglas": 0.176,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "495,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "220,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "158,50",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "10,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 221.75,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 35.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 421.75,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 11.0,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "valor": 11.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 25.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 157.4,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 24.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 74.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 20.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 473.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 29.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 99.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 169.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 495.0,
+  "W": 220.0,
+  "t": 10.0,
+  "taladros": 2,
+  "ventanas": 5,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.04-A Fixed blades plate 2.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.04-A Fixed blades plate 2.pdf"
+ },
+ "SHRPRO-V1 1110.05-A Bearing side plate 1": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 7,
+  "cotas_reglas": 10,
+  "coinciden": 5,
+  "cobertura_reglas": 0.714,
+  "precision_reglas": 0.5,
+  "reglas_coinciden": 5,
+  "reglas_cubiertas": 5,
+  "humanas": [
+   {
+    "cota": "Ø78,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "114,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "148,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "M16",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "220,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "276,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "10,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 81.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 36.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 110.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 184.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 195.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 276.0,
+  "W": 220.0,
+  "t": 10.0,
+  "taladros": 6,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.05-A Bearing side plate 1.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.05-A Bearing side plate 1.pdf"
+ },
+ "SHRPRO-V1 1110.06-A Bearing side plate 2": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 8,
+  "cotas_reglas": 15,
+  "coinciden": 6,
+  "cobertura_reglas": 0.75,
+  "precision_reglas": 0.4,
+  "reglas_coinciden": 6,
+  "reglas_cubiertas": 6,
+  "humanas": [
+   {
+    "cota": "Ø78,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "114,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "220,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "356,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "110,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "cota": "148,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "M16",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "10,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 121.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 36.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 184.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 235.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 11.1,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 50.1,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 38.95,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 84.95,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 304.95,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 356.0,
+  "W": 220.0,
+  "t": 10.0,
+  "taladros": 6,
+  "ventanas": 2,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.06-A Bearing side plate 2.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.06-A Bearing side plate 2.pdf"
+ },
+ "SHRPRO-V1 1110.07-A Bearing side plate 3": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 5,
+  "cotas_reglas": 7,
+  "coinciden": 3,
+  "cobertura_reglas": 0.6,
+  "precision_reglas": 0.429,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "276,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "R39,00",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   },
+   {
+    "cota": "114,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "M16",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "10,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 110.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 81.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 36.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 195.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 276.0,
+  "W": 110.0,
+  "t": 10.0,
+  "taladros": 2,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.07-A Bearing side plate 3.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.07-A Bearing side plate 3.pdf"
+ },
+ "SHRPRO-V1 1110.08-A Bearing side plate 4": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 5,
+  "cotas_reglas": 7,
+  "coinciden": 2,
+  "cobertura_reglas": 0.4,
+  "precision_reglas": 0.286,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "356,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "R39,00",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   },
+   {
+    "cota": "114,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "210,00",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "10,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 220.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 121.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 36.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 235.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 14.0,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 356.0,
+  "W": 220.0,
+  "t": 10.0,
+  "taladros": 2,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.08-A Bearing side plate 4.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.08-A Bearing side plate 4.pdf"
+ },
+ "SHRPRO-V1 1110.09-A Bearing side plate 5": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 6,
+  "cotas_reglas": 10,
+  "coinciden": 4,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 0.4,
+  "reglas_coinciden": 4,
+  "reglas_cubiertas": 4,
+  "humanas": [
+   {
+    "cota": "240,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "Ø78,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "148,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "206,00",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "M16",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "10,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 220.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 63.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 36.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 110.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 184.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 177.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 240.0,
+  "W": 220.0,
+  "t": 10.0,
+  "taladros": 6,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.09-A Bearing side plate 5.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.09-A Bearing side plate 5.pdf"
+ },
+ "SHRPRO-V1 1110.10-A Bearing side plate 6": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 7,
+  "cotas_reglas": 20,
+  "coinciden": 5,
+  "cobertura_reglas": 0.714,
+  "precision_reglas": 0.25,
+  "reglas_coinciden": 5,
+  "reglas_cubiertas": 5,
+  "humanas": [
+   {
+    "cota": "220,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "295,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "Ø70,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "148,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "114,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "M16",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "10,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 90.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 36.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 110.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 184.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 204.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 265.1,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 204.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 2.0,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "valor": 11.1,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 35.1,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 9.45,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 29.95,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 92.45,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 154.95,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 275.45,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 295.0,
+  "W": 220.0,
+  "t": 10.0,
+  "taladros": 7,
+  "ventanas": 6,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.10-A Bearing side plate 6.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.10-A Bearing side plate 6.pdf"
+ },
+ "SHRPRO-V1 1110.11-A Gear cover": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 4,
+  "cotas_reglas": 11,
+  "coinciden": 3,
+  "cobertura_reglas": 0.75,
+  "precision_reglas": 0.273,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "148,50",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "158,50",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "256,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "5,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 33.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 103.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 128.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 223.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 4.2,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "valor": 180.0,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 60.0,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 38.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 256.0,
+  "W": 158.5,
+  "t": 5.0,
+  "taladros": 6,
+  "ventanas": 1,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.11-A Gear cover.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.11-A Gear cover.pdf"
+ },
+ "SHRPRO-V1 1110.12-A Gear window": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 6,
+  "cotas_reglas": 8,
+  "coinciden": 4,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 0.5,
+  "reglas_coinciden": 4,
+  "reglas_cubiertas": 4,
+  "humanas": [
+   {
+    "cota": "210,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "90,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "70,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "95,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "Ø6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "3,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 10.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 80.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 105.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 200.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 210.0,
+  "W": 90.0,
+  "t": 3.0,
+  "taladros": 6,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1110.12-A Gear window.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1110.12-A Gear window.pdf"
+ },
+ "SHRPRO-V1 1120.01-A 6 Teeth blade 1": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 9,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.111,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "6",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,1",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "R68",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 135.92,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 126.43,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 50.97,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 58.35,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 42.91,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 33.79,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 90.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 135.92,
+  "W": 126.43,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.01-A 6 Teeth blade 1.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.01-A 6 Teeth blade 1.pdf"
+ },
+ "SHRPRO-V1 1120.02-A 6 Teeth blade 2": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 9,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.111,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,10",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "R68",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 135.06,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 124.88,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 51.01,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 58.7,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 41.57,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 33.09,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 90.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 135.06,
+  "W": 124.88,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.02-A 6 Teeth blade 2.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.02-A 6 Teeth blade 2.pdf"
+ },
+ "SHRPRO-V1 1120.03-A 6 Teeth blade 3": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 9,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.111,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,10",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "R68",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 133.16,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 129.09,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 51.04,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 58.53,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 40.59,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 35.28,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 90.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 133.16,
+  "W": 129.09,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.03-A 6 Teeth blade 3.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.03-A 6 Teeth blade 3.pdf"
+ },
+ "SHRPRO-V1 1120.04-A 6 Teeth blade 4": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 9,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.111,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,10",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "R68",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 132.33,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 130.3,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 58.56,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 51.51,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 36.53,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 39.39,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 90.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 132.33,
+  "W": 130.3,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.04-A 6 Teeth blade 4.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.04-A 6 Teeth blade 4.pdf"
+ },
+ "SHRPRO-V1 1120.05-A 6 Teeth blade 5": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 9,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.111,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "R68",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   },
+   {
+    "cota": "6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,10",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 132.33,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 130.3,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 58.34,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 53.14,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 36.64,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 38.23,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 90.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 132.33,
+  "W": 130.3,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.05-A 6 Teeth blade 5.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.05-A 6 Teeth blade 5.pdf"
+ },
+ "SHRPRO-V1 1120.06-A 6 Teeth blade 6": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 9,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.111,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,10",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "R68",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 132.33,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 130.3,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 57.49,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 55.33,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 37.42,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 37.97,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 90.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 132.33,
+  "W": 130.3,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.06-A 6 Teeth blade 6.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.06-A 6 Teeth blade 6.pdf"
+ },
+ "SHRPRO-V1 1120.07-A 6 Teeth blade 7": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 9,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.111,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,10",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "R68",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 135.92,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 126.43,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 58.72,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 51.1,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 39.04,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 37.67,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 90.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 135.92,
+  "W": 126.43,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.07-A 6 Teeth blade 7.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.07-A 6 Teeth blade 7.pdf"
+ },
+ "SHRPRO-V1 1120.08-A 6 Teeth blade 8": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 9,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.111,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,10",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "R68",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 135.06,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 124.88,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 58.76,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 50.95,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 38.6,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 36.97,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 90.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 135.06,
+  "W": 124.88,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.08-A 6 Teeth blade 8.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.08-A 6 Teeth blade 8.pdf"
+ },
+ "SHRPRO-V1 1120.09-A 6 Teeth blade 9": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 9,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.111,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,10",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "R68",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 133.16,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 129.09,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 58.79,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 50.78,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 36.72,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 39.16,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 90.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 133.16,
+  "W": 129.09,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.09-A 6 Teeth blade 9.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.09-A 6 Teeth blade 9.pdf"
+ },
+ "SHRPRO-V1 1120.10-A 6 Teeth blade 10": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 9,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.111,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,10",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "R68",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 132.33,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 130.3,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 50.62,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 58.82,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 40.85,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 36.22,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 90.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 132.33,
+  "W": 130.3,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.10-A 6 Teeth blade 10.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.10-A 6 Teeth blade 10.pdf"
+ },
+ "SHRPRO-V1 1120.11-A 6 Teeth blade 11": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 9,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.111,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,10",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "R68",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 132.33,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 130.3,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 53.4,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 58.15,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 38.98,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 36.08,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 90.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 132.33,
+  "W": 130.3,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.11-A 6 Teeth blade 11.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.11-A 6 Teeth blade 11.pdf"
+ },
+ "SHRPRO-V1 1120.12-A 6 Teeth blade 12": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 9,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.111,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,10",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "R68",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 132.33,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 130.3,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 55.33,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 57.49,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 38.02,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 36.41,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 40.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   },
+   {
+    "valor": 90.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 132.33,
+  "W": 130.3,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.12-A 6 Teeth blade 12.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.12-A 6 Teeth blade 12.pdf"
+ },
+ "SHRPRO-V1 1130.01-A 13 Teeth blade": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 8,
+  "coinciden": 1,
+  "cobertura_reglas": 0.333,
+  "precision_reglas": 0.125,
+  "reglas_coinciden": 1,
+  "reglas_cubiertas": 1,
+  "humanas": [
+   {
+    "cota": "6,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "50,1",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "Ø136",
+    "clase": "Ø no reconocido (agujero que toca el contorno o ranura)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 134.99,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 134.15,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 51.77,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 58.44,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 42.23,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 36.64,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 15.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 134.99,
+  "W": 134.15,
+  "t": 6.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1130.01-A 13 Teeth blade.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1130.01-A 13 Teeth blade.pdf"
+ },
+ "SHRPRO-V1 1140.01-A Sieve side 1": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 4,
+  "cotas_reglas": 7,
+  "coinciden": 2,
+  "cobertura_reglas": 0.5,
+  "precision_reglas": 0.286,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "254",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "R75",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   },
+   {
+    "cota": "76,3",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "3",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 110.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "valor": 3.95,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 20.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 124.65,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 74.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 254.0,
+  "W": 110.0,
+  "t": 3.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1140.01-A Sieve side 1.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1140.01-A Sieve side 1.pdf"
+ },
+ "SHRPRO-V1 1140.02-A Sieve side 2": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 7,
+  "cotas_reglas": 7,
+  "coinciden": 5,
+  "cobertura_reglas": 0.714,
+  "precision_reglas": 0.714,
+  "reglas_coinciden": 5,
+  "reglas_cubiertas": 5,
+  "humanas": [
+   {
+    "cota": "304,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "298,5",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "Ø11",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "200,1",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "35",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "cota": "84",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "3",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 52.15,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 252.25,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 304.5,
+  "W": 84.0,
+  "t": 3.0,
+  "taladros": 2,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1140.02-A Sieve side 2.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1140.02-A Sieve side 2.pdf"
+ },
+ "SHRPRO-V1 1140.03-A Sieve handle": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 7,
+  "cotas_reglas": 7,
+  "coinciden": 5,
+  "cobertura_reglas": 0.714,
+  "precision_reglas": 0.714,
+  "reglas_coinciden": 5,
+  "reglas_cubiertas": 5,
+  "humanas": [
+   {
+    "cota": "3",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "298,5",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "65",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "10",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "cota": "20",
+    "clase": "coincide con las reglas",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "cota": "100",
+    "clase": "coincide con las reglas",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "cota": "99,25",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 304.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 102.25,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 304.5,
+  "W": 65.0,
+  "t": 3.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1140.03-A Sieve handle.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1140.03-A Sieve handle.pdf"
+ },
+ "SHRPRO-V1 1140.04-A Sieve reinforce": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 4,
+  "cotas_reglas": 4,
+  "coinciden": 2,
+  "cobertura_reglas": 0.5,
+  "precision_reglas": 0.5,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "3,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   },
+   {
+    "cota": "122,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "45,00",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "27,00",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 140.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "valor": 140.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 140.0,
+  "W": 122.0,
+  "t": 3.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1140.04-A Sieve reinforce.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1140.04-A Sieve reinforce.pdf"
+ },
+ "SHRPRO-V1 1140.06-A 14mm Mesh": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 5,
+  "cotas_reglas": 48,
+  "coinciden": 3,
+  "cobertura_reglas": 0.6,
+  "precision_reglas": 0.062,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "304,50",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "143,36",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "Ø14,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "16,80",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "R73,00",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 9.45,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 28.03,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 57.13,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 86.23,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 115.33,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 17.85,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 13.48,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 42.58,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 71.68,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 100.78,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 129.88,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 26.25,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 34.65,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 43.05,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 51.45,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 59.85,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 68.25,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 76.65,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 85.05,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 93.45,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 101.85,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 110.25,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 118.65,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 127.05,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 135.45,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 143.85,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 152.25,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 160.65,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 169.05,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 177.45,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 185.85,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 194.25,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 202.65,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 211.05,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 219.45,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 227.85,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 236.25,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 244.65,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 253.05,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 261.45,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 269.85,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 278.25,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 286.65,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 295.05,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 2.0,
+    "tipo": "espesor",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 304.5,
+  "W": 143.36,
+  "t": 2.0,
+  "taladros": 157,
+  "ventanas": 0,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1140.06-A 14mm Mesh.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1140.06-A 14mm Mesh.pdf"
+ },
+ "SHRPRO-V1 1200.01-A Botton plate hopper": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 14,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.214,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "416,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "356",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "t=3",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 20.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 336.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 150.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 276.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 396.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 12.0,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "valor": 26.0,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "valor": 310.5,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 260.0,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 58.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 48.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 416.5,
+  "W": 356.0,
+  "t": 3.0,
+  "taladros": 8,
+  "ventanas": 1,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1200.01-A Botton plate hopper.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1200.01-A Bottom plate hopper.PDF"
+ },
+ "SHRPRO-V1 1200.02-A Front plate hopper": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 2,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 0.667,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "350",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "310,50",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "espesor distinto del 3D",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 1.5,
+    "tipo": "espesor",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 350.0,
+  "W": 310.5,
+  "t": 1.5,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1200.02-A Front plate hopper.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1200.02-A Front plate hopper.pdf"
+ },
+ "SHRPRO-V1 1200.03-A Right plate hopper": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "346,4",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "359",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 359.0,
+  "W": 346.41,
+  "t": 2.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1200.03-A Right plate hopper.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1200.03-A Right plate hopper.pdf"
+ },
+ "SHRPRO-V1 1420.01-A Elec box front": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 4,
+  "cotas_reglas": 5,
+  "coinciden": 2,
+  "cobertura_reglas": 0.5,
+  "precision_reglas": 0.4,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "300",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "266,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "266,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 17.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 283.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 6.5,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 300.0,
+  "W": 300.0,
+  "t": 2.0,
+  "taladros": 4,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1420.01-A Elec box front.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1420.01-A Elec box front.pdf"
+ },
+ "SHRPRO-V1 1420.02-A Elec box back": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 6,
+  "cotas_reglas": 10,
+  "coinciden": 4,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 0.4,
+  "reglas_coinciden": 4,
+  "reglas_cubiertas": 4,
+  "humanas": [
+   {
+    "cota": "399,4",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "300",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "Ø6,50",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "150,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "125,80",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 92.1,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 52.1,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 202.1,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 217.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 264.63,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 49.99,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-m",
+  "L": 399.4,
+  "W": 300.0,
+  "t": 2.0,
+  "taladros": 5,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1420.02-A Elec box back.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1420.02-A Elec box back.pdf"
+ },
+ "SHRPRO-V1 1420.03-A Elec box side_1": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 6,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.5,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "382,4",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "154",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 220.38,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 77.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 10.5,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 382.38,
+  "W": 154.0,
+  "t": 2.0,
+  "taladros": 1,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1420.03-A Elec box side_1.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1420.03-A Elec box side_1.pdf"
+ },
+ "SHRPRO-V1 1420.04-A Elec box side_2": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "152",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "300",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 300.0,
+  "W": 152.0,
+  "t": 2.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1420.04-A Elec box side_2.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1420.04-A Elec box side_2.pdf"
+ },
+ "SHRPRO-V1 1420.05-A Elec box side_3": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 6,
+  "cotas_reglas": 7,
+  "coinciden": 5,
+  "cobertura_reglas": 0.833,
+  "precision_reglas": 0.714,
+  "reglas_coinciden": 4,
+  "reglas_cubiertas": 4,
+  "humanas": [
+   {
+    "cota": "300",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "152",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "Ø25,50",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "Ø25,50",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "241,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 32.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 77.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 273.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 300.0,
+  "W": 152.0,
+  "t": 2.0,
+  "taladros": 2,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1420.05-A Elec box side_3.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1420.05-A Elec box side_3.pdf"
+ },
+ "SHRPRO-V1 1420.06-A Elec box side_4": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 6,
+  "cotas_reglas": 7,
+  "coinciden": 5,
+  "cobertura_reglas": 0.833,
+  "precision_reglas": 0.714,
+  "reglas_coinciden": 4,
+  "reglas_cubiertas": 4,
+  "humanas": [
+   {
+    "cota": "192",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "152",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "Ø25,50",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "Ø25,50",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "50,00",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 40.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 65.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 115.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 192.0,
+  "W": 152.0,
+  "t": 2.0,
+  "taladros": 2,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1420.06-A Elec box side_4.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1420.06-A Elec box side_4.pdf"
+ },
+ "SHRPRO-V1 1420.07-A Control panel back": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 2,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 0.667,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "103,1",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "154",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 103.43,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 154.0,
+  "W": 103.43,
+  "t": 2.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1420.07-A Control panel back.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1420.07-A Control panel back.pdf"
+ },
+ "SHRPRO-V1 1420.08-A Control panel plate": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 6,
+  "cotas_reglas": 10,
+  "coinciden": 6,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.6,
+  "reglas_coinciden": 6,
+  "reglas_cubiertas": 6,
+  "humanas": [
+   {
+    "cota": "154",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "111,2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "72,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "cota": "25,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "cota": "Ø22,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 77.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 35.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 41.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 68.7,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 154.0,
+  "W": 111.2,
+  "t": 2.0,
+  "taladros": 1,
+  "ventanas": 1,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1420.08-A Control panel plate.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1420.08-A Control panel plate.pdf"
+ },
+ "SHRPRO-V1 1420.09-A Control panel side": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 4,
+  "cotas_reglas": 3,
+  "coinciden": 3,
+  "cobertura_reglas": 0.75,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "110",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "99,4",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "80,00",
+    "clase": "no explicada por la geometría",
+    "regla": null
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 110.0,
+  "W": 99.4,
+  "t": 2.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1420.09-A Control panel side.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1420.09-A Control panel side.pdf"
+ },
+ "SHRPRO-V1 1420.10-A Gusset plate": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 5,
+  "cotas_reglas": 6,
+  "coinciden": 5,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.833,
+  "reglas_coinciden": 5,
+  "reglas_cubiertas": 5,
+  "humanas": [
+   {
+    "cota": "Ø6,50",
+    "clase": "coincide con las reglas",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "cota": "15",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "57",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "7",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 28.28,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 56.57,
+  "W": 15.0,
+  "t": 2.0,
+  "taladros": 1,
+  "ventanas": 0,
+  "caja_coincide": false,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1420.10-A Gusset plate.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1420.10-A Gusset plate.pdf"
+ },
+ "SHRPRO-V1 1300.01-A Hopper botton plate": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 20,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.15,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "416,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "356",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "t=3",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 20.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 336.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 150.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 276.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 396.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 13.5,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "valor": 26.0,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "valor": 3.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 20.2,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 17.9,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 115.4,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 220.4,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 310.5,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 260.1,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 58.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 47.95,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 405.4,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 416.5,
+  "W": 356.0,
+  "t": 3.0,
+  "taladros": 8,
+  "ventanas": 5,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/1 - 3D CAD/STEP/SHRPRO-V1 1300.01-A Hopper botton plate.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.01-A Hopper botton plate (1).pdf"
+ },
+ "SHRPRO-V1 1300.02-A Hopper front plate 1": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 2,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 0.667,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "310,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "240",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "espesor distinto del 3D",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 1.5,
+    "tipo": "espesor",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 310.5,
+  "W": 240.0,
+  "t": 1.5,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/1 - 3D CAD/STEP/SHRPRO-V1 1300.02-A Hopper front plate 1.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.02-A Hopper front plate 1 (1).pdf"
+ },
+ "SHRPRO-V1 1300.03-A Hopper front plate 2": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 2,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 0.667,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "310,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "141",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "espesor distinto del 3D",
+    "regla": null
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 1.5,
+    "tipo": "espesor",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 310.5,
+  "W": 141.0,
+  "t": 1.5,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/1 - 3D CAD/STEP/SHRPRO-V1 1300.03-A Hopper front plate 2.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.03-A Hopper front plate 2 (1).pdf"
+ },
+ "SHRPRO-V1 1300.04-A Hopper window side plate": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 16,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.188,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "602",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "470",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 35.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 69.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 169.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 269.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 205.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 375.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 6.6,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   },
+   {
+    "valor": 156.0,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 86.0,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 45.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 79.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 173.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 209.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 602.0,
+  "W": 469.63,
+  "t": 2.0,
+  "taladros": 9,
+  "ventanas": 4,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/1 - 3D CAD/STEP/SHRPRO-V1 1300.04-A Hopper window side plate.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.04-A Hopper window side plate.pdf"
+ },
+ "SHRPRO-V1 1300.05-A Hopper side plate": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "602",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "470",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 602.0,
+  "W": 469.63,
+  "t": 2.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/1 - 3D CAD/STEP/SHRPRO-V1 1300.05-A Hopper side plate.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.05-A Hopper side plate.pdf"
+ },
+ "SHRPRO-V1 1300.06-A Hopper back plate 1": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "310,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "240",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 310.5,
+  "W": 240.0,
+  "t": 2.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/1 - 3D CAD/STEP/SHRPRO-V1 1300.06-A Hopper back plate 1.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.06-A Hopper back plate 1.pdf"
+ },
+ "SHRPRO-V1 1300.07-A Hopper back plate 2": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "310,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "365,4",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 365.36,
+  "W": 310.5,
+  "t": 2.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/1 - 3D CAD/STEP/SHRPRO-V1 1300.07-A Hopper back plate 2.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.07-A Hopper back plate 2 (1).pdf"
+ },
+ "SHRPRO-V1 1300.08-A Hopper top plate": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 6,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.5,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "348",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "310,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 40.0,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 158.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 135.25,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 348.0,
+  "W": 310.5,
+  "t": 2.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/1 - 3D CAD/STEP/SHRPRO-V1 1300.08-A Hopper top plate.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.08-A Hopper top plate.pdf"
+ },
+ "SHRPRO-V1 1300.09-A Hopper door plate": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "330",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "335,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "t=2",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 335.45,
+  "W": 330.0,
+  "t": 2.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/1 - 3D CAD/STEP/SHRPRO-V1 1300.09-A Hopper door plate.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.09-A Hopper door plate.pdf"
+ },
+ "SHRPRO-V1 1300.10-A Hopper handle": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 8,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 0.375,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "155",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "58",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "t=3",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 100.0,
+    "tipo": "longitud",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "valor": 25.0,
+    "tipo": "longitud",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "valor": 27.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 23.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "valor": 25.0,
+    "tipo": "radio",
+    "regla": "R-P6 (radios de esquina «4× R»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 155.0,
+  "W": 58.0,
+  "t": 3.0,
+  "taladros": 0,
+  "ventanas": 1,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/1 - 3D CAD/STEP/SHRPRO-V1 1300.10-A Hopper handle.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.10-A Hopper handle (1).pdf"
+ },
+ "SHRPRO-V1 1300.11-A Hopper window": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 6,
+  "cotas_reglas": 9,
+  "coinciden": 3,
+  "cobertura_reglas": 0.5,
+  "precision_reglas": 0.333,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "360",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "220",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "340",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "5x45°",
+    "clase": "nota no aplicable a placas",
+    "regla": null
+   },
+   {
+    "cota": "200",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "t=3",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 10.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 110.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 210.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 180.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 350.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 6.6,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-c",
+  "L": 360.0,
+  "W": 220.0,
+  "t": 3.0,
+  "taladros": 9,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/1 - 3D CAD/STEP/SHRPRO-V1 1300.11-A Hopper window.step",
+  "plano": "dataset/externo/preciousplastic/5. Shredder Pro/Upgrades/Safety Hopper/3 - 2D blueprints/SHRPRO-V1 1300.11-A Hopper window (1).pdf"
+ },
+ "EXTPRO-V1 1200.02-A Bottom": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 2,
+  "cobertura_reglas": 0.667,
+  "precision_reglas": 0.667,
+  "reglas_coinciden": 2,
+  "reglas_cubiertas": 2,
+  "humanas": [
+   {
+    "cota": "110",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "R25",
+    "clase": "radio de un contorno o ranura (no se reconoce en el 3D)",
+    "regla": null
+   },
+   {
+    "cota": "3",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 49.64,
+    "tipo": "longitud",
+    "regla": "R-P2 (W, cierra la serie)"
+   }
+  ],
+  "tolerancia_general": "ISO 2768-m",
+  "L": 110.0,
+  "W": 49.64,
+  "t": 3.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 1200.02-A Bottom.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1200.02-A - Bottom.PDF"
+ },
+ "EXTPRO-V1 3000.02-A Top shelf": {
+  "esquina": [
+   true,
+   false
+  ],
+  "cotas_humanas": 14,
+  "cotas_reglas": 15,
+  "coinciden": 8,
+  "cobertura_reglas": 0.571,
+  "precision_reglas": 0.533,
+  "reglas_coinciden": 8,
+  "reglas_cubiertas": 8,
+  "humanas": [
+   {
+    "cota": "100",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "100",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "27",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "cota": "54,5",
+    "clase": "situación desde otro canto",
+    "regla": null
+   },
+   {
+    "cota": "255",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "600",
+    "clase": "distancia entre taladros (cadena)",
+    "regla": null
+   },
+   {
+    "cota": "960",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "510",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "25,5",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (situación de la ventana desde la esquina)"
+   },
+   {
+    "cota": "580,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P5 (largo de la ventana o cajera)"
+   },
+   {
+    "cota": "12,50",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "cota": "10",
+    "clase": "situación desde otro canto",
+    "regla": null
+   },
+   {
+    "cota": "250,00",
+    "clase": "coincide con las reglas",
+    "regla": "R-P5 (ancho de la ventana o cajera)"
+   },
+   {
+    "cota": "15",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [
+   {
+    "valor": 905.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 127.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 805.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 612.5,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 245.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 500.0,
+    "tipo": "longitud",
+    "regla": "R-P2 (situación en paralelo desde la esquina de referencia)"
+   },
+   {
+    "valor": 9.0,
+    "tipo": "Ø taladro",
+    "regla": "R-P3 (nota «N× Ø»)"
+   }
+  ],
+  "tolerancia_general": "?",
+  "L": 960.0,
+  "W": 510.0,
+  "t": 15.0,
+  "taladros": 8,
+  "ventanas": 1,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 3000.02-A Top shelf.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 3000.02-A Top shelf.PDF"
+ },
+ "EXTPRO-V1 3000.03-A Bottom shelf": {
+  "esquina": [
+   false,
+   false
+  ],
+  "cotas_humanas": 3,
+  "cotas_reglas": 3,
+  "coinciden": 3,
+  "cobertura_reglas": 1.0,
+  "precision_reglas": 1.0,
+  "reglas_coinciden": 3,
+  "reglas_cubiertas": 3,
+  "humanas": [
+   {
+    "cota": "960",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (L, cierra la serie)"
+   },
+   {
+    "cota": "510",
+    "clase": "coincide con las reglas",
+    "regla": "R-P2 (W, cierra la serie)"
+   },
+   {
+    "cota": "15",
+    "clase": "coincide con las reglas",
+    "regla": "R-P7 (espesor)"
+   }
+  ],
+  "solo_reglas": [],
+  "tolerancia_general": "ISO 2768-m",
+  "L": 960.0,
+  "W": 510.0,
+  "t": 15.0,
+  "taladros": 0,
+  "ventanas": 0,
+  "caja_coincide": true,
+  "modelo": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/1. 3D CAD/piezas/EXTPRO-V1 3000.03-A Bottom shelf.step",
+  "plano": "dataset/externo/preciousplastic/6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 3000.03-A Bottom shelf.PDF"
+ }
+}

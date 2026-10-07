@@ -48,3 +48,9 @@ dataset/externo/**
 !dataset/externo/*/inventario.json
 # Autodesk: sus condiciones no permiten redistribuir ni la información derivada (lista de archivos) → solo en local
 dataset/externo/autodesk/inventario.json
+# Imágenes de modelos de terceros generadas con Inventor (solo para revisarlas en local) y salida bruta
+# de la inspección (rutas absolutas); en el repositorio van pares.json y pares.md (rutas relativas)
+experiments/referencias_externas/inventor/png/
+experiments/referencias_externas/inventor/inspeccion.jsonl
+# Autodesk: información derivada de sus muestras (planos, huellas, imágenes) solo en local (condiciones de uso, A6)
+experiments/referencias_externas/inventor/autodesk/

@@ -168,7 +168,8 @@ Así, «Ø20, Ø30 y Ø50 en el mismo eje, apiladas» y «las mismas tres cotas 
 - uso personal y no comercial;
 - sin modificar ni redistribuir los archivos ni la información derivada;
 - en la memoria, solo resultados agregados;
-- la descarga se repite a mano, porque la web prohíbe descargar con robots. |
+- descarga repetida a mano por el autor (2026-10-07), porque la web prohíbe descargar con robots;
+- 10 planos de pieza acotados, revisados en Inventor (E-037). |
 | 3b | **Fuentes abiertas con pares 3D ↔ plano** (E-036): NIST MBE PMI (dominio público), Precious Plastic (Creative Commons) | GOLD-A / MBD-PMI | ✅ En `dataset/externo/nist/` y `preciousplastic/`. Qué formatos buscar en nuevas fuentes: `dataset/externo/README.md` |
 | 4 | **Empresa colaboradora** (20 modelos + 20 planos) | GOLD | Autorización escrita; carpeta privada fuera del repositorio |
 | 5 | GrabCAD, 3D ContentCentral, TraceParts… | BRONZE | Comprobar la licencia pieza a pieza; nunca como verdad de referencia |
@@ -194,12 +195,26 @@ Fichas en `dataset/externo/traceparts/fichas.json`. Escala: **GOLD-A** (plano re
 
 **Comparación con las reglas (E-034/E-035):** 13 planos (uno desde el DXF), 84 cotas humanas frente a 123 de las reglas; coinciden 59. Las reglas reproducen el 70 % de lo que acota el delineante (87 % con formas equivalentes); el delineante pone el 48 % de lo que acotarían las reglas. Colocación: `experiments/referencias_externas/colocacion.md`. Decisiones abiertas: `docs/DUDAS_TUTOR.md`. Informe: `experiments/referencias_externas/resultados.md`.
 
+**Comparación con planos de taller (E-039):** 32 planos de Precious Plastic (12 ejes y 20 discos), con 243 cotas humanas frente a 229 de las reglas.
+
+- Las reglas reproducen el 70 % de lo humano (86 % con formas equivalentes).
+- El delineante acota igual el 66 % de las cotas distintas de las reglas (74 % por filas, frente al 48 % de Leister).
+- Faltan entrecaras y chaveteros interiores.
+- Informe: `experiments/referencias_externas/ejes_pp.md`.
+
+**Placas (E-040):** 60 placas de Precious Plastic (reglas R-P).
+
+- Las reglas reproducen el 67 % de lo humano (78 % con equivalentes).
+- El delineante acota el 30 % de las cotas de las reglas: la mayoría son de chapa de láser, cuyo plano no sitúa los taladros.
+- Las 3 mecanizadas dan el 75 % y el 56 %.
+- Informe: `experiments/referencias_externas/placas_pp.md`.
+
 **Nuevas fuentes e inventario (E-036):**
 
 | Fuente | Grado | Pares |
 |---|---|---|
 | NIST MBE PMI | MBD-PMI | 11 piezas (placas, caja y tapa) |
-| Precious Plastic | GOLD-A | 84; ejes con entrecaras y roscas |
+| Precious Plastic | GOLD-A | 104 (E-037/E-038: 76 cajas coinciden con su plano en Inventor); ejes con entrecaras y roscas |
 | Inventor Sample Files | GOLD-A | 11, con `.idw` |
 | Model Mania | SOLO-PLANO | 21 años |
 
@@ -223,7 +238,9 @@ Las láminas del NIST no son planos de vistas: sirven para el comparador por int
 
 **Estado a 2026-10-06:**
 
-- **V0:** completa.
+- **V0:** completa. La huella (E-037/E-038):
+  - lee también las cotas por coordenadas (el 40 % de las de Autodesk) y todas las hojas;
+  - admite una carpeta de salida para planos de terceros (`SyntheticGen --huella <carpeta> <salida>`).
 - **V1:**
   - scorecard por dimensiones (`scripts/validacion/scorecard.py`);
   - QA con la regla R-G3;

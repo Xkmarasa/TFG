@@ -3,18 +3,219 @@
  "origen": "https://blogs.solidworks.com/products/solidworks/26-years-of-model-mania",
  "licencia": "Propiedad de Dassault Systèmes SolidWorks. El cajetín prohíbe la reproducción sin permiso escrito y el blog prohíbe el uso comercial. Uso interno de evaluación (sin fines comerciales); NO se reproducen en la memoria.",
  "formato": "2001-2022: imágenes JPG (lado mayor 1.005-3.300 px); 2023-2025: PDF vectorial con texto extraíble y vistas sombreadas en imagen.",
- "estilo": "ASME, tercer diedro, en mm (comprobado en 2010, 2024 y 2025; [verificar] el resto), vistas ortográficas + isométricas sombreadas, cotas con valores, notas de redondeos «TYP». Planos para modelar: completos en geometría, sin tolerancias de fabricación.",
+ "estilo": "Tercer diedro y mm en los 21 años (revisado el 2026-10-07); vistas ortográficas, cortes, detalles e isométricas sombreadas; cotas con valor; redondeos indicados por color o «TYP». Planos para modelar: completos en geometría, casi sin tolerancias de fabricación. Desde 2008, casi todos los años añaden una fase de simulación (cargas y apoyos).",
  "grado": "SOLO-PLANO",
  "reason": "Plano humano sin el 3D: para tener el par hay que modelar la pieza en Inventor a partir del plano (o usar un modelo de la comunidad, nunca como verdad).",
  "piezas": [
-  {"anio": 2010, "nombre": "Swing arm", "familia_tfg": "soportes (brazo)", "archivos": ["2010/Model-Mania-2010-Phase-1.jpg", "2010/Model-Mania-2010-Phase-2.jpg"]},
-  {"anio": 2024, "nombre": "soporte con nervio, cilindro Ø20 y taladros", "familia_tfg": "soportes", "archivos": ["2024/model-mania-2024.pdf"]},
-  {"anio": 2025, "nombre": "pieza prismática con secciones A-A y B-B", "familia_tfg": "[verificar]", "archivos": ["2025/mm25-p1-1.pdf", "2025/mm25-p2.pdf"]},
-  {"anio": "2001-2009, 2011-2015, 2017, 2021-2023", "nombre": "[verificar al revisar]", "familia_tfg": "[verificar]", "archivos": "ver inventario.json"}
+  {
+   "anio": 2001,
+   "nombre": "soporte con base, brazo inclinado 45° y buje Ø64/Ø32 (2× M6 abocardado)",
+   "familia_tfg": "soportes",
+   "util_para_reglas": "alta",
+   "archivos": [
+    "2001/Model-Mania-2001-Phase-1.jpg",
+    "2001/Model-Mania-2001-Phase-2.jpg"
+   ]
+  },
+  {
+   "anio": 2002,
+   "nombre": "palanca cónica con anillo Ø70 y ojo Ø15, cajeras",
+   "familia_tfg": "soportes (palanca)",
+   "util_para_reglas": "media",
+   "archivos": [
+    "2002/Model-Mania-2002-Phase-1.jpg",
+    "2002/Model-Mania-2002-Phase-2.jpg"
+   ]
+  },
+  {
+   "anio": 2003,
+   "nombre": "soporte con base, círculo de taladros Ø46 y abocardados",
+   "familia_tfg": "soportes",
+   "util_para_reglas": "alta",
+   "archivos": [
+    "2003/Model-Mania-2003-Phase-1.jpg",
+    "2003/Model-Mania-2003-Phase-2.jpg"
+   ]
+  },
+  {
+   "anio": 2004,
+   "nombre": "carcasa de pared delgada con desmoldeo",
+   "familia_tfg": "carcasas (moldeada)",
+   "util_para_reglas": "baja",
+   "archivos": [
+    "2004/Model-Mania-2004-Phase-1.jpg",
+    "2004/Model-Mania-2004-Phase-2.jpg"
+   ]
+  },
+  {
+   "anio": 2005,
+   "nombre": "pomo moldeado (handle)",
+   "familia_tfg": "formas libres",
+   "util_para_reglas": "baja",
+   "archivos": [
+    "2005/Model-Mania-2005-Phase-1.jpg",
+    "2005/Model-Mania-2005-Phase-2.jpg"
+   ]
+  },
+  {
+   "anio": 2006,
+   "nombre": "botón moldeado de pared 4 mm (knob)",
+   "familia_tfg": "formas libres",
+   "util_para_reglas": "baja",
+   "archivos": [
+    "2006/Model-Mania-2006-Phase-12.jpg",
+    "2006/Model-Mania-2006-Phase-22.jpg"
+   ]
+  },
+  {
+   "anio": 2007,
+   "nombre": "biela descentrada con chavetero (offset link)",
+   "familia_tfg": "soportes (palanca)",
+   "util_para_reglas": "media",
+   "archivos": [
+    "2007/Model-Mania-2007-Phase-1.jpg",
+    "2007/Model-Mania-2007-Phase-2.jpg"
+   ]
+  },
+  {
+   "anio": 2008,
+   "nombre": "brazo triangular con dos ojos",
+   "familia_tfg": "soportes (palanca)",
+   "util_para_reglas": "media",
+   "archivos": [
+    "2008/Model-Mania-2008-Phase-1.jpg",
+    "2008/Model-Mania-2008-Phase-2.jpg"
+   ]
+  },
+  {
+   "anio": 2009,
+   "nombre": "brazo de aluminio con cubo Ø60, rosca M10×1,25 y desmoldeo",
+   "familia_tfg": "soportes (palanca)",
+   "util_para_reglas": "media",
+   "archivos": [
+    "2009/Model-Mania-2009-Phase-1.jpg",
+    "2009/Model-Mania-2009-Phase-2.jpg"
+   ]
+  },
+  {
+   "anio": 2010,
+   "nombre": "brazo oscilante con chavetero (swing arm)",
+   "familia_tfg": "soportes (palanca)",
+   "util_para_reglas": "media",
+   "archivos": [
+    "2010/Model-Mania-2010-Phase-1.jpg",
+    "2010/Model-Mania-2010-Phase-2.jpg"
+   ]
+  },
+  {
+   "anio": 2011,
+   "nombre": "conector de tubos: bloque con dos taladros Ø22 y taladro transversal Ø16",
+   "familia_tfg": "bloques",
+   "util_para_reglas": "alta",
+   "archivos": [
+    "2011/Model-Mania-2011-Phase-1.jpg",
+    "2011/Model-Mania-2011-Phase-2.jpg"
+   ]
+  },
+  {
+   "anio": 2012,
+   "nombre": "palanca con horquilla",
+   "familia_tfg": "soportes (palanca)",
+   "util_para_reglas": "media",
+   "archivos": [
+    "2012/Model-Mania-2012-Phase-1.jpg",
+    "2012/Model-Mania-2012-Phase-2.jpg"
+   ]
+  },
+  {
+   "anio": 2013,
+   "nombre": "biela de tres ojos con nervios",
+   "familia_tfg": "soportes (palanca)",
+   "util_para_reglas": "media",
+   "archivos": [
+    "2013/Model-Mania-2013-Phase-1-Drawing.jpg",
+    "2013/Model-Mania-2013-Phase-2-Drawing.jpg"
+   ]
+  },
+  {
+   "anio": 2014,
+   "nombre": "disco Ø100 con tres alojamientos a 120°",
+   "familia_tfg": "bridas/discos",
+   "util_para_reglas": "alta",
+   "archivos": [
+    "2014/Model-Mania-2014-Phase-1-Drawing.jpg",
+    "2014/Model-Mania-2014-Phase-2-Drawing.jpg"
+   ]
+  },
+  {
+   "anio": 2015,
+   "nombre": "abrazadera anular con tres orejas (el cajetín dice 2014)",
+   "familia_tfg": "bridas/discos",
+   "util_para_reglas": "media",
+   "archivos": [
+    "2015/Model-Mania-2015-Phase-1.jpg",
+    "2015/Model-Mania-2015-Phase-2.jpg"
+   ]
+  },
+  {
+   "anio": 2017,
+   "nombre": "disco Ø65 con 4× Ø7 y cajeras",
+   "familia_tfg": "bridas/discos",
+   "util_para_reglas": "alta",
+   "archivos": [
+    "2017/Model-Mania-2017-Phase1.jpg",
+    "2017/Model-Mania-2017-Phase2.jpg"
+   ]
+  },
+  {
+   "anio": 2021,
+   "nombre": "brida cuadrada 80×80 con buje Ø50/Ø60, 4× Ø14 y ranura de apriete",
+   "familia_tfg": "bridas/soportes",
+   "util_para_reglas": "alta",
+   "archivos": [
+    "2021/Model-Mania-2021.jpg"
+   ]
+  },
+  {
+   "anio": 2022,
+   "nombre": "soporte acodado con taladro M6 abocardado",
+   "familia_tfg": "soportes",
+   "util_para_reglas": "alta",
+   "archivos": [
+    "2022/Model-Mania-2022-FINAL.jpg"
+   ]
+  },
+  {
+   "anio": 2023,
+   "nombre": "abrazadera con orejas y taladros abocardados M6",
+   "familia_tfg": "soportes",
+   "util_para_reglas": "alta",
+   "archivos": [
+    "2023/model-mania_-in-person-2023.pdf"
+   ]
+  },
+  {
+   "anio": 2024,
+   "nombre": "soporte con nervio, buje Ø20 y ojo Ø20/Ø10",
+   "familia_tfg": "soportes",
+   "util_para_reglas": "alta",
+   "archivos": [
+    "2024/model-mania-2024.pdf"
+   ]
+  },
+  {
+   "anio": 2025,
+   "nombre": "bloque 150×100×50 con dos alojamientos Ø40 y taladro Ø35",
+   "familia_tfg": "bloques",
+   "util_para_reglas": "alta",
+   "archivos": [
+    "2025/mm25-p1-1.pdf",
+    "2025/mm25-p2.pdf"
+   ]
+  }
  ],
  "uso": "Validador B por intención y por estilo de colocación en soportes y piezas prismáticas (familias con menos referencias). Requiere transcribir las cotas (JPG) o extraerlas del PDF (2023-2025).",
  "pendiente": [
-  "Revisar los 21 años y anotar forma, familia y unidades.",
-  "Elegir 3-5 soportes y modelarlos en Inventor para tener el par 3D ↔ plano."
+  "Elegir 3-5 piezas «alta» de soportes y bloques (2003, 2011, 2022, 2024, 2025) y modelarlas en Inventor para tener el par 3D ↔ plano."
  ]
 }

@@ -225,9 +225,51 @@ internal static class SnapshotReader
     private static List<DimensionInfo> ReadDimensions(Sheet sheet, List<ViewInfo> views)
     {
         var dims = new List<DimensionInfo>();
+        ReadGeneralDimensions(sheet, views, dims);
+        ReadOrdinateDimensions(sheet, views, dims);
+        return dims;
+    }
+
+    /// <summary>
+    /// Cotas por coordenadas (TFG, E-038): están en una colección aparte de las generales y el lector
+    /// no las veía; en planos de moldes o de chapa de terceros son la mayoría (un inserto de molde de
+    /// Autodesk: 4 cotas leídas de 21). Se registran como lineales: miden la posición de un elemento
+    /// desde el origen del conjunto. El generador no las crea, así que los planos sintéticos no cambian.
+    /// </summary>
+    private static void ReadOrdinateDimensions(Sheet sheet, List<ViewInfo> views, List<DimensionInfo> dims)
+    {
+        OrdinateDimensions ordinates;
+        try { ordinates = sheet.DrawingDimensions.OrdinateDimensions; }
+        catch { return; }
+
+        foreach (OrdinateDimension dim in ordinates)
+        {
+            try
+            {
+                double value = 0;
+                try { value = dim.ModelValue; } catch { }
+
+                LayoutBox? textBox = null;
+                try { textBox = InventorSheet.Box(dim.Text.RangeBox); } catch { }
+                var origin  = TryPoint(() => dim.Text.Origin) ?? default;
+                var anchors = TryPoint(() => dim.Intent.PointOnSheet) is Point2D a ? new List<Point2D> { a } : new List<Point2D>();
+                var owner   = SnapshotQueries.OwnerViewIndex(views, origin);
+
+                string? text = null;
+                try { text = dim.Text.Text?.Trim(); } catch { }
+                if (string.IsNullOrEmpty(text)) text = null;
+
+                dims.Add(new DimensionInfo(DimensionKind.Linear, value, textBox, origin, anchors, owner, text));
+            }
+            catch { }
+        }
+    }
+
+    private static void ReadGeneralDimensions(Sheet sheet, List<ViewInfo> views, List<DimensionInfo> dims)
+    {
         GeneralDimensions general;
         try { general = sheet.DrawingDimensions.GeneralDimensions; }
-        catch { return dims; }
+        catch { return; }
 
         foreach (GeneralDimension dim in general)
         {
@@ -260,7 +302,6 @@ internal static class SnapshotReader
             }
             catch { }
         }
-        return dims;
     }
 
     /// <summary>
