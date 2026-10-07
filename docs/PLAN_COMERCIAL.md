@@ -114,10 +114,12 @@ V8 y V10 quedan para después del TFG, aunque V8 se monta casi con piezas existe
 8. **V7:** complemento mínimo de Inventor para las demostraciones.
 9. **Después del TFG:** V8, el revisor de planos (candidato a primer producto de software), y V10, la sugerencia de tolerancias.
 
-## Pendiente de documentar
+## Documentación
 
-Esta reorientación todavía no está en la bitácora, en ESTADO ni en el documento de dudas. Una sesión paralela tenía esos archivos abiertos el 2026-10-07; hay que integrarla cuando termine.
+La reorientación está integrada en la documentación del TFG desde la entrada **E-044** de la bitácora (2026-10-07):
 
-- **Bitácora:** entrada sobre la orientación a la aplicación industrial.
-- **ESTADO:** nuevo orden en §3 y §6.
-- **Dudas para el tutor:** acordar con el tutor el enfoque aplicado del TFG (estilo de empresa y medida del tiempo) y la posibilidad de un piloto con una empresa.
+- **ESTADO:** nuevo orden en §3 y §6, y tareas del autor A10 y A11.
+- **Memoria:** objetivo 7 (capítulo 1), herramientas comerciales (capítulo 2) y trabajos futuros (capítulo 8).
+- **Dudas para el tutor:** 11, 15 y 18.
+
+Precios, clientes y estrategia siguen solo en este documento.

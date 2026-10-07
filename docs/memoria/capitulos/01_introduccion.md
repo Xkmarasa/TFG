@@ -28,6 +28,7 @@ Sin esa relación no se puede aprender qué decisión tomó el delineante.
 4. Detectar patrones de acotación mediante minería de datos y aprendizaje automático.
 5. Generar planos automáticamente mediante un adaptador para Autodesk Inventor.
 6. Validar los resultados en tres niveles: normativo, comparativo y humano.
+7. Orientar el prototipo a su uso en la industria: justificar cada cota (regla, norma y nivel de decisión), adaptarse al estilo de cada empresa y medir el tiempo que ahorra al delineante. [PENDIENTE: acordar con el tutor esta orientación (duda 18 de `docs/DUDAS_TUTOR.md`).]
 
 **Restricción transversal:** el proyecto debe realizarse **sin coste económico**: licencias educativas, recursos de la universidad, software libre y fuentes de datos gratuitas.
 

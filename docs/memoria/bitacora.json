@@ -2572,9 +2572,67 @@
         "cad/src/Core/Calibration/FeatureExtractor.cs (texto_a_vista_*)"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-044",
+      "fecha": "2026-10-07",
+      "titulo": "Orientación a la aplicación industrial: herramientas comerciales, IA aprovechable y nuevo orden de trabajo",
+      "fase": "Planificación",
+      "contexto": "El autor decidió que, además del TFG, el resultado debe poder explotarse en la industria, y que esa es la prioridad. Hacía falta saber qué ofrecen ya los CAD y otras empresas para situar la aportación del trabajo y reordenar el desarrollo.",
+      "pasos": [
+        "Revisión de las funciones de generación automática de planos de SOLIDWORKS 2026, Solid Edge 2026, Autodesk Fusion, Inventor 2027, NX, Creo y Onshape, y de las empresas emergentes DraftAid, Hanomi y AIDraft (docs/HERRAMIENTAS_COMERCIALES_2026.md).",
+        "Comparación con el planteamiento del trabajo: generación automática, aprendizaje del estilo de la empresa, revisión humana, justificación de cada cota, calidad medida y trabajo en local.",
+        "Análisis de qué parte de la IA del proyecto aporta valor fuera del TFG y reorientación del aprendizaje automático.",
+        "Nuevo orden de trabajo en CLAUDE.md, ESTADO §3 y §6 y docs/PLAN_COMERCIAL.md; resumen en el capítulo 2 de la memoria, objetivo 7 en el capítulo 1, trabajos futuros en el capítulo 8 y dudas 11, 15 y 18 para el tutor."
+      ],
+      "decisiones": [
+        {
+          "decision": "Situar la aportación en la justificación trazable de cada cota y en la calidad medida, no en generar el plano.",
+          "justificacion": "Los CAD ya incorporan la generación automática de serie, y aprender el estilo de la empresa ya lo ofrecen DraftAid y Hanomi. Ninguno publica cómo justifica cada cota ni métricas independientes de calidad."
+        },
+        {
+          "decision": "Reorientar el aprendizaje automático a aprender el perfil de estilo desde planos de referencia y a reconocer elementos entrenando con datos sintéticos propios.",
+          "justificacion": "Los modelos sobre datos sintéticos solo reaprenden las reglas del generador (F1 ≈ 1). Las dos tareas nuevas generalizan a datos reales, y los datos sintéticos son propios, sin restricciones de licencia."
+        },
+        {
+          "decision": "Nuevo orden: informe de justificación (con el validador A), perfil de estilo como configuración (con la etapa 2 del Colocador), medida del tiempo ahorrado, reglas para piezas reales y, después, el aprendizaje automático reorientado.",
+          "justificacion": "Son los trabajos que sirven a la vez a la validación del TFG y a su uso industrial. Los casos sueltos de colocación y las nuevas fuentes externas aportan poco a cualquiera de los dos y se aplazan."
+        },
+        {
+          "decision": "Licencias: la licencia educativa de Inventor y los datos de terceros se usan solo para el TFG.",
+          "justificacion": "Sus condiciones no permiten el uso comercial; el uso industrial se apoyará en datos propios o en datos de empresas con su permiso."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Las cifras de las herramientas comerciales (porcentaje de plano completado o de acierto) no tienen metodología publicada.",
+          "solucion": "Se citan como afirmaciones de los fabricantes, sin compararlas con las del trabajo."
+        },
+        {
+          "problema": "Algunas páginas de los fabricantes no se pudieron descargar automáticamente (error 403).",
+          "solucion": "Se usaron las páginas oficiales accesibles y artículos de distribuidores y prensa técnica, citados en el capítulo 9."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Revisión de 11 productos (7 de fabricantes de CAD y 4 de empresas emergentes).",
+          "resultado": "Generan planos SOLIDWORKS 2026 (beta), Solid Edge 2026, Fusion y las tres emergentes. No se encontró generación nativa en Inventor 2027. Aprenden el estilo de la empresa DraftAid y Hanomi. Ninguno publica cómo justifica cada cota ni métricas independientes."
+        }
+      ],
+      "referencias": [
+        "docs/HERRAMIENTAS_COMERCIALES_2026.md",
+        "https://www.solidsolutions.co.uk/Blog/2025/11/Assistive-AI-for-Drawing-Creation-Whats-New-in-SOLIDWORKS-Drawings-MBD-2026",
+        "https://blogs.sw.siemens.com/solidedge/new-in-designcenter-solid-edge-2026-draft-and-mbd/",
+        "https://www.engineering.com/3-ai-features-coming-to-every-cad-program-in-2026/",
+        "https://draftaid.io/faq/",
+        "https://xometry.pro/en/articles/ai-draftaid-interview/",
+        "https://www.hanomi.ai/blog/ai-that-learns-your-drafting-standards"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
+    "Orden de trabajo desde E-044: V2 + D3 (informe de justificación) → V3 + D1 (perfil de estilo) → V1 (tiempo ahorrado) → V5 (reglas para piezas reales) → V6 y V9 (aprendizaje automático reorientado) → V4 → V7. Autor: dudas 11, 15 y 18 con el tutor, entrevistas y piloto.",
     "Estado y tareas priorizadas en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación).",
     "Reunión con el tutor con docs/DUDAS_TUTOR.docx; aplicar sus respuestas a las reglas, al QA y a la memoria.",
     "Desarrollo: recolocar NOTAS y símbolos cuando una línea auxiliar anclada los atraviesa (4 de los 5 planos restantes); cruce del Ø h6 con la cota del chavetero en el corte de los ejes; etapa 2 de la migración (D1); búsqueda bibliográfica sistemática.",

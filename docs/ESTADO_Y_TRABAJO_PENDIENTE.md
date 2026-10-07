@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-043 · **Última sesión:** 2026-10-07 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-044 · **Última sesión:** 2026-10-07 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -65,7 +65,7 @@ Por orden de impacto en el TFG:
 
 | # | Tarea | Por qué es importante | Cómo |
 |---|---|---|---|
-| A1 | **Reunión con el tutor** | Desbloquea las referencias GOLD, el alcance, el calendario y las decisiones de acotación abiertas | Llevar **`docs/DUDAS_TUTOR.docx`** (17 dudas por prioridad, con contexto y propuesta) y anotar las respuestas |
+| A1 | **Reunión con el tutor** | Desbloquea las referencias GOLD, el alcance, el calendario y las decisiones de acotación abiertas | Llevar **`docs/DUDAS_TUTOR.docx`** (18 dudas por prioridad, con contexto y propuesta) y anotar las respuestas |
 | A2 | **Pedir ejercicios de Expresión Gráfica u Oficina Técnica** (20–50, con IPT + IDW corregidos por el profesor) | Son las referencias **GOLD** del validador B | Con autorización escrita de los autores. Preguntar al profesor: «¿Cumple las convenciones que enseñáis como correctas?» |
 | A3 | **Acotar a mano eje_001.idw** | Experimento R6 y primer caso de referencia (`EJE-R-001`, SILVER; GOLD si lo revisa un profesor) | `dataset/raw/propias/eje_001/eje_001.idw`. Crear `benchmark/references/ejes/EJE-R-001/metadata.json` |
 | A4 | **Contrastar las reglas con las normas UNE** en AENORmás | Pasar las reglas R-* de «heurística» a «norma contrastada» | PoliBuscador → «Aenormás» (VPN fuera del campus). Anotar el apartado en `benchmark/standards/referencias.md` |
@@ -75,6 +75,8 @@ Por orden de impacto en el TFG:
 | A7 | **Buscar evaluadores** para la prueba ciega (2–3 profesores o compañeros) | Validador C | Cuando haya 10–15 pares de planos |
 | A8 | Limpiar las carpetas `OldVersions` de `dataset/synthetic` | Ocupan cientos de MB | Borrarlas desde el Explorador (el generador no las necesita) |
 | A9 | ~~Restaurar «Suspender» al cerrar la tapa~~ ✅ **Hecho y verificado el 2026-09-30** (0x00000001 enchufado y con batería) | — | Para volver a trabajar desatendido: README, «Trabajo desatendido», punto 1 |
+| A10 | **Entrevistar a 10 oficinas técnicas o talleres** (orientación a la venta, E-044) | Comprobar si hay demanda antes de invertir más; da contexto real para el TFG | Preguntas en `docs/PLAN_COMERCIAL.md`, fase 0 |
+| A11 | **Buscar una empresa para un piloto** (Inventor, familias repetitivas) | Validación con un caso real y primer cliente | Tras acordarlo con el tutor (duda 18); acuerdo de confidencialidad |
 
 **Referencias externas (E-032):** piloto con 3 piezas de TraceParts, descargadas a mano por el autor (`dataset/externo/`). Leister 125.316: GOLD-A. HepcoMotion: SILVER-catálogo. ANR: solo 3D. **Leister (E-033):** 13 piezas en `dataset/externo/leister/`, 11 GOLD-A validadas. El fabricante no publica el STEP de 107.254 ni el PDF 2D de 179.537 (comprobado por el autor): 107.254 queda como solo plano y 179.537 se compara desde su DXF. **Comparación con las reglas (E-034/E-035):** 13 planos; las reglas reproducen el 70 % de lo que acota el delineante (87 % con formas equivalentes) y el delineante pone el 48 % de lo que acotarían las reglas. Colocación revisada (`experiments/referencias_externas/colocacion.md`): difieren la posición de los Ø, la orientación del texto, las cotas dentro de la vista y la isométrica. Faltan en las reglas: Ø de conos, entrecaras (SW), patrón cuadrado, rosca por designación; sobra en planos de cliente: espesor del ala y escalones pequeños. Informe en `experiments/referencias_externas/resultados.md`. Siguiente: decidir con el tutor qué se adopta (`docs/DUDAS_TUTOR.md`).
 
@@ -155,6 +157,28 @@ Pendiente:
 - modelar 3-5 soportes y bloques de Model Mania.
 
 ## 3. Trabajo de DESARROLLO pendiente (por orden)
+
+**Orden desde el 2026-10-07 (E-044).** La prioridad es la venta y el TFG tiene que seguir siendo defendible. Detalle y criterios en `docs/PLAN_COMERCIAL.md`.
+
+1. **V2 + D3:** informe de justificación por plano (regla, apartado UNE, nivel A/B/C y nota de calidad).
+2. **V3 + D1:** perfil de estilo como configuración; el lado, las filas y las anclas del `Colocador` salen de él.
+3. **V1:** medida del tiempo ahorrado y de las correcciones por plano.
+4. **V5:** reglas para piezas reales (Ø de conos, entrecaras, rosca por designación, chavetero interior); cierra las referencias externas.
+5. **V6:** aprender el perfil de estilo desde planos de referencia (el aprendizaje automático del TFG), con confianza por decisión (V11).
+6. **V9:** reconocer elementos en piezas no generadas, entrenando con datos sintéticos propios.
+7. **V4:** plantilla de familia y lectura de las piezas del cliente.
+8. **V7:** complemento mínimo de Inventor para las demostraciones.
+
+**Aplazados:**
+- casos sueltos de colocación (D2 y D6) y la corrección de `SnapshotReader` (E-043), salvo que sirvan a V2/D3 o V5;
+- nuevas fuentes de referencias externas.
+
+**Reorientados:**
+- D7, el aprendizaje automático, pasa a V6 y V9;
+- D8, las familias nuevas, pasa a V4 (la familia del cliente o del piloto).
+
+**Tabla anterior** (se mantiene como referencia):
+
 
 | # | Tarea | Depende de | Esfuerzo |
 |---|---|---|---|
@@ -238,14 +262,14 @@ Están regenerados la hoja de verificación, las estadísticas, la completitud y
 - primeros modelos de aprendizaje automático;
 - kit de evaluación ciega.
 
-**Para continuar (desarrollo):**
+**Para continuar (desarrollo), desde el 2026-10-07:** el orden del §3 (V2 + D3 → V3 + D1 → V1 → V5 → V6 → V9 → V4 → V7), fijado en `docs/PLAN_COMERCIAL.md` y `CLAUDE.md`.
 
-1. ✅ Etiquetas y líneas de corte medidas (E-031). **Nuevo:** recolocar notas y símbolos cuando una línea auxiliar anclada los atraviesa (4 de los 5 planos restantes).
-2. Resolver el **cruce del Ø h6 con la cota de profundidad del chavetero** en el corte de los ejes (EJE-S-0001).
-3. **D1:** etapa 2 de la migración (colocación de ejes, bridas, casquillos y escuadras en el `Colocador`).
-4. **Aprendizaje automático:** candidatas a partir de todas las aristas del modelo (desbalance real) y rasgos de composición para el lado de colocación.
-5. **Bibliografía:** búsqueda sistemática desde la UPV y completar los [verificar] de `referencias.bib`.
-6. **Opcional:** más piezas o familias nuevas (bloques, carcasas).
+Quedan aplazados:
+- la recolocación de notas atravesadas por auxiliares ancladas;
+- el cruce del Ø h6 con el chavetero;
+- las familias nuevas sin demanda.
+
+La bibliografía se mantiene lo justo para la memoria.
 
 **Lo que solo puede hacer el autor:**
 
@@ -253,6 +277,7 @@ Están regenerados la hoja de verificación, las estadísticas, la completitud y
 - reunión con el tutor y referencias GOLD;
 - acotar a mano eje_001;
 - contrastar las reglas con las normas UNE;
+- entrevistar a 10 oficinas técnicas y buscar una empresa para un piloto (A10 y A11);
 - `git push`.
 
 **Reglas:**

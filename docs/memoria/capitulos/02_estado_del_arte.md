@@ -31,7 +31,18 @@ Los sistemas CAD paramétricos, como Autodesk Inventor, ofrecen proyección auto
 
 Esas herramientas automatizan la **ejecución**, pero no la **decisión**: qué cotas son necesarias, desde qué referencia se acotan y dónde se colocan.
 
-[PENDIENTE: revisar el estado de las funciones de dibujo automático de otros sistemas CAD y de herramientas comerciales de terceros.]
+**Herramientas comerciales (revisión del 2026-10-07).** Desde 2025 los fabricantes de CAD y varias empresas emergentes ofrecen generación automática de planos. Las cifras que siguen son **afirmaciones de los propios fabricantes**, sin metodología publicada ni verificación independiente.
+
+| Producto | Qué hace | ¿Aprende el estilo de la empresa? |
+|---|---|---|
+| SOLIDWORKS 2026, *AutoGenerate Drawing* (beta) | Vistas, cortes, cotas, llamadas de taladro y GD&T básico; se presenta como punto de partida que requiere ajustes | No consta |
+| Siemens Solid Edge 2026 | Plano automático de componentes; dicen automatizar el 70–80 % | No consta |
+| Autodesk Fusion, *Automated Drawings* | Plantillas, heurísticas e IA (hoy, para excluir la tornillería); anuncian un modelo para colocar las cotas | No consta |
+| Autodesk Inventor 2027 | No se ha encontrado generación nativa; la cubren complementos de terceros | — |
+| DraftAid (empresa emergente) | Complemento para Inventor y SOLIDWORKS; aprendizaje automático en la nube, planos de pieza; dicen alcanzar el 80–90 % tras entrenar con los planos de la empresa | Sí, a partir de sus modelos y planos y de cada corrección |
+| Hanomi (empresa emergente) | Planos de pieza y de conjunto con aprobación humana obligatoria; señala lo ambiguo | Sí, como reglas explícitas aprendidas de 20–50 planos por familia |
+
+Generar el plano ya no es lo que diferencia a una herramienta: los CAD lo incorporan de serie, y aprender el estilo de la empresa ya se ofrece comercialmente. Ninguna de estas herramientas publica cómo justifica cada cota ni métricas independientes de la calidad del plano. Ese es el hueco que aborda este trabajo. El análisis completo, con todas las fuentes, está en `docs/HERRAMIENTAS_COMERCIALES_2026.md`.
 
 ## Trabajo previo del autor: 3DDescomposer
 
@@ -91,10 +102,12 @@ El sentido inverso, **decidir y colocar la acotación** de un plano de fabricaci
 1. Los trabajos de acotación automática son de **reglas** y no aprenden el estilo. Los de aprendizaje automático sobre CAD **no tienen datos de acotación**. Los de planos van del **2D al 3D**.
 2. Falta un dato básico: **el enlace entre cada cota y la característica 3D que define**. Los planos históricos no lo conservan (riesgo R6) y los conjuntos públicos no lo incluyen.
 3. Falta una **evaluación reproducible** de la calidad de un plano frente a la norma y frente a planos profesionales.
+4. Las herramientas comerciales de 2026 ya generan planos y algunas aprenden el estilo de la empresa, pero **no justifican cada cota** ni publican cómo miden la calidad.
 
 **Propuesta de este trabajo:**
 
 - datos sintéticos con el enlace garantizado por construcción y autovalidados;
 - arquitectura que separa intención, vista y colocación, con el nivel de cada decisión (restricción, heurística o estilo);
 - validación en tres niveles con métricas separadas;
+- justificación trazable de cada cota (regla, norma y nivel de decisión);
 - medición en el CAD real.

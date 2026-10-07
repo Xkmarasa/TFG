@@ -12,6 +12,7 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
 - **Comparación con planos reales:** dos fuentes con su modelo 3D.
   - **Leister**, 13 planos de cliente: las reglas reproducen el 70 % de lo que acota el delineante (87 % contando formas equivalentes), y el delineante pone el 48 % de lo que acotarían las reglas.
   - **Precious Plastic**, 32 planos de taller de ejes y discos: 70 % (86 %) y 74 %.
+- **Orientación:** además del TFG, el autor quiere explotar el resultado en la industria. Eso cambia las prioridades del trabajo (dudas 11, 15 y 18).
 - **Documentación:** memoria en borrador (`docs/memoria/Memoria_TFG.docx`), bitácora y estado (`docs/ESTADO_Y_TRABAJO_PENDIENTE.md`).
 
 ## Resumen de las dudas
@@ -28,13 +29,14 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
 | 8 | Posición de los Ø: ¿junto a su elemento o todos a un lado? | Media |
 | 9 | ¿Se añade una vista isométrica? | Baja |
 | 10 | Contraste con las normas UNE | Media |
-| 11 | Alcance del aprendizaje automático | Media |
+| 11 | Aprendizaje automático: ¿reorientarlo a aprender el estilo y reconocer elementos? | Alta |
 | 12 | Alcance del dataset: ¿más familias o piezas prismáticas? | Media |
 | 13 | ¿Se pueden mostrar planos de fabricantes en la memoria? | Media |
 | 14 | Cómo declarar el código reutilizado y el uso de IA generativa | Alta |
-| 15 | Repositorio público y licencia | Baja |
+| 15 | Repositorio privado y explotación del resultado | Media |
 | 16 | Formato de la memoria: citas, anexos, coste, valenciano, ODS | Media |
 | 17 | Calendario y búsqueda bibliográfica | Alta |
+| 18 | Enfoque aplicado del TFG: estilo de empresa, tiempo ahorrado y piloto con una empresa | Alta |
 
 ## Referencias humanas y validación
 
@@ -144,15 +146,19 @@ La comparación con los planos de taller de Precious Plastic (E-039) confirma la
 
 ## Alcance
 
-### 11. Alcance del aprendizaje automático (prioridad media)
+### 11. Reorientar el aprendizaje automático (prioridad alta)
 
-**Contexto.** Los modelos entrenados con los datos sintéticos reaprenden las reglas del generador, con un F1 cercano a 1. Era lo esperable: los datos los genera esa misma lógica.
+**Contexto.** Los modelos entrenados con los datos sintéticos reaprenden las reglas del generador, con un F1 cercano a 1. Era lo esperable, porque los datos los genera esa misma lógica, y como resultado aporta poco.
+
+**Propuesta.** Dedicar el aprendizaje automático del TFG a dos tareas que generalizan a datos reales:
+- **Aprender el perfil de estilo** (lado de las cotas, filas, referencias, orientación del texto, vistas) a partir de los planos de un autor o de una empresa, y medir si lo reproduce con planos que el modelo no ha visto. Se aprende un perfil legible de pocos parámetros, porque cada autor aporta pocos planos.
+- **Reconocer elementos** (taladros, roscas, chaveteros, alojamientos, ranuras) en piezas que no ha generado el sistema: se entrena con los datos sintéticos propios y se evalúa con las referencias externas.
+
+En ambos casos, cada decisión llevaría una confianza calibrada.
 
 **Preguntas.**
-- ¿Es suficiente como resultado, presentado como prueba de que las decisiones se pueden aprender?
-- ¿O se espera aprendizaje a partir de datos humanos, que hoy son muy pocos?
-
-**Propuesta.** Presentar el aprendizaje automático como capa que reproduce y generaliza las reglas, y usar las referencias humanas para evaluar, no para entrenar.
+- ¿Es una aportación de aprendizaje automático suficiente para el TFG?
+- ¿Qué protocolo de evaluación espera, por ejemplo, separar los planos por autor o por fuente?
 
 ### 12. Alcance del dataset (prioridad media)
 
@@ -182,11 +188,14 @@ La comparación con los planos de taller de Precious Plastic (E-039) confirma la
 
 **Depende de la respuesta:** un apartado de la memoria y, posiblemente, un anexo.
 
-### 15. Repositorio público y licencia (prioridad baja)
+### 15. Repositorio privado y explotación del resultado (prioridad media)
 
-**Contexto.** El código está en GitHub (`Xkmarasa/TFG`).
+**Contexto.** El código está en un repositorio privado de GitHub (`Xkmarasa/TFG`). El autor es el titular del TFG y del código que reutiliza (3DDescomposer, proyecto propio), y quiere explotar el resultado en la industria.
 
-**Pregunta.** ¿Debe ser público durante el TFG o solo al final? ¿Con qué licencia (código, y aparte el dataset sintético)?
+**Preguntas.**
+- ¿El depósito del TFG obliga a entregar o publicar el código o el dataset, o basta con la memoria?
+- ¿Se puede publicar la memoria en el repositorio institucional sin el código fuente, o con algún periodo de confidencialidad?
+- ¿Hay algo en la normativa de la UPV sobre el TFG que conviene tener en cuenta antes de explotarlo?
 
 ## Formato y calendario
 
@@ -203,8 +212,26 @@ La comparación con los planos de taller de Precious Plastic (E-039) confirma la
 - **Fechas:** ¿cuál es la fecha de depósito prevista? ¿Qué hitos intermedios quiere revisar? Hacen falta para el diagrama de Gantt.
 - **Búsqueda bibliográfica:** ¿qué rigor espera (bases, cadenas de búsqueda, criterios de inclusión)? ¿Basta con Scopus e IEEE Xplore desde la UPV?
 
+## Orientación a la aplicación industrial
+
+### 18. Enfoque aplicado del TFG (prioridad alta)
+
+**Contexto.** El autor quiere explotar el resultado en la industria. Las herramientas comerciales de 2026 ya generan planos automáticos y algunas aprenden el estilo de la empresa, pero ninguna justifica cada cota ni publica cómo mide la calidad (`docs/HERRAMIENTAS_COMERCIALES_2026.md`). Por eso se propone orientar el TFG a:
+- un **informe que justifica cada cota** (regla, norma y nivel de decisión), con la nota de calidad del plano;
+- el **perfil de estilo de empresa** como configuración y, después, aprendido (duda 11);
+- la **medida del tiempo que ahorra** al delineante y de las correcciones que necesita, como parte de la validación humana;
+- si es posible, un **piloto con una empresa** real que use Inventor, con acuerdo de confidencialidad.
+
+**Preguntas.**
+- ¿Le parece adecuado este enfoque para los objetivos del TFG? Se añadiría un objetivo específico (el 7 del capítulo 1).
+- ¿Un piloto con una empresa puede formar parte de la validación? ¿Cómo se presentan en la memoria datos que la empresa no permita publicar?
+- ¿Hace falta algún convenio con la empresa para el piloto?
+
+**Depende de la respuesta:** el orden del desarrollo, los capítulos de validación y resultados, y los objetivos.
+
 ## Lo que el autor hará después de la reunión
 
 1. Anotar las respuestas en este documento y en `docs/ESTADO_Y_TRABAJO_PENDIENTE.md`.
 2. Ajustar las reglas y el QA según las respuestas a las dudas 4–10.
 3. Pedir las autorizaciones de la duda 1 y cerrar el calendario (duda 17).
+4. Si el tutor acepta el enfoque aplicado (dudas 11 y 18), reescribir los objetivos y buscar la empresa del piloto.

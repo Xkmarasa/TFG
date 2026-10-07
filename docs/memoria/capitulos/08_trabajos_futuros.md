@@ -26,12 +26,22 @@
    - pares de fabricante y de proyectos abiertos (Leister, Precious Plastic, NIST), ya reunidos en `dataset/externo`;
    - eje_001 acotado a mano por el autor.
 3. **Contraste normativo:** revisar cada regla del generador con el texto UNE en AENORmás y anotar el apartado.
-4. **Modelos de aprendizaje automático con referencias:** el circuito ya está montado y verificado con datos sintéticos (capítulo 6). Falta entrenarlo con planos de referencia. Habrá que generar candidatas a partir de todas las aristas del modelo, para reproducir el desbalance real, y añadir rasgos de composición para las decisiones de estilo.
-5. **Evaluación humana ciega** con 2–3 evaluadores y medición del acuerdo entre ellos.
+4. **Aprendizaje automático con referencias.** El circuito ya está montado y verificado con datos sintéticos (capítulo 6), pero ahí solo reaprende las reglas. Se reorienta a dos tareas que generalizan a datos reales [PENDIENTE: acordarlo con el tutor, duda 11]:
+   - **aprender el perfil de estilo** (lado de las cotas, filas, referencias, orientación del texto, vistas) a partir de los planos de un autor o de una empresa, y medir si lo reproduce con planos que el modelo no ha visto;
+   - **reconocer elementos** (taladros, roscas, chaveteros, alojamientos, ranuras) en piezas no generadas: se entrena con los datos sintéticos propios y se evalúa con las referencias externas;
+   - en ambos casos, una **confianza calibrada** por decisión, para marcar lo dudoso en lugar de decidirlo.
+
+   Para las decisiones de necesidad de cota siguen haciendo falta candidatas a partir de todas las aristas del modelo, para reproducir el desbalance real.
+5. **Evaluación humana ciega** con 2–3 evaluadores y medición del acuerdo entre ellos, junto con la **medida del tiempo que ahorra** revisar un plano generado frente a acotarlo a mano, y las correcciones que necesita.
+6. **Informe de justificación por plano:** cada cota con su regla, el apartado de la norma, su nivel de decisión y la nota de calidad del plano (se apoya en el validador A).
+7. **Perfil de estilo como configuración:** sacar del código las decisiones de estilo (nivel C), como el cajetín, la orientación del texto, el lado de los Ø, las filas, la isométrica o las tolerancias generales, para que cada empresa las ajuste sin programar.
 
 **A medio plazo:**
 
-- adaptación al estilo de una empresa con pocos ejemplos;
+- adaptación al estilo de una empresa con pocos ejemplos, con un piloto en una empresa real;
+- revisión automática de planos existentes: cotas que faltan o sobran, legibilidad, cumplimiento de la norma y desviaciones del estilo de la empresa;
+- sugerencia de ajustes, tolerancias y rugosidades según el tipo de elemento, aprendida de lo que usa cada empresa y siempre sujeta a la aprobación de una persona;
+- dar de alta las familias de piezas de una empresa a partir de sus modelos con parámetros, sin programarlas;
 - nuevas familias (carcasas, bloques, chapa);
 - tolerancias geométricas (UNE-EN ISO 1101). Las piezas del NIST ya dan 221 tolerancias y 78 datums leídos de su PMI con los que contrastarlas (E-042);
 - adaptadores para otros sistemas CAD, apoyados en la separación entre intención y ejecución.

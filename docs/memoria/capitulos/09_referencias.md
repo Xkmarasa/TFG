@@ -44,6 +44,15 @@
 - Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830.
 - Chen, T. y Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. *Proceedings of the 22nd ACM SIGKDD*, 785–794.
 
+**Herramientas comerciales de generación de planos** (consultadas el 2026-10-07; las cifras son afirmaciones de los fabricantes):
+
+- Dassault Systèmes. *Assistive AI for Drawing Creation — What's New in SOLIDWORKS Drawings & MBD 2026* (Solid Solutions, 2025). https://www.solidsolutions.co.uk/Blog/2025/11/Assistive-AI-for-Drawing-Creation-Whats-New-in-SOLIDWORKS-Drawings-MBD-2026
+- Siemens. *New in Designcenter Solid Edge 2026: Draft and MBD*. https://blogs.sw.siemens.com/solidedge/new-in-designcenter-solid-edge-2026-draft-and-mbd/
+- Autodesk. *AI in Manufacturing: Automated Drawings in Autodesk Fusion*. https://www.autodesk.com/products/fusion-360/blog/ai-in-manufacturing-automated-drawings-in-autodesk-fusion
+- engineering.com (2026, 6 de enero). *3 AI features coming to every CAD program in 2026*. https://www.engineering.com/3-ai-features-coming-to-every-cad-program-in-2026/
+- DraftAid. *FAQ*. https://draftaid.io/faq/ ; entrevista en Xometry Pro: https://xometry.pro/en/articles/ai-draftaid-interview/
+- Hanomi (2026, 26 de septiembre). *AI that learns your drafting standards*. https://www.hanomi.ai/blog/ai-that-learns-your-drafting-standards
+
 **Recursos de la UPV:**
 
 - Biblioteca UPV. *AENORmás — Acceso*. https://upv-es.libguides.com/aenormas/acceso
