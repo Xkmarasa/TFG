@@ -10,9 +10,11 @@
      - patrón cuadrado;
      - rosca por designación;
    - decidir con el tutor las convenciones del chavetero: por los centros o por los extremos, y t1 o d − t1;
-   - comparar también la colocación (vista y lado);
-   - extender la comparación al resto de fuentes de E-036. Requiere un lector de PMI AP242 para el NIST y comparar las placas mecanizadas de Autodesk con sus `.idw`. El lector de placas (E-040) ya existe, y la huella cuenta las cotas por coordenadas y todas las hojas (E-038);
+   - ampliar la comparación de la colocación (E-043, 11 planos de Autodesk) con más planos nativos, y decidir con el tutor el lado preferente cuando hay una vista vecina, la isométrica y las vistas de detalle;
+   - corregir en el código reutilizado la atribución de cada cota a su vista (por anclajes, no por la posición del texto) y repetir el A/B del QA;
+   - las comparaciones con Precious Plastic, Autodesk y el NIST ya están hechas (E-039 a E-042). Del NIST queda comparar la brida CTC-05, que está en pulgadas;
    - un «modo chapa» del generador, si el tutor lo considera dentro del alcance: plano mínimo (contorno, espesor y distancias clave) cuando la pieza se define por su archivo de corte (E-040);
+   - una variante de R-P2 para placas simétricas: situación desde el eje de simetría o tabla de taladros cuando hay muchos (E-041);
    - buscar escuadras y bloques mecanizados con 3D y plano de taller, que siguen siendo las familias con menos referencias.
 0. **Casos pendientes de colocación:**
    - recolocar notas y símbolos cuando una línea auxiliar anclada los atraviesa;
@@ -31,5 +33,5 @@
 
 - adaptación al estilo de una empresa con pocos ejemplos;
 - nuevas familias (carcasas, bloques, chapa);
-- tolerancias geométricas (UNE-EN ISO 1101);
+- tolerancias geométricas (UNE-EN ISO 1101). Las piezas del NIST ya dan 221 tolerancias y 78 datums leídos de su PMI con los que contrastarlas (E-042);
 - adaptadores para otros sistemas CAD, apoyados en la separación entre intención y ejecución.

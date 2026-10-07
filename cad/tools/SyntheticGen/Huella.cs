@@ -5,6 +5,8 @@ using Inventor;
 using InventorDrawingAutomation.Core.Calibration;
 using InventorDrawingAutomation.Core.Dimensioning;
 using InventorDrawingAutomation.Core.Drafting;
+using InventorDrawingAutomation.Core.Layout;
+using InventorDrawingAutomation.Core.Snapshot;
 using InventorDrawingAutomation.Inventor;
 using File = System.IO.File;
 using Path = System.IO.Path;
@@ -21,6 +23,9 @@ namespace SyntheticGen;
 /// Con &lt;salida&gt;, escribe &lt;plano&gt;.huella.json en esa carpeta en lugar de junto a cada .idw (planos de terceros
 /// que no se deben tocar, o carpetas con varios planos, donde huella.json se pisaría).
 /// Las hojas 2 y siguientes van en hojas_adicionales (solo si el plano tiene más de una hoja).
+/// colocacion (TFG, E-043): vista y lado de cada cota. La vista se atribuye por los ANCLAJES de la cota (están sobre la
+/// geometría) y no por el origen del texto, como hace SnapshotReader: con el texto fuera de la vista, OwnerViewIndex
+/// queda en −1 y el ADN espacial (BelowViewPct…) no cuenta esa cota.
 /// </summary>
 public static class Huella
 {
@@ -48,9 +53,10 @@ public static class Huella
                 var metricas = fv.Names.ToDictionary(k => k, k => Math.Round(fv[k], 4));
                 // Planos de varias hojas (TFG, E-038): la hoja 1 sigue arriba, como siempre, y las demás van en
                 // hojas_adicionales. Con una sola hoja (todos los sintéticos) el JSON no cambia.
+                var colocacion = Colocacion(snap);
                 object h = doc.Sheets.Count == 1
-                    ? new { plano, extractor, fecha, documento, acotacion, metricas }
-                    : new { plano, extractor, fecha, documento, acotacion, metricas, hojas_adicionales = HojasAdicionales(doc) };
+                    ? new { plano, extractor, fecha, documento, acotacion, metricas, colocacion }
+                    : new { plano, extractor, fecha, documento, acotacion, metricas, colocacion, hojas_adicionales = HojasAdicionales(doc) };
                 var destino = outDir == null
                     ? Path.Combine(Path.GetDirectoryName(idw)!, "huella.json")
                     : Path.Combine(outDir, plano + ".huella.json");
@@ -61,6 +67,52 @@ public static class Huella
             finally { try { doc?.Close(true); } catch { } }
         }
         log($"Huella: {n}/{idws.Count} planos");
+    }
+
+    /// <summary>Vista y lado de cada cota de la hoja. Vista: la que contiene más anclajes (con 1 mm de holgura); si
+    /// ninguna, la más cercana al centro de los anclajes. Lado: dónde queda el centro del texto respecto al rectángulo de
+    /// esa vista (dentro, arriba, abajo, izquierda o derecha, el de mayor exceso) y a qué distancia (mm).</summary>
+    static object Colocacion(SheetSnapshot snap)
+    {
+        const double holgura = 0.1;   // cm
+        var vistas = snap.Views;
+        var detalle = new List<object>();
+        foreach (var d in snap.Dimensions)
+        {
+            if (vistas.Count == 0) break;
+            var pts = d.Anchors.Count > 0 ? d.Anchors : new List<Point2D> { d.TextOrigin };
+            bool Dentro(ViewInfo v, Point2D p) => p.X >= v.Bounds.MinX - holgura && p.X <= v.Bounds.MaxX + holgura &&
+                                                  p.Y >= v.Bounds.MinY - holgura && p.Y <= v.Bounds.MaxY + holgura;
+            var cx = pts.Average(p => p.X); var cy = pts.Average(p => p.Y);
+            double Dist(ViewInfo v) => Math.Max(Math.Max(v.Bounds.MinX - cx, cx - v.Bounds.MaxX), 0) +
+                                       Math.Max(Math.Max(v.Bounds.MinY - cy, cy - v.Bounds.MaxY), 0);
+            var vista = vistas.OrderByDescending(v => pts.Count(p => Dentro(v, p))).ThenBy(Dist).First();
+            var t = d.TextBox is LayoutBox tb ? new Point2D((tb.MinX + tb.MaxX) / 2, (tb.MinY + tb.MaxY) / 2) : d.TextOrigin;
+            var b = vista.Bounds;
+            var excesos = new (string lado, double e)[]
+            {
+                ("izquierda", b.MinX - t.X), ("derecha", t.X - b.MaxX), ("abajo", b.MinY - t.Y), ("arriba", t.Y - b.MaxY),
+            };
+            var max = excesos.OrderByDescending(x => x.e).First();
+            detalle.Add(new
+            {
+                tipo = d.Kind.ToString(),
+                valor = d.Kind == DimensionKind.Angular ? Math.Round(d.Value * 180 / Math.PI, 3) : Math.Round(d.Value * 10, 3),
+                vista = vista.Kind.ToString(),
+                orientacion = vista.Orientation,
+                lado = max.e > 0 ? max.lado : "dentro",
+                distancia_mm = Math.Round(Math.Max(max.e, 0) * 10, 2),
+            });
+        }
+        var lados = new[] { "dentro", "arriba", "abajo", "izquierda", "derecha" };
+        var n = detalle.Count;
+        string Lado(object o) => (string)o.GetType().GetProperty("lado")!.GetValue(o)!;
+        return new
+        {
+            cotas = n,
+            por_lado_pct = lados.ToDictionary(l => l, l => n > 0 ? Math.Round(100.0 * detalle.Count(o => Lado(o) == l) / n, 1) : 0),
+            detalle,
+        };
     }
 
     static List<object> HojasAdicionales(DrawingDocument doc)
@@ -79,6 +131,7 @@ public static class Huella
                 documento = DocumentFingerprintExtractor.Extract(snap),
                 acotacion = DimensioningDnaExtractor.Extract(snap),
                 metricas = fv.Names.ToDictionary(k => k, k => Math.Round(fv[k], 4)),
+                colocacion = Colocacion(snap),
             });
         }
         return hojas;

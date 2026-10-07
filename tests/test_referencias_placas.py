@@ -73,6 +73,15 @@ def test_geometria_placa_girada():
     assert D == 10.0 and {round(cu), round(cv)} <= {30, 20, 70, 40}
 
 
+def test_simetria_y_coliso_por_centro():
+    from drawing_ai.validation.referencias_placas import GeometriaPlaca
+    # placa 200 × 100 con un taladro en (150, 30) y un coliso de 20 × 8 con esquina en (10, 10)
+    gp = GeometriaPlaca(200.0, 100.0, 10.0, 0.0, 0.0, [(150.0, 30.0, 8.0)], [], [(10.0, 10.0, 20.0, 8.0)])
+    clase = lambda v: comparar_placa(gp, [CotaHumana(v, "", str(v), ())])["humanas"][0]["clase"]
+    assert clase(-20.0) == "situación desde el centro (eje de simetría)"     # 30 − 100/2, con signo (tabla de taladros)
+    assert clase(14.0) == "situación de una ventana o coliso por su centro"  # 10 + 8/2
+
+
 def test_comparar_placa():
     gp = geometria_placa(_step())
     humanas = [CotaHumana(100, "", "100", ()), CotaHumana(60, "", "60", ()), CotaHumana(10, "Ø", "Ø10", ()),

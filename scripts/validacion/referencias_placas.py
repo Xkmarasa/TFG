@@ -102,7 +102,8 @@ def main():
     H, R, C, Rd, Rc = resumen(list(res.values()))
     md.append(f"| **Total** | **{len(res)}** | **{H}** | **{R}** | **{C}** | **{100 * C / H:.0f} %** | **{100 * Rd / R:.0f} %** |")
     eq = ("coincide con las reglas", "distancia entre taladros (cadena)", "situación desde otro canto",
-          "Ø acotado como radio (misma información)", "Ø acotado sin símbolo (medida transversal)")
+          "Ø acotado como radio (misma información)", "Ø acotado sin símbolo (medida transversal)",
+          "situación desde el centro (eje de simetría)", "situación de una ventana o coliso por su centro")
     E = sum(clases[c] for c in eq)
     md += ["", f"Con formas equivalentes (cadena entre taladros, situación desde otro canto, Ø como radio o sin símbolo), "
                f"lo humano explicado por las reglas sube al **{100 * E / H:.0f} %**.", "",

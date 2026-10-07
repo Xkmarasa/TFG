@@ -94,8 +94,21 @@
  ],
  "uso": "Única fuente con planos nativos de Inventor: entran directamente a SyntheticGen --huella y al comparador por decisiones (V2) sin extraer cotas de un PDF.",
  "pendiente": [
-  "Comparar la huella de estos planos con la del generador (validador B) cuando haya piezas equivalentes."
+  "Ampliar la comparación de la colocación cuando haya más planos de pieza o piezas equivalentes en el generador."
  ],
  "revision_inventor": "2026-10-07: los 37 .idw abiertos en Inventor 2027 sin guardar (scripts/inventor/referencias_externas.ps1 planos): hojas, vistas por tipo, cotas, notas de taladro, escalas y modelo referenciado. Salida e imágenes solo en local (experiments/referencias_externas/inventor/autodesk/, ignorado por git).",
- "estilo": "ANSI, con cajetín de Autodesk; unidades según el plano (la placa del molde Switch en mm; Vertical Plate en mm con pulgadas entre corchetes). Usan tablas de taladros y de plegado, cotas por coordenadas (moldes) y cotas de inspección."
+ "estilo": "ANSI, con cajetín de Autodesk; unidades según el plano (la placa del molde Switch en mm; Vertical Plate en mm con pulgadas entre corchetes). Usan tablas de taladros y de plegado, cotas por coordenadas (moldes) y cotas de inspección.",
+ "comparacion_placas": {
+  "entrada": "E-041",
+  "resumen_publicable": "experiments/referencias_externas/placas_autodesk_resumen.md",
+  "detalle_local": "experiments/referencias_externas/inventor/autodesk/placas_adsk.{json,md} (ignorado por git)",
+  "piezas": "Vertical Plate, Switch Mold_MB_SA-S-AP, Switch Mold_MB_SA-S-BP",
+  "resultado": "104 cotas del delineante (plano y tabla de taladros) y 79 de las reglas. Coincide literalmente el 28 %, y el 86 % con formas equivalentes (cadena, centro de simetría, coliso por su centro). Sin explicar, el 13 %."
+ },
+ "comparacion_colocacion": {
+  "entrada": "E-043",
+  "resumen_publicable": "experiments/referencias_externas/colocacion_huella.md",
+  "detalle_local": "experiments/referencias_externas/inventor/autodesk/huellas/*.huella.json (bloque colocacion; ignorado por git)",
+  "resultado": "11 planos de pieza, 236 cotas: texto abajo 22 %, derecha 29 %, arriba 9 %, dentro del rectángulo de la vista 21 %; 5,4 cotas por vista; isométrica en el 64 % y 7 vistas de detalle. Placas mecanizadas: abajo 30 % y derecha 41 %."
+ }
 }

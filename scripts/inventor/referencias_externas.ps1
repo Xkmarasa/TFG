@@ -11,6 +11,14 @@
 # Modo planos: abre cada .idw de la lista sin guardar y cuenta hojas, vistas por tipo, cotas, notas de taladro y
 #   globos; anota formato, escala y modelo referenciado, y guarda una imagen de la primera hoja. Salida: JSON por línea.
 #   powershell -ExecutionPolicy Bypass -File scripts\inventor\referencias_externas.ps1 planos <lista.txt> <salida.jsonl> <carpeta_png>
+#
+# Modo cotas: abre cada .idw de la lista sin guardar y vuelca cada cota (generales y por coordenadas) con su tipo,
+#   valor de modelo (mm o grados) y texto, y las notas de taladro. Salida: JSON por línea (un plano por línea).
+#   powershell -ExecutionPolicy Bypass -File scripts\inventor\referencias_externas.ps1 cotas <lista.txt> <salida.jsonl>
+#
+# Modo exportar: abre cada pieza de la lista (.ipt) sin guardar y escribe una COPIA en STEP en la carpeta indicada
+#   (para medirla con el lector propio; los originales no se tocan).
+#   powershell -ExecutionPolicy Bypass -File scripts\inventor\referencias_externas.ps1 exportar <lista.txt> <carpeta>
 param([string]$Modo, [string]$A, [string]$B, [string]$C)
 $ErrorActionPreference = "Stop"
 $interop = "C:\Program Files\Autodesk\Inventor 2027\Bin\Public Assemblies\Autodesk.Inventor.Interop.dll"
@@ -146,6 +154,89 @@ public static class RefExternas {
     return "planos " + ok + ", errores " + err;
   }
 
+  public static string Cotas(string lista, string salida) {
+    var app = App(); bool silent = app.SilentOperation; app.SilentOperation = true;
+    int ok = 0, err = 0;
+    using (var w = new StreamWriter(salida, false, new UTF8Encoding(false))) {
+      foreach (var raw in System.IO.File.ReadAllLines(lista, Encoding.UTF8)) {
+        var ruta = raw.Trim(); if (ruta.Length == 0) continue;
+        DrawingDocument doc = null;
+        try {
+          doc = (DrawingDocument)app.Documents.Open(ruta, false);
+          var sb = new StringBuilder("{\"ruta\":" + J(ruta) + ",\"cotas\":[");
+          bool p = true;
+          foreach (Sheet s in doc.Sheets) {
+            foreach (GeneralDimension d in s.DrawingDimensions.GeneralDimensions) {
+              string tipo = d is DiameterGeneralDimension ? "diametro" : d is RadiusGeneralDimension ? "radio"
+                : d is AngularGeneralDimension ? "angular" : d is LinearGeneralDimension ? "lineal" : "otra";
+              double v = 0; try { v = d.ModelValue; } catch { }
+              v = tipo == "angular" ? v * 180.0 / Math.PI : v * 10.0;
+              string txt = ""; try { txt = d.Text.Text; } catch { }
+              sb.Append((p ? "" : ",") + "{\"hoja\":" + J(s.Name) + ",\"tipo\":" + J(tipo) + ",\"valor\":" + N(v) + ",\"texto\":" + J(txt) + "}"); p = false;
+            }
+            foreach (OrdinateDimension d in s.DrawingDimensions.OrdinateDimensions) {
+              double v = 0; try { v = d.ModelValue * 10.0; } catch { }
+              string txt = ""; try { txt = d.Text.Text; } catch { }
+              sb.Append((p ? "" : ",") + "{\"hoja\":" + J(s.Name) + ",\"tipo\":\"coordenada\",\"valor\":" + N(v) + ",\"texto\":" + J(txt) + "}"); p = false;
+            }
+          }
+          sb.Append("],\"notas_taladro\":[");
+          p = true;
+          foreach (Sheet s in doc.Sheets) {
+            try {
+              foreach (HoleThreadNote nt in s.DrawingNotes.HoleThreadNotes) {
+                string txt = "";
+                try { object o = nt.Text; txt = o is string ? (string)o : ((DimensionText)o).Text; } catch { }
+                sb.Append((p ? "" : ",") + J(txt)); p = false;
+              }
+            } catch { }
+          }
+          // tablas de taladros: una fila por taladro, con sus columnas (etiqueta, X, Y, descripción…)
+          sb.Append("],\"tablas_taladros\":[");
+          p = true;
+          foreach (Sheet s in doc.Sheets) {
+            try {
+              foreach (HoleTable ht in s.HoleTables) {
+                var titulos = new List<string>();
+                foreach (HoleTableColumn c in ht.HoleTableColumns) { string tt = ""; try { tt = c.Title; } catch { } titulos.Add(tt); }
+                foreach (HoleTableRow r in ht.HoleTableRows) {
+                  sb.Append((p ? "" : ",") + "{"); p = false;
+                  for (int j = 1; j <= titulos.Count; j++) {
+                    string v = ""; try { v = r[j].Text; } catch { }
+                    sb.Append((j > 1 ? "," : "") + J(titulos[j - 1]) + ":" + J(v));
+                  }
+                  sb.Append("}");
+                }
+              }
+            } catch { }
+          }
+          w.WriteLine(sb.Append("]}").ToString()); ok++;
+        } catch (Exception e) { w.WriteLine("{\"ruta\":" + J(ruta) + ",\"error\":" + J(e.Message) + "}"); err++; }
+        finally { if (doc != null) try { doc.Close(true); } catch { } }
+      }
+    }
+    app.SilentOperation = silent;
+    return "planos " + ok + ", errores " + err;
+  }
+
+  public static string Exportar(string lista, string carpeta) {
+    var app = App(); bool silent = app.SilentOperation; app.SilentOperation = true;
+    System.IO.Directory.CreateDirectory(carpeta);
+    int ok = 0, err = 0; var log = new StringBuilder();
+    foreach (var raw in System.IO.File.ReadAllLines(lista, Encoding.UTF8)) {
+      var ruta = raw.Trim(); if (ruta.Length == 0) continue;
+      Document doc = null;
+      try {
+        doc = app.Documents.Open(ruta, false);
+        var destino = System.IO.Path.Combine(carpeta, System.IO.Path.GetFileNameWithoutExtension(ruta) + ".stp");
+        doc.SaveAs(destino, true); ok++; log.AppendLine("OK  " + destino);
+      } catch (Exception e) { err++; log.AppendLine("ERR " + ruta + ": " + e.Message); }
+      finally { if (doc != null) try { doc.Close(true); } catch { } }
+    }
+    app.SilentOperation = silent;
+    return log.ToString() + "exportadas " + ok + ", errores " + err;
+  }
+
   static void Hojas(ComponentOccurrences occs, List<ComponentOccurrence> res) {
     foreach (ComponentOccurrence o in occs) {
       if (o.DefinitionDocumentType == DocumentTypeEnum.kAssemblyDocumentObject) Hojas((ComponentOccurrences)o.SubOccurrences, res);
@@ -187,5 +278,7 @@ switch ($Modo) {
   "inspeccionar" { [RefExternas]::Inspeccionar((Resolve-Path $A).Path, [IO.Path]::GetFullPath($B), [IO.Path]::GetFullPath($C)) }
   "separar"      { [RefExternas]::Separar((Resolve-Path $A).Path, (Resolve-Path $B).Path, [IO.Path]::GetFullPath($C)) }
   "planos"       { [RefExternas]::Planos((Resolve-Path $A).Path, [IO.Path]::GetFullPath($B), [IO.Path]::GetFullPath($C)) }
-  default        { "Modo desconocido: usa inspeccionar, separar o planos" }
+  "cotas"        { [RefExternas]::Cotas((Resolve-Path $A).Path, [IO.Path]::GetFullPath($B)) }
+  "exportar"     { [RefExternas]::Exportar((Resolve-Path $A).Path, [IO.Path]::GetFullPath($B)) }
+  default        { "Modo desconocido: usa inspeccionar, separar, planos, cotas o exportar" }
 }

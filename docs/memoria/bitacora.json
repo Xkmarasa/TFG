@@ -2376,6 +2376,202 @@
         "tests/test_referencias_placas.py"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-041",
+      "fecha": "2026-10-07",
+      "titulo": "Placas mecanizadas de Autodesk frente a las reglas: tablas de taladros y referencia desde el centro",
+      "fase": "Validación — referencias humanas",
+      "contexto": "En E-040 solo 3 de las 60 placas de Precious Plastic eran mecanizadas; las demás son de chapa de láser, cuyo plano no sitúa los taladros. Los Inventor Sample Files de Autodesk tienen placas mecanizadas con plano nativo (.idw): la placa vertical y dos placas de un molde.",
+      "pasos": [
+        "Dos modos nuevos del script de Inventor (scripts/inventor/referencias_externas.ps1):",
+        "- cotas: abre cada .idw sin guardar y vuelca el valor de modelo (mm o grados), el tipo (lineal, Ø, radio, angular, por coordenadas) y el texto de cada cota, las notas de taladro y las tablas de taladros (etiqueta, X, Y, descripción);",
+        "- exportar: escribe una copia STEP de cada pieza para medirla con el lector de placas de E-040.",
+        "Las copias STEP se guardaron en una carpeta temporal fuera del proyecto y se borraron al terminar. Se comprobó que en dataset/externo no se había escrito nada.",
+        "Script scripts/validacion/referencias_placas_autodesk.py. Toma como cotas humanas las del plano y las filas de la tabla de taladros; quedan fuera las cotas de referencia (entre paréntesis) y el origen de la tabla. La geometría es la del STEP. El detalle por pieza se queda en local y solo se publica el agregado (experiments/referencias_externas/placas_autodesk_resumen.md).",
+        "Dos clases nuevas en el clasificador de placas: situación desde el centro (eje de simetría), también con signo, como en una tabla de taladros con origen en el centro; y coliso o ventana situado por su centro. Se comprobó que en E-040 no cambia ninguna clasificación."
+      ],
+      "decisiones": [
+        {
+          "decision": "Leer las cotas del .idw por la API en lugar de un PDF.",
+          "justificacion": "El .idw da el valor exacto de modelo y el tipo de cada cota, sin extraer texto. Es la ventaja de tener planos nativos de Inventor."
+        },
+        {
+          "decision": "STEP temporal fuera del proyecto y solo agregados publicados.",
+          "justificacion": "Las condiciones de Autodesk (A6) permiten el uso local no comercial, pero no modificar, redistribuir ni publicar la información derivada."
+        },
+        {
+          "decision": "Clasificar la referencia desde el centro y los colisos por su centro como formas equivalentes.",
+          "justificacion": "Dan la misma información que R-P2 (situación desde una esquina) con otra referencia, habitual en piezas simétricas como las placas de molde."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "La tabla de taladros de una placa de molde tiene el origen en el centro y da coordenadas negativas.",
+          "solucion": "Se compara el valor absoluto con la distancia de cada taladro al centro de la placa."
+        },
+        {
+          "problema": "La placa vertical tiene escalones, chaflanes en las esquinas y abocardados, que el lector de placas no modela.",
+          "solucion": "Esas cotas quedan sin explicar (14 en total, 13 %); es una limitación conocida del lector."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "3 placas mecanizadas: 104 cotas del delineante (plano y tabla de taladros) y 79 de las reglas.",
+          "resultado": "Coinciden literalmente 29 (28 %), pero el 86 % da la misma información de otra forma: distancias entre taladros en cadena 29, situación desde el centro 18, colisos por su centro 11 y Ø sin símbolo 2. Sin explicar, 14 (13 %). El delineante acota igual el 20 % de las cotas distintas de las reglas."
+        },
+        {
+          "prueba": "Lectura.",
+          "resultado": "En estas placas la diferencia con las reglas no está en qué se acota sino en desde dónde. R-P2 sitúa cada taladro desde una esquina; el delineante usa el eje de simetría, las distancias entre taladros y la tabla de taladros. Es una decisión de estilo que merece consulta (duda 5) y una posible regla alternativa para piezas simétricas."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "Python 23/23 (1 nueva: situación desde el centro con signo y coliso por su centro). Placas de Precious Plastic (E-040): sin cambios."
+        }
+      ],
+      "referencias": [
+        "scripts/inventor/referencias_externas.ps1 (modos cotas y exportar)",
+        "scripts/validacion/referencias_placas_autodesk.py",
+        "experiments/referencias_externas/placas_autodesk_resumen.md",
+        "src/drawing_ai/validation/referencias_placas.py"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-042",
+      "fecha": "2026-10-07",
+      "titulo": "Piezas del NIST: lectura de la PMI semántica AP242 y comparación con la geometría y con las reglas",
+      "fase": "Validación — referencias humanas",
+      "contexto": "Las 11 piezas de prueba del NIST (CTC-01..05, FTC-06..11) son MBD: la definición de fabricación está en el modelo como PMI semántica (cotas y tolerancias enlazadas a las caras) y sus PDF son vistas isométricas, no planos ortográficos. Para usarlas como referencia hay que leer la PMI del STEP AP242, que es de dominio público.",
+      "pasos": [
+        "Lector src/drawing_ai/validation/referencias_pmi.py:",
+        "- entidades(): todas las entidades de la sección DATA, también las complejas (las que empiezan por «(»);",
+        "- cada cota es una DIMENSIONAL_CHARACTERISTIC_REPRESENTATION que une una DIMENSIONAL_SIZE (tamaño: diameter, radius, thickness…) o DIMENSIONAL_LOCATION (situación: linear distance) con una SHAPE_DIMENSION_REPRESENTATION; las ANGULAR_SIZE y ANGULAR_LOCATION se separan como angulares;",
+        "- el valor es el «nominal value»; si solo hay límites («upper limit», «lower limit»), su media;",
+        "- cada medida lleva su propia unidad: pulgada (CONVERSION_BASED_UNIT 'INCH', 25,4), mm, m o radianes, que se convierten a mm y grados;",
+        "- resumen_pmi(): cotas por clase y nombre, tolerancias geométricas por tipo (una por entidad), tolerancias dimensionales (±) y datums;",
+        "- humanas_pmi(): las cotas como «cotas humanas» (Ø, R o lineal) para los comparadores de E-039 y E-040.",
+        "Script scripts/validacion/referencias_nist.py → experiments/referencias_externas/nist_pmi.{json,md}. Para cada cota busca el elemento de la geometría que mide: Ø o radio de un cilindro, radio de un toro (redondeo), distancia entre planos paralelos, entre un eje y un plano paralelo o entre ejes paralelos, Ø de una circunferencia de taladros y Ø nominal de una rosca cuyo modelo tiene el Ø de núcleo (D − 1,0825·P, paso grueso ISO 261).",
+        "Las piezas que pasan los filtros de familia de E-039 (revolución) o E-040 (placa) se comparan además con las reglas, con el mismo comparador que las referencias con plano. Para el filtro de revolución se usa la caja ajustada de Inventor de las fichas (E-038), porque los vértices del STEP no alcanzan el contorno de un disco."
+      ],
+      "decisiones": [
+        {
+          "decision": "Tomar la unidad de cada medida y no la del contexto del archivo.",
+          "justificacion": "En tres piezas del NIST (CTC-03, FTC-06 y FTC-09) el modelo está en mm pero hay cotas en pulgadas (FTC-09: 0,25 in = 6,35 mm). Con la unidad del contexto, esas cotas habrían salido 25,4 veces más pequeñas."
+        },
+        {
+          "decision": "Contar una tolerancia por entidad y con su tipo concreto.",
+          "justificacion": "En AP242 una tolerancia de posición o de perfil es una entidad compleja que incluye también el supertipo GEOMETRIC_TOLERANCE. Contar apariciones duplicaba esas tolerancias (398 frente a las 221 reales)."
+        },
+        {
+          "decision": "Comparar con las reglas solo los modelos en mm.",
+          "justificacion": "Los comparadores trabajan en las unidades del STEP con tolerancia en mm. CTC-05, la única pieza de revolución en pulgadas, queda anotada sin comparar."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Tres Ø3 de FTC-10 no aparecían en la geometría.",
+          "solucion": "Son roscas M3 modeladas con el Ø de núcleo, 2,459 mm. Se añadió la comprobación D − 1,0825·P con el paso grueso."
+        },
+        {
+          "problema": "El primer filtro de revolución clasificaba como ejes los bloques prismáticos, porque sus planos son perpendiculares o paralelos al eje del mayor cilindro.",
+          "solucion": "Se añadió la condición de E-039: dos dimensiones de la caja ≈ el mayor Ø o la entrecaras."
+        },
+        {
+          "problema": "El radio R1,5 de FTC-11 no salía de los cilindros.",
+          "solucion": "Es un redondeo: se añaden como radios candidatos los radios menores de las superficies toroidales."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "PMI de las 11 piezas.",
+          "resultado": "145 cotas semánticas: 102 de tamaño (93 Ø), 41 de situación y 2 angulares. También 221 tolerancias geométricas (94 de posición, 70 de perfil de superficie, 22 de perpendicularidad, 13 de planitud…), 122 tolerancias dimensionales (±) y 78 datums."
+        },
+        {
+          "prueba": "Qué mide cada cota.",
+          "resultado": "Se explican por la geometría 139 de las 142 cotas comparables (98 %): 90 Ø de cilindro, 39 situaciones entre elementos, 6 radios, 3 Ø nominales de rosca y 1 espesor. Sin explicar: un Ø203,2 de FTC-09 y dos distancias de 0,762 mm."
+        },
+        {
+          "prueba": "Piezas de las familias del generador.",
+          "resultado": "Solo 3 de las 11 piezas encajan en ellas: FTC-09 (placa de chapa), FTC-11 (disco) y CTC-05 (en pulgadas, sin comparar). En FTC-09 coinciden con las reglas 14 de las 22 cotas (64 %): los Ø de los taladros (R-P3), dos situaciones (R-P2) y el ancho y largo de las ventanas (R-P5). En FTC-11 coinciden 3 de 6 (Ø exterior, Ø interior y situación desde la cara de referencia). Las demás 8 piezas son bloques, carcasas y soportes de chapa plegada, fuera de las familias."
+        },
+        {
+          "prueba": "Lectura.",
+          "resultado": "Las piezas del NIST no sirven para medir el estilo de colocación, porque no tienen plano. Sí muestran qué se especifica en MBD: sobre todo Ø (64 % de las cotas) y tolerancias geométricas, y pocas cotas de situación (41), mientras que hay 94 tolerancias de posición referidas a datums. El generador no produce tolerancias geométricas; queda como trabajo futuro (UNE-EN ISO 1101)."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "Python 26/26 (3 nuevas con un fragmento AP242 mínimo: Ø en pulgadas con valor nominal en entidad compleja, situación con solo límites, ángulo en radianes, una tolerancia por entidad, ± y datum)."
+        }
+      ],
+      "referencias": [
+        "src/drawing_ai/validation/referencias_pmi.py",
+        "scripts/validacion/referencias_nist.py",
+        "experiments/referencias_externas/nist_pmi.md",
+        "tests/test_referencias_pmi.py",
+        "ISO 10303-242 (AP242), entidades DIMENSIONAL_SIZE, DIMENSIONAL_LOCATION, DIMENSIONAL_CHARACTERISTIC_REPRESENTATION",
+        "NIST MBE PMI Validation and Conformance Testing (modelos de prueba CTC y FTC, dominio público)"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-043",
+      "fecha": "2026-10-07",
+      "titulo": "Colocación de las cotas (vista y lado): sintéticos frente a los planos de pieza de Autodesk",
+      "fase": "Validación — referencias humanas",
+      "contexto": "Las comparaciones E-034 a E-042 miden qué se acota. Faltaba medir dónde se coloca: en qué vista y a qué lado de ella queda cada cota. La revisión de Leister (E-035) fue visual porque sus planos son PDF. Los Inventor Sample Files tienen planos nativos (.idw), que se pueden leer con el mismo extractor que los sintéticos (la huella, E-037/E-038).",
+      "pasos": [
+        "Al revisar las huellas de Autodesk se vio que casi ninguna cota tenía vista: en la placa vertical, 19 de 20. SnapshotReader (código reutilizado) atribuye cada cota a la vista que contiene el origen de su texto, y una cota bien colocada tiene el texto fuera de la vista. Por eso el «ADN espacial» de la huella (BelowViewPct…) salía a 0, y también la métrica del QA texto_a_vista_*, que vale 0 en 239 de los 240 planos sintéticos.",
+        "Bloque nuevo «colocacion» en la huella (cad/tools/SyntheticGen/Huella.cs), sin tocar SnapshotReader ni el QA:",
+        "- la vista de cada cota es la que contiene más anclajes, porque los anclajes están sobre la geometría (1 mm de holgura; si ninguna los contiene, la más cercana);",
+        "- el lado es dónde queda el centro del texto respecto al rectángulo de esa vista (dentro, arriba, abajo, izquierda o derecha, el de mayor exceso), junto con la distancia en mm de papel.",
+        "Huellas regeneradas: los 240 planos sintéticos en benchmark/results/v1.0/huellas y los 37 .idw de Autodesk abiertos sin guardar (salida local, ignorada por git).",
+        "Script scripts/validacion/colocacion_huella.py → experiments/referencias_externas/colocacion_huella.md: perfiles agregados por familia sintética y por grupo de Autodesk (los 11 planos de pieza acotados y las 3 placas mecanizadas). De Autodesk solo se publican agregados.",
+        "Comprobación visual de la clasificación con el plano EJE-S-0001: la serie de longitudes desde el extremo izquierdo queda arriba, los Ø dentro del contorno y las cotas de la garganta y del chavetero abajo, como indica la huella."
+      ],
+      "decisiones": [
+        {
+          "decision": "Atribuir la cota a su vista por los anclajes, en un bloque nuevo y sin cambiar SnapshotReader.",
+          "justificacion": "Los anclajes están sobre la geometría de la vista y el texto, por definición, suele estar fuera. Cambiar SnapshotReader alteraría las métricas del QA de todo el dataset y exigiría repetir el A/B; el bloque nuevo es aditivo y no cambia ninguna métrica existente."
+        },
+        {
+          "decision": "Clasificar el lado con el rectángulo envolvente de la vista.",
+          "justificacion": "Es simple y comparable entre planos de cualquier origen. Su límite: «dentro» incluye los huecos del rectángulo (por ejemplo, junto a un escalón pequeño de un eje), y no significa que el texto pise la geometría."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El ADN espacial de la huella y la métrica texto_a_vista_* del QA no contaban las cotas con el texto fuera de la vista, es decir, casi todas.",
+          "solucion": "Se mide con el bloque nuevo. La corrección del código reutilizado queda anotada como trabajo pendiente del validador."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Sintéticos, 240 planos y 2.353 cotas.",
+          "resultado": "Texto dentro del rectángulo de la vista 16 %, arriba 32 %, abajo 16 %, izquierda 17 %, derecha 19 %; distancia mediana 15,7 mm; 5,0 cotas por vista; ninguna isométrica ni vista de detalle. Por familias: los ejes ponen la serie de longitudes arriba (54 %); las escuadras, abajo (36 %); las bridas, a la derecha (34 %)."
+        },
+        {
+          "prueba": "Autodesk, 11 planos de pieza y 236 cotas.",
+          "resultado": "Dentro 21 %, arriba 9 %, abajo 22 %, izquierda 19 %, derecha 29 %; distancia mediana 20,2 mm; 5,4 cotas por vista; isométrica en el 64 % de los planos y 7 vistas de detalle. En las 3 placas mecanizadas (56 cotas): abajo 30 % y derecha 41 %, frente al 11 % y 27 % de las placas sintéticas, que ponen el 34 % arriba."
+        },
+        {
+          "prueba": "Lectura.",
+          "resultado": "La densidad (cotas por vista) es parecida. Difieren el lado y las vistas. Los planos de Autodesk usan sobre todo abajo y a la derecha, los lados que la norma del generador declara preferentes (§10: horizontales abajo y verticales a la derecha, salvo vista vecina). El generador los usa menos, lo que es coherente con esa excepción: en sus composiciones el corte o la vista lateral suelen ir debajo de la vista principal (en EJE-S-0001, el corte A-A). Además, los planos de Autodesk añaden isométrica y vistas de detalle. La muestra es pequeña (11 planos, 3 placas) y de un solo origen: indica una tendencia, no una regla."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "SyntheticGen compila; SyntheticGen.Tests y Python sin cambios (el bloque solo se añade a la huella)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Huella.cs (bloque colocacion)",
+        "scripts/validacion/colocacion_huella.py",
+        "experiments/referencias_externas/colocacion_huella.md",
+        "benchmark/results/v1.0/huellas/",
+        "cad/src/Core/Snapshot/SnapshotQueries.cs (OwnerViewIndex por el origen del texto)",
+        "cad/src/Core/Calibration/FeatureExtractor.cs (texto_a_vista_*)"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
@@ -2390,8 +2586,7 @@
     "Experimento R6: acotar A MANO eje_001.idw y registrarlo como caso EJE-R-001 del benchmark.",
     "Contrastar las reglas R-* con las normas UNE en AENORmás y anotar el apartado.",
     "Revisar una muestra de planos v1.0 (dataset/synthetic) y anotar los defectos: cada uno puede convertirse en una regla medible.",
-    "Descargar los Inventor Sample Files y leer su licencia.",
     "Limpiar las carpetas OldVersions de dataset/synthetic y de output.",
-    "Referencias externas (E-036): abrir en Inventor los candidatos de NIST, Precious Plastic y Autodesk y completar las fichas [verificar]; leer los términos de Autodesk (A6); separar del conjunto Extruder.STEP las piezas del Extrusion Pro; lector de PMI AP242 para el comparador por intención; extender el extractor de cotas a los planos de SolidWorks de Precious Plastic."
+    "Referencias externas: hecho hasta E-043 (fichas sin [verificar], términos de Autodesk, Extrusion Pro separado, extractor de SolidWorks, comparadores de ejes y placas, lector de PMI AP242, colocación con la huella). Pendiente: corregir la atribución de vista de SnapshotReader (por anclajes) y repetir el A/B del QA; buscar escuadras y bloques mecanizados con plano; reglas para entrecaras, chavetero interior, Ø de conos y rosca por designación."
   ]
 }

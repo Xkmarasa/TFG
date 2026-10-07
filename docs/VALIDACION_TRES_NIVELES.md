@@ -209,11 +209,31 @@ Fichas en `dataset/externo/traceparts/fichas.json`. Escala: **GOLD-A** (plano re
 - Las 3 mecanizadas dan el 75 % y el 56 %.
 - Informe: `experiments/referencias_externas/placas_pp.md`.
 
+**Placas mecanizadas de Autodesk (E-041):** 3 placas, con las cotas leídas del `.idw` por la API.
+
+- Coincide el 28 %, y el 86 % con formas equivalentes.
+- El delineante usa como referencia el centro de simetría o una tabla de taladros.
+- Solo se publica el agregado: `experiments/referencias_externas/placas_autodesk_resumen.md`.
+
+**PMI del NIST (E-042):** validador B por intención, con las cotas semánticas del STEP AP242 en lugar de un plano.
+
+- 145 cotas en 11 piezas; el 98 % de las comparables mide un elemento reconocible de la geometría.
+- Solo 3 piezas encajan en las familias del generador: la placa FTC-09 (64 %), el disco FTC-11 (3 de 6) y la brida CTC-05 (en pulgadas, sin comparar).
+- La PMI añade 221 tolerancias geométricas y 78 datums, que el generador todavía no produce.
+- Informe: `experiments/referencias_externas/nist_pmi.md`.
+
+**Colocación (E-043):** la huella tiene un bloque `colocacion` con la vista de cada cota, atribuida por sus anclajes, y el lado de su texto.
+
+- Sintéticos: arriba 32 %, abajo 16 %.
+- 11 planos de pieza de Autodesk: abajo 22 %, derecha 29 %, arriba 9 %; isométrica en el 64 %.
+- Informe: `experiments/referencias_externas/colocacion_huella.md`.
+- Limitación del validador encontrada: `SnapshotReader` atribuye la vista por el origen del texto, así que `texto_a_vista_*` y el ADN espacial casi no cuentan cotas. Pendiente corregirlo con A/B.
+
 **Nuevas fuentes e inventario (E-036):**
 
 | Fuente | Grado | Pares |
 |---|---|---|
-| NIST MBE PMI | MBD-PMI | 11 piezas (placas, caja y tapa) |
+| NIST MBE PMI | MBD-PMI | 11 piezas (placas, bloques, caja, tapa, soporte de chapa, brida y disco); PMI leída en E-042 |
 | Precious Plastic | GOLD-A | 104 (E-037/E-038: 76 cajas coinciden con su plano en Inventor); ejes con entrecaras y roscas |
 | Inventor Sample Files | GOLD-A | 11, con `.idw` |
 | Model Mania | SOLO-PLANO | 21 años |

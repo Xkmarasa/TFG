@@ -133,7 +133,17 @@
  ],
  "uso": "Validador B (V2) por intención: comparar las cotas y tolerancias de la PMI AP242 con las intenciones que derivaría el generador. No sirve para comparar vistas ni colocación (no hay plano ortográfico).",
  "pendiente": [
-  "Lector de PMI (anotaciones 3D del .ipt o STEP AP242 semántico) para el comparador por intención."
+  "Comparar la PMI de CTC-05 (pieza de revolución en pulgadas) convirtiendo la geometría a mm.",
+  "Usar las tolerancias geométricas (221) y los datums (78) si el generador llega a acotar con GD&T (UNE-EN ISO 1101)."
  ],
- "revision_inventor": "2026-10-07: cada .ipt (Inventor 2021; HTC desde NX) abierto en Inventor 2027 sin guardar; unidad del documento, caja RangeBox e imagen isométrica (scripts/inventor/referencias_externas.ps1, experiments/referencias_externas/inventor/). Los .ipt traen las anotaciones 3D (PMI) nativas de Inventor."
+ "revision_inventor": "2026-10-07: cada .ipt (Inventor 2021; HTC desde NX) abierto en Inventor 2027 sin guardar; unidad del documento, caja RangeBox e imagen isométrica (scripts/inventor/referencias_externas.ps1, experiments/referencias_externas/inventor/). Los .ipt traen las anotaciones 3D (PMI) nativas de Inventor.",
+ "comparacion_pmi": {
+  "entrada": "E-042",
+  "lector": "src/drawing_ai/validation/referencias_pmi.py",
+  "script": "scripts/validacion/referencias_nist.py",
+  "resultado": "experiments/referencias_externas/nist_pmi.{json,md}",
+  "pmi": "145 cotas semánticas en las 11 piezas FTC/CTC: 102 de tamaño (93 Ø), 41 de situación y 2 angulares; 221 tolerancias geométricas (94 de posición, 70 de perfil de superficie), 122 tolerancias dimensionales (±) y 78 datums. En CTC-03, FTC-06 y FTC-09 hay cotas en pulgadas dentro de un modelo en mm: manda la unidad de cada medida.",
+  "geometria": "139 de las 142 cotas comparables (98 %) miden un elemento reconocible: Ø o radio de un cilindro o redondeo, distancia entre planos, ejes y planos, o Ø nominal de una rosca modelada con su Ø de núcleo.",
+  "reglas": "Encajan en una familia del generador FTC-09 (placa: 14 de 22 cotas coinciden, 64 %), FTC-11 (disco: 3 de 6) y CTC-05 (en pulgadas, sin comparar). Las otras 8 son bloques, carcasas y chapa plegada."
+ }
 }

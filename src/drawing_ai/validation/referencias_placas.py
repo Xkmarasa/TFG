@@ -196,6 +196,14 @@ def _clasificar_placa(h: CotaHumana, gp: GeometriaPlaca, reglas, usadas, tol):
     otros_bordes = {round(x, 2) for cu, cv, _ in gp.taladros for x in (cu, gp.largo - cu, cv, gp.ancho - cv)}
     if any(cerca(h.valor, x) for x in otros_bordes):
         return "situación desde otro canto", None
+    # placas simétricas (moldes): situación desde el centro, a veces con signo en una tabla de taladros (E-041)
+    centros = [(cu, cv) for cu, cv, _ in gp.taladros] + [(wu + wl / 2, wv + wa / 2) for wu, wv, wl, wa in gp.ventanas or []]
+    if any(cerca(abs(h.valor), abs(x)) for cu, cv in centros for x in (cu - gp.largo / 2, cv - gp.ancho / 2)):
+        return "situación desde el centro (eje de simetría)", None
+    # colisos y ventanas situados por su centro (las reglas, por su esquina)
+    if any(cerca(h.valor, x) for wu, wv, wl, wa in gp.ventanas or []
+           for x in (wu + wl / 2, gp.largo - wu - wl / 2, wv + wa / 2, gp.ancho - wv - wa / 2)):
+        return "situación de una ventana o coliso por su centro", None
     return None
 
 

@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-040 · **Última sesión:** 2026-10-07 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-043 · **Última sesión:** 2026-10-07 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -100,6 +100,25 @@ Por orden de impacto en el TFG:
 - Las 3 placas mecanizadas (ISO 2768-m) dan el 75 % y el 56 %.
 - Dato de calidad de la fuente: 3 placas con «t=2» en el plano y 1,5 mm en el 3D.
 
+**Placas mecanizadas de Autodesk (E-041):** 3 placas (la vertical y dos de molde), con las cotas leídas del `.idw` por la API, incluidas las tablas de taladros. Resultado agregado en `experiments/referencias_externas/placas_autodesk_resumen.md`; el detalle se queda en local.
+
+- Coincide literalmente el 28 % de las cotas, y el 86 % con formas equivalentes.
+- La diferencia es de referencia: el delineante sitúa los taladros desde el centro o con una tabla de taladros, y R-P2 desde una esquina.
+
+**PMI del NIST (E-042):** lector de PMI semántica AP242 (`src/drawing_ai/validation/referencias_pmi.py`) y `scripts/validacion/referencias_nist.py` → `experiments/referencias_externas/nist_pmi.md`.
+
+- 11 piezas: 145 cotas semánticas (102 de tamaño, 93 de ellas Ø; 41 de situación; 2 angulares), 221 tolerancias geométricas (94 de posición), 122 ± y 78 datums.
+- El 98 % de las cotas comparables mide un elemento reconocible de la geometría (139 de 142).
+- Solo 3 piezas encajan en las familias del generador: la placa FTC-09 (coincide el 64 %), el disco FTC-11 (3 de 6) y la brida CTC-05 (en pulgadas, sin comparar).
+- Cuidado con las unidades: en CTC-03, FTC-06 y FTC-09 hay cotas en pulgadas dentro de un modelo en mm.
+
+**Colocación (E-043):** bloque `colocacion` en la huella (vista por anclajes y lado del texto) y `scripts/validacion/colocacion_huella.py` → `experiments/referencias_externas/colocacion_huella.md`.
+
+- Sintéticos (240 planos): arriba 32 %, abajo 16 %, derecha 19 %, dentro del rectángulo de la vista 16 %.
+- Autodesk (11 planos de pieza): abajo 22 %, derecha 29 %, arriba 9 %; el 64 % con isométrica y 7 vistas de detalle.
+- Las cotas por vista son parecidas: 5,0 frente a 5,4.
+- **Fallo del validador encontrado:** SnapshotReader atribuye la cota a la vista por el origen del texto. Por eso `texto_a_vista_*` del QA vale 0 en 239/240 planos y el ADN espacial de la huella no cuenta casi ninguna cota. Pendiente corregirlo, con A/B del QA.
+
 **Revisión en Inventor (E-037):** se automatizó con `scripts/inventor/referencias_externas.ps1`, que tiene dos modos:
 
 - **inspeccionar:** abrió sin guardar los 128 modelos, sin errores;
@@ -129,10 +148,10 @@ Pendiente:
 - ~~descargar a mano el zip de Autodesk y revisar sus `.idw`~~ ✅ E-037;
 - revisar el husillo del Extrusion Pro (790 mm en el plano y 792,3 mm en el 3D);
 - ~~**validador B:** cotas por coordenadas y todas las hojas en la huella~~ ✅ E-038: el 40 % de las cotas de Autodesk eran por coordenadas; la huella cuenta ahora todas. Queda comprobar los conjuntos de línea base y cadena cuando un plano los use;
-- un lector de PMI (AP242 o las anotaciones 3D de los `.ipt` del NIST);
+- ~~un lector de PMI (AP242 o las anotaciones 3D de los `.ipt` del NIST)~~ ✅ E-042 (AP242). Queda la brida CTC-05, en pulgadas;
 - ~~extender el extractor de cotas a los planos de Precious Plastic y comparar las reglas con ellos~~ ✅ E-039 (32 ejes y discos);
 - ~~extender el lector de geometría a placas~~ ✅ E-040 (60 placas de Precious Plastic);
-- comparar las placas mecanizadas de Autodesk (Vertical Plate y placas de molde) con sus `.idw`, para tener más placas de taller (en Precious Plastic solo hay 3 mecanizadas);
+- ~~comparar las placas mecanizadas de Autodesk con sus `.idw`~~ ✅ E-041;
 - modelar 3-5 soportes y bloques de Model Mania.
 
 ## 3. Trabajo de DESARROLLO pendiente (por orden)
@@ -182,6 +201,21 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-07 (E-036 a E-043, referencias externas):**
+
+- Seis fuentes en `dataset/externo`, con fichas, inventario y guía de búsqueda.
+- Comparadores de las reglas con referencias humanas:
+  - ejes y discos de Precious Plastic (E-039);
+  - placas de Precious Plastic (E-040) y de Autodesk (E-041);
+  - PMI del NIST (E-042).
+- Colocación (vista y lado) medida con la huella (E-043).
+- Pruebas: Python 26/26 y C# 21/21.
+- El autor subió E-037 a E-040 (commit 69c1e78); E-041 a E-043 van en el commit siguiente.
+- Siguiente en referencias:
+  - corregir la atribución de vista en SnapshotReader (E-043) y repetir el A/B del QA;
+  - escuadras y bloques con plano;
+  - las reglas que faltan (entrecaras, chavetero interior, Ø de conos y rosca por designación), pendientes de las dudas 4 y 5 del tutor.
 
 **No hay nada en ejecución.** El dataset tiene 240 piezas, todas con SyntheticGen 1.0, con estos cambios:
 

@@ -219,9 +219,73 @@ Las reglas comparadas son las de placas del generador: R-P2 (L, W y situación d
 
 Lo que acota el delineante lo reproducen las reglas en la misma proporción que en ejes y bridas (alrededor del 70 %). Lo contrario no se cumple: en chapa de corte por láser el delineante **no sitúa los taladros ni las ventanas**, porque la geometría la define el archivo de corte (DXF) y el plano solo da el largo, el ancho, el espesor y alguna distancia entre centros. Es un tipo de plano distinto del de taller. Por eso «sobran» en las reglas la situación de 148 taladros y 100 ventanas.
 
-Las tres placas mecanizadas dan el 56 %, en línea con los ejes y discos de taller, pero son pocas para concluir. Las placas mecanizadas de Autodesk (placa vertical y placas de molde) pueden completar esta parte.
+Las tres placas mecanizadas dan el 56 %, en línea con los ejes y discos de taller, pero son pocas para concluir.
+
+**Placas mecanizadas de Autodesk (E-041).** Se añadieron la placa vertical y dos placas de molde de los Inventor Sample Files. Sus cotas se leyeron directamente de los planos nativos por la API de Inventor (valor de modelo y tipo de cada cota), junto con las tablas de taladros. Solo se publican resultados agregados, como piden las condiciones de Autodesk.
+
+De sus 104 cotas, solo el 28 % coincide literalmente con las reglas, pero el 86 % da la misma información de otra forma:
+
+- distancias entre taladros;
+- situación desde el eje de simetría, incluida una tabla de taladros con el origen en el centro de la placa;
+- colisos situados por su centro.
+
+La diferencia no está en qué se acota sino en **desde dónde**: R-P2 sitúa cada taladro desde una esquina, y el delineante, en piezas simétricas, desde el centro o mediante una tabla de taladros.
 
 La comparación también detectó una discrepancia en la propia fuente: en tres placas de la tolva el plano indica 2 mm de espesor y el modelo, 1,5 mm.
+
+### Piezas del NIST: PMI semántica frente a la geometría y las reglas (E-042)
+
+Las piezas del NIST no tienen plano de vistas, pero su STEP AP242 lleva las cotas como PMI semántica: cada cota es una entidad de tamaño (Ø, radio, espesor) o de situación (distancia entre dos elementos) enlazada a las caras que mide. Se escribió un lector de esa PMI. Detalles que hubo que resolver:
+
+- cada medida lleva su propia unidad: en tres piezas (CTC-03, FTC-06 y FTC-09) hay cotas en pulgadas dentro de un modelo en mm;
+- el valor puede ser nominal o venir solo como límites superior e inferior;
+- las tolerancias geométricas son entidades complejas que incluyen su supertipo. Contarlas por aparición las duplicaba.
+
+| PMI de las 11 piezas FTC/CTC | Nº |
+|---|---|
+| Cotas de tamaño (93 de ellas, Ø) | 102 |
+| Cotas de situación | 41 |
+| Cotas angulares | 2 |
+| Tolerancias geométricas (94 de posición, 70 de perfil de superficie) | 221 |
+| Tolerancias dimensionales (±) | 122 |
+| Datums | 78 |
+
+Se comprobó qué elemento de la geometría mide cada cota. Explican 139 de las 142 cotas comparables (98 %):
+
+- Ø y radios de cilindros y redondeos;
+- distancias entre planos, entre ejes y planos y entre ejes;
+- tres Ø nominales de rosca M3, cuyo modelo tiene el Ø de núcleo (2,459 mm).
+
+Solo 3 de las 11 piezas encajan en las familias del generador. En la placa de chapa FTC-09 coinciden con las reglas 14 de sus 22 cotas (64 %): los Ø de los taladros, dos situaciones y las dimensiones de las ventanas. En el disco FTC-11 coinciden 3 de 6. La brida CTC-05 está en pulgadas y no se comparó. Las otras ocho son bloques, carcasas y un soporte de chapa plegada.
+
+Estas piezas no sirven, por tanto, para medir el estilo de colocación. Sí muestran qué se especifica en una definición basada en el modelo (MBD):
+
+- sobre todo Ø, el 64 % de las cotas;
+- pocas cotas de situación (41), frente a 94 tolerancias de posición referidas a datums.
+
+El generador no produce tolerancias geométricas, y queda como trabajo futuro.
+
+### Colocación de las cotas: vista y lado (E-043)
+
+Para medir dónde se coloca cada cota se usó la huella, que lee con el mismo extractor los planos sintéticos y los nativos de Inventor. Al revisarla apareció una limitación del código reutilizado: atribuye cada cota a la vista que contiene el origen de su texto, y una cota bien colocada tiene el texto **fuera** de la vista. Por eso casi ninguna cota quedaba atribuida, y la métrica del QA «distancia del texto a su vista» valía 0 en 239 de los 240 planos.
+
+Se añadió a la huella un bloque de colocación que atribuye la vista por los **anclajes** de la cota, que están sobre la geometría, y clasifica el lado según dónde queda el texto respecto al rectángulo de la vista. La clasificación se comprobó a mano en un plano de eje.
+
+| Grupo | Planos | Cotas | Cotas por vista | Dentro | Arriba | Abajo | Izquierda | Derecha |
+|---|---|---|---|---|---|---|---|---|
+| Sintéticos (todas las familias) | 240 | 2.353 | 5,0 | 16 % | 32 % | 16 % | 17 % | 19 % |
+| Sintéticos: placas | 80 | 839 | 5,2 | 11 % | 34 % | 11 % | 18 % | 27 % |
+| Autodesk: planos de pieza | 11 | 236 | 5,4 | 21 % | 9 % | 22 % | 19 % | 29 % |
+| Autodesk: placas mecanizadas | 3 | 56 | 5,7 | 5 % | 11 % | 30 % | 12 % | 41 % |
+
+«Dentro» significa dentro del rectángulo envolvente de la vista: incluye los huecos junto a escalones o en el interior de un contorno, como los Ø escritos dentro de un eje, y no implica que el texto pise la geometría.
+
+La densidad de cotas por vista es parecida. Difieren dos cosas:
+
+- **El lado.** Los planos de Autodesk colocan el texto sobre todo abajo y a la derecha. La norma del generador declara preferentes esos mismos lados, pero con la excepción de que haya una vista vecina. En sus composiciones el corte o la vista lateral suelen ir debajo de la principal, así que usa más el lado de arriba.
+- **Las vistas.** El 64 % de los planos de Autodesk incluye una isométrica, y usan 7 vistas de detalle. El generador no pone ni lo uno ni lo otro, igual que se vio en Leister.
+
+La muestra es pequeña y de un solo origen. Indica una tendencia, no una regla.
 
 ## Primeros modelos de aprendizaje automático (Fase 6)
 

@@ -1,0 +1,301 @@
+{
+  "plano": "EJE-S-0011",
+  "extractor": "SnapshotReader + FeatureExtractor/DimensioningDna/DocumentFingerprint (3DDescomposer)",
+  "fecha": "2026-10-07T18:46:22",
+  "documento": {
+    "ViewCount": 2,
+    "OrthoCount": 1,
+    "DetailCount": 0,
+    "IsoCount": 0,
+    "SectionCount": 1,
+    "HasIsometric": false,
+    "MainViewAreaPct": 90.3846153224852,
+    "SheetOccupationPct": 5.866426048736467,
+    "HorizontalBalancePct": 90.3846153224852,
+    "VerticalBalancePct": 9.615384677514792,
+    "ScaleModal": 1,
+    "TableCount": 0,
+    "TableSignatures": [],
+    "TableColumns": [],
+    "TablesOverlapViews": false,
+    "BalloonCount": 0,
+    "OrthoOrientations": [
+      "Front"
+    ]
+  },
+  "acotacion": {
+    "TotalDimensions": 21,
+    "LinearCount": 16,
+    "DiameterCount": 1,
+    "RadiusCount": 4,
+    "AngularCount": 0,
+    "DimensionsPerViewMean": 10.5,
+    "ChainCount": 0,
+    "ChainedLinearPct": 0,
+    "BaselineGroupCount": 0,
+    "HorizontalPct": 66.66666666666667,
+    "VerticalPct": 0,
+    "BelowViewPct": 0,
+    "AboveViewPct": 0,
+    "LeftOfViewPct": 0,
+    "RightOfViewPct": 0,
+    "RadialsRightPct": 0
+  },
+  "metricas": {
+    "vistas_total": 2,
+    "vistas_orto": 1,
+    "vistas_detalle": 0,
+    "vistas_otras": 1,
+    "cotas_total": 21,
+    "cotas_lineales": 16,
+    "cotas_radiales": 4,
+    "cotas_diametrales": 1,
+    "cotas_angulares": 0,
+    "cotas_por_vista_media": 2.5,
+    "cotas_por_vista_max": 4,
+    "cotas_en_detalle": 0,
+    "cotas_en_detalle_pct": 0,
+    "cotas_sin_vista": 16,
+    "escala_principal": 1,
+    "escala_detalle_media": 0,
+    "curvas_total": 52,
+    "circulos_completos": 1,
+    "area_util_cm2": 1108,
+    "ocupacion_vistas_pct": 5.8664,
+    "densidad_anotaciones_pct": 0.9758,
+    "espacio_negativo_pct": 93.1578,
+    "leader_n": 5,
+    "leader_media_mm": 26.206,
+    "leader_max_mm": 43.8405,
+    "leader_larga_pct": 0,
+    "cruces_leader_aprox": 0,
+    "solapes_texto": 0,
+    "separacion_min_mm": 4.8417,
+    "separacion_vecino_media_mm": 25.096,
+    "alineacion_pct": 71.4286,
+    "texto_a_vista_media_mm": 0,
+    "texto_a_vista_max_mm": 0,
+    "centro_masa_x_pct": 50.4191,
+    "centro_masa_y_pct": 66.5484,
+    "equilibrio_horizontal_pct": 32.8855,
+    "equilibrio_vertical_pct": 27.0217,
+    "cuadrante_no_pct": 83.5573,
+    "cuadrante_ne_pct": 2.9319,
+    "cuadrante_so_pct": 0,
+    "cuadrante_se_pct": 13.5109,
+    "homogeneidad_cuadrantes_pct": 21.0658,
+    "dispersion_cotas_mm": 80.129,
+    "margen_borde_min_mm": 13.8285,
+    "detalle_x_pct": 50,
+    "detalle_y_pct": 50,
+    "radiales_derecha_pct": 50,
+    "cotas_inferiores_pct": 9.5238,
+    "presion_max": 0.1757,
+    "presion_media": 0.0215,
+    "celdas_calientes_pct": 0,
+    "entropia_espacial_pct": 64.3494,
+    "contraste_zonas_pct": 87.7556,
+    "adn_cadenas": 0,
+    "adn_lineales_encadenadas_pct": 0,
+    "adn_grupos_referencia": 0,
+    "adn_direccion_horizontal_pct": 66.6667,
+    "adn_direccion_vertical_pct": 0,
+    "adn_texto_debajo_pct": 0,
+    "adn_texto_derecha_pct": 0,
+    "adn_radiales_derecha_pct": 0,
+    "decision_envolvente_fuera_pct": 50,
+    "decision_valores_repetidos_pct": 28.5714,
+    "decision_grupos_repetidos": 2,
+    "decision_radiales_en_detalle_pct": 0,
+    "decision_toleradas_pct": 0,
+    "decision_roscas_pct": 4.7619,
+    "document_vistas": 2,
+    "document_iso_count": 0,
+    "document_vista_principal_pct": 90.3846,
+    "document_ocupacion_pct": 5.8664,
+    "document_balance_h_pct": 90.3846,
+    "document_balance_v_pct": 9.6154,
+    "document_escala_modal": 1,
+    "document_seccion_count": 1
+  },
+  "colocacion": {
+    "cotas": 21,
+    "por_lado_pct": {
+      "dentro": 23.8,
+      "arriba": 52.4,
+      "abajo": 14.3,
+      "izquierda": 9.5,
+      "derecha": 0
+    },
+    "detalle": [
+      {
+        "tipo": "Linear",
+        "valor": 5.5,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "arriba",
+        "distancia_mm": 15.71
+      },
+      {
+        "tipo": "Linear",
+        "valor": 80,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "arriba",
+        "distancia_mm": 23.35
+      },
+      {
+        "tipo": "Linear",
+        "valor": 100,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "arriba",
+        "distancia_mm": 31.35
+      },
+      {
+        "tipo": "Linear",
+        "valor": 170,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "arriba",
+        "distancia_mm": 39.35
+      },
+      {
+        "tipo": "Linear",
+        "valor": 215,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "arriba",
+        "distancia_mm": 47.35
+      },
+      {
+        "tipo": "Linear",
+        "valor": 235,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "arriba",
+        "distancia_mm": 55.35
+      },
+      {
+        "tipo": "Linear",
+        "valor": 12,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "dentro",
+        "distancia_mm": 0
+      },
+      {
+        "tipo": "Linear",
+        "valor": 17,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "dentro",
+        "distancia_mm": 0
+      },
+      {
+        "tipo": "Linear",
+        "valor": 25,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "dentro",
+        "distancia_mm": 0
+      },
+      {
+        "tipo": "Linear",
+        "valor": 12,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "dentro",
+        "distancia_mm": 0
+      },
+      {
+        "tipo": "Radius",
+        "valor": 0.5,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "arriba",
+        "distancia_mm": 6.74
+      },
+      {
+        "tipo": "Radius",
+        "valor": 0.5,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "arriba",
+        "distancia_mm": 9.24
+      },
+      {
+        "tipo": "Radius",
+        "valor": 0.5,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "arriba",
+        "distancia_mm": 15.55
+      },
+      {
+        "tipo": "Radius",
+        "valor": 0.5,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "arriba",
+        "distancia_mm": 6.74
+      },
+      {
+        "tipo": "Linear",
+        "valor": 1.1,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "abajo",
+        "distancia_mm": 18.28
+      },
+      {
+        "tipo": "Linear",
+        "valor": 11.5,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "izquierda",
+        "distancia_mm": 3.22
+      },
+      {
+        "tipo": "Linear",
+        "valor": 32,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "abajo",
+        "distancia_mm": 12.65
+      },
+      {
+        "tipo": "Linear",
+        "valor": 176.5,
+        "vista": "Ortho",
+        "orientacion": "Front",
+        "lado": "abajo",
+        "distancia_mm": 20.26
+      },
+      {
+        "tipo": "Linear",
+        "valor": 5,
+        "vista": "Section",
+        "orientacion": "Right",
+        "lado": "arriba",
+        "distancia_mm": 4.31
+      },
+      {
+        "tipo": "Diameter",
+        "valor": 17,
+        "vista": "Section",
+        "orientacion": "Right",
+        "lado": "izquierda",
+        "distancia_mm": 35.65
+      },
+      {
+        "tipo": "Linear",
+        "valor": 14,
+        "vista": "Section",
+        "orientacion": "Right",
+        "lado": "dentro",
+        "distancia_mm": 0
+      }
+    ]
+  }
+}

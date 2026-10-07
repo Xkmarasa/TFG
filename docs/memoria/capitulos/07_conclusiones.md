@@ -12,6 +12,8 @@
    - diámetros acotados con cota lineal Ø;
    - jerarquía de series medida respecto a anclajes a distinta altura.
 
+   Además, una métrica del QA (distancia del texto a su vista) era siempre 0. El código reutilizado atribuía cada cota a su vista por la posición del texto, que normalmente está fuera de ella (E-043).
+
    Esto justifica validar en varios niveles independientes y no fiarse de una sola métrica.
 5. **Medir bien es tan difícil como colocar bien.** Los tres avances más importantes en legibilidad llegaron por mejorar la medida, no la colocación:
    - alinear el optimizador con el analizador;
@@ -26,7 +28,7 @@
    - Leister: 13 planos de cliente;
    - Precious Plastic: 32 planos de taller de ejes y discos.
 
-   En las dos, las reglas reproducen alrededor del 70 % de lo que acota el delineante, y el 86–87 % si se cuentan las formas equivalentes de dar la misma información. En los planos de taller, además, el delineante pone el 74 % de las cotas que propondrían las reglas (el 48 % en los de cliente). En 60 placas (E-040) se repite el 67 % en un sentido, pero en el otro baja al 30 %. La razón es que la mayoría son de chapa cortada por láser: la define su archivo de corte y el plano no sitúa los taladros.
+   En las dos, las reglas reproducen alrededor del 70 % de lo que acota el delineante, y el 86–87 % si se cuentan las formas equivalentes de dar la misma información. En los planos de taller, además, el delineante pone el 74 % de las cotas que propondrían las reglas (el 48 % en los de cliente). En 60 placas (E-040) se repite el 67 % en un sentido, pero en el otro baja al 30 %. La razón es que la mayoría son de chapa cortada por láser: la define su archivo de corte y el plano no sitúa los taladros. En placas mecanizadas simétricas (E-041), el delineante da casi siempre la misma información que las reglas, pero desde el centro o con una tabla de taladros, no desde una esquina.
 
 Lo que falta en las reglas es concreto y abordable: entrecaras, chaveteros interiores, conos y roscas por designación. Además, el tipo de plano (de taller, de cliente o de chapa) decide qué cotas se esperan. [PENDIENTE: confirmar con el tutor qué se incorpora y qué tipo de plano es el objetivo (dudas 4 y 5).]
 10. **Las referencias externas exigen herramientas propias de lectura y de verificación.** Cada fuente codifica el plano de una forma distinta:
@@ -35,7 +37,7 @@ Lo que falta en las reglas es concreto y abordable: entrecaras, chaveteros inter
     - cotas con texto en trazos o solo como PMI 3D en el NIST;
     - cotas por coordenadas en Inventor.
 
-    Hubo que validar a mano cada extractor y corregir dos fallos de medida del validador antes de dar ninguna cifra.
+    Hubo que validar a mano cada extractor y corregir dos fallos de medida del validador antes de dar ninguna cifra. En la PMI del NIST, además, la unidad de cada cota puede no ser la del modelo: tres piezas en mm tienen cotas en pulgadas (E-042).
 
 ## Relación con los estudios cursados
 

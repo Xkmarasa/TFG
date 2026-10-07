@@ -79,7 +79,7 @@ Una referencia útil es un **par**: el modelo 3D de una pieza y **su** plano de 
 | Ejes | Precious Plastic: Shaft 1 y 2 (hexagonales), Coupling shaft (H9/g9, chavetero) y Barrel, GOLD-A y con la caja validada en Inventor (E-037); Screw a revisar | Cubierto: 12 ejes comparados con las reglas en E-039 (`experiments/referencias_externas/ejes_pp.md`) |
 | Bridas | Leister (12), Precious Plastic Extrusion Pro (5), NIST CTC-05 y FTC-11 (MBD), Model Mania 2014/2017/2021 (sin 3D) | — |
 | Casquillos | Leister, separadores de Precious Plastic (Shredder y Extrusion Pro) | — |
-| Placas | Precious Plastic: 60 placas comparadas con las reglas en E-040 (56 de chapa o láser, 3 mecanizadas); NIST CTC-01 y FTC-09 (MBD); Autodesk Vertical Plate y placas de molde | **Placas mecanizadas** con plano de taller con texto (solo hay 3) |
+| Placas | Precious Plastic: 60 placas comparadas con las reglas en E-040 (56 de chapa o láser, 3 mecanizadas); NIST CTC-01 y FTC-09 (MBD); Autodesk: la placa vertical y 2 de molde, comparadas en E-041 | **Placas mecanizadas** con plano de taller (hay 6 en total) |
 | Soportes / escuadras | NIST CTC-03 (chapa, MBD), Autodesk (3 de chapa), Precious Plastic (L profile), Model Mania 2001/2003/2022-2024 (sin 3D: modelarlos) | **Escuadras mecanizadas con 3D + plano** (la familia más débil) |
 | Bloques / carcasas | NIST CTC-02, FTC-06/07/08/10 y HTC (MBD), Precious Plastic Bearing body, Autodesk Engine Case, Model Mania 2011/2025 (sin 3D) | Bloques mecanizados con plano ortográfico con texto |
 | Huecos de las reglas (E-034) | Entrecaras: Shaft 1 y 2, CTC-01; roscas por designación: Shaft 1; conos: Leister; taladros: NIST HTC | Patrón de taladros cuadrado |

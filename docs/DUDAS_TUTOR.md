@@ -98,8 +98,11 @@ La comparación con los planos de taller de Precious Plastic (E-039) confirma la
 
 **Propuesta.** Incorporar los conos, las entrecaras (también de agujeros), el chavetero interior y la rosca por designación, que son habituales. El patrón cuadrado solo si se añade una familia de bridas cuadradas. Para el chavetero, mantener la norma de R-E6 salvo que la asignatura enseñe otra cosa.
 
+**Placas simétricas (E-041).** En tres placas mecanizadas de Autodesk el delineante sitúa los taladros desde el centro o con una tabla de taladros. R-P2, en cambio, los sitúa desde una esquina. La información es la misma (86 %), pero la referencia es otra.
+
 **Preguntas.**
 - ¿Hay alguna norma o convención de la asignatura que indique cómo acotarlos?
+- En placas simétricas, ¿se enseña a acotar desde el eje de simetría? ¿Y a usar una tabla de taladros cuando hay muchos?
 - En el chavetero, ¿qué se enseña como correcto: extremos o centros, y t1 o d − t1?
 
 **Depende de la respuesta:** cambios en el generador y nuevas familias.
@@ -129,7 +132,7 @@ La comparación con los planos de taller de Precious Plastic (E-039) confirma la
 
 ### 9. Vista isométrica (prioridad baja)
 
-**Contexto.** Todos los planos de Leister revisados incluyen una isométrica; el generador no la pone.
+**Contexto.** Todos los planos de Leister revisados incluyen una isométrica, y también 7 de los 11 planos de pieza de los ejemplos de Autodesk (E-043). El generador no la pone.
 
 **Pregunta.** ¿Se espera en un plano de fabricación de la asignatura?
 
