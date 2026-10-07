@@ -1,0 +1,123 @@
+# Plan comercial y prioridades del desarrollo
+
+Creado el 2026-10-07. El objetivo principal es **vender**; el TFG se usa para validar el motor y tiene que seguir siendo defendible. Competencia: `docs/HERRAMIENTAS_COMERCIALES_2026.md`.
+
+## Tesis
+
+El plano automático genérico ya lo traen los CAD (SOLIDWORKS 2026, Solid Edge 2026, Fusion). Aprender el estilo de cada empresa también lo venden ya DraftAid y Hanomi. Lo que nadie ofrece públicamente, y este proyecto ya tiene, es:
+
+1. **la justificación de cada cota** (regla, norma y nivel A/B/C);
+2. **la calidad medida** del plano;
+3. **el trabajo en local**, sin subir la geometría a la nube.
+
+Primer mercado: **pymes españolas con familias de piezas repetitivas** que usan Inventor.
+
+**Qué se vende primero:**
+
+- **automatización de familias de piezas** del cliente: proyecto más mantenimiento anual;
+- **planos como servicio**, hechos con la herramienta y revisados por el autor.
+
+El producto (complemento con piezas genéricas) viene solo si eso funciona.
+
+**Candidato a primer producto de software:** el **revisor automático de planos** (V8). Funciona con los planos que la empresa ya tiene, sin generar planos de piezas cualquiera, y aprovecha piezas que ya existen.
+
+## Qué hace vendible el proyecto
+
+| # | Capacidad | Estado | Para el TFG |
+|---|---|---|---|
+| V1 | **Medir el tiempo ahorrado** y las correcciones por plano | No existe | Validación humana (nivel C) |
+| V2 | **Informe de justificación por plano**: cada cota con regla, norma, nivel A/B/C y nota de calidad | Los datos ya están en `pieza.json` y el QA; falta el informe | Explicabilidad |
+| V3 | **Perfil de estilo de empresa como configuración**: cajetín, orientación del texto, lado de los Ø, filas, isométrica, tolerancias generales | Parte en el código (nivel C) | Separa el nivel C del resto |
+| V4 | **Dar de alta una familia del cliente en días**: plantilla de familia y lectura de sus IPT con parámetros | No existe (cada familia está programada en C#) | Prueba que la arquitectura escala |
+| V5 | **Reglas para piezas reales**: Ø de conos, entrecaras, rosca por designación, chavetero interior | Detectadas con las referencias externas | Cubrir lo que muestran las referencias humanas |
+| V6 | **Aprender el perfil de estilo** a partir de 5–20 planos del cliente (extractor de decisiones y huella) | El extractor y la comparación por coordenadas existen | **El aprendizaje automático del TFG**, en vez de reaprender las reglas sintéticas |
+| V7 | Complemento instalable de Inventor (botón «generar plano» + informe) | Hoy es una consola | Demostración |
+| V8 | **Revisor automático de planos:** analiza los IDW que ya existen y da un informe de cotas que faltan o sobran, legibilidad (R-G3, cruces), incumplimientos de la UNE y desviaciones del estilo de la empresa | Existen las piezas: extractor de decisiones, `SnapshotReader` por coordenadas, Medidor y QA | Aplica el validador A y el perfil de estilo a planos humanos |
+| V9 | **Reconocimiento de elementos** (taladros, roscas, chaveteros, alojamientos, ranuras) en piezas de cualquier cliente, **entrenado con datos sintéticos propios** del generador | Hay un lector de STEP para piezas de revolución; falta el modelo | Aprendizaje automático que generaliza: se entrena con sintéticos y se prueba con las referencias externas |
+| V10 | **Sugerencia de tolerancias y ajustes** (H7/h6, rugosidad, tolerancias) según el tipo de elemento, aprendida de lo que usa cada empresa; siempre como sugerencia que firma una persona | Hay una versión fija (R-G2) | Opcional |
+| V11 | **Confianza por decisión:** cada decisión con su probabilidad calibrada; lo dudoso se marca para revisar | Los modelos dan probabilidades sin calibrar | Revisión humana y modelos calibrados |
+
+## La parte de IA que se puede vender
+
+La IA actual (modelos que reaprenden las reglas a partir de datos sintéticos) **no se puede vender**. Se puede vender la IA que aprende algo del cliente que las reglas no saben, o la que resuelve lo que las reglas no pueden:
+
+1. **Revisor de planos (V8):** la IA aporta el estilo aprendido de la empresa, para señalar lo que se desvía de su forma de hacer y no solo de la norma. Es lo que antes se puede vender. Antes de lanzarlo hay que revisar las herramientas de revisión de diseño que ya existen.
+2. **Estilo de empresa aprendido, explicable y editable (V6):** un perfil legible que la empresa revisa y corrige (por ejemplo, «los Ø van en el corte el 94 % de las veces»). Frente a la caja negra de DraftAid, es auditable.
+3. **Reconocimiento de elementos con datos sintéticos propios (V9):** es lo que permite pasar a piezas genéricas. Los datos generados son del autor, mientras que muchos conjuntos públicos solo permiten uso en investigación (hay que revisar la licencia de cada uno). Las referencias externas solo sirven para evaluar en el TFG, no para entrenar el producto.
+4. **Sugerencia de tolerancias (V10):** DraftAid aún no hace GD&T y deja las tolerancias a mano. Se ofrece siempre como sugerencia que firma una persona.
+
+En todas ellas va la **confianza por decisión (V11)**.
+
+**Qué no se vende como IA:** un chat que hace planos (no tiene trazabilidad), ni modelos entrenados con datos de terceros. La pyme compra minutos ahorrados y menos errores; la IA es el medio. Como argumento sí ayuda a conseguir financiación (CDTI, ENISA, ayudas a la digitalización de pymes; comprobar cuáles siguen vigentes).
+
+**Riesgo:** cada cliente aporta pocos planos (10–20). Por eso conviene aprender un perfil de pocos parámetros y legible, no un modelo grande.
+
+**Encaje en el TFG:** el capítulo de IA se orienta a V6 y V9:
+
+- **V6:** aprender el perfil de estilo y medir si reproduce el de un autor que el modelo no ha visto.
+- **V9:** entrenar con sintéticos y probar con piezas reales.
+
+V8 y V10 quedan para después del TFG, aunque V8 se monta casi con piezas existentes.
+
+## Fases y criterios para seguir adelante
+
+**Fase 0 · Hasta el final del TFG (coste cero).**
+
+- **Desarrollo:** V2, V3, V1, V5 y V6, y V4 al menos con una familia nueva midiendo lo que se tarda.
+- **Autor:** entrevistar a 10 oficinas técnicas o talleres. Preguntar cuántos planos hacen al mes, cuánto tardan en cada uno, qué parte son variantes, qué CAD usan, si conocen las funciones automáticas y cuánto les cuesta hoy delinear.
+- **Para seguir adelante:** al menos 3 de las 10 con familias repetitivas, que noten el problema y estén dispuestas a probar.
+
+**Fase 1 · Piloto con una empresa** (2–3 meses, a ser posible como validación del TFG).
+
+- **Acuerdo:** confidencialidad y piloto gratis o muy barato, a cambio de sus pares IPT/IDW, poder medir y un testimonio. Se trabaja con **la licencia de Inventor de la empresa**.
+- **Entregables:** su familia generada con su cajetín y su estilo, más el tiempo ahorrado, las correcciones, los planos aceptados sin cambios y el coste de dar de alta la familia.
+- **Para seguir adelante:** ahorro de al menos el 50 % y voluntad de pagar.
+
+**Fase 2 · Primeras ventas** (después del TFG).
+
+- **Qué vender:** proyectos de automatización de familias, mantenimiento y planos como servicio.
+- **Precio:** según el ahorro del cliente, no por horas.
+- **Requisitos:** alta como autónomo o sociedad, contratos y licencia comercial de Inventor.
+- **Canal:** distribuidores de Autodesk en España.
+- **Apoyo gratuito:** el instituto de emprendimiento de la UPV y AIDIMME. Ayudas a consultar: ENISA, CDTI e IVACE.
+
+**Fase 3 · Producto** (solo si la fase 2 funciona).
+
+- **Complemento:** de Inventor, en local, con informe.
+- **Piezas genéricas:** primero de revolución, luego prismáticas con taladros.
+- **Estilo:** aprendido de las correcciones, aislado por empresa.
+- **Distribución:** la tienda de Autodesk. Otros CAD, solo si lo piden los clientes.
+
+## Cómo encaja el plan de desarrollo de antes (ESTADO §3 y §6, a 2026-10-07)
+
+| Tarea | Valor para la venta | Decisión |
+|---|---|---|
+| D1 Etapa 2 del `Colocador` | Medio | **Reorientar:** que el lado, las filas y las anclas salgan del perfil de estilo (V3) |
+| D2/D6 Casos residuales de colocación (5 planos, notas atravesadas, Ø h6 frente al chavetero) | Bajo: la calidad ya es 99,5 | **Aplazar,** salvo que aparezcan en el piloto |
+| D3 Validador A con apartado UNE | Alto: es la base del informe | **Subir** y unirlo a V2 |
+| D4 Comparador B sobre referencias reales | Alto: es la base para aprender el estilo | **Mantener,** orientado a V6 |
+| D5 Protocolo ciego | Solo TFG | **Mantener reducido;** añadir la medida de tiempo (V1) |
+| D7 Aprendizaje automático sobre el dataset sintético | Bajo: reaprende las reglas | **Reorientar a V6** (aprender el estilo desde planos) **y V9** (reconocer elementos con datos sintéticos propios) |
+| D8 Familias nuevas (carcasas, bloques) | Solo si hay demanda | **Sustituir por V4:** la familia del primer cliente o piloto |
+| Referencias externas (E-032 a E-042) | Medio: muestran qué reglas faltan para piezas reales | **Cerrar** con las reglas de V5; no ampliar fuentes sin un objetivo |
+| Búsqueda bibliográfica | Solo TFG | **Mantener** lo justo para la memoria |
+
+## Orden de trabajo propuesto
+
+1. **V2:** informe de justificación por plano, junto con D3 (apartado UNE de cada regla).
+2. **V3:** perfil de estilo como configuración, junto con D1 reorientado.
+3. **V1:** medida del tiempo y de las correcciones; protocolo para el autor y para los evaluadores.
+4. **V5:** reglas para piezas reales (tras las dudas 4 y 5 del tutor).
+5. **V6:** aprender el perfil de estilo desde planos de referencia (es el aprendizaje automático del TFG), con confianza por decisión (V11).
+6. **V9:** reconocimiento de elementos entrenado con datos sintéticos propios y probado con las referencias externas (segunda parte de la IA del TFG).
+7. **V4:** plantilla de familia y lectura de IPT del cliente; una familia nueva midiendo el tiempo.
+8. **V7:** complemento mínimo de Inventor para las demostraciones.
+9. **Después del TFG:** V8, el revisor de planos (candidato a primer producto de software), y V10, la sugerencia de tolerancias.
+
+## Pendiente de documentar
+
+Esta reorientación todavía no está en la bitácora, en ESTADO ni en el documento de dudas. Una sesión paralela tenía esos archivos abiertos el 2026-10-07; hay que integrarla cuando termine.
+
+- **Bitácora:** entrada sobre la orientación a la aplicación industrial.
+- **ESTADO:** nuevo orden en §3 y §6.
+- **Dudas para el tutor:** acordar con el tutor el enfoque aplicado del TFG (estilo de empresa y medida del tiempo) y la posibilidad de un piloto con una empresa.
