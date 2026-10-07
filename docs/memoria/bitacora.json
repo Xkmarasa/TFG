@@ -1945,6 +1945,104 @@
         "docs/memoria/generador/generar_documento.js"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-036",
+      "fecha": "2026-10-06",
+      "titulo": "Nuevas fuentes de referencias externas (NIST, Precious Plastic, Model Mania, Autodesk) e inventario automático",
+      "fase": "Validación — referencias humanas",
+      "contexto": "Las referencias externas solo cubrían bridas y casquillos (Leister). Faltaban ejes, placas, soportes y bloques, y casos que las reglas no tratan (entrecaras, roscas, taladros). Se buscaron fuentes gratuitas con pares 3D ↔ plano, comprobando cada enlace y su licencia, y se dejó escrito qué tipos de archivo hacen falta para futuras búsquedas.",
+      "pasos": [
+        "Búsqueda y comprobación de fuentes: NIST MBE PMI (dominio público), kit de Precious Plastic (GitHub, Creative Commons), SOLIDWORKS Model Mania (planos de concurso) e Inventor Sample Files de Autodesk. Descartadas: McMaster-Carr (sus condiciones limitan el CAD a decidir una compra y prohíben guardar copias), CAD-VGDrawing (planos generados automáticamente, sin acotación humana) y las webs con verificación antibots (Ruland, RiuNet).",
+        "NIST: el autor descargó 6 zips; se extrajeron y se ordenaron en dataset/externo/nist/<PIEZA>/ (11 piezas + HTC + _comun), con los otros CAD y la versión STC en subcarpetas. Se descartaron 57 archivos repetidos entre zips (mismo MD5) y las láminas recomprimidas en 2017 con el mismo texto.",
+        "Descarga automática de lo que no pide CAPTCHA ni cuenta: Precious Plastic (579 archivos, 244 MB: PDF, STEP, DXF/DWG, F3D; sin los nativos de SolidWorks ni IGES/SAT, que repiten los STEP), Model Mania (38 planos de 21 años) y el paquete de muestras de Inventor 2022 (504 MB). Los proyectos sueltos de Autodesk devuelven 403 a la descarga automática.",
+        "Módulo src/drawing_ai/validation/inventario_externo.py y script scripts/validacion/inventario_externo.py: clasifican cada archivo por su papel (3D neutro o nativo, conjunto, plano 2D o nativo, imagen, documentación), miden lo que decide si sirve (STEP: esquema, unidad del contexto, sólidos, PMI semántica; PDF: texto, glifos dibujados, imagen, PDF 3D; DXF: entidades DIMENSION) y proponen el grado de cada pieza. Salida: */inventario.json y experiments/referencias_externas/inventario.md.",
+        "Escala de grados ampliada: GOLD-B (plano con valores pero texto en trazos o imagen), MBD-PMI (3D con PMI semántica sin plano ortográfico) y SOLO-PLANO (plano humano sin 3D).",
+        "Guía «Qué buscar» en dataset/externo/README.md: formatos imprescindibles y su valor, señales de calidad del plano, licencias aceptables, qué falta por familia y cómo añadir una fuente. Fichas curadas (fichas.json) de las cuatro fuentes nuevas.",
+        ".gitignore: en dataset/externo se ignora todo salvo *.json y *.md (cubre formatos nuevos como .CATPart, .prt, .xlsx o imágenes). requirements.txt: se declaran pymupdf y pillow, que ya se usaban."
+      ],
+      "decisiones": [
+        {
+          "decision": "Las láminas del NIST se califican MBD-PMI y no GOLD-A.",
+          "justificacion": "Al abrirlas resultaron ser vistas isométricas del modelo con la PMI (ASME Y14.5, GD&T), con el texto de las cotas convertido en trazos; no son planos ortográficos. Su valor está en el STEP AP242, que enlaza cada cota y tolerancia con su cara: sirve para comparar qué se acota (intención), no la colocación."
+        },
+        {
+          "decision": "Detectar el texto dibujado por el número de glifos (trazos rellenos de menos de 9 pt) y no por los números del texto.",
+          "justificacion": "El cajetín y las notas también llevan números: con ese criterio las láminas del NIST pasaban por planos con texto. Los glifos separan sin solape las muestras medidas: 12-16 en Leister (solo puntas de flecha), 151-745 en NIST y Precious Plastic v2.0, 0-2 en Precious Plastic Pro y Model Mania."
+        },
+        {
+          "decision": "La unidad de un STEP es la que asigna GLOBAL_UNIT_ASSIGNED_CONTEXT.",
+          "justificacion": "Los FTC del NIST declaran el mm y definen la pulgada a partir de él; buscar el primer SI_UNIT daba mm cuando la geometría está en pulgadas."
+        },
+        {
+          "decision": "Descargar automáticamente solo fuentes sin CAPTCHA ni cuenta y con licencia compatible.",
+          "justificacion": "Las webs con verificación antibots no se automatizan (las descarga el autor a mano, como Leister y TraceParts). Las fuentes con condiciones que impiden guardar copias se descartan."
+        },
+        {
+          "decision": "Extraer el STEP del conjunto del Extrusion Pro y dejar comprimido el del Shredder Pro.",
+          "justificacion": "El Extrusion Pro no tiene STEP por pieza (hay que separarlas del conjunto); el Shredder Pro sí los tiene, y su conjunto (128 MB) no añade nada."
+        },
+        {
+          "decision": "Licencia de Precious Plastic: CC BY-SA 4.0 para la documentación (planos) y MIT para el código.",
+          "justificacion": "Lo declara el LICENSE.md de OneArmyWorld (2020) incluido en el Shredder Pro; la raíz del repositorio no tiene licencia. Permite el uso académico con atribución; reproducir una figura obliga a atribuirla y a mantener la misma licencia."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Las láminas del NIST no eran lo que su nombre sugería («test case drawings»).",
+          "solucion": "Se renderizaron y se revisaron antes de calificarlas; la ficha lo documenta y el grado MBD-PMI lo refleja."
+        },
+        {
+          "problema": "Los PDF de varias láminas se calificaban «con texto» si una sola página (las notas) tenía números.",
+          "solucion": "El documento pasa a «texto en trazos» si la media de glifos por página supera el umbral."
+        },
+        {
+          "problema": "Las tablas _fsi y las láminas _elem_ids del NIST se tomaban por planos.",
+          "solucion": "Cada fuente puede declarar nombres de documentación en el script (FUENTES)."
+        },
+        {
+          "problema": "Las miniaturas .bmp de Autodesk se tomaban por planos en imagen.",
+          "solucion": "Una imagen solo cuenta como plano si su lado mayor tiene al menos 1.000 px."
+        },
+        {
+          "problema": "La descarga del paquete de Autodesk se cortaba a 232 MB y el servidor no admitía reanudar.",
+          "solucion": "Descarga completa de nuevo por HTTP/1.1."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Inventario de las seis fuentes.",
+          "resultado": "NIST: 11 piezas MBD-PMI (STEP AP242 con 6-26 cotas y 12-93 tolerancias semánticas por pieza; CTC en mm; la geometría de varios FTC, en pulgadas). Precious Plastic: 84 pares GOLD-A con STEP y plano por pieza (78 en el Shredder Pro y 6 en el Extrusion Pro), en primer diedro, mm e ISO 2768-m/c; 77 planos sin 3D propio (casi todos del Extrusion Pro y la Sheetpress, cuyo 3D es un conjunto). Autodesk: 11 pares pieza + plano nativo (.ipt + .idw). Model Mania: 21 años SOLO-PLANO. Leister: 12 GOLD-A y un solo plano, como en E-035. El grado automático no distingue el plano de catálogo: TraceParts sale con 3 GOLD-A, frente a 1 GOLD-A y 2 SILVER-catálogo en su ficha (manda la ficha)."
+        },
+        {
+          "prueba": "Revisión visual de muestras.",
+          "resultado": "Eje Shaft 1 del Shredder Pro: tramo hexagonal (entrecaras 50), Ø45 g6, chavetero con corte A-A, roscas M50x1,5 en detalle y cadena de cotas con tolerancias; cubre dos huecos de las reglas (entrecaras y rosca por designación). Coupling shaft del Extrusion Pro: Ø47 H9, Ø30 g9, chavetero y M10. La escuadra de chapa (Squad) lleva una sola cota: las piezas de corte por láser se definen por el DXF."
+        },
+        {
+          "prueba": "Pruebas de Python.",
+          "resultado": "15/15 (8 anteriores + 7 del inventario: unidad del contexto, PMI semántica, clase de PDF con texto y con glifos, grados, papeles, agrupación por nombre)."
+        }
+      ],
+      "referencias": [
+        "https://www.nist.gov/ctl/smart-connected-systems-division/smart-connected-manufacturing-systems-group/mbe-pmi-0",
+        "https://github.com/ONEARMY/precious-plastic-kit",
+        "https://community.preciousplastic.com/library/mad-manual-shredder-10",
+        "https://blogs.solidworks.com/products/solidworks/26-years-of-model-mania",
+        "https://www.autodesk.com/support/technical/article/caas/tsarticles/ts/3gnm93P9sPAWE6vndk7fjq.html",
+        "https://www.mcmaster.com/termsandconditions/",
+        "dataset/externo/README.md",
+        "dataset/externo/*/fichas.json",
+        "src/drawing_ai/validation/inventario_externo.py",
+        "scripts/validacion/inventario_externo.py",
+        "experiments/referencias_externas/inventario.md",
+        "tests/test_inventario_externo.py"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-06_nist_ctc01_mbd.png",
+          "pie": "NIST CTC-01 (dominio público): lámina PMI con vista isométrica anotada; no es un plano ortográfico y el texto de las cotas está dibujado con trazos."
+        }
+      ]
     }
   ],
   "pendientes": [
@@ -1960,6 +2058,7 @@
     "Contrastar las reglas R-* con las normas UNE en AENORmás y anotar el apartado.",
     "Revisar una muestra de planos v1.0 (dataset/synthetic) y anotar los defectos: cada uno puede convertirse en una regla medible.",
     "Descargar los Inventor Sample Files y leer su licencia.",
-    "Limpiar las carpetas OldVersions de dataset/synthetic y de output."
+    "Limpiar las carpetas OldVersions de dataset/synthetic y de output.",
+    "Referencias externas (E-036): abrir en Inventor los candidatos de NIST, Precious Plastic y Autodesk y completar las fichas [verificar]; leer los términos de Autodesk (A6); separar del conjunto Extruder.STEP las piezas del Extrusion Pro; lector de PMI AP242 para el comparador por intención; extender el extractor de cotas a los planos de SolidWorks de Precious Plastic."
   ]
 }

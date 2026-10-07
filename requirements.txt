@@ -9,3 +9,5 @@ jupyter
 jsonschema
 pytest
 openpyxl
+pymupdf
+pillow

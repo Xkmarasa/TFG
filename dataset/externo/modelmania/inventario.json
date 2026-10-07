@@ -1,0 +1,667 @@
+{
+ "carpeta": "modelmania",
+ "roles": {
+  "imagen": 34,
+  "plano_2d": 4
+ },
+ "grados": {
+  "SOLO-PLANO": 21
+ },
+ "piezas": [
+  {
+   "pieza": "2001",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2001/Model-Mania-2001-Phase-1.jpg",
+    "2001/Model-Mania-2001-Phase-2.jpg"
+   ]
+  },
+  {
+   "pieza": "2002",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2002/Model-Mania-2002-Phase-1.jpg",
+    "2002/Model-Mania-2002-Phase-2.jpg"
+   ]
+  },
+  {
+   "pieza": "2003",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2003/Model-Mania-2003-Phase-1.jpg",
+    "2003/Model-Mania-2003-Phase-2.jpg"
+   ]
+  },
+  {
+   "pieza": "2004",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2004/Model-Mania-2004-Phase-1.jpg",
+    "2004/Model-Mania-2004-Phase-2.jpg"
+   ]
+  },
+  {
+   "pieza": "2005",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2005/Model-Mania-2005-Phase-1.jpg",
+    "2005/Model-Mania-2005-Phase-2.jpg"
+   ]
+  },
+  {
+   "pieza": "2006",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2006/Model-Mania-2006-Phase-12.jpg",
+    "2006/Model-Mania-2006-Phase-22.jpg"
+   ]
+  },
+  {
+   "pieza": "2007",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2007/Model-Mania-2007-Phase-1.jpg",
+    "2007/Model-Mania-2007-Phase-2.jpg"
+   ]
+  },
+  {
+   "pieza": "2008",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2008/Model-Mania-2008-Phase-1.jpg",
+    "2008/Model-Mania-2008-Phase-2.jpg"
+   ]
+  },
+  {
+   "pieza": "2009",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2009/Model-Mania-2009-Phase-1.jpg",
+    "2009/Model-Mania-2009-Phase-2.jpg"
+   ]
+  },
+  {
+   "pieza": "2010",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2010/Model-Mania-2010-Phase-1.jpg",
+    "2010/Model-Mania-2010-Phase-2.jpg"
+   ]
+  },
+  {
+   "pieza": "2011",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2011/Model-Mania-2011-Phase-1.jpg",
+    "2011/Model-Mania-2011-Phase-2.jpg"
+   ]
+  },
+  {
+   "pieza": "2012",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2012/Model-Mania-2012-Phase-1.jpg",
+    "2012/Model-Mania-2012-Phase-2.jpg"
+   ]
+  },
+  {
+   "pieza": "2013",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2013/Model-Mania-2013-Phase-1-Drawing.jpg",
+    "2013/Model-Mania-2013-Phase-2-Drawing.jpg"
+   ]
+  },
+  {
+   "pieza": "2014",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2014/Model-Mania-2014-Phase-1-Drawing.jpg",
+    "2014/Model-Mania-2014-Phase-2-Drawing.jpg"
+   ]
+  },
+  {
+   "pieza": "2015",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2015/Model-Mania-2015-Phase-1.jpg",
+    "2015/Model-Mania-2015-Phase-2.jpg"
+   ]
+  },
+  {
+   "pieza": "2017",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2017/Model-Mania-2017-Phase1.jpg",
+    "2017/Model-Mania-2017-Phase2.jpg"
+   ]
+  },
+  {
+   "pieza": "2021",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2021/Model-Mania-2021.jpg"
+   ]
+  },
+  {
+   "pieza": "2022",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2022/Model-Mania-2022-FINAL.jpg"
+   ]
+  },
+  {
+   "pieza": "2023",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2023/model-mania_-in-person-2023.pdf"
+   ]
+  },
+  {
+   "pieza": "2024",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2024/model-mania-2024.pdf"
+   ]
+  },
+  {
+   "pieza": "2025",
+   "grado": "SOLO-PLANO",
+   "motivo": "plano sin modelo 3D: modelar la pieza para tener el par",
+   "archivos": [
+    "2025/mm25-p1-1.pdf",
+    "2025/mm25-p2.pdf"
+   ]
+  }
+ ],
+ "archivos": [
+  {
+   "ruta": "2001/Model-Mania-2001-Phase-1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 317120,
+   "info": {
+    "px": [
+     2120,
+     1510
+    ]
+   }
+  },
+  {
+   "ruta": "2001/Model-Mania-2001-Phase-2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 308885,
+   "info": {
+    "px": [
+     2120,
+     1505
+    ]
+   }
+  },
+  {
+   "ruta": "2002/Model-Mania-2002-Phase-1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 676008,
+   "info": {
+    "px": [
+     2120,
+     1632
+    ]
+   }
+  },
+  {
+   "ruta": "2002/Model-Mania-2002-Phase-2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 596043,
+   "info": {
+    "px": [
+     2120,
+     1632
+    ]
+   }
+  },
+  {
+   "ruta": "2003/Model-Mania-2003-Phase-1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 1320044,
+   "info": {
+    "px": [
+     3300,
+     2550
+    ]
+   }
+  },
+  {
+   "ruta": "2003/Model-Mania-2003-Phase-2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 1326787,
+   "info": {
+    "px": [
+     3300,
+     2550
+    ]
+   }
+  },
+  {
+   "ruta": "2004/Model-Mania-2004-Phase-1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 1863256,
+   "info": {
+    "px": [
+     3300,
+     2550
+    ]
+   }
+  },
+  {
+   "ruta": "2004/Model-Mania-2004-Phase-2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 1771276,
+   "info": {
+    "px": [
+     3300,
+     2550
+    ]
+   }
+  },
+  {
+   "ruta": "2005/Model-Mania-2005-Phase-1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 788330,
+   "info": {
+    "px": [
+     2550,
+     1650
+    ]
+   }
+  },
+  {
+   "ruta": "2005/Model-Mania-2005-Phase-2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 1598424,
+   "info": {
+    "px": [
+     2550,
+     1650
+    ]
+   }
+  },
+  {
+   "ruta": "2006/Model-Mania-2006-Phase-12.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 1706534,
+   "info": {
+    "px": [
+     2550,
+     1650
+    ]
+   }
+  },
+  {
+   "ruta": "2006/Model-Mania-2006-Phase-22.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 1993308,
+   "info": {
+    "px": [
+     2550,
+     1650
+    ]
+   }
+  },
+  {
+   "ruta": "2007/Model-Mania-2007-Phase-1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 791209,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2007/Model-Mania-2007-Phase-2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 888121,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2008/Model-Mania-2008-Phase-1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 803871,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2008/Model-Mania-2008-Phase-2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 1069073,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2009/Model-Mania-2009-Phase-1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 826944,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2009/Model-Mania-2009-Phase-2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 766992,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2010/Model-Mania-2010-Phase-1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 909598,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2010/Model-Mania-2010-Phase-2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 928355,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2011/Model-Mania-2011-Phase-1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 907947,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2011/Model-Mania-2011-Phase-2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 1236687,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2012/Model-Mania-2012-Phase-1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 779743,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2012/Model-Mania-2012-Phase-2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 933763,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2013/Model-Mania-2013-Phase-1-Drawing.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 876857,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2013/Model-Mania-2013-Phase-2-Drawing.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 1217988,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2014/Model-Mania-2014-Phase-1-Drawing.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 920871,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2014/Model-Mania-2014-Phase-2-Drawing.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 1077095,
+   "info": {
+    "px": [
+     1650,
+     1275
+    ]
+   }
+  },
+  {
+   "ruta": "2015/Model-Mania-2015-Phase-1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 256565,
+   "info": {
+    "px": [
+     1277,
+     984
+    ]
+   }
+  },
+  {
+   "ruta": "2015/Model-Mania-2015-Phase-2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 240868,
+   "info": {
+    "px": [
+     1005,
+     778
+    ]
+   }
+  },
+  {
+   "ruta": "2017/Model-Mania-2017-Phase1.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 145256,
+   "info": {
+    "px": [
+     1199,
+     926
+    ]
+   }
+  },
+  {
+   "ruta": "2017/Model-Mania-2017-Phase2.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 513170,
+   "info": {
+    "px": [
+     1199,
+     926
+    ]
+   }
+  },
+  {
+   "ruta": "2021/Model-Mania-2021.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 267074,
+   "info": {
+    "px": [
+     1650,
+     1270
+    ]
+   }
+  },
+  {
+   "ruta": "2022/Model-Mania-2022-FINAL.jpg",
+   "tipo": ".jpg",
+   "rol": "imagen",
+   "bytes": 261223,
+   "info": {
+    "px": [
+     2046,
+     1581
+    ]
+   }
+  },
+  {
+   "ruta": "2023/model-mania_-in-person-2023.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 514803,
+   "info": {
+    "paginas": 2,
+    "hoja": "Carta",
+    "clase": "vectorial_texto",
+    "numeros_texto": 58,
+    "trazos": 56,
+    "glifos_trazo": 1,
+    "productor": "SOLIDWORKS PDF Publisher"
+   }
+  },
+  {
+   "ruta": "2024/model-mania-2024.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 681917,
+   "info": {
+    "paginas": 2,
+    "hoja": "Carta",
+    "clase": "vectorial_texto",
+    "numeros_texto": 64,
+    "trazos": 63,
+    "glifos_trazo": 0,
+    "productor": "SOLIDWORKS PDF Publisher"
+   }
+  },
+  {
+   "ruta": "2025/mm25-p1-1.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 205443,
+   "info": {
+    "paginas": 1,
+    "hoja": "Carta",
+    "clase": "vectorial_texto",
+    "numeros_texto": 22,
+    "trazos": 25,
+    "glifos_trazo": 0,
+    "productor": "SOLIDWORKS PDF Publisher"
+   }
+  },
+  {
+   "ruta": "2025/mm25-p2.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 266136,
+   "info": {
+    "paginas": 1,
+    "hoja": "Carta",
+    "clase": "vectorial_texto",
+    "numeros_texto": 36,
+    "trazos": 33,
+    "glifos_trazo": 0,
+    "productor": "SOLIDWORKS PDF Publisher"
+   }
+  }
+ ]
+}

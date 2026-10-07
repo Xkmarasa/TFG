@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-035 · **Última sesión:** 2026-10-06 (trabajo autónomo) · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-036 · **Última sesión:** 2026-10-06 (trabajo autónomo) · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -70,12 +70,36 @@ Por orden de impacto en el TFG:
 | A3 | **Acotar a mano eje_001.idw** | Experimento R6 y primer caso de referencia (`EJE-R-001`, SILVER; GOLD si lo revisa un profesor) | `dataset/raw/propias/eje_001/eje_001.idw`. Crear `benchmark/references/ejes/EJE-R-001/metadata.json` |
 | A4 | **Contrastar las reglas con las normas UNE** en AENORmás | Pasar las reglas R-* de «heurística» a «norma contrastada» | PoliBuscador → «Aenormás» (VPN fuera del campus). Anotar el apartado en `benchmark/standards/referencias.md` |
 | A5 | **Revisar una muestra de planos** con `dataset/synthetic/verificacion_planos.xlsx` (p. ej. 5 ejes, 5 bridas y 10 placas) | Primera *Human Correction Rate* | Marcar en la hoja lo que corregiría |
-| A6 | **Descargar los Inventor Sample Files** y leer su licencia | Referencias SILVER con modelo y plano nativos | Página de soporte de Autodesk «Inventor Sample Files» |
+| A6 | ~~Descargar los Inventor Sample Files y leer su licencia~~ ✅ Leída el 2026-10-07: uso personal no comercial, sin modificar ni redistribuir (`autodesk/fichas.json`). **Queda: volver a descargar el zip a mano** (la web prohíbe la descarga con robots, §10) | 11 pares pieza + plano nativo (`.ipt` + `.idw`) | En el navegador, enlace de `autodesk/fichas.json` → «descarga»; dejar el zip en Descargas y avisar para extraerlo encima |
+| A6b | **Borrar de Descargas los 7 zips del NIST** (ya extraídos en `dataset/externo/nist/`; `NIST-PMI-STEP-Files (1).zip` es un duplicado) | Liberan unos 160 MB | Desde el Explorador |
 | A7 | **Buscar evaluadores** para la prueba ciega (2–3 profesores o compañeros) | Validador C | Cuando haya 10–15 pares de planos |
 | A8 | Limpiar las carpetas `OldVersions` de `dataset/synthetic` | Ocupan cientos de MB | Borrarlas desde el Explorador (el generador no las necesita) |
 | A9 | ~~Restaurar «Suspender» al cerrar la tapa~~ ✅ **Hecho y verificado el 2026-09-30** (0x00000001 enchufado y con batería) | — | Para volver a trabajar desatendido: README, «Trabajo desatendido», punto 1 |
 
-**Referencias externas (E-032):** piloto con 3 piezas de TraceParts, descargadas a mano por el autor (`dataset/externo/`). Leister 125.316: GOLD-A. HepcoMotion: SILVER-catálogo. ANR: solo 3D. **Leister (E-033):** 13 piezas en `dataset/externo/leister/`, 11 GOLD-A validadas. El fabricante no publica el STEP de 107.254 ni el PDF 2D de 179.537 (comprobado por el autor): 107.254 queda como solo plano y 179.537 se compara desde su DXF. **Comparación con las reglas (E-034/E-035):** 13 planos; las reglas reproducen el 70 % de lo que acota el delineante (87 % con formas equivalentes) y el delineante pone el 48 % de lo que acotarían las reglas. Colocación revisada (`experiments/referencias_externas/colocacion.md`): difieren la posición de los Ø, la orientación del texto, las cotas dentro de la vista y la isométrica. Faltan en las reglas: Ø de conos, entrecaras (SW), patrón cuadrado, rosca por designación; sobra en planos de cliente: espesor del ala y escalones pequeños. Informe en `experiments/referencias_externas/resultados.md`. Siguiente: decidir con el tutor qué se adopta (`docs/DUDAS_TUTOR.md`) y buscar piezas prismáticas y ejes.
+**Referencias externas (E-032):** piloto con 3 piezas de TraceParts, descargadas a mano por el autor (`dataset/externo/`). Leister 125.316: GOLD-A. HepcoMotion: SILVER-catálogo. ANR: solo 3D. **Leister (E-033):** 13 piezas en `dataset/externo/leister/`, 11 GOLD-A validadas. El fabricante no publica el STEP de 107.254 ni el PDF 2D de 179.537 (comprobado por el autor): 107.254 queda como solo plano y 179.537 se compara desde su DXF. **Comparación con las reglas (E-034/E-035):** 13 planos; las reglas reproducen el 70 % de lo que acota el delineante (87 % con formas equivalentes) y el delineante pone el 48 % de lo que acotarían las reglas. Colocación revisada (`experiments/referencias_externas/colocacion.md`): difieren la posición de los Ø, la orientación del texto, las cotas dentro de la vista y la isométrica. Faltan en las reglas: Ø de conos, entrecaras (SW), patrón cuadrado, rosca por designación; sobra en planos de cliente: espesor del ala y escalones pequeños. Informe en `experiments/referencias_externas/resultados.md`. Siguiente: decidir con el tutor qué se adopta (`docs/DUDAS_TUTOR.md`).
+
+**Nuevas fuentes (E-036)** en `dataset/externo/`, cada una con su `fichas.json` y su `inventario.json`:
+
+- **NIST MBE PMI** (`nist/`, dominio público): 11 piezas MBD-PMI. Son placas, caja y tapa, con STEP AP242 de cotas semánticas. Sus láminas son isométricas, no planos de vistas.
+- **Precious Plastic** (`preciousplastic/`, Creative Commons): 84 pares GOLD-A en primer diedro, mm e ISO 2768. Incluyen ejes con entrecaras y roscas y bridas.
+- **Inventor Sample Files 2022** (`autodesk/`): 11 pares con `.idw`.
+- **Model Mania** (`modelmania/`): 21 planos de soportes sin 3D.
+
+El inventario se obtiene con `scripts/validacion/inventario_externo.py` (resumen en `experiments/referencias_externas/inventario.md`).
+
+**Para futuras búsquedas**, `dataset/externo/README.md` («Qué buscar») recoge:
+
+- los formatos necesarios;
+- las señales de calidad;
+- las licencias aceptables;
+- lo que falta por familia: escuadras y bloques mecanizados con plano de taller.
+
+Pendiente:
+
+- abrir los candidatos en Inventor y completar los [verificar] de las fichas;
+- separar las piezas del conjunto `Extruder.STEP`;
+- un lector de PMI AP242;
+- extender el extractor de cotas a los planos de Precious Plastic.
 
 ## 3. Trabajo de DESARROLLO pendiente (por orden)
 
@@ -176,6 +200,7 @@ Están regenerados la hoja de verificación, las estadísticas, la completitud y
 | Plan del TFG | `docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md` |
 | Bitácora (Word) | `docs/memoria/Bitacora_TFG.docx` (fuente: `bitacora.json`; regenerar con `powershell -ExecutionPolicy Bypass -File docs\memoria\generador\generar_bitacora.ps1`) |
 | Criterios de acotación y arquitectura v1.0 | `docs/criterios_acotacion_sinteticos.md` |
+| Referencias externas (pares 3D ↔ plano) y guía de qué buscar | `dataset/externo/README.md`, `dataset/externo/*/fichas.json`; inventario: `scripts/validacion/inventario_externo.py` |
 | Especificación y análisis regla a regla | `docs/normativa/` |
 | Validación en tres niveles | `docs/VALIDACION_TRES_NIVELES.md`, `benchmark/` |
 | Generador | `cad/tools/SyntheticGen` (Inventor), `cad/tools/SyntheticGen.Intenciones` (puro), `cad/tools/SyntheticGen.Tests` |

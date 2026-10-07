@@ -1,0 +1,261 @@
+{
+ "carpeta": "traceparts",
+ "roles": {
+  "comprimido": 5,
+  "3d_neutro": 4,
+  "documentacion": 4,
+  "plano_2d": 4
+ },
+ "grados": {
+  "SOLO-3D": 1,
+  "GOLD-A": 3,
+  "-": 1
+ },
+ "piezas": [
+  {
+   "pieza": "ANR-CYEN01050109",
+   "grado": "SOLO-3D",
+   "motivo": "modelo sin plano",
+   "archivos": [
+    "ANR-CYEN01050109/cyen01050109.stp",
+    "ANR-CYEN01050109/cyen01050109.txt"
+   ]
+  },
+  {
+   "pieza": "BEF8",
+   "grado": "GOLD-A",
+   "motivo": "3D (.stp) + plano legible (BEF8/bef_8.pdf)",
+   "archivos": [
+    "BEF8/bef_8.pdf",
+    "BEF8/bef_8.stp",
+    "BEF8/bef_8.txt",
+    "BEF8/drawing_BEF.pdf"
+   ]
+  },
+  {
+   "pieza": "BHF16",
+   "grado": "GOLD-A",
+   "motivo": "3D (.stp) + plano legible (BHF16/drawing_BHF.pdf)",
+   "archivos": [
+    "BHF16/bhf_16.stp",
+    "BHF16/bhf_16.txt",
+    "BHF16/drawing_BHF.pdf"
+   ]
+  },
+  {
+   "pieza": "LEISTER-125316",
+   "grado": "GOLD-A",
+   "motivo": "3D (.stp) + plano legible (LEISTER-125316/Flange connection 125.316.pdf)",
+   "archivos": [
+    "LEISTER-125316/Flange connection 125.316.pdf",
+    "LEISTER-125316/flange_connection_125_316.stp",
+    "LEISTER-125316/flange_connection_125_316.txt"
+   ]
+  },
+  {
+   "pieza": "_zips_originales",
+   "grado": "-",
+   "motivo": "sin modelo ni plano",
+   "archivos": [
+    "_zips_originales/193059524-110-bef_8.zip",
+    "_zips_originales/193060031-19-bef_8.zip",
+    "_zips_originales/193060120-19-bhf_16.zip",
+    "_zips_originales/193060164-19-flange_connection_125_316.zip",
+    "_zips_originales/193060203-19-cyen01050109.zip"
+   ]
+  }
+ ],
+ "archivos": [
+  {
+   "ruta": "_zips_originales/193059524-110-bef_8.zip",
+   "tipo": ".zip",
+   "rol": "comprimido",
+   "bytes": 56131,
+   "info": {}
+  },
+  {
+   "ruta": "_zips_originales/193060031-19-bef_8.zip",
+   "tipo": ".zip",
+   "rol": "comprimido",
+   "bytes": 16120,
+   "info": {}
+  },
+  {
+   "ruta": "_zips_originales/193060120-19-bhf_16.zip",
+   "tipo": ".zip",
+   "rol": "comprimido",
+   "bytes": 165074,
+   "info": {}
+  },
+  {
+   "ruta": "_zips_originales/193060164-19-flange_connection_125_316.zip",
+   "tipo": ".zip",
+   "rol": "comprimido",
+   "bytes": 3805,
+   "info": {}
+  },
+  {
+   "ruta": "_zips_originales/193060203-19-cyen01050109.zip",
+   "tipo": ".zip",
+   "rol": "comprimido",
+   "bytes": 4866,
+   "info": {}
+  },
+  {
+   "ruta": "ANR-CYEN01050109/cyen01050109.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 23531,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "ANR-CYEN01050109/cyen01050109.txt",
+   "tipo": ".txt",
+   "rol": "documentacion",
+   "bytes": 511,
+   "info": {}
+  },
+  {
+   "ruta": "BEF8/bef_8.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 56983,
+   "info": {
+    "paginas": 5,
+    "hoja": "A4",
+    "clase": "vectorial_texto",
+    "numeros_texto": 47,
+    "trazos": 373,
+    "glifos_trazo": 0,
+    "productor": "MiKTeX-dvipdfmx (20220710)"
+   }
+  },
+  {
+   "ruta": "BEF8/bef_8.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 101140,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "BEF8/bef_8.txt",
+   "tipo": ".txt",
+   "rol": "documentacion",
+   "bytes": 442,
+   "info": {}
+  },
+  {
+   "ruta": "BEF8/drawing_BEF.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 64498,
+   "info": {
+    "paginas": 1,
+    "hoja": "A4",
+    "clase": "vectorial_texto",
+    "numeros_texto": 12,
+    "trazos": 0,
+    "glifos_trazo": 0,
+    "productor": "Skia/PDF m154"
+   }
+  },
+  {
+   "ruta": "BHF16/bhf_16.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 990765,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "BHF16/bhf_16.txt",
+   "tipo": ".txt",
+   "rol": "documentacion",
+   "bytes": 436,
+   "info": {}
+  },
+  {
+   "ruta": "BHF16/drawing_BHF.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 76192,
+   "info": {
+    "paginas": 1,
+    "hoja": "A4",
+    "clase": "vectorial_texto",
+    "numeros_texto": 13,
+    "trazos": 0,
+    "glifos_trazo": 0,
+    "productor": "Skia/PDF m154"
+   }
+  },
+  {
+   "ruta": "LEISTER-125316/Flange connection 125.316.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 28851,
+   "info": {
+    "paginas": 1,
+    "hoja": "A3",
+    "clase": "vectorial_texto",
+    "numeros_texto": 16,
+    "trazos": 298,
+    "glifos_trazo": 12,
+    "productor": "GPL Ghostscript 8.54"
+   }
+  },
+  {
+   "ruta": "LEISTER-125316/flange_connection_125_316.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 15693,
+   "info": {
+    "esquema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }",
+    "ap": "AP214",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "LEISTER-125316/flange_connection_125_316.txt",
+   "tipo": ".txt",
+   "rol": "documentacion",
+   "bytes": 612,
+   "info": {}
+  }
+ ]
+}

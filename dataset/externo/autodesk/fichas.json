@@ -1,0 +1,32 @@
+{
+ "descripcion": "Autodesk Inventor 2022 Sample Files (autodesk_inventor_2022_samples.zip, 504 MB): proyecto samples.ipj con piezas (.ipt), conjuntos (.iam) y planos nativos (.idw + .dwg). Descargado automáticamente el 2026-10-06 y extraído con su estructura original (el proyecto la necesita).",
+ "origen": "https://www.autodesk.com/support/technical/article/caas/tsarticles/ts/3gnm93P9sPAWE6vndk7fjq.html",
+ "descarga": "https://damassets.autodesk.net/content/dam/autodesk/external-assets/support-articles/inventor-sample-files/autodesk_inventor_2022_samples.zip",
+ "no_descargados": "Car_Seat, Fishing_Rod, Inkjet_Printer_Prototype, BrewMain_Drawing: el servidor de autodesk.com devuelve 403 a las descargas automáticas; el autor puede bajarlos desde el navegador si hacen falta (son conjuntos).",
+ "procedencia": "PENDIENTE: el autor vuelve a descargar el zip a mano desde el navegador (mismo archivo, 503.734.904 bytes) y se extrae encima de la copia actual (Website Terms §10).",
+ "licencia": "Revisada por el autor el 2026-10-07 (A6) con los Website Terms of Use (actualizados el 2026-01-30) y los Terms of Use generales (2026-03-30). Los README de las muestras no dan licencia propia, así que rigen las condiciones de la web: §5 permite descargar los materiales que Autodesk ofrece para descarga solo para uso personal, informativo y no comercial, sin modificarlos y sin redistribuirlos. Los Terms of Use §13 atribuyen a Autodesk la propiedad de los materiales que proporciona y de la información derivada de ellos.",
+ "condiciones_de_uso_en_el_tfg": [
+  "Uso local y no comercial (evaluación del TFG): permitido.",
+  "No modificar los archivos: abrirlos en Inventor sin guardar (la migración a 2027 no se guarda sobre el original); si hace falta guardar, en una copia aparte que tampoco se publica.",
+  "No redistribuir: ni los archivos ni figuras o capturas en la memoria o en el repositorio (.gitignore los excluye; también su inventario.json, que lista los archivos).",
+  "En la memoria, solo resultados agregados (recuentos, porcentajes) y la cita de la fuente.",
+  "Los Website Terms §10 prohíben recuperar contenido de la web con robots o herramientas de IA sin consentimiento escrito: la copia descargada automáticamente el 2026-10-06 se sustituye por una descarga manual del autor."
+ ],
+ "contenido": "1.949 archivos: 962 .ipt, 249 .iam, 37 .idw y 31 .dwg (casi todos los planos en los dos formatos), 42 .dwfx, 46 miniaturas .bmp, 2 STEP/IGES y archivos auxiliares de las aplicaciones (moldes, tubería, cableado).",
+ "grado": "GOLD-A (11 pares pieza + plano nativo); el resto SOLO-3D",
+ "piezas_con_plano": [
+  {"piece_id": "ADSK-VERTICAL-PLATE", "ruta": "Models/Parts/Plate/Vertical Plate", "familia_tfg": "placas", "grade": "GOLD-A"},
+  {"piece_id": "ADSK-BACK-BRACKET", "ruta": "Models/Assemblies/Personal Computer/PC Chassis/Back Bracket", "familia_tfg": "soportes (chapa)", "grade": "GOLD-A"},
+  {"piece_id": "ADSK-HARD-DRIVE-BRACKET", "ruta": "Models/Assemblies/Personal Computer/PC Chassis/Hard Drive Bracket", "familia_tfg": "soportes (chapa)", "grade": "GOLD-A"},
+  {"piece_id": "ADSK-MOUNTING-BRACKET", "ruta": "Models/Sheet Metal/Mounting Bracket/Mounting Bracket", "familia_tfg": "soportes (chapa)", "grade": "GOLD-A"},
+  {"piece_id": "ADSK-RIM", "ruta": "Models/Parts/Rim/Rim", "familia_tfg": "revolución (llanta)", "grade": "GOLD-A"},
+  {"piece_id": "ADSK-OIL-PAN", "ruta": "Models/Parts/OilPan/Oil Pan", "familia_tfg": "carcasas (chapa embutida)", "grade": "GOLD-A"},
+  {"piece_id": "ADSK-ENGINE-CASE", "ruta": "Models/Assemblies/Engine MKII/Components/Engine Case", "familia_tfg": "carcasas", "grade": "GOLD-A", "reason": "El plano Engine Case.idw dibuja Engine Case Rear.ipt y Engine Case Side.ipt (otro nombre): el inventario automático no lo empareja."},
+  {"piece_id": "ADSK-HAIRDRYER / FLOWER / SPEEDOMETER / ARM-REST", "familia_tfg": "formas libres: fuera del alcance de las reglas", "grade": "GOLD-A (no prioritarios)"}
+ ],
+ "uso": "Única fuente con planos nativos de Inventor: entran directamente a SyntheticGen --huella y al comparador por decisiones (V2) sin extraer cotas de un PDF.",
+ "pendiente": [
+  "Volver a descargar el zip a mano desde el navegador y extraerlo encima de la copia actual (procedencia).",
+  "Abrir los .idw con Inventor 2027 sin guardar la migración, ver si son planos de taller acotados y ejecutar --huella sobre ellos (la huella se queda en local)."
+ ]
+}

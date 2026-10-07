@@ -1,0 +1,42 @@
+{
+ "descripcion": "Modelos de prueba del proyecto NIST MBE PMI Validation and Conformance Testing (CTC 1-5, FTC 6-11, STC 6-10, HTC). Descargados por el autor el 2026-10-06 (6 zips) y ordenados por pieza.",
+ "origen": "https://www.nist.gov/ctl/smart-connected-systems-division/smart-connected-manufacturing-systems-group/mbe-pmi-0",
+ "descargas": [
+  "https://www.nist.gov/document/nist-ctc-test-case-definitions",
+  "https://www.nist.gov/document/nist-ftc-test-case-definitions",
+  "https://www.nist.gov/document/nist-pmi-step-files",
+  "https://www.nist.gov/document/nist-ftc-ctc-pmi-cad-models",
+  "https://www.nist.gov/document/nist-stc-pmi-v4",
+  "https://www.nist.gov/document/nist-htc-pmi-cad-models"
+ ],
+ "licencia": "Dominio público (17 U.S.C. §105). «The test cases and CAD models can be used without any restrictions». Se agradece citar al NIST; no se puede usar su logotipo. Es la única fuente externa cuyas figuras se pueden reproducir en la memoria.",
+ "cita": "NIST MBE PMI Validation and Conformance Testing Project, test cases CTC/FTC/STC/HTC (2012-2024). [verificar la forma de cita en referencias.bib]",
+ "estructura": {
+  "<PIEZA>/": "lámina PMI (PDF), lámina con identificadores (_elem_ids, ráster), índice de requisitos (_fsi, solo FTC), STEP de geometría (AP203), STEP con PMI (AP242 semántica y AP203 gráfica), modelo de Inventor 2021 (.ipt)",
+  "<PIEZA>/otros_cad/": "CATIA V5, Creo 4/10, NX 1980, SolidWorks MBD 2018 y el STEP AP203 de geometría del zip de STEP",
+  "FTC-NN/stc/": "versión simplificada (STC): PDF 3D, Inventor 2024, STEP AP242 ed. 3 y otros CAD; misma geometría que el FTC",
+  "_comun/": "README originales, hojas de definiciones (xlsx), anexos y PDF 3D del conjunto FTC 7-8-9-10"
+ },
+ "descartados": "57 archivos repetidos entre zips (mismo MD5) y las láminas de NIST-PMI-STEP-Files/PDF, que son las mismas recomprimidas en 2017 (mismo texto); de FTC-10 se guarda esa versión como _2017.pdf porque cambia el texto.",
+ "hallazgo": "Las láminas NO son planos ortográficos: son vistas isométricas del modelo con la PMI (MBD), ASME Y14.5 con GD&T, y el texto de las cotas está convertido en trazos (no se puede extraer). Sirven para comparar QUÉ se acota y tolera (las cotas están en el STEP AP242 enlazadas a las caras: equivalente al enlace N1 de pieza.json), no la colocación ni las vistas.",
+ "grado": "MBD-PMI",
+ "piezas": [
+  {"piece_id": "NIST-CTC-01", "forma": "placa mecanizada con cajeras, colisos y saliente hexagonal (entrecaras)", "familia_tfg": "placas", "unidad": "mm", "pmi_ap242": "12 cotas, 16 tolerancias", "grade": "MBD-PMI"},
+  {"piece_id": "NIST-CTC-02", "forma": "pieza prismática compleja (encaja con CTC-04)", "familia_tfg": "bloques/carcasas", "unidad": "mm", "pmi_ap242": "7 cotas, 50 tolerancias", "grade": "MBD-PMI"},
+  {"piece_id": "NIST-CTC-03", "forma": "[verificar al abrir]", "familia_tfg": "[verificar]", "unidad": "mm", "pmi_ap242": "10 cotas, 30 tolerancias", "grade": "MBD-PMI"},
+  {"piece_id": "NIST-CTC-04", "forma": "pieza prismática (encaja con CTC-02)", "familia_tfg": "[verificar]", "unidad": "mm", "pmi_ap242": "10 cotas, 21 tolerancias", "grade": "MBD-PMI"},
+  {"piece_id": "NIST-CTC-05", "forma": "[verificar al abrir]", "familia_tfg": "[verificar]", "unidad": "mm", "pmi_ap242": "6 cotas, 12 tolerancias", "grade": "MBD-PMI"},
+  {"piece_id": "NIST-FTC-06", "forma": "[verificar al abrir]", "familia_tfg": "[verificar]", "unidad": "pulgada (geometría); mm (AP242)", "pmi_ap242": "24 cotas, 70 tolerancias", "grade": "MBD-PMI"},
+  {"piece_id": "NIST-FTC-07", "forma": "caja (conjunto FTC 7-8-9-10)", "familia_tfg": "bloques/carcasas", "unidad": "[verificar]", "pmi_ap242": "17 cotas, 67 tolerancias", "grade": "MBD-PMI"},
+  {"piece_id": "NIST-FTC-08", "forma": "tapa (conjunto FTC 7-8-9-10)", "familia_tfg": "bloques/carcasas", "unidad": "[verificar]", "pmi_ap242": "10 cotas, 71 tolerancias", "grade": "MBD-PMI"},
+  {"piece_id": "NIST-FTC-09", "forma": "placa de chapa (11 GA, AISI 304) con taladros, colisos y ventana", "familia_tfg": "placas", "unidad": "pulgada (geometría); mm (AP242)", "pmi_ap242": "22 cotas, 78 tolerancias", "grade": "MBD-PMI"},
+  {"piece_id": "NIST-FTC-10", "forma": "pieza del conjunto FTC 7-8-9-10 [verificar]", "familia_tfg": "[verificar]", "unidad": "[verificar]", "pmi_ap242": "26 cotas, 93 tolerancias", "grade": "MBD-PMI"},
+  {"piece_id": "NIST-FTC-11", "forma": "[verificar al abrir]", "familia_tfg": "[verificar]", "unidad": "[verificar]", "pmi_ap242": "6 cotas, 12 tolerancias", "grade": "MBD-PMI"},
+  {"piece_id": "NIST-HTC", "forma": "probeta de taladros: pasantes, ciegos, abocardados y avellanados", "familia_tfg": "notas de taladro (R-B4)", "unidad": "[verificar]", "pmi_ap242": "sin STEP: solo CATIA, Creo y NX (Inventor los importa)", "grade": "MBD-PMI", "reason": "El inventario automático lo da como GOLD-B porque el PDF es una presentación en imagen; es una pieza MBD sin plano."}
+ ],
+ "uso": "Validador B (V2) por intención: comparar las cotas y tolerancias de la PMI AP242 con las intenciones que derivaría el generador. No sirve para comparar vistas ni colocación (no hay plano ortográfico).",
+ "pendiente": [
+  "Abrir cada .ipt en Inventor 2027 (2021/2024 → migración) y completar forma, familia y unidad marcadas [verificar].",
+  "Lector de PMI semántica AP242 (cota → cara) para el comparador por intención."
+ ]
+}

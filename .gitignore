@@ -38,11 +38,13 @@ benchmark/references/**/*.pdf
 benchmark/references/**/*.dwg
 benchmark_privado/
 
-# Modelos y planos de terceros (licencia del fabricante): no se publican
-dataset/externo/**/*.pdf
-dataset/externo/**/*.stp
-dataset/externo/**/*.step
-dataset/externo/**/*.ipt
-dataset/externo/**/*.dxf
-dataset/externo/**/*.dwg
-dataset/externo/**/*.zip
+# Modelos y planos de terceros (licencia del fabricante o tamaño): no se publican.
+# Se ignora todo salvo el README y, por fuente, fichas.json e inventario.json; vale para cualquier formato
+# nuevo (.CATPart, .prt, .SLDPRT, .f3d, .xlsx, .pptx, imágenes, .md de terceros...).
+dataset/externo/**
+!dataset/externo/**/
+!dataset/externo/README.md
+!dataset/externo/*/fichas.json
+!dataset/externo/*/inventario.json
+# Autodesk: sus condiciones no permiten redistribuir ni la información derivada (lista de archivos) → solo en local
+dataset/externo/autodesk/inventario.json

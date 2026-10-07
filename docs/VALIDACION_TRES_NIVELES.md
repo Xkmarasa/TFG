@@ -163,7 +163,13 @@ Así, «Ø20, Ø30 y Ø50 en el mismo eje, apiladas» y «las mismas tres cotas 
 |---|---|---|---|
 | 1 | **Planos propios revisados**: eje_001 acotado a mano por el autor (experimento R6) | SILVER; GOLD si lo revisa un profesor | Terminar de acotar eje_001.idw; pedir revisión |
 | 2 | **Universidad**: 20–50 ejercicios de Expresión Gráfica / Oficina Técnica con IPT + IDW corregidos por el profesor | **GOLD** | Pedírselo al tutor o a los profesores del área; autorización escrita de los autores; preguntar «¿cumple las convenciones que enseñáis como correctas?» |
-| 3 | **Autodesk Inventor Sample Files** (instaladores oficiales con modelos y dibujos nativos) | SILVER | Descargar desde la página de soporte de Autodesk y **leer su licencia** antes de redistribuir: se usan en local y se publican solo resultados agregados |
+| 3 | **Autodesk Inventor Sample Files** (instaladores oficiales con modelos y dibujos nativos) | SILVER | ✅ Descargados (E-036, `dataset/externo/autodesk/`): 11 pares pieza + `.idw`. Condiciones revisadas (A6):
+
+- uso personal y no comercial;
+- sin modificar ni redistribuir los archivos ni la información derivada;
+- en la memoria, solo resultados agregados;
+- la descarga se repite a mano, porque la web prohíbe descargar con robots. |
+| 3b | **Fuentes abiertas con pares 3D ↔ plano** (E-036): NIST MBE PMI (dominio público), Precious Plastic (Creative Commons) | GOLD-A / MBD-PMI | ✅ En `dataset/externo/nist/` y `preciousplastic/`. Qué formatos buscar en nuevas fuentes: `dataset/externo/README.md` |
 | 4 | **Empresa colaboradora** (20 modelos + 20 planos) | GOLD | Autorización escrita; carpeta privada fuera del repositorio |
 | 5 | GrabCAD, 3D ContentCentral, TraceParts… | BRONZE | Comprobar la licencia pieza a pieza; nunca como verdad de referencia |
 
@@ -187,6 +193,23 @@ Fichas en `dataset/externo/traceparts/fichas.json`. Escala: **GOLD-A** (plano re
 **Leister (E-033):** 13 piezas descargadas por el autor en `dataset/externo/leister/`; 11 GOLD-A validadas (caja del STEP en Inventor = cotas del plano), 179.537 sin PDF 2D, 107.254 sin STEP.
 
 **Comparación con las reglas (E-034/E-035):** 13 planos (uno desde el DXF), 84 cotas humanas frente a 123 de las reglas; coinciden 59. Las reglas reproducen el 70 % de lo que acota el delineante (87 % con formas equivalentes); el delineante pone el 48 % de lo que acotarían las reglas. Colocación: `experiments/referencias_externas/colocacion.md`. Decisiones abiertas: `docs/DUDAS_TUTOR.md`. Informe: `experiments/referencias_externas/resultados.md`.
+
+**Nuevas fuentes e inventario (E-036):**
+
+| Fuente | Grado | Pares |
+|---|---|---|
+| NIST MBE PMI | MBD-PMI | 11 piezas (placas, caja y tapa) |
+| Precious Plastic | GOLD-A | 84; ejes con entrecaras y roscas |
+| Inventor Sample Files | GOLD-A | 11, con `.idw` |
+| Model Mania | SOLO-PLANO | 21 años |
+
+La escala suma tres grados:
+
+- **GOLD-B:** el texto del plano está en trazos o en imagen;
+- **MBD-PMI:** cotas semánticas en el STEP AP242, sin plano ortográfico;
+- **SOLO-PLANO:** plano humano sin 3D.
+
+Las láminas del NIST no son planos de vistas: sirven para el comparador por intención, no para la colocación. El inventario automático (`scripts/validacion/inventario_externo.py`) clasifica cada archivo y propone el grado. La guía de qué tipos de archivo buscar está en `dataset/externo/README.md`.
 
 ## 7. Plan de implantación
 

@@ -107,6 +107,32 @@ Con el mismo criterio se reunieron 13 piezas de la web de Leister (E-033): conex
 
 La conclusión es doble: las reglas de bridas y casquillos coinciden con la práctica del delineante en lo esencial (qué se acota y desde dónde), y la comparación señala qué falta para piezas reales (conos, hexágonos, contornos cuadrados, roscas) y qué sobra en un plano para cliente. El emparejamiento por valor puede confundir dos cotas de igual valor (por ejemplo, el «44» de 179.537 puede ser un Ø o una longitud); es una limitación aceptada para esta escala.
 
+**Ampliación de las fuentes (E-036).** Leister solo cubre piezas de revolución. Para ejes, placas, soportes y bloques se buscaron fuentes gratuitas con pares 3D ↔ plano. De cada una se comprobaron el enlace, el contenido y la licencia. Para calificarlas se escribió un inventario automático (`inventario_externo.py`), que mide en cada archivo lo que decide si sirve:
+
+- en los STEP, la unidad, el número de sólidos y si traen PMI semántica;
+- en los PDF, si el texto se puede extraer o está dibujado con trazos.
+
+| Fuente | Contenido | Licencia | Pares útiles |
+|---|---|---|---|
+| NIST MBE PMI | 11 piezas mecanizadas con GD&T: placas, caja y tapa | Dominio público | 11 MBD-PMI |
+| Precious Plastic | Máquinas de reciclaje de plástico de código abierto: STEP y plano por pieza | CC BY-SA 4.0 (documentación) | 84 GOLD-A |
+| Inventor Sample Files 2022 | Piezas y planos nativos de Inventor | Uso personal no comercial, sin modificar ni redistribuir | 11 GOLD-A |
+| SOLIDWORKS Model Mania | Planos de concurso (2001-2025), sin 3D | Uso no comercial | 21 SOLO-PLANO |
+
+Hacía falta ampliar la escala de grados con tres nuevos:
+
+- **GOLD-B:** plano con valores, pero con el texto en trazos o en imagen;
+- **MBD-PMI:** modelo con cotas y tolerancias semánticas, sin plano ortográfico;
+- **SOLO-PLANO:** plano humano sin 3D.
+
+Las láminas del NIST resultaron ser vistas isométricas anotadas (Figura 1) y no planos de vistas. Su STEP AP242, en cambio, enlaza cada cota con su cara, el mismo papel que el enlace N1 de `pieza.json`. Sirven, por tanto, para comparar qué se acota, no dónde se coloca.
+
+Los planos del Shredder Pro de Precious Plastic siguen las convenciones del TFG: primer diedro, mm y tolerancias generales ISO 2768. Su eje de cuchillas (tramo hexagonal con entrecaras, muñones con ajuste g6, chavetero en corte y roscas en detalle) cubre dos de los huecos de las reglas: las entrecaras y la rosca por designación. Las piezas de chapa cortada por láser, en cambio, apenas llevan cotas porque las define el DXF, y no sirven como referencia de acotación.
+
+Se descartó McMaster-Carr: sus condiciones limitan los modelos a decidir una compra y prohíben guardar copias. También se descartaron los planos generados automáticamente desde el 3D, que no reflejan decisiones humanas. La guía de qué formatos buscar está en `dataset/externo/README.md`.
+
+![Lámina del caso de prueba CTC-01 del NIST (dominio público): vista isométrica del modelo con cotas y tolerancias; no es un plano de vistas y el texto de las cotas está dibujado con trazos.](img/2026-10-06_nist_ctc01_mbd.png)
+
 ## Primeros modelos de aprendizaje automático (Fase 6)
 
 Se entrenaron modelos pequeños para las decisiones del plan con las 240 piezas:
@@ -125,7 +151,7 @@ Se entrenaron modelos pequeños para las decisiones del plan con las 240 piezas:
 
 **Interpretación.** Con datos sintéticos los modelos **reaprenden las reglas del generador**. El árbol del Modelo 1 reencuentra por sí solo «se acota desde el canto de origen», con su excepción en la cajera. El circuito de datos, entrenamiento y evaluación queda **verificado**, pero estas cifras no miden calidad profesional. El lado de colocación es la decisión más difícil, porque depende de la composición de la hoja, que no está entre los rasgos. Es precisamente una decisión de estilo (nivel C), que solo podrán enseñar los planos de referencia.
 
-La Figura 1 muestra la placa PLA-S-0001 con v0.9: las líneas auxiliares de las columnas de taladros parten de la fila inferior y cruzan toda la placa. La Figura 2 muestra el resultado de v1.0 en una placa que además cambia de composición.
+La Figura 2 muestra la placa PLA-S-0001 con v0.9: las líneas auxiliares de las columnas de taladros parten de la fila inferior y cruzan toda la placa. La Figura 3 muestra el resultado de v1.0 en una placa que además cambia de composición.
 
 ![Placa PLA-S-0001 generada con v0.9: las líneas auxiliares de la serie superior atraviesan la placa desde la fila inferior de taladros.](img/2026-09-30_v09_PLA-S-0001.png)
 

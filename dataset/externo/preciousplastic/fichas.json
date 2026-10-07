@@ -1,0 +1,60 @@
+{
+ "descripcion": "Kit de descarga de Precious Plastic (máquinas de reciclaje de plástico de código abierto): carpeta «3. Build» del repositorio ONEARMY/precious-plastic-kit. Descargado automáticamente el 2026-10-06 (579 archivos, 244 MB; sin los nativos de SolidWorks ni los IGES/SAT/SMT, que repiten los STEP).",
+ "origen": "https://github.com/ONEARMY/precious-plastic-kit/tree/master/3.%20Build",
+ "licencia": "La raíz del repositorio no tiene LICENSE, pero «5. Shredder Pro/Shredder Pro Files/4. Schematic/LICENSE.md» (OneArmyWorld, 2020) declara: código con licencia MIT y documentación con Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), salvo que se indique otra cosa. La comunidad publica el resto de máquinas también con Creative Commons (https://community.preciousplastic.com/library/mad-manual-shredder-10). Uso académico citando a Precious Plastic / One Army; reproducir una figura en la memoria exige atribución y la misma licencia para esa figura [verificar con el tutor antes de hacerlo].",
+ "estructura": {
+  "1. Shredder … 4. Extrusion": "máquinas v2.0 (2016): planos por pieza en PDF A4/A3 con el texto convertido en trazos (requiere OCR o transcripción) y un único STEP del conjunto por máquina (hay que separar las piezas en Inventor)",
+  "5. Shredder Pro": "un STEP por pieza (1. 3D CAD/STEP) + plano PDF por pieza (3. 2D blueprints) con el mismo código (SHRPRO-V1 nnnn.nn) + DXF y STEP de las piezas de corte por láser",
+  "6. Extrusion Pro": "planos PDF por pieza (EXTPRO-V1 nnnn.nn); el 3D es un único conjunto (1. 3D CAD/Extruder.STEP, extraído del ZIP); las bridas y la caja eléctrica tienen además STEP por pieza (corte por láser)",
+  "7. Sheetpress": "planos PDF por pieza (SPR-V1 nnnn.nn) y un STEP del conjunto"
+ },
+ "estilo": "Planos Pro (2020): ISO, primer diedro, mm, tolerancias generales ISO 2768-m (mecanizado) o ISO 2768-c (chapa), lámina A3 con cajetín (máquina, material, peso, escala, revisión). Mismas convenciones que el TFG (UNE-EN ISO).",
+ "grado": "GOLD-A (Shredder Pro y las piezas con STEP propio); GOLD-B (v2.0 y Extrusion Pro hasta separar el 3D del conjunto)",
+ "advertencias": [
+  "Las piezas de chapa cortada por láser (p. ej. SHRPRO-V1 1410.03 Squad) tienen muy pocas cotas: la geometría la define el DXF. No son buena referencia de acotación.",
+  "Algunos PDF son planos de conjunto (nnnn.00, «assembly»): no se comparan como pieza.",
+  "v2.0: el texto de los planos está dibujado con trazos; el extractor de cotas del PDF no lo lee."
+ ],
+ "candidatos_por_familia": {
+  "ejes": [
+   {"piece_id": "PP-SHRPRO-1120.13", "nombre": "Shaft 1", "notas": "eje hexagonal (entrecaras 50) con muñones Ø45 g6, chavetero (corte A-A), roscas M50x1,5 (detalles B y C), cotas con tolerancia; 610 mm; GOLD-A", "plano": "5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1120.13-A Shaft 1.pdf", "modelo": "5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1120.13-A Shaft 1.step"},
+   {"piece_id": "PP-SHRPRO-1130.02", "nombre": "Shaft 2", "notas": "segundo eje de cuchillas; GOLD-A", "plano": "5. Shredder Pro/Shredder Pro Files/3. 2D blueprints/SHRPRO-V1 1130.02-A Shaft 2.pdf", "modelo": "5. Shredder Pro/Shredder Pro Files/1. 3D CAD/STEP/SHRPRO-V1 1130.02-A Shaft 2.step"},
+   {"piece_id": "PP-EXTPRO-1120.02", "nombre": "Coupling shaft", "notas": "eje con alojamiento Ø47 H9, Ø30 g9, chavetero y rosca M10; 3D dentro del conjunto Extruder.STEP; GOLD-B hasta separar la pieza", "plano": "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1120.02-A Coupling shaft.PDF"},
+   {"piece_id": "PP-EXTPRO-1100.02", "nombre": "Screw", "notas": "husillo de extrusión; 3D en el conjunto", "plano": "6. Extrusion Pro/Extrusion Pro Files/3. 2D blueprints/EXTPRO-V1 1100.02-A Screw.PDF"},
+   {"piece_id": "PP-SHR2-AXE", "nombre": "Shredding axe (v2.0)", "notas": "eje hexagonal (entrecaras 27), Ø20, 318 / 148±0,1 / 85; texto en trazos; 3D en el conjunto", "plano": "1. Shredder/Blueprints/03_shredding axe.pdf"}
+  ],
+  "bridas": [
+   {"piece_id": "PP-EXTPRO-1110.02", "nombre": "Screw side flange", "notas": "GOLD-A (STEP de corte por láser)"},
+   {"piece_id": "PP-EXTPRO-1110.03", "nombre": "Motor side flange", "notas": "GOLD-A"},
+   {"piece_id": "PP-EXTPRO-1130.03", "nombre": "Barrel flange 2", "notas": "GOLD-A"},
+   {"piece_id": "PP-EXTPRO-1140.02", "nombre": "Barrel flange", "notas": "GOLD-A"}
+  ],
+  "casquillos": [
+   {"piece_id": "PP-SHRPRO-1000.02", "nombre": "Bearing-coupling spacer 10mm"},
+   {"piece_id": "PP-SHRPRO-1100.05", "nombre": "Bearing housing spacer"},
+   {"piece_id": "PP-SHRPRO-1100.06", "nombre": "Bearing spacer 6mm 1"},
+   {"piece_id": "PP-SHRPRO-1120.14", "nombre": "Spacer 4mm"}
+  ],
+  "placas": [
+   {"piece_id": "PP-SHRPRO-1000.04", "nombre": "Motor mounting plate"},
+   {"piece_id": "PP-SHRPRO-1110.01", "nombre": "Top plate box"},
+   {"piece_id": "PP-SHRPRO-1110.03", "nombre": "Fixed blades plate 1"},
+   {"piece_id": "PP-SHRPRO-1110.05", "nombre": "Bearing side plate 1", "notas": "serie 1110.05-1110.10: seis variantes"},
+   {"piece_id": "PP-SHRPRO-1420.10", "nombre": "Gusset plate"}
+  ],
+  "soportes_escuadras": [
+   {"piece_id": "PP-SHRPRO-1410.02", "nombre": "L profile"},
+   {"piece_id": "PP-SHRPRO-1410.03", "nombre": "Squad", "notas": "una sola cota (pieza de láser): mala referencia"},
+   {"piece_id": "PP-SHR2-BRACKET", "nombre": "Shredding bracket top / bottom (v2.0)", "notas": "texto en trazos", "plano": "1. Shredder/Blueprints/04_shredding bracket top.pdf"}
+  ],
+  "bloques_carcasas": [
+   {"piece_id": "PP-SHRPRO-1420.01", "nombre": "Elec box front", "notas": "chapa plegada; serie 1420.01-1420.09"}
+  ]
+ },
+ "inventario": "inventario.json (automático: scripts/validacion/inventario_externo.py)",
+ "pendiente": [
+  "Abrir en Inventor los candidatos y confirmar familia, unidades y que el STEP coincide con el plano (como en E-033).",
+  "Separar en Inventor las piezas de los conjuntos (Extruder.STEP y los STEP v2.0) para los candidatos GOLD-B.",
+  "Extender el extractor de cotas del PDF a la fuente de estos planos (SolidWorks) y el lector de geometría a piezas no de revolución."
+ ]
+}

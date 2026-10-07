@@ -1,0 +1,2349 @@
+{
+ "carpeta": "nist",
+ "roles": {
+  "documentacion": 28,
+  "plano_2d": 19,
+  "3d_nativo": 92,
+  "3d_neutro": 44
+ },
+ "grados": {
+  "MBD-PMI": 11,
+  "GOLD-B": 1,
+  "-": 1
+ },
+ "piezas": [
+  {
+   "pieza": "CTC-01",
+   "grado": "MBD-PMI",
+   "motivo": "STEP con 12 cotas y 16 tolerancias semánticas; vistas anotadas sin texto extraíble",
+   "archivos": [
+    "CTC-01/INV_nist_ctc_01_asme1_2021.ipt",
+    "CTC-01/nist_ctc_01_asme1_ap203.stp",
+    "CTC-01/nist_ctc_01_asme1_ap242-e1.stp",
+    "CTC-01/nist_ctc_01_asme1_rd.pdf",
+    "CTC-01/nist_ctc_01_asme1_rd.stp",
+    "CTC-01/nist_ctc_01_asme1_rd_elem_ids.pdf",
+    "CTC-01/otros_cad/nist_ctc_01_asme1_nx1980_rd.prt",
+    "CTC-01/otros_cad/nist_ctc_01_asme1_rd_ap203_geom.stp",
+    "CTC-01/otros_cad/nist_ctc_01_asme1_rd_cr10030.prt.5",
+    "CTC-01/otros_cad/nist_ctc_01_asme1_rd_cr4050_ra.prt.1",
+    "CTC-01/otros_cad/nist_ctc_01_asme1_rd_ct5290_ra.CATPart",
+    "CTC-01/otros_cad/nist_ctc_01_asme1_rd_sw1802.SLDPRT"
+   ]
+  },
+  {
+   "pieza": "CTC-02",
+   "grado": "MBD-PMI",
+   "motivo": "STEP con 7 cotas y 50 tolerancias semánticas; vistas anotadas sin texto extraíble",
+   "archivos": [
+    "CTC-02/INV_nist_ctc_02_asme1_2021.ipt",
+    "CTC-02/nist_ctc_02_asme1_ap203.stp",
+    "CTC-02/nist_ctc_02_asme1_ap242-e2.stp",
+    "CTC-02/nist_ctc_02_asme1_rc.pdf",
+    "CTC-02/nist_ctc_02_asme1_rc.stp",
+    "CTC-02/nist_ctc_02_asme1_rc_elem_ids.pdf",
+    "CTC-02/otros_cad/nist_ctc_02_asme1_nx1980_rc.prt",
+    "CTC-02/otros_cad/nist_ctc_02_asme1_rc_ap203_geom.stp",
+    "CTC-02/otros_cad/nist_ctc_02_asme1_rc_cr10030.prt.8",
+    "CTC-02/otros_cad/nist_ctc_02_asme1_rc_cr4050_ra.prt.1",
+    "CTC-02/otros_cad/nist_ctc_02_asme1_rc_ct5290_ra.CATPart",
+    "CTC-02/otros_cad/nist_ctc_02_asme1_rc_sw1802.SLDPRT"
+   ]
+  },
+  {
+   "pieza": "CTC-03",
+   "grado": "MBD-PMI",
+   "motivo": "STEP con 10 cotas y 30 tolerancias semánticas; vistas anotadas sin texto extraíble",
+   "archivos": [
+    "CTC-03/INV_nist_ctc_03_asme1_2021.ipt",
+    "CTC-03/nist_ctc_03_asme1_ap203.stp",
+    "CTC-03/nist_ctc_03_asme1_ap242-e2.stp",
+    "CTC-03/nist_ctc_03_asme1_rc.pdf",
+    "CTC-03/nist_ctc_03_asme1_rc.stp",
+    "CTC-03/nist_ctc_03_asme1_rc_elem_ids.pdf",
+    "CTC-03/otros_cad/nist_ctc_03_asme1_nx1980_rc.prt",
+    "CTC-03/otros_cad/nist_ctc_03_asme1_rc_ap203_geom.stp",
+    "CTC-03/otros_cad/nist_ctc_03_asme1_rc_cr10030.prt.4",
+    "CTC-03/otros_cad/nist_ctc_03_asme1_rc_cr4050_ra.prt.1",
+    "CTC-03/otros_cad/nist_ctc_03_asme1_rc_ct5290_ra.CATPart",
+    "CTC-03/otros_cad/nist_ctc_03_asme1_rc_sw1802.SLDPRT"
+   ]
+  },
+  {
+   "pieza": "CTC-04",
+   "grado": "MBD-PMI",
+   "motivo": "STEP con 10 cotas y 21 tolerancias semánticas; vistas anotadas sin texto extraíble",
+   "archivos": [
+    "CTC-04/INV_nist_ctc_04_asme1_2021.ipt",
+    "CTC-04/nist_ctc_04_asme1_ap203.stp",
+    "CTC-04/nist_ctc_04_asme1_ap242-e1.stp",
+    "CTC-04/nist_ctc_04_asme1_rd.pdf",
+    "CTC-04/nist_ctc_04_asme1_rd.stp",
+    "CTC-04/nist_ctc_04_asme1_rd_elem_ids.pdf",
+    "CTC-04/otros_cad/nist_ctc_04_asme1_nx1980_rd.prt",
+    "CTC-04/otros_cad/nist_ctc_04_asme1_rd_ap203_geom.stp",
+    "CTC-04/otros_cad/nist_ctc_04_asme1_rd_cr10030.prt.4",
+    "CTC-04/otros_cad/nist_ctc_04_asme1_rd_cr4050_ra.prt.1",
+    "CTC-04/otros_cad/nist_ctc_04_asme1_rd_ct5290_ra.CATPart",
+    "CTC-04/otros_cad/nist_ctc_04_asme1_rd_sw1802.SLDPRT"
+   ]
+  },
+  {
+   "pieza": "CTC-05",
+   "grado": "MBD-PMI",
+   "motivo": "STEP con 6 cotas y 12 tolerancias semánticas; vistas anotadas sin texto extraíble",
+   "archivos": [
+    "CTC-05/INV_nist_ctc_05_asme1_2021.ipt",
+    "CTC-05/nist_ctc_05_asme1_ap203.stp",
+    "CTC-05/nist_ctc_05_asme1_ap242-e1.stp",
+    "CTC-05/nist_ctc_05_asme1_rd.pdf",
+    "CTC-05/nist_ctc_05_asme1_rd.stp",
+    "CTC-05/nist_ctc_05_asme1_rd_elem_ids.pdf",
+    "CTC-05/otros_cad/nist_ctc_05_asme1_nx1980_rd.prt",
+    "CTC-05/otros_cad/nist_ctc_05_asme1_rd_ap203_geom.stp",
+    "CTC-05/otros_cad/nist_ctc_05_asme1_rd_cr10030.prt.5",
+    "CTC-05/otros_cad/nist_ctc_05_asme1_rd_cr4050_ra.prt.1",
+    "CTC-05/otros_cad/nist_ctc_05_asme1_rd_ct5290_ra.CATPart",
+    "CTC-05/otros_cad/nist_ctc_05_asme1_rd_sw1802.SLDPRT"
+   ]
+  },
+  {
+   "pieza": "FTC-06",
+   "grado": "MBD-PMI",
+   "motivo": "STEP con 24 cotas y 70 tolerancias semánticas; vistas anotadas sin texto extraíble",
+   "archivos": [
+    "FTC-06/INV_nist_ftc_06_asme1_2021.ipt",
+    "FTC-06/nist_ftc_06_asme1_ap242-e2.stp",
+    "FTC-06/nist_ftc_06_asme1_rd.pdf",
+    "FTC-06/nist_ftc_06_asme1_rd.stp",
+    "FTC-06/nist_ftc_06_asme1_rd_elem_ids.pdf",
+    "FTC-06/nist_ftc_06_asme1_rd_fsi.pdf",
+    "FTC-06/otros_cad/nist_ftc_06_asme1_ct5315_rd.CATPart",
+    "FTC-06/otros_cad/nist_ftc_06_asme1_nx1980_rd.prt",
+    "FTC-06/otros_cad/nist_ftc_06_asme1_rd_ap203_geom.stp",
+    "FTC-06/otros_cad/nist_ftc_06_asme1_rd_cr10030.prt.14",
+    "FTC-06/otros_cad/nist_ftc_06_asme1_rd_cr4050_ra.prt.1",
+    "FTC-06/otros_cad/nist_ftc_06_asme1_rd_ct5290_ra.CATPart",
+    "FTC-06/otros_cad/nist_ftc_06_asme1_rd_sw1802.SLDPRT",
+    "FTC-06/stc/INV_nist_ftc_06_asme1_2024.ipt",
+    "FTC-06/stc/nist_stc_06_asme1_ap242-e3.stp",
+    "FTC-06/stc/otros_cad/nist_stc_06_asme1_cr10030.prt.3",
+    "FTC-06/stc/otros_cad/nist_stc_06_asme1_NX2027.prt",
+    "FTC-06/stc/otros_cad/nist_stc_06_asme1_V56R2023.CATPart",
+    "FTC-06/stc/STC_06.pdf"
+   ]
+  },
+  {
+   "pieza": "FTC-07",
+   "grado": "MBD-PMI",
+   "motivo": "STEP con 17 cotas y 67 tolerancias semánticas; vistas anotadas sin texto extraíble",
+   "archivos": [
+    "FTC-07/INV_nist_ftc_07_asme1_2021.ipt",
+    "FTC-07/nist_ftc_07_asme1_ap242-e2.stp",
+    "FTC-07/nist_ftc_07_asme1_rd.pdf",
+    "FTC-07/nist_ftc_07_asme1_rd.stp",
+    "FTC-07/nist_ftc_07_asme1_rd_elem_ids.pdf",
+    "FTC-07/nist_ftc_07_asme1_rd_fsi.pdf",
+    "FTC-07/otros_cad/nist_ftc_07_asme1_nx1980_rd.prt",
+    "FTC-07/otros_cad/nist_ftc_07_asme1_rd_ap203_geom.stp",
+    "FTC-07/otros_cad/nist_ftc_07_asme1_rd_cr10030.prt.8",
+    "FTC-07/otros_cad/nist_ftc_07_asme1_rd_cr4050_ra.prt.1",
+    "FTC-07/otros_cad/nist_ftc_07_asme1_rd_ct5290_ra.CATPart",
+    "FTC-07/otros_cad/nist_ftc_07_asme1_rd_sw1802.SLDPRT",
+    "FTC-07/stc/INV_nist_ftc_07_asme1_2024.ipt",
+    "FTC-07/stc/nist_stc_07_asme1_ap242-e3.stp",
+    "FTC-07/stc/otros_cad/nist_stc_07_asme1_cr10030.prt.1",
+    "FTC-07/stc/otros_cad/nist_stc_07_asme1_NX2027.prt",
+    "FTC-07/stc/otros_cad/nist_stc_07_asme1_V56R2023.CATPart",
+    "FTC-07/stc/STC_07.pdf"
+   ]
+  },
+  {
+   "pieza": "FTC-08",
+   "grado": "MBD-PMI",
+   "motivo": "STEP con 10 cotas y 71 tolerancias semánticas; vistas anotadas sin texto extraíble",
+   "archivos": [
+    "FTC-08/INV_nist_ftc_08_asme1_2021.ipt",
+    "FTC-08/nist_ftc_08_asme1_ap242-e1-tg.stp",
+    "FTC-08/nist_ftc_08_asme1_ap242-e2.stp",
+    "FTC-08/nist_ftc_08_asme1_rc.pdf",
+    "FTC-08/nist_ftc_08_asme1_rc.stp",
+    "FTC-08/nist_ftc_08_asme1_rc1_fsi.pdf",
+    "FTC-08/nist_ftc_08_asme1_rc_elem_ids.pdf",
+    "FTC-08/otros_cad/nist_ftc_08_asme1_nx1980_rc.prt",
+    "FTC-08/otros_cad/nist_ftc_08_asme1_rc_ap203_geom.stp",
+    "FTC-08/otros_cad/nist_ftc_08_asme1_rc_cr10030.prt.8",
+    "FTC-08/otros_cad/nist_ftc_08_asme1_rc_cr4050_ra.prt.1",
+    "FTC-08/otros_cad/nist_ftc_08_asme1_rc_ct5290_ra.CATPart",
+    "FTC-08/otros_cad/nist_ftc_08_asme1_rc_sw1802.SLDPRT",
+    "FTC-08/stc/INV_nist_ftc_08_asme1_2024.ipt",
+    "FTC-08/stc/nist_stc_08_asme1_ap242-e3.stp",
+    "FTC-08/stc/otros_cad/nist_stc_08_asme1_cr10030.prt.1",
+    "FTC-08/stc/otros_cad/nist_stc_08_asme1_NX2027.prt",
+    "FTC-08/stc/otros_cad/nist_stc_08_asme1_V56R2023.CATPart",
+    "FTC-08/stc/STC_08.pdf"
+   ]
+  },
+  {
+   "pieza": "FTC-09",
+   "grado": "MBD-PMI",
+   "motivo": "STEP con 22 cotas y 78 tolerancias semánticas; vistas anotadas sin texto extraíble",
+   "archivos": [
+    "FTC-09/INV_nist_ftc_09_asme1_2021.ipt",
+    "FTC-09/nist_ftc_09_asme1_ap242-e1.stp",
+    "FTC-09/nist_ftc_09_asme1_rd.pdf",
+    "FTC-09/nist_ftc_09_asme1_rd.stp",
+    "FTC-09/nist_ftc_09_asme1_rd_elem_ids.pdf",
+    "FTC-09/nist_ftc_09_asme1_rd_fsi.pdf",
+    "FTC-09/otros_cad/nist_ftc_09_asme1_nx1980_rd.prt",
+    "FTC-09/otros_cad/nist_ftc_09_asme1_rd_ap203_geom.stp",
+    "FTC-09/otros_cad/nist_ftc_09_asme1_rd_cr10030.prt.8",
+    "FTC-09/otros_cad/nist_ftc_09_asme1_rd_cr4050_ra.prt.1",
+    "FTC-09/otros_cad/nist_ftc_09_asme1_rd_ct5290_ra.CATPart",
+    "FTC-09/otros_cad/nist_ftc_09_asme1_rd_sw1802.SLDPRT",
+    "FTC-09/stc/INV_nist_ftc_09_asme1_2024.ipt",
+    "FTC-09/stc/nist_stc_09_asme1_ap242-e3.stp",
+    "FTC-09/stc/otros_cad/nist_stc_09_asme1_cr10030.prt.1",
+    "FTC-09/stc/otros_cad/nist_stc_09_asme1_NX2027.prt",
+    "FTC-09/stc/otros_cad/nist_stc_09_asme1_V5R2023.CATPart",
+    "FTC-09/stc/STC_09.pdf"
+   ]
+  },
+  {
+   "pieza": "FTC-10",
+   "grado": "MBD-PMI",
+   "motivo": "STEP con 26 cotas y 93 tolerancias semánticas; vistas anotadas sin texto extraíble",
+   "archivos": [
+    "FTC-10/INV_nist_ftc_10_asme1_2021.ipt",
+    "FTC-10/nist_ftc_10_asme1_ap242-e2.stp",
+    "FTC-10/nist_ftc_10_asme1_rb.pdf",
+    "FTC-10/nist_ftc_10_asme1_rb.stp",
+    "FTC-10/nist_ftc_10_asme1_rb_2017.pdf",
+    "FTC-10/nist_ftc_10_asme1_rb_elem_ids.pdf",
+    "FTC-10/nist_ftc_10_asme1_rb_fsi.pdf",
+    "FTC-10/otros_cad/nist_ftc_10_asme1_ct5315_rb.CATPart",
+    "FTC-10/otros_cad/nist_ftc_10_asme1_nx1980_rb.prt",
+    "FTC-10/otros_cad/nist_ftc_10_asme1_rb_ap203_geom.stp",
+    "FTC-10/otros_cad/nist_ftc_10_asme1_rb_cr10030.prt.10",
+    "FTC-10/otros_cad/nist_ftc_10_asme1_rb_cr4050_ra.prt.1",
+    "FTC-10/otros_cad/nist_ftc_10_asme1_rb_ct5290_ra.CATPart",
+    "FTC-10/otros_cad/nist_ftc_10_asme1_rb_sw1802.SLDPRT",
+    "FTC-10/stc/INV_nist_ftc_10_asme1_2024.ipt",
+    "FTC-10/stc/nist_stc_10_asme1_ap242-e2.stp",
+    "FTC-10/stc/otros_cad/nist_stc_10_asme1_cr10030.prt.1",
+    "FTC-10/stc/otros_cad/nist_stc_10_asme1_NX2027.prt",
+    "FTC-10/stc/otros_cad/nist_stc_10_asme1_V56R2023.CATPart",
+    "FTC-10/stc/STC_10.pdf"
+   ]
+  },
+  {
+   "pieza": "FTC-11",
+   "grado": "MBD-PMI",
+   "motivo": "STEP con 6 cotas y 12 tolerancias semánticas; vistas anotadas sin texto extraíble",
+   "archivos": [
+    "FTC-11/INV_nist_ftc_11_asme1_2021.ipt",
+    "FTC-11/nist_ftc_11_asme1_ap242-e2.stp",
+    "FTC-11/nist_ftc_11_asme1_rb.pdf",
+    "FTC-11/nist_ftc_11_asme1_rb.stp",
+    "FTC-11/nist_ftc_11_asme1_rb_elem_ids.pdf",
+    "FTC-11/nist_ftc_11_asme1_rb_fsi.pdf",
+    "FTC-11/otros_cad/nist_ftc_11_asme1_ct5315_rb.CATPart",
+    "FTC-11/otros_cad/nist_ftc_11_asme1_nx1980_rb.prt",
+    "FTC-11/otros_cad/nist_ftc_11_asme1_rb_ap203_geom.stp",
+    "FTC-11/otros_cad/nist_ftc_11_asme1_rb_cr10030.prt.2",
+    "FTC-11/otros_cad/nist_ftc_11_asme1_rb_cr4050_ra.prt.1",
+    "FTC-11/otros_cad/nist_ftc_11_asme1_rb_ct5290_ra.CATPart",
+    "FTC-11/otros_cad/nist_ftc_11_asme1_rb_sw1802.SLDPRT"
+   ]
+  },
+  {
+   "pieza": "HTC",
+   "grado": "GOLD-B",
+   "motivo": "3D + plano con valores en trazos o imagen (HTC/NIST_HTC_20240531.pdf): requiere OCR o transcripción",
+   "archivos": [
+    "HTC/HTC Explanation of Modeling Features and Annotations.pptx",
+    "HTC/NIST_HTC_20240531.pdf",
+    "HTC/otros_cad/nist_htc_creo_10020_20240530.prt.1",
+    "HTC/otros_cad/NIST_HTC_NX2027_20240531.prt",
+    "HTC/otros_cad/nist_htc_V56R2023_20240530.CATPart"
+   ]
+  },
+  {
+   "pieza": "_comun",
+   "grado": "-",
+   "motivo": "sin modelo ni plano",
+   "archivos": [
+    "_comun/NIST-CTC-PMI-Definitions.xlsx",
+    "_comun/NIST-FTC-PMI-Definitions.xlsx",
+    "_comun/nist_atc_all_asme1.pdf",
+    "_comun/nist_ctc_suppl_elem_visibility.pdf",
+    "_comun/nist_ftc_assembly_7-8-9-10.pdf",
+    "_comun/nist_ftc_suppl_elem_visibility.pdf",
+    "_comun/README_CATIA.txt",
+    "_comun/README_CTC.txt",
+    "_comun/README_FTC.txt",
+    "_comun/README_STC.txt",
+    "_comun/README_STEP.txt"
+   ]
+  }
+ ],
+ "archivos": [
+  {
+   "ruta": "_comun/NIST-CTC-PMI-Definitions.xlsx",
+   "tipo": ".xlsx",
+   "rol": "documentacion",
+   "bytes": 27275,
+   "info": {}
+  },
+  {
+   "ruta": "_comun/NIST-FTC-PMI-Definitions.xlsx",
+   "tipo": ".xlsx",
+   "rol": "documentacion",
+   "bytes": 21446,
+   "info": {}
+  },
+  {
+   "ruta": "_comun/nist_atc_all_asme1.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 2218707,
+   "info": {}
+  },
+  {
+   "ruta": "_comun/nist_ctc_suppl_elem_visibility.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 82824,
+   "info": {}
+  },
+  {
+   "ruta": "_comun/nist_ftc_assembly_7-8-9-10.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 252701,
+   "info": {
+    "paginas": 1,
+    "hoja": "Carta",
+    "clase": "3d",
+    "numeros_texto": 0,
+    "trazos": 0,
+    "glifos_trazo": 0,
+    "productor": "HOOPS Publish 6.0"
+   }
+  },
+  {
+   "ruta": "_comun/nist_ftc_suppl_elem_visibility.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 91072,
+   "info": {}
+  },
+  {
+   "ruta": "_comun/README_CATIA.txt",
+   "tipo": ".txt",
+   "rol": "documentacion",
+   "bytes": 121,
+   "info": {}
+  },
+  {
+   "ruta": "_comun/README_CTC.txt",
+   "tipo": ".txt",
+   "rol": "documentacion",
+   "bytes": 2447,
+   "info": {}
+  },
+  {
+   "ruta": "_comun/README_FTC.txt",
+   "tipo": ".txt",
+   "rol": "documentacion",
+   "bytes": 2602,
+   "info": {}
+  },
+  {
+   "ruta": "_comun/README_STC.txt",
+   "tipo": ".txt",
+   "rol": "documentacion",
+   "bytes": 1995,
+   "info": {}
+  },
+  {
+   "ruta": "_comun/README_STEP.txt",
+   "tipo": ".txt",
+   "rol": "documentacion",
+   "bytes": 1711,
+   "info": {}
+  },
+  {
+   "ruta": "CTC-01/INV_nist_ctc_01_asme1_2021.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 492544,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "CTC-01/nist_ctc_01_asme1_ap203.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1190836,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF  { 1 0 10303 403 3 1 4}",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 21
+   }
+  },
+  {
+   "ruta": "CTC-01/nist_ctc_01_asme1_ap242-e1.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 396445,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }",
+    "ap": "AP242",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 28,
+    "pmi_cotas": 12,
+    "pmi_tolerancias": 16,
+    "pmi_grafica": 46
+   }
+  },
+  {
+   "ruta": "CTC-01/nist_ctc_01_asme1_rd.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 114242,
+   "info": {
+    "paginas": 1,
+    "hoja": "Carta",
+    "clase": "vectorial_trazos",
+    "numeros_texto": 13,
+    "trazos": 1797,
+    "glifos_trazo": 372,
+    "productor": "Acrobat Distiller 11.0 (Windows)"
+   }
+  },
+  {
+   "ruta": "CTC-01/nist_ctc_01_asme1_rd.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 235156,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2}",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "CTC-01/nist_ctc_01_asme1_rd_elem_ids.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 212009,
+   "info": {}
+  },
+  {
+   "ruta": "CTC-01/otros_cad/nist_ctc_01_asme1_nx1980_rd.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 974843,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-01/otros_cad/nist_ctc_01_asme1_rd_ap203_geom.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 235171,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2}",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "CTC-01/otros_cad/nist_ctc_01_asme1_rd_cr10030.prt.5",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 744830,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-01/otros_cad/nist_ctc_01_asme1_rd_cr4050_ra.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 699321,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-01/otros_cad/nist_ctc_01_asme1_rd_ct5290_ra.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 1089645,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "CTC-01/otros_cad/nist_ctc_01_asme1_rd_sw1802.SLDPRT",
+   "tipo": ".sldprt",
+   "rol": "3d_nativo",
+   "bytes": 521280,
+   "info": {
+    "cad": "SolidWorks"
+   }
+  },
+  {
+   "ruta": "CTC-02/INV_nist_ctc_02_asme1_2021.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 1330176,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "CTC-02/nist_ctc_02_asme1_ap203.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 3361535,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2}",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 46
+   }
+  },
+  {
+   "ruta": "CTC-02/nist_ctc_02_asme1_ap242-e2.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1981342,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 3 1 4 }",
+    "ap": "AP242",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 57,
+    "pmi_cotas": 7,
+    "pmi_tolerancias": 50,
+    "pmi_grafica": 138
+   }
+  },
+  {
+   "ruta": "CTC-02/nist_ctc_02_asme1_rc.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 427564,
+   "info": {
+    "paginas": 3,
+    "hoja": "Carta",
+    "clase": "vectorial_trazos",
+    "numeros_texto": 31,
+    "trazos": 3863,
+    "glifos_trazo": 950,
+    "productor": "Acrobat Distiller 11.0 (Windows)"
+   }
+  },
+  {
+   "ruta": "CTC-02/nist_ctc_02_asme1_rc.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1154618,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2 }",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "CTC-02/nist_ctc_02_asme1_rc_elem_ids.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 834639,
+   "info": {}
+  },
+  {
+   "ruta": "CTC-02/otros_cad/nist_ctc_02_asme1_nx1980_rc.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 2571772,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-02/otros_cad/nist_ctc_02_asme1_rc_ap203_geom.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1154600,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2 }",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "CTC-02/otros_cad/nist_ctc_02_asme1_rc_cr10030.prt.8",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 3544189,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-02/otros_cad/nist_ctc_02_asme1_rc_cr4050_ra.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 3334511,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-02/otros_cad/nist_ctc_02_asme1_rc_ct5290_ra.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 3996974,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "CTC-02/otros_cad/nist_ctc_02_asme1_rc_sw1802.SLDPRT",
+   "tipo": ".sldprt",
+   "rol": "3d_nativo",
+   "bytes": 1211931,
+   "info": {
+    "cad": "SolidWorks"
+   }
+  },
+  {
+   "ruta": "CTC-03/INV_nist_ctc_03_asme1_2021.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 498688,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "CTC-03/nist_ctc_03_asme1_ap203.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 2020297,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF  { 1 0 10303 403 3 1 4}",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 29
+   }
+  },
+  {
+   "ruta": "CTC-03/nist_ctc_03_asme1_ap242-e2.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 673846,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 3 1 4 }",
+    "ap": "AP242",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 40,
+    "pmi_cotas": 10,
+    "pmi_tolerancias": 30,
+    "pmi_grafica": 87
+   }
+  },
+  {
+   "ruta": "CTC-03/nist_ctc_03_asme1_rc.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 193183,
+   "info": {
+    "paginas": 1,
+    "hoja": "Carta",
+    "clase": "vectorial_trazos",
+    "numeros_texto": 13,
+    "trazos": 4049,
+    "glifos_trazo": 745,
+    "productor": "Acrobat Distiller 11.0 (Windows)"
+   }
+  },
+  {
+   "ruta": "CTC-03/nist_ctc_03_asme1_rc.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 252113,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2}",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "CTC-03/nist_ctc_03_asme1_rc_elem_ids.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 288423,
+   "info": {}
+  },
+  {
+   "ruta": "CTC-03/otros_cad/nist_ctc_03_asme1_nx1980_rc.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1206573,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-03/otros_cad/nist_ctc_03_asme1_rc_ap203_geom.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 252128,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2}",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "CTC-03/otros_cad/nist_ctc_03_asme1_rc_cr10030.prt.4",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 831612,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-03/otros_cad/nist_ctc_03_asme1_rc_cr4050_ra.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 695767,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-03/otros_cad/nist_ctc_03_asme1_rc_ct5290_ra.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 1139724,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "CTC-03/otros_cad/nist_ctc_03_asme1_rc_sw1802.SLDPRT",
+   "tipo": ".sldprt",
+   "rol": "3d_nativo",
+   "bytes": 412896,
+   "info": {
+    "cad": "SolidWorks"
+   }
+  },
+  {
+   "ruta": "CTC-04/INV_nist_ctc_04_asme1_2021.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 802816,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "CTC-04/nist_ctc_04_asme1_ap203.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1388915,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2}",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 23
+   }
+  },
+  {
+   "ruta": "CTC-04/nist_ctc_04_asme1_ap242-e1.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1287291,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }",
+    "ap": "AP242",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 31,
+    "pmi_cotas": 10,
+    "pmi_tolerancias": 21,
+    "pmi_grafica": 54
+   }
+  },
+  {
+   "ruta": "CTC-04/nist_ctc_04_asme1_rd.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 124181,
+   "info": {
+    "paginas": 1,
+    "hoja": "Carta",
+    "clase": "vectorial_trazos",
+    "numeros_texto": 14,
+    "trazos": 1217,
+    "glifos_trazo": 398,
+    "productor": "Acrobat Distiller 11.0 (Windows)"
+   }
+  },
+  {
+   "ruta": "CTC-04/nist_ctc_04_asme1_rd.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 793056,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF  { 1 0 10303 403 3 1 4}",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "CTC-04/nist_ctc_04_asme1_rd_elem_ids.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 300399,
+   "info": {}
+  },
+  {
+   "ruta": "CTC-04/otros_cad/nist_ctc_04_asme1_nx1980_rd.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 2124813,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-04/otros_cad/nist_ctc_04_asme1_rd_ap203_geom.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 793048,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF  { 1 0 10303 403 3 1 4}",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "CTC-04/otros_cad/nist_ctc_04_asme1_rd_cr10030.prt.4",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1921790,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-04/otros_cad/nist_ctc_04_asme1_rd_cr4050_ra.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1794267,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-04/otros_cad/nist_ctc_04_asme1_rd_ct5290_ra.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 2771869,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "CTC-04/otros_cad/nist_ctc_04_asme1_rd_sw1802.SLDPRT",
+   "tipo": ".sldprt",
+   "rol": "3d_nativo",
+   "bytes": 849634,
+   "info": {
+    "cad": "SolidWorks"
+   }
+  },
+  {
+   "ruta": "CTC-05/INV_nist_ctc_05_asme1_2021.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 643072,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "CTC-05/nist_ctc_05_asme1_ap203.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1069563,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF  { 1 0 10303 403 3 1 4}",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 22
+   }
+  },
+  {
+   "ruta": "CTC-05/nist_ctc_05_asme1_ap242-e1.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 878030,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF {1 0 10303 442 1 1 4 }",
+    "ap": "AP242",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 18,
+    "pmi_cotas": 6,
+    "pmi_tolerancias": 12,
+    "pmi_grafica": 44
+   }
+  },
+  {
+   "ruta": "CTC-05/nist_ctc_05_asme1_rd.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 180750,
+   "info": {
+    "paginas": 2,
+    "hoja": "Carta",
+    "clase": "vectorial_trazos",
+    "numeros_texto": 27,
+    "trazos": 4641,
+    "glifos_trazo": 417,
+    "productor": "Acrobat Distiller 11.0 (Windows)"
+   }
+  },
+  {
+   "ruta": "CTC-05/nist_ctc_05_asme1_rd.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 326835,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2 }",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "CTC-05/nist_ctc_05_asme1_rd_elem_ids.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 377621,
+   "info": {}
+  },
+  {
+   "ruta": "CTC-05/otros_cad/nist_ctc_05_asme1_nx1980_rd.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1007355,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-05/otros_cad/nist_ctc_05_asme1_rd_ap203_geom.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 326817,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2 }",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "CTC-05/otros_cad/nist_ctc_05_asme1_rd_cr10030.prt.5",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1137422,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-05/otros_cad/nist_ctc_05_asme1_rd_cr4050_ra.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1046605,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "CTC-05/otros_cad/nist_ctc_05_asme1_rd_ct5290_ra.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 1444966,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "CTC-05/otros_cad/nist_ctc_05_asme1_rd_sw1802.SLDPRT",
+   "tipo": ".sldprt",
+   "rol": "3d_nativo",
+   "bytes": 455262,
+   "info": {
+    "cad": "SolidWorks"
+   }
+  },
+  {
+   "ruta": "FTC-06/INV_nist_ftc_06_asme1_2021.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 753152,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "FTC-06/nist_ftc_06_asme1_ap242-e2.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1971192,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 3 1 4 }",
+    "ap": "AP242",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 94,
+    "pmi_cotas": 24,
+    "pmi_tolerancias": 70,
+    "pmi_grafica": 201
+   }
+  },
+  {
+   "ruta": "FTC-06/nist_ftc_06_asme1_rd.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 171484,
+   "info": {
+    "paginas": 3,
+    "hoja": "Carta",
+    "clase": "vectorial_trazos",
+    "numeros_texto": 24,
+    "trazos": 3856,
+    "glifos_trazo": 1465,
+    "productor": "Acrobat Distiller 11.0 (Windows)"
+   }
+  },
+  {
+   "ruta": "FTC-06/nist_ftc_06_asme1_rd.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 222784,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2}",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "FTC-06/nist_ftc_06_asme1_rd_elem_ids.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 544813,
+   "info": {}
+  },
+  {
+   "ruta": "FTC-06/nist_ftc_06_asme1_rd_fsi.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 132978,
+   "info": {}
+  },
+  {
+   "ruta": "FTC-06/otros_cad/nist_ftc_06_asme1_ct5315_rd.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 2857607,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-06/otros_cad/nist_ftc_06_asme1_nx1980_rd.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 2149636,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-06/otros_cad/nist_ftc_06_asme1_rd_ap203_geom.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 222799,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2}",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "FTC-06/otros_cad/nist_ftc_06_asme1_rd_cr10030.prt.14",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1223521,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-06/otros_cad/nist_ftc_06_asme1_rd_cr4050_ra.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1213202,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-06/otros_cad/nist_ftc_06_asme1_rd_ct5290_ra.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 2836702,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-06/otros_cad/nist_ftc_06_asme1_rd_sw1802.SLDPRT",
+   "tipo": ".sldprt",
+   "rol": "3d_nativo",
+   "bytes": 610832,
+   "info": {
+    "cad": "SolidWorks"
+   }
+  },
+  {
+   "ruta": "FTC-06/stc/INV_nist_ftc_06_asme1_2024.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 990208,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "FTC-06/stc/nist_stc_06_asme1_ap242-e3.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1006401,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 4 1 4 }",
+    "ap": "AP242",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 78,
+    "pmi_cotas": 17,
+    "pmi_tolerancias": 61,
+    "pmi_grafica": 138
+   }
+  },
+  {
+   "ruta": "FTC-06/stc/otros_cad/nist_stc_06_asme1_cr10030.prt.3",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1113308,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-06/stc/otros_cad/nist_stc_06_asme1_NX2027.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 2376758,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-06/stc/otros_cad/nist_stc_06_asme1_V56R2023.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 2550648,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-06/stc/STC_06.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 6036328,
+   "info": {
+    "paginas": 4,
+    "hoja": "Carta",
+    "clase": "3d",
+    "numeros_texto": 0,
+    "trazos": 3,
+    "glifos_trazo": 0,
+    "productor": "HOOPS Publish 14.2"
+   }
+  },
+  {
+   "ruta": "FTC-07/INV_nist_ftc_07_asme1_2021.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 1210368,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "FTC-07/nist_ftc_07_asme1_ap242-e2.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1478375,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 3 1 4 }",
+    "ap": "AP242",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 84,
+    "pmi_cotas": 17,
+    "pmi_tolerancias": 67,
+    "pmi_grafica": 106
+   }
+  },
+  {
+   "ruta": "FTC-07/nist_ftc_07_asme1_rd.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 720347,
+   "info": {
+    "paginas": 4,
+    "hoja": "Carta",
+    "clase": "vectorial_trazos",
+    "numeros_texto": 28,
+    "trazos": 2276,
+    "glifos_trazo": 405,
+    "productor": "pdfplot12.hdi 12.01.107.000"
+   }
+  },
+  {
+   "ruta": "FTC-07/nist_ftc_07_asme1_rd.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 402549,
+   "info": {
+    "esquema": "CONFIG_CONTROL_DESIGN",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "FTC-07/nist_ftc_07_asme1_rd_elem_ids.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 1342598,
+   "info": {}
+  },
+  {
+   "ruta": "FTC-07/nist_ftc_07_asme1_rd_fsi.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 108355,
+   "info": {}
+  },
+  {
+   "ruta": "FTC-07/otros_cad/nist_ftc_07_asme1_nx1980_rd.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 2971061,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-07/otros_cad/nist_ftc_07_asme1_rd_ap203_geom.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 402531,
+   "info": {
+    "esquema": "CONFIG_CONTROL_DESIGN",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "FTC-07/otros_cad/nist_ftc_07_asme1_rd_cr10030.prt.8",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1073670,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-07/otros_cad/nist_ftc_07_asme1_rd_cr4050_ra.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1008963,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-07/otros_cad/nist_ftc_07_asme1_rd_ct5290_ra.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 1524108,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-07/otros_cad/nist_ftc_07_asme1_rd_sw1802.SLDPRT",
+   "tipo": ".sldprt",
+   "rol": "3d_nativo",
+   "bytes": 1021476,
+   "info": {
+    "cad": "SolidWorks"
+   }
+  },
+  {
+   "ruta": "FTC-07/stc/INV_nist_ftc_07_asme1_2024.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 1144832,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "FTC-07/stc/nist_stc_07_asme1_ap242-e3.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1945387,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 4 1 4}",
+    "ap": "AP242",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 93,
+    "pmi_cotas": 39,
+    "pmi_tolerancias": 54,
+    "pmi_grafica": 144
+   }
+  },
+  {
+   "ruta": "FTC-07/stc/otros_cad/nist_stc_07_asme1_cr10030.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1032748,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-07/stc/otros_cad/nist_stc_07_asme1_NX2027.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 3192437,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-07/stc/otros_cad/nist_stc_07_asme1_V56R2023.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 1376769,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-07/stc/STC_07.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 7683584,
+   "info": {
+    "paginas": 5,
+    "hoja": "Carta",
+    "clase": "3d",
+    "numeros_texto": 0,
+    "trazos": 3,
+    "glifos_trazo": 0,
+    "productor": "HOOPS Publish 14.2"
+   }
+  },
+  {
+   "ruta": "FTC-08/INV_nist_ftc_08_asme1_2021.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 942080,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "FTC-08/nist_ftc_08_asme1_ap242-e1-tg.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 2120356,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF {1 0 10303 442 1 1 4 }",
+    "ap": "AP242",
+    "unidad": "mm",
+    "solidos": 0,
+    "solidos_teselados": 1,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 60
+   }
+  },
+  {
+   "ruta": "FTC-08/nist_ftc_08_asme1_ap242-e2.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 4722264,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 3 1 4 }",
+    "ap": "AP242",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 81,
+    "pmi_cotas": 10,
+    "pmi_tolerancias": 71,
+    "pmi_grafica": 104
+   }
+  },
+  {
+   "ruta": "FTC-08/nist_ftc_08_asme1_rc.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 244241,
+   "info": {
+    "paginas": 4,
+    "hoja": "Carta",
+    "clase": "vectorial_trazos",
+    "numeros_texto": 25,
+    "trazos": 11065,
+    "glifos_trazo": 1975,
+    "productor": "Acrobat Distiller 11.0 (Windows)"
+   }
+  },
+  {
+   "ruta": "FTC-08/nist_ftc_08_asme1_rc.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 450747,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF  { 1 0 10303 403 3 1 4}",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "FTC-08/nist_ftc_08_asme1_rc1_fsi.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 113105,
+   "info": {}
+  },
+  {
+   "ruta": "FTC-08/nist_ftc_08_asme1_rc_elem_ids.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 814790,
+   "info": {}
+  },
+  {
+   "ruta": "FTC-08/otros_cad/nist_ftc_08_asme1_nx1980_rc.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1824014,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-08/otros_cad/nist_ftc_08_asme1_rc_ap203_geom.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 450741,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF  { 1 0 10303 403 3 1 4}",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "FTC-08/otros_cad/nist_ftc_08_asme1_rc_cr10030.prt.8",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 965600,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-08/otros_cad/nist_ftc_08_asme1_rc_cr4050_ra.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 890878,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-08/otros_cad/nist_ftc_08_asme1_rc_ct5290_ra.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 1947383,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-08/otros_cad/nist_ftc_08_asme1_rc_sw1802.SLDPRT",
+   "tipo": ".sldprt",
+   "rol": "3d_nativo",
+   "bytes": 899165,
+   "info": {
+    "cad": "SolidWorks"
+   }
+  },
+  {
+   "ruta": "FTC-08/stc/INV_nist_ftc_08_asme1_2024.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 1047552,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "FTC-08/stc/nist_stc_08_asme1_ap242-e3.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 2251152,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 4 1 4 }",
+    "ap": "AP242",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 70,
+    "pmi_cotas": 7,
+    "pmi_tolerancias": 63,
+    "pmi_grafica": 103
+   }
+  },
+  {
+   "ruta": "FTC-08/stc/otros_cad/nist_stc_08_asme1_cr10030.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 978882,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-08/stc/otros_cad/nist_stc_08_asme1_NX2027.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1942777,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-08/stc/otros_cad/nist_stc_08_asme1_V56R2023.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 1926000,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-08/stc/STC_08.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 7272040,
+   "info": {
+    "paginas": 5,
+    "hoja": "Carta",
+    "clase": "3d",
+    "numeros_texto": 0,
+    "trazos": 3,
+    "glifos_trazo": 0,
+    "productor": "HOOPS Publish 14.2"
+   }
+  },
+  {
+   "ruta": "FTC-09/INV_nist_ftc_09_asme1_2021.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 673280,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "FTC-09/nist_ftc_09_asme1_ap242-e1.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 6109836,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF {1 0 10303 442 1 1 4 }",
+    "ap": "AP242",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 100,
+    "pmi_cotas": 22,
+    "pmi_tolerancias": 78,
+    "pmi_grafica": 124
+   }
+  },
+  {
+   "ruta": "FTC-09/nist_ftc_09_asme1_rd.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 318757,
+   "info": {
+    "paginas": 4,
+    "hoja": "Carta",
+    "clase": "vectorial_trazos",
+    "numeros_texto": 27,
+    "trazos": 19140,
+    "glifos_trazo": 1852,
+    "productor": "Acrobat Distiller 11.0 (Windows)"
+   }
+  },
+  {
+   "ruta": "FTC-09/nist_ftc_09_asme1_rd.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 263934,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2 }",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "FTC-09/nist_ftc_09_asme1_rd_elem_ids.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 719472,
+   "info": {}
+  },
+  {
+   "ruta": "FTC-09/nist_ftc_09_asme1_rd_fsi.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 112067,
+   "info": {}
+  },
+  {
+   "ruta": "FTC-09/otros_cad/nist_ftc_09_asme1_nx1980_rd.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 2823233,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-09/otros_cad/nist_ftc_09_asme1_rd_ap203_geom.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 263916,
+   "info": {
+    "esquema": "AP203_CONFIGURATION_CONTROLLED_3D_DESIGN_OF_MECHANICAL_PARTS_AND_ASSEMBLIES_MIM_LF { 1 0 10303 403 2 1 2 }",
+    "ap": "AP203",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "FTC-09/otros_cad/nist_ftc_09_asme1_rd_cr10030.prt.8",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 703533,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-09/otros_cad/nist_ftc_09_asme1_rd_cr4050_ra.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 699492,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-09/otros_cad/nist_ftc_09_asme1_rd_ct5290_ra.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 1825402,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-09/otros_cad/nist_ftc_09_asme1_rd_sw1802.SLDPRT",
+   "tipo": ".sldprt",
+   "rol": "3d_nativo",
+   "bytes": 795987,
+   "info": {
+    "cad": "SolidWorks"
+   }
+  },
+  {
+   "ruta": "FTC-09/stc/INV_nist_ftc_09_asme1_2024.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 844800,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "FTC-09/stc/nist_stc_09_asme1_ap242-e3.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 5287678,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  { 1 0 10303 442 4 1 4 }",
+    "ap": "AP242",
+    "unidad": "pulgada",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 91,
+    "pmi_cotas": 22,
+    "pmi_tolerancias": 69,
+    "pmi_grafica": 116
+   }
+  },
+  {
+   "ruta": "FTC-09/stc/otros_cad/nist_stc_09_asme1_cr10030.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 720342,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-09/stc/otros_cad/nist_stc_09_asme1_NX2027.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 3163569,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-09/stc/otros_cad/nist_stc_09_asme1_V5R2023.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 1779385,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-09/stc/STC_09.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 7136095,
+   "info": {
+    "paginas": 5,
+    "hoja": "Carta",
+    "clase": "3d",
+    "numeros_texto": 5,
+    "trazos": 3,
+    "glifos_trazo": 0,
+    "productor": "HOOPS Publish 14.2"
+   }
+  },
+  {
+   "ruta": "FTC-10/INV_nist_ftc_10_asme1_2021.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 969728,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "FTC-10/nist_ftc_10_asme1_ap242-e2.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1879881,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 3 1 4 }",
+    "ap": "AP242",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 119,
+    "pmi_cotas": 26,
+    "pmi_tolerancias": 93,
+    "pmi_grafica": 182
+   }
+  },
+  {
+   "ruta": "FTC-10/nist_ftc_10_asme1_rb.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 875826,
+   "info": {
+    "paginas": 5,
+    "hoja": "Carta",
+    "clase": "vectorial_trazos",
+    "numeros_texto": 102,
+    "trazos": 4308,
+    "glifos_trazo": 965,
+    "productor": "pdfplot12.hdi 12.01.107.000"
+   }
+  },
+  {
+   "ruta": "FTC-10/nist_ftc_10_asme1_rb.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 323619,
+   "info": {
+    "esquema": "CONFIG_CONTROL_DESIGN",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "FTC-10/nist_ftc_10_asme1_rb_2017.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 369659,
+   "info": {
+    "paginas": 5,
+    "hoja": "Carta",
+    "clase": "vectorial_trazos",
+    "numeros_texto": 34,
+    "trazos": 9730,
+    "glifos_trazo": 2717,
+    "productor": "Acrobat Distiller 11.0 (Windows)"
+   }
+  },
+  {
+   "ruta": "FTC-10/nist_ftc_10_asme1_rb_elem_ids.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 1927669,
+   "info": {}
+  },
+  {
+   "ruta": "FTC-10/nist_ftc_10_asme1_rb_fsi.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 121395,
+   "info": {}
+  },
+  {
+   "ruta": "FTC-10/otros_cad/nist_ftc_10_asme1_ct5315_rb.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 2190399,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-10/otros_cad/nist_ftc_10_asme1_nx1980_rb.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 7528521,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-10/otros_cad/nist_ftc_10_asme1_rb_ap203_geom.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 323601,
+   "info": {
+    "esquema": "CONFIG_CONTROL_DESIGN",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "FTC-10/otros_cad/nist_ftc_10_asme1_rb_cr10030.prt.10",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1157355,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-10/otros_cad/nist_ftc_10_asme1_rb_cr4050_ra.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1107625,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-10/otros_cad/nist_ftc_10_asme1_rb_ct5290_ra.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 1865490,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-10/otros_cad/nist_ftc_10_asme1_rb_sw1802.SLDPRT",
+   "tipo": ".sldprt",
+   "rol": "3d_nativo",
+   "bytes": 977559,
+   "info": {
+    "cad": "SolidWorks"
+   }
+  },
+  {
+   "ruta": "FTC-10/stc/INV_nist_ftc_10_asme1_2024.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 1199616,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "FTC-10/stc/nist_stc_10_asme1_ap242-e2.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 4875056,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 3 1 4 }",
+    "ap": "AP242",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 112,
+    "pmi_cotas": 27,
+    "pmi_tolerancias": 85,
+    "pmi_grafica": 204
+   }
+  },
+  {
+   "ruta": "FTC-10/stc/otros_cad/nist_stc_10_asme1_cr10030.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1097862,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-10/stc/otros_cad/nist_stc_10_asme1_NX2027.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 7928359,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-10/stc/otros_cad/nist_stc_10_asme1_V56R2023.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 1718333,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-10/stc/STC_10.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 8139021,
+   "info": {
+    "paginas": 6,
+    "hoja": "Carta",
+    "clase": "3d",
+    "numeros_texto": 0,
+    "trazos": 2,
+    "glifos_trazo": 0,
+    "productor": "HOOPS Publish 14.2"
+   }
+  },
+  {
+   "ruta": "FTC-11/INV_nist_ftc_11_asme1_2021.ipt",
+   "tipo": ".ipt",
+   "rol": "3d_nativo",
+   "bytes": 212992,
+   "info": {
+    "cad": "Inventor"
+   }
+  },
+  {
+   "ruta": "FTC-11/nist_ftc_11_asme1_ap242-e2.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 1946454,
+   "info": {
+    "esquema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }",
+    "ap": "AP242",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 18,
+    "pmi_cotas": 6,
+    "pmi_tolerancias": 12,
+    "pmi_grafica": 28
+   }
+  },
+  {
+   "ruta": "FTC-11/nist_ftc_11_asme1_rb.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 73748,
+   "info": {
+    "paginas": 2,
+    "hoja": "Carta",
+    "clase": "vectorial_trazos",
+    "numeros_texto": 13,
+    "trazos": 2740,
+    "glifos_trazo": 380,
+    "productor": "Acrobat Distiller 11.0 (Windows)"
+   }
+  },
+  {
+   "ruta": "FTC-11/nist_ftc_11_asme1_rb.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 7652,
+   "info": {
+    "esquema": "CONFIG_CONTROL_DESIGN",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "FTC-11/nist_ftc_11_asme1_rb_elem_ids.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 369834,
+   "info": {}
+  },
+  {
+   "ruta": "FTC-11/nist_ftc_11_asme1_rb_fsi.pdf",
+   "tipo": ".pdf",
+   "rol": "documentacion",
+   "bytes": 94608,
+   "info": {}
+  },
+  {
+   "ruta": "FTC-11/otros_cad/nist_ftc_11_asme1_ct5315_rb.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 627895,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-11/otros_cad/nist_ftc_11_asme1_nx1980_rb.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 859943,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-11/otros_cad/nist_ftc_11_asme1_rb_ap203_geom.stp",
+   "tipo": ".stp",
+   "rol": "3d_neutro",
+   "bytes": 7634,
+   "info": {
+    "esquema": "CONFIG_CONTROL_DESIGN",
+    "ap": "AP203",
+    "unidad": "mm",
+    "solidos": 1,
+    "solidos_teselados": 0,
+    "pmi_semantica": 0,
+    "pmi_cotas": 0,
+    "pmi_tolerancias": 0,
+    "pmi_grafica": 0
+   }
+  },
+  {
+   "ruta": "FTC-11/otros_cad/nist_ftc_11_asme1_rb_cr10030.prt.2",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 376886,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-11/otros_cad/nist_ftc_11_asme1_rb_cr4050_ra.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 354529,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "FTC-11/otros_cad/nist_ftc_11_asme1_rb_ct5290_ra.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 569878,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  },
+  {
+   "ruta": "FTC-11/otros_cad/nist_ftc_11_asme1_rb_sw1802.SLDPRT",
+   "tipo": ".sldprt",
+   "rol": "3d_nativo",
+   "bytes": 269897,
+   "info": {
+    "cad": "SolidWorks"
+   }
+  },
+  {
+   "ruta": "HTC/HTC Explanation of Modeling Features and Annotations.pptx",
+   "tipo": ".pptx",
+   "rol": "documentacion",
+   "bytes": 2984616,
+   "info": {}
+  },
+  {
+   "ruta": "HTC/NIST_HTC_20240531.pdf",
+   "tipo": ".pdf",
+   "rol": "plano_2d",
+   "bytes": 901881,
+   "info": {
+    "paginas": 11,
+    "hoja": "190x254 mm",
+    "clase": "raster",
+    "numeros_texto": 22,
+    "trazos": 99,
+    "glifos_trazo": 0,
+    "productor": "Adobe PDF Library 24.2.207"
+   }
+  },
+  {
+   "ruta": "HTC/otros_cad/nist_htc_creo_10020_20240530.prt.1",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 1284332,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "HTC/otros_cad/NIST_HTC_NX2027_20240531.prt",
+   "tipo": ".prt",
+   "rol": "3d_nativo",
+   "bytes": 8634760,
+   "info": {
+    "cad": "NX/Creo"
+   }
+  },
+  {
+   "ruta": "HTC/otros_cad/nist_htc_V56R2023_20240530.CATPart",
+   "tipo": ".catpart",
+   "rol": "3d_nativo",
+   "bytes": 1626263,
+   "info": {
+    "cad": "CATIA V5"
+   }
+  }
+ ]
+}

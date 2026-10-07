@@ -1,0 +1,20 @@
+{
+ "descripcion": "Planos del concurso SOLIDWORKS Model Mania (2001-2025): cada año, un plano acotado de una pieza que los participantes deben modelar (fase 1) y una modificación (fase 2). Descargados automáticamente el 2026-10-06 desde el archivo del blog: 38 archivos, 21 años (la página no enlaza los planos de 2000, 2016, 2018, 2019 y 2020).",
+ "origen": "https://blogs.solidworks.com/products/solidworks/26-years-of-model-mania",
+ "licencia": "Propiedad de Dassault Systèmes SolidWorks. El cajetín prohíbe la reproducción sin permiso escrito y el blog prohíbe el uso comercial. Uso interno de evaluación (sin fines comerciales); NO se reproducen en la memoria.",
+ "formato": "2001-2022: imágenes JPG (lado mayor 1.005-3.300 px); 2023-2025: PDF vectorial con texto extraíble y vistas sombreadas en imagen.",
+ "estilo": "ASME, tercer diedro, en mm (comprobado en 2010, 2024 y 2025; [verificar] el resto), vistas ortográficas + isométricas sombreadas, cotas con valores, notas de redondeos «TYP». Planos para modelar: completos en geometría, sin tolerancias de fabricación.",
+ "grado": "SOLO-PLANO",
+ "reason": "Plano humano sin el 3D: para tener el par hay que modelar la pieza en Inventor a partir del plano (o usar un modelo de la comunidad, nunca como verdad).",
+ "piezas": [
+  {"anio": 2010, "nombre": "Swing arm", "familia_tfg": "soportes (brazo)", "archivos": ["2010/Model-Mania-2010-Phase-1.jpg", "2010/Model-Mania-2010-Phase-2.jpg"]},
+  {"anio": 2024, "nombre": "soporte con nervio, cilindro Ø20 y taladros", "familia_tfg": "soportes", "archivos": ["2024/model-mania-2024.pdf"]},
+  {"anio": 2025, "nombre": "pieza prismática con secciones A-A y B-B", "familia_tfg": "[verificar]", "archivos": ["2025/mm25-p1-1.pdf", "2025/mm25-p2.pdf"]},
+  {"anio": "2001-2009, 2011-2015, 2017, 2021-2023", "nombre": "[verificar al revisar]", "familia_tfg": "[verificar]", "archivos": "ver inventario.json"}
+ ],
+ "uso": "Validador B por intención y por estilo de colocación en soportes y piezas prismáticas (familias con menos referencias). Requiere transcribir las cotas (JPG) o extraerlas del PDF (2023-2025).",
+ "pendiente": [
+  "Revisar los 21 años y anotar forma, familia y unidades.",
+  "Elegir 3-5 soportes y modelarlos en Inventor para tener el par 3D ↔ plano."
+ ]
+}
