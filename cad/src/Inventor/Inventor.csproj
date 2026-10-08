@@ -5,6 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>InventorDrawingAutomation.Inventor</RootNamespace>
+    <!-- TFG (E-066): nombre único. «Inventor» chocaba dentro del proceso de Inventor con Inventor.exe (BadImageFormatException). -->
+    <AssemblyName>InventorDrawingAutomation.Inventor</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>

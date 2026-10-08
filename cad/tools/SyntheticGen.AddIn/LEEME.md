@@ -26,6 +26,27 @@ Es una herramienta de **demostración**. Trabaja en el hilo de Inventor y bloque
 
 Para desinstalarlo, borra el `.addin` de esa carpeta.
 
+## Resultado y prueba automática (E-066)
+
+Cada ejecución deja `<Salida>\_ultimo_resultado.json` con:
+
+- el estado (`ok`, `incompleto`, `error`, `sin_familia`…);
+- la carpeta del plano, el IDW y el informe;
+- el error, si lo hay, y el registro completo.
+
+Si el botón se ejecuta desde la API con `SilentOperation = true`, el complemento no muestra ningún diálogo ni abre el navegador. Así, una prueba automática no depende de que alguien cierre mensajes:
+
+```powershell
+$app = [Runtime.InteropServices.Marshal]::GetActiveObject("Inventor.Application")
+$doc = $app.Documents.Open("<pieza propia>.ipt", $true); $doc.Activate()
+$app.SilentOperation = $true
+$app.CommandManager.ControlDefinitions.Item("TFG.GenerarPlano").Execute2($true)
+$app.SilentOperation = $false
+Get-Content "$env:USERPROFILE\Documents\Planos TFG\_ultimo_resultado.json"
+```
+
+Para recompilar el complemento hay que cerrar Inventor, porque bloquea la DLL cargada.
+
 ## Probar sin instalar
 
 La misma lógica se puede usar desde la consola:

@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-065 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-066 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -77,7 +77,7 @@ Por orden de impacto en el TFG:
 | A9 | ~~Restaurar «Suspender» al cerrar la tapa~~ ✅ **Hecho y verificado el 2026-09-30** (0x00000001 enchufado y con batería) | — | Para volver a trabajar desatendido: README, «Trabajo desatendido», punto 1 |
 | A10 | **Entrevistar a 10 oficinas técnicas o talleres** (orientación a la venta, E-044) | Comprobar si hay demanda antes de invertir más; da contexto real para el TFG | Preguntas en `docs/PLAN_COMERCIAL.md`, fase 0 |
 | A11 | **Buscar una empresa para un piloto** (Inventor, familias repetitivas) | Validación con un caso real y primer cliente | Tras acordarlo con el tutor (duda 18); acuerdo de confidencialidad |
-| A13 | **Instalar y probar el complemento de Inventor (V7, E-057)** | Primera demostración «botón → plano + informe» | `cad/tools/SyntheticGen.AddIn/LEEME.md`: compilar en Release y copiar el `.addin` a `%APPDATA%\Autodesk\Inventor 2027\Addins\`. Para demostraciones comerciales, usar piezas propias, nunca de `dataset/externo` |
+| A13 | ~~**Instalar y probar el complemento de Inventor (V7, E-057)**~~ ✅ instalado por el autor el 2026-10-08 y probado (E-066) | Primera demostración «botón → plano + informe» | `cad/tools/SyntheticGen.AddIn/LEEME.md`: compilar en Release y copiar el `.addin` a `%APPDATA%\Autodesk\Inventor 2027\Addins\`. Para demostraciones comerciales, usar piezas propias, nunca de `dataset/externo` |
 | A12 | **Medir tiempos (V1, E-048):** delinear a mano y revisar planos generados, al menos 5 piezas por familia y modo, en dos grupos cruzados | Primer dato de tiempo ahorrado para el TFG y para la venta | `docs/PROTOCOLO_MEDIDA_TIEMPO.md`; registros en `benchmark/tiempos/registros/`; resumen con `python scripts/validacion/tiempos.py` |
 
 **Referencias externas (E-032):** piloto con 3 piezas de TraceParts, descargadas a mano por el autor (`dataset/externo/`). Leister 125.316: GOLD-A. HepcoMotion: SILVER-catálogo. ANR: solo 3D. **Leister (E-033):** 13 piezas en `dataset/externo/leister/`, 11 GOLD-A validadas. El fabricante no publica el STEP de 107.254 ni el PDF 2D de 179.537 (comprobado por el autor): 107.254 queda como solo plano y 179.537 se compara desde su DXF. **Comparación con las reglas (E-034/E-035):** 13 planos; las reglas reproducen el 70 % de lo que acota el delineante (87 % con formas equivalentes) y el delineante pone el 48 % de lo que acotarían las reglas. Colocación revisada (`experiments/referencias_externas/colocacion.md`): difieren la posición de los Ø, la orientación del texto, las cotas dentro de la vista y la isométrica. Faltan en las reglas: Ø de conos, entrecaras (SW), patrón cuadrado, rosca por designación; sobra en planos de cliente: espesor del ala y escalones pequeños. Informe en `experiments/referencias_externas/resultados.md`. Siguiente: decidir con el tutor qué se adopta (`docs/DUDAS_TUTOR.md`).
@@ -188,7 +188,7 @@ Pendiente:
      - chaflanes interiores y agujeros escalonados en bridas y casquillos, y escuadras de chapa plegada (las extruidas, ✅ E-062);
      - agujeros interiores en los ejes y entrecaras (V5);
      - las roscas de un STEP.
-8. **V7:** complemento mínimo de Inventor para las demostraciones. ◐ E-057: compilado (`cad/tools/SyntheticGen.AddIn`). **Falta** instalarlo y probarlo (A13).
+8. **V7:** complemento mínimo de Inventor para las demostraciones. ✅ E-057 y E-066: instalado y probado. «Generar plano» hace el plano de una pieza propia en 5 s, con su informe. **Falta:** probarlo con usuarios.
 
 **Aplazados:**
 - casos sueltos de colocación (D2 y D6) y la corrección de `SnapshotReader` (E-043), salvo que sirvan a V2/D3 o V5;
@@ -246,6 +246,12 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-08 (E-066):**
+
+- **Complemento de Inventor (V7) instalado y probado:** EJE-S-0001 en 5 s, «ok», 21 de 21 cotas comprobadas y QA 100.
+  - Se renombraron las bibliotecas reutilizadas (`InventorDrawingAutomation.Inventor/Core`): «Inventor.dll» chocaba con Inventor.exe.
+  - Prueba automática sin diálogos: ejecutar `TFG.GenerarPlano` con SilentOperation y leer `Documentos\Planos TFG\_ultimo_resultado.json`.
 
 **Actualización del 2026-10-08 (E-065):**
 

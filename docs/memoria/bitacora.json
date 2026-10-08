@@ -3986,6 +3986,55 @@
         "experiments/estilo/confianza_v11.md, experiments/estilo/confianza_v11.json"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-066",
+      "fecha": "2026-10-08",
+      "titulo": "Complemento de Inventor instalado y probado (V7)",
+      "fase": "Lectura de piezas de cliente — demostración",
+      "contexto": "El complemento de E-057 estaba compilado, pero sin probar dentro de Inventor. El autor lo instaló (tarea A13) y se probó.",
+      "pasos": [
+        "Instalación por el autor: compilación en Release y copia del manifiesto .addin a %APPDATA%\\Autodesk\\Inventor 2027\\Addins.",
+        "Primera prueba con una pieza propia (EJE-S-0001). La familia se detectó bien, pero el plano falló.",
+        "Las dos bibliotecas reutilizadas de 3DDescomposer se renombran: Inventor.dll pasa a InventorDrawingAutomation.Inventor.dll y Core.dll a InventorDrawingAutomation.Core.dll.",
+        "Modo sin diálogos. Si el botón se ejecuta desde la API con SilentOperation activado, el complemento no muestra ninguna ventana. Además escribe siempre <Salida>\\_ultimo_resultado.json, con el estado, la carpeta, el plano, el informe, el error y el registro. Así la prueba se hace de principio a fin sin que nadie tenga que cerrar mensajes.",
+        "Prueba automática: activar el complemento si hace falta, abrir la pieza, ejecutar el comando TFG.GenerarPlano (ControlDefinition.Execute2) en modo silencioso y leer _ultimo_resultado.json."
+      ],
+      "decisiones": [
+        {
+          "decision": "Renombrar las bibliotecas reutilizadas en lugar de reconducir la carga de ensamblados dentro del complemento.",
+          "justificacion": "Un nombre único evita el choque en cualquier proceso y no añade código de carga. Solo cambia el nombre del archivo compilado, no el código reutilizado."
+        },
+        {
+          "decision": "Mantener los diálogos cuando una persona pulsa el botón.",
+          "justificacion": "En una demostración el usuario tiene que ver el estado; en las pruebas automáticas basta el archivo de resultado."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Dentro de Inventor, el plano fallaba con BadImageFormatException al cargar el ensamblado «Inventor».",
+          "solucion": ".NET buscaba primero en la carpeta de Inventor y encontraba Inventor.exe, que es nativo. Desde la consola no ocurría. Se resolvió con el cambio de nombre."
+        },
+        {
+          "problema": "Los mensajes de error del complemento esperaban a que alguien los cerrara.",
+          "solucion": "Modo sin diálogos y archivo de resultado (pasos)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Complemento instalado, con la pieza propia EJE-S-0001.",
+          "resultado": "Se carga al arrancar Inventor. «Generar plano» tarda 5 s y deja el plano en estado «ok», con 21 de 21 cotas comprobadas en el modelo y QA 100. Abre el IDW en Inventor y genera el informe de justificación."
+        },
+        {
+          "prueba": "La consola con las bibliotecas renombradas.",
+          "resultado": "Mismo plano de EJE-S-0001 (QA 100). C# 27/27."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen.AddIn/Complemento.cs, cad/tools/SyntheticGen.AddIn/LEEME.md",
+        "cad/src/Inventor/Inventor.csproj, cad/src/Core/Core.csproj (AssemblyName)"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

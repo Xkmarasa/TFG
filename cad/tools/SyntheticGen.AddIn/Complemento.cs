@@ -69,19 +69,23 @@ public class Complemento : ApplicationAddInServer
     void Ejecutar(NameValueMap contexto)
     {
         if (app == null) return;
-        if (app.ActiveDocument is not PartDocument pieza)
-        {
-            MessageBox.Show("Abre una pieza (.ipt) antes de generar su plano.", "Planos TFG"); return;
-        }
-        if (string.IsNullOrEmpty(pieza.FullFileName))
-        {
-            MessageBox.Show("Guarda la pieza antes de generar su plano.", "Planos TFG"); return;
-        }
+        // Ejecutado desde la API con SilentOperation (pruebas automáticas): ningún diálogo que espere a una persona. El
+        // resultado queda siempre en <Salida>\_ultimo_resultado.json, se pulse el botón a mano o no.
+        var silencio = app.SilentOperation;
+        var interactivo = !silencio;
         var cfg = Cargar();
         var log = new StringBuilder();
-        var silencio = app.SilentOperation;
+        var resultado = new Dictionary<string, object?> { ["fecha"] = DateTime.Now.ToString("s"), ["interactivo"] = interactivo };
+        void Avisar(string msg)
+        {
+            resultado["mensaje"] = msg;
+            if (interactivo) MessageBox.Show(msg, "Planos TFG");
+        }
         try
         {
+            if (app.ActiveDocument is not PartDocument pieza) { resultado["estado"] = "sin_pieza"; Avisar("Abre una pieza (.ipt) antes de generar su plano."); return; }
+            if (string.IsNullOrEmpty(pieza.FullFileName)) { resultado["estado"] = "sin_guardar"; Avisar("Guarda la pieza antes de generar su plano."); return; }
+            resultado["pieza"] = pieza.FullFileName;
             if (!string.IsNullOrEmpty(cfg.Perfil)) Opciones.Perfil = PerfilEstilo.Cargar(cfg.Perfil);
             var entrada = Path.Combine(cfg.Salida, "_entrada");
             Directory.CreateDirectory(entrada);
@@ -92,11 +96,13 @@ public class Complemento : ApplicationAddInServer
             app.SilentOperation = silencio;
             if (hechos.Count == 0)
             {
-                MessageBox.Show("No se ha reconocido la familia de la pieza (eje, casquillo o placa).\n\n" + log, "Planos TFG"); return;
+                resultado["estado"] = "sin_familia";
+                Avisar("No se ha reconocido la familia de la pieza (eje, casquillo, placa, brida o escuadra).\n\n" + log); return;
             }
             var (dir, estado) = hechos[0];
             var id = Path.GetFileName(dir);
             var idw = Path.Combine(dir, id + ".idw");
+            resultado["estado"] = estado; resultado["carpeta"] = dir; resultado["idw"] = File.Exists(idw) ? idw : null;
             string? html = null;
             if (cfg.Python is { } py && cfg.Repositorio is { } repo && File.Exists(py))
             {
@@ -107,16 +113,29 @@ public class Complemento : ApplicationAddInServer
                 var cand = Path.Combine(informes, Path.GetFileName(Path.GetDirectoryName(dir)!), id + ".html");
                 if (File.Exists(cand)) html = cand;
             }
+            resultado["informe"] = html;
             if (File.Exists(idw)) app.Documents.Open(idw, true);
-            if (html != null) Process.Start(new ProcessStartInfo(html) { UseShellExecute = true });
+            if (html != null && interactivo) Process.Start(new ProcessStartInfo(html) { UseShellExecute = true });
             File.WriteAllText(Path.Combine(dir, "complemento.log"), log.ToString(), new UTF8Encoding(false));
             if (estado != "ok")
-                MessageBox.Show($"Plano generado con estado «{estado}». Revisa el informe y los avisos de la lectura.\n\n{dir}", "Planos TFG");
+                Avisar($"Plano generado con estado «{estado}». Revisa el informe y los avisos de la lectura.\n\n{dir}");
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"No se pudo generar el plano: {ex.Message}\n\n{log}", "Planos TFG");
+            resultado["estado"] = "error"; resultado["error"] = ex.ToString();
+            Avisar($"No se pudo generar el plano: {ex.Message}\n\n{log}");
         }
-        finally { app.SilentOperation = silencio; }
+        finally
+        {
+            app.SilentOperation = silencio;
+            resultado["log"] = log.ToString();
+            try
+            {
+                Directory.CreateDirectory(cfg.Salida);
+                File.WriteAllText(Path.Combine(cfg.Salida, "_ultimo_resultado.json"),
+                    JsonSerializer.Serialize(resultado, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+            }
+            catch { }
+        }
     }
 }

@@ -5,6 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>InventorDrawingAutomation.Core</RootNamespace>
+    <!-- TFG (E-066): nombre único dentro del proceso de Inventor (ver Inventor.csproj). -->
+    <AssemblyName>InventorDrawingAutomation.Core</AssemblyName>
   </PropertyGroup>
 
 </Project>
