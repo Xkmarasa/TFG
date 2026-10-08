@@ -123,3 +123,5 @@ La reorientación está integrada en la documentación del TFG desde la entrada 
 - **Dudas para el tutor:** 11, 15 y 18.
 
 Precios, clientes y estrategia siguen solo en este documento.
+
+**Propiedad del producto (2026-10-08):** `docs/AUDITORIA_PROPIEDAD.md`. Inventaría código, datos, modelos y dependencias, y da un plan para que lo que se venda sea 100 % del autor. El punto principal: parte del código reutilizado de 3DDescomposer que usa el producto lleva criterios medidos en planos de la empresa con la que se hizo, y hay que sustituirlo por código propio.

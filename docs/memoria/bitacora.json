@@ -4035,6 +4035,51 @@
         "cad/src/Inventor/Inventor.csproj, cad/src/Core/Core.csproj (AssemblyName)"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-067",
+      "fecha": "2026-10-08",
+      "titulo": "Auditoría de propiedad del producto y A/B sin el optimizador reutilizado",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Para vender el resultado, lo que se entregue tiene que ser del autor: código, modelos, datos y dependencias. El TFG reutiliza código de 3DDescomposer, el proyecto previo del autor, que se desarrolló con planos de una empresa. Conviene saber qué parte de ese código usa el producto y si lleva conocimiento derivado de esos planos.",
+      "pasos": [
+        "Inventario de código, datos, modelos y dependencias (docs/AUDITORIA_PROPIEDAD.md), con las licencias de las dependencias leídas de los metadatos instalados.",
+        "Componentes reutilizados que usa el producto: optimizador de colocación, ayudantes de colocación (lectura de obstáculos y aplicación de posiciones), QA, lector de la hoja y extractor de rasgos. Se distinguen las utilidades genéricas de los componentes con criterios medidos en los planos de la empresa (comentarios como «medido en el corpus del delineante» o «los 227 del delineante»).",
+        "Opción --sin-optimizador: la colocación global usa solo el Colocador y la reparación propios (Medidor), sin el optimizador reutilizado.",
+        "A/B de los 240 planos con las mismas semillas y el mismo QA, frente al dataset v1.0."
+      ],
+      "decisiones": [
+        {
+          "decision": "Separar en la auditoría utilidades genéricas y componentes con conocimiento de la empresa.",
+          "justificacion": "Las primeras son geometría y lectura de Inventor, sin datos de la empresa, y son del autor si 3DDescomposer lo es. Las segundas llevan criterios y números medidos en los planos de la empresa y no deben llegar al producto."
+        },
+        {
+          "decision": "Medir antes de quitar el optimizador.",
+          "justificacion": "Si no aportara, bastaría con apagarlo. Si aporta, hay que sustituirlo por uno propio, y conviene saber en qué casos."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Sin el optimizador reutilizado, los ejes y las placas pierden algo de calidad.",
+          "solucion": "La pérdida es por cruces de líneas, sobre todo cuando las series X e Y se encuentran en la misma esquina. El optimizador los evitaba metiendo las cotas cortas dentro de la placa. Queda programar una resolución de cruces propia [PENDIENTE]."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B sin el optimizador reutilizado (240 planos).",
+          "resultado": "Bridas, casquillos y escuadras (110 planos): iguales. Ejes: de 99,3 a 98,8 (15 peores, casi todos de 100 a 98). Placas: de 99,5 a 97,8 (17 peores; las peores, de 96 a 70 y de 100 a 82–84). Planos con cruces de líneas: ejes de 16 a 31 y placas de 11 a 23. Las restricciones duras no empeoran: textos sobre líneas, solapes y fuera de hoja, igual."
+        },
+        {
+          "prueba": "Licencias de las dependencias.",
+          "resultado": "Las del producto son permisivas (BSD, MIT, Apache). PyMuPDF (AGPL-3.0) solo se usa en scripts de validación del TFG."
+        }
+      ],
+      "referencias": [
+        "docs/AUDITORIA_PROPIEDAD.md",
+        "experiments/perfil_estilo/AB_sin_optimizador.md",
+        "cad/tools/SyntheticGen/Pipeline.cs (Opciones.SinOptimizador)"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

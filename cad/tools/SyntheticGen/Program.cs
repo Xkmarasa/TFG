@@ -8,6 +8,7 @@ void Log(string m) => Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] {m}");
 
 var mode = args.Length > 0 ? args[0] : "--help";
 Opciones.V09 = args.Contains("--v09");
+Opciones.SinOptimizador = args.Contains("--sin-optimizador");
 var iPerfil = Array.IndexOf(args, "--perfil");
 if (iPerfil >= 0)
 {

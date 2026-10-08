@@ -351,6 +351,9 @@ public static class Opciones
 {
     /// <summary>--v09: generador anterior (sin capa de intención ni colocación global), para comparaciones A/B.</summary>
     public static bool V09;
+    /// <summary>--sin-optimizador (E-067): sin el optimizador de colocación reutilizado de 3DDescomposer; solo la colocación
+    /// del Colocador y la reparación propias (Medidor). Para medir si el producto puede prescindir de él.</summary>
+    public static bool SinOptimizador;
     /// <summary>--perfil &lt;archivo.json&gt;: perfil de estilo de la empresa (V3). Por defecto, el de SyntheticGen 1.0.</summary>
     public static PerfilEstilo Perfil = PerfilEstilo.Defecto;
 }

@@ -150,17 +150,20 @@ public static class Pipeline
                 for (var j = 0; j < obs.Count; j++)
                     if (obs[j].Invades(items[i].Box, 0.0))
                         log($"    [debug] {regs.First(r => r.Dim == orden[i]).Id} invade obstáculo {j} ({obs[j].Bounds.MinX:0.0},{obs[j].Bounds.MinY:0.0})–({obs[j].Bounds.MaxX:0.0},{obs[j].Bounds.MaxY:0.0}) segs={obs[j].Segments.Count} · caja ({items[i].Box.MinX:0.00},{items[i].Box.MinY:0.00})–({items[i].Box.MaxX:0.00},{items[i].Box.MaxY:0.00})");
-        var res = DimensionLayoutOptimizer.Arrange(items, settings);
+        var medidor = new Medidor(k.Sheet, orden, obs, util, CajasAnotacion(k.Sheet));
+        DimensionLayoutOptimizer.Result? res = null;
+        var revertidas = 0;
+        if (!Opciones.SinOptimizador)
+        {
+        res = DimensionLayoutOptimizer.Arrange(items, settings);
 
         // GUARDIA de realidad: el optimizador decide con la caja de texto PREVISTA, pero al mover el texto de un radio o
         // de un Ø Inventor lo reorienta y la caja real cambia. Se miden las violaciones duras (Medidor) con la caja y las
         // líneas REALES antes y después de aplicar; si un movimiento deja su cota peor que estaba, se deshace.
-        var medidor = new Medidor(k.Sheet, orden, obs, util, CajasAnotacion(k.Sheet));
         var violAntes = orden.ToDictionary(d => d, d => medidor.Violaciones(d));
         DrawingLayoutHelpers.ApplyDimensionArrangement(k.App, orden, res, m => log("    " + m), "[colocación]");
         try { k.Sheet.Update(); } catch { }
         foreach (var d in orden) medidor.Refrescar(d);
-        var revertidas = 0;
         for (var i = 0; i < orden.Count; i++)
         {
             if (res.Placements[i].Dx == 0 && res.Placements[i].Dy == 0) continue;
@@ -179,6 +182,7 @@ public static class Pipeline
             try { k.Sheet.Update(); } catch { }
             foreach (var d in orden) medidor.Refrescar(d);
             log($"    guardia: {revertidas} movimiento(s) deshecho(s) por empeorar la posición real");
+        }
         }
 
         // REPARACIÓN: las cotas que aún incumplen una restricción dura (incluida la regla «ningún número sobre líneas ni
@@ -202,8 +206,8 @@ public static class Pipeline
             }
             catch { }
         }
-        var resumen = new ResumenColocacion(dims.Count, movidas, Math.Round(res.InitialScore, 1), Math.Round(res.FinalScore, 1), res.UnresolvedConflicts, res.LineCrossings, revertidas, reparadas, pendientes);
-        log($"    colocación global: {movidas}/{dims.Count} cotas movidas · coste {resumen.CosteInicial} → {resumen.CosteFinal} · cruces {res.LineCrossings} · reparadas {reparadas} · con violación dura {pendientes}");
+        var resumen = new ResumenColocacion(dims.Count, movidas, Math.Round(res?.InitialScore ?? 0, 1), Math.Round(res?.FinalScore ?? 0, 1), res?.UnresolvedConflicts ?? 0, res?.LineCrossings ?? 0, revertidas, reparadas, pendientes);
+        log($"    colocación global{(res == null ? " (sin el optimizador reutilizado)" : "")}: {movidas}/{dims.Count} cotas movidas · coste {resumen.CosteInicial} → {resumen.CosteFinal} · cruces {res?.LineCrossings ?? 0} · reparadas {reparadas} · con violación dura {pendientes}");
         return resumen;
     }
 
