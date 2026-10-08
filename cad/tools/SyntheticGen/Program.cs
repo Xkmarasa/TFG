@@ -59,10 +59,10 @@ switch (mode)
     case "--plano-auto":
         PlanoPieza.PlanoAuto(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;
-    case "--leer-eje" or "--leer-casquillo" or "--leer-placa" or "--leer-brida":
+    case "--leer-eje" or "--leer-casquillo" or "--leer-placa" or "--leer-brida" or "--leer-escuadra":
         PlanoPieza.Leer(app, mode[7..], Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;
-    case "--plano-eje" or "--plano-casquillo" or "--plano-placa" or "--plano-brida":
+    case "--plano-eje" or "--plano-casquillo" or "--plano-placa" or "--plano-brida" or "--plano-escuadra":
         PlanoPieza.Plano(app, mode[8..], Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;
     case "--probe-hole":

@@ -350,12 +350,13 @@ Con las placas, la familia en la que el perfil decide toda la colocación:
 
 Un delineante es mucho menos regular que un perfil generado, y la confianza lo refleja. [PENDIENTE: validar con planos de un autor o de una empresa, separados por autor (duda 11).]
 
-## Planos de piezas leídas de su geometría (E-051, E-052, E-056, E-057, E-059 a E-061)
+## Planos de piezas leídas de su geometría (E-051, E-052, E-056, E-057, E-059 a E-062)
 
 - **Ejes sintéticos.** El lector recupera exactamente los parámetros de los 50 ejes, comparados con los de su `pieza.json` (±0,01 mm). Los planos hechos desde la lectura coinciden con los originales, salvo el símbolo de rugosidad del asiento con ajuste: el ajuste h6 no está en la geometría y se añade al revisar. Su puntuación es igual o mejor en los 50.
 - **Casquillos (E-052).** Se añadió la lectura de casquillos y tubos. Recupera exactamente los 20 casquillos sintéticos, y sus planos desde la lectura son iguales a los originales.
 - **Placas (E-056).** Lee exactamente 66 de las 80 placas sintéticas. Las otras 14 solo difieren en la broca de los taladros roscados, porque la tabla de roscas de Inventor da 6,75 y 10,25 mm para M8 y M12 donde el generador usa 6,8 y 10,2. Los 80 planos hechos desde la lectura son iguales a los originales.
 - **Bridas (E-059).** Lee exactamente las 50 bridas sintéticas, y sus 50 planos desde la lectura son iguales a los originales.
+- **Escuadras (E-062).** Lee exactamente las 40 escuadras sintéticas, y sus 40 planos desde la lectura son iguales a los originales. Con ello, la detección acierta la familia de las 240 piezas sintéticas.
 - **Piezas reales.** Se probó con las 12 piezas de revolución de Precious Plastic, leídas con las dos familias, y ninguna es un eje o un casquillo «de libro». El lector no inventa nada:
   - en 4 hace un plano sin elementos sin reconocer: dos varillas, un tubo y un tubo largo al que le falta la longitud total;
   - en 7 hace el plano y lo marca «incompleto», con la lista de lo que no reconoce (agujeros, entrecaras, superficies libres);
@@ -392,7 +393,7 @@ El informe de justificación marca «Revisar» cuando falta una cota prevista o 
 
 No hay errores, pero sí avisos de líneas que se cruzan: con muchos taladros dispersos, la acotación en paralelo deja de ser legible. Es el caso en que los delineantes usan una tabla de taladros o cotas por coordenadas. Ahora se hace el plano de las 25 placas reales: 1 «ok» y 24 «incompletas», porque su contorno tiene pestañas y entallas. Las de pocos taladros sacan de 88 a 100 de QA; las perforadas, de 0 a 54.
 
-**Tabla de taladros (E-061).** Con las mismas semillas, la tabla sube la puntuación media de las 40 placas generales de 82,0 a 99,3: 32 mejoran, 8 quedan igual y ninguna empeora. Las 80 placas en rejilla no cambian. En las 25 placas reales, la media pasa de 81,3 a 96,7, con todas las filas de las tablas validadas en la vista. Además, se vio que muchos de los «taladros» de esas placas eran entallas semicirculares de las pestañas: ahora se informan como no reconocidas y el plano lo indica.
+**Tabla de taladros (E-061).** Con las mismas semillas, la tabla sube la puntuación media de las 40 placas generales de 82,0 a 99,3: 32 mejoran, 8 quedan igual y ninguna empeora. Las 80 placas en rejilla no cambian. En las 25 placas reales, la media pasa de 81,3 a 96,7, con todas las filas de las tablas validadas en la vista. Además, se vio que muchos de los «taladros» de esas placas eran entallas semicirculares de las pestañas: ahora se informan como no reconocidas y el plano lo indica. Con la placa general, las piezas reales de Precious Plastic reconocidas por completo pasan de 11 a 20 de 119 (E-062).
 
 Para un piloto, esto indica que hace falta:
 

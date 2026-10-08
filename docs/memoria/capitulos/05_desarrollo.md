@@ -197,7 +197,7 @@ También registra el estilo del texto de Ø y radios, las notas y las rugosidade
 
 **Estimación.** Las cotas paralelas de cada lado de cada vista se agrupan en filas. De cada serie salen la primera fila, los pasos y un voto de lado. Ese voto solo cuenta si ninguno de los dos lados posibles tiene una vista vecina, porque entonces el lado lo impone la composición y no el estilo. Los parámetros categóricos salen de la mayoría. El resultado se puede cargar directamente en el generador.
 
-## Plano de una pieza que el generador no ha modelado (E-051, E-052, E-056, E-057, E-059 a E-061)
+## Plano de una pieza que el generador no ha modelado (E-051, E-052, E-056, E-057, E-059 a E-062)
 
 Para trabajar con piezas de un cliente, el generador tiene que leer de su geometría los parámetros de la familia. Se empezó por los ejes, con reglas geométricas explícitas. El lector toma el eje de revolución del cilindro mayor y clasifica cada cara de la B-rep:
 
@@ -209,7 +209,7 @@ Para trabajar con piezas de un cliente, el generador tiene que leer de su geomet
 
 Lo que no encaja se informa como «no reconocido». Con una pieza de terceros se trabaja sobre una copia, que se gira si hace falta para que el eje quede horizontal y el chavetero hacia arriba. El plano se hace con el mismo pipeline que el de las piezas sintéticas, y si queda algo sin reconocer se marca «incompleto» (Figura 3).
 
-Después se añadieron los casquillos (E-052) y las placas (E-056). La placa se lee tal como la dibuja el generador: espesor, rejilla simétrica de 2 × N taladros, agujero central, cajera centrada y radios de esquina. En los taladros roscados, Inventor modela el diámetro menor de la rosca, así que la broca se toma de la información de rosca y no de la geometría. Por último se añadieron las bridas (E-059): disco, cubo, agujero central, taladros equidistantes en una circunferencia primitiva (con su cajeado, si lo tienen) y chaflán exterior. Solo las escuadras quedan sin lector.
+Después se añadieron los casquillos (E-052) y las placas (E-056). La placa se lee tal como la dibuja el generador: espesor, rejilla simétrica de 2 × N taladros, agujero central, cajera centrada y radios de esquina. En los taladros roscados, Inventor modela el diámetro menor de la rosca, así que la broca se toma de la información de rosca y no de la geometría. Por último se añadieron las bridas (E-059): disco, cubo, agujero central, taladros equidistantes en una circunferencia primitiva (con su cajeado, si lo tienen) y chaflán exterior. Por último, las escuadras en L (E-062): el eje de extrusión es el único con dos caras planas en los extremos, y en cada eje del perfil los tres niveles de caras dan el espesor y la esquina exterior. Las cinco familias tienen ya lector.
 
 **Placa general (E-060).** Las placas reales no tienen la rejilla simétrica de la familia. La placa admite ahora una lista de taladros por coordenadas: si los taladros no forman la rejilla, el lector describe cada uno por su posición, su Ø y su rosca. Las intenciones acotan cada coordenada distinta desde los cantos (R-P2) y ponen una nota por grupo de taladros iguales (R-P3). Para validarla se añadió una familia sintética, «placa general», con los taladros al azar (Figura 5).
 

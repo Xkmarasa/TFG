@@ -81,6 +81,18 @@ def comparar_placa_general(leido, verdad):
     return difs
 
 
+ESCUADRA = ("Lh", "Lv", "T", "B", "Ri", "DTaladro")
+
+
+def comparar_escuadra(leido, verdad):
+    difs = comparar_casquillo_campos(leido, verdad, ESCUADRA)
+    for k in ("XsHorizontal", "YsVertical", "Zs"):
+        a, b = sorted(leido.get(k) or []), sorted(verdad.get(k) or [])
+        if len(a) != len(b) or any(not igual(x, y) for x, y in zip(a, b)):
+            difs.append(f"{k}: {a} leído, {b} real")
+    return difs
+
+
 def comparar_brida(leido, verdad):
     difs = comparar_casquillo_campos(leido, verdad, BRIDA)
     # El ángulo del primer taladro solo importa módulo el paso: el mismo juego de taladros admite varios «primeros».
@@ -113,6 +125,8 @@ def main():
         verdad = json.load(open(meta, encoding="utf-8"))["parametros"]
         if "Tramos" in verdad:
             familia, difs = "ejes", comparar_eje(r["parametros"], verdad)
+        elif "XsHorizontal" in verdad:
+            familia, difs = "escuadras", comparar_escuadra(r["parametros"], verdad)
         elif "DPrimitivo" in verdad:
             familia, difs = "bridas", comparar_brida(r["parametros"], verdad)
         elif "Nx" in verdad:
@@ -122,7 +136,7 @@ def main():
         difs += [f"no reconocido: {x}" for x in r.get("no_reconocido") or []]
         exactas += not difs
         filas.append((pid, difs))
-    md = [f"# Lectura de {familia} sintéticas (E-051, E-052, E-056, E-059, E-060)", "",
+    md = [f"# Lectura de {familia} sintéticas (E-051 a E-062)", "",
           f"Piezas: {len(filas)}. Lectura exacta (±{TOL} mm; sin los ajustes, que no están en la geometría): **{exactas}**.", ""]
     md += [f"- **{pid}:** " + "; ".join(difs) for pid, difs in filas if difs]
     texto = "\n".join(md) + "\n"

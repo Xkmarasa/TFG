@@ -48,6 +48,11 @@ public static class PlanoPieza
             AlinearBrida,
             (p, l) => l.Params != null,   // siempre: el builder de la brida trabaja con el eje en Z y la cara plana en z = 0
             (app, part, prm, id, log) => BridaDrawing.Build(app, part, (BridaParams)prm, id, log)),
+        ["escuadra"] = new("escuadras", "Escuadra en L",
+            p => { var l = LectorEscuadra.Leer(p); return new(l.Params, l.Eje, l.NoReconocido, l.Avisos); },
+            AlinearEscuadra,
+            (p, l) => l.Params != null,   // siempre: el builder de la escuadra trabaja en coordenadas absolutas
+            (app, part, prm, id, log) => EscuadraDrawing.Build(app, part, (EscuadraParams)prm, id, log)),
         ["placa"] = new("placas", "Placa con taladros",
             p => { var l = LectorPlaca.Leer(p); return new(l.Params, l.Eje, l.NoReconocido, l.Avisos); },
             AlinearPlaca,
@@ -70,6 +75,8 @@ public static class PlanoPieza
                          + (b.DCubo is double dc && b.HCubo is double hc ? (dc * dc - b.DAgujero * b.DAgujero) * hc : 0)
                          - b.N * b.DTaladro * b.DTaladro * b.E
                          - (b.DCajeado is double dk && b.ProfCajeado is double pk ? b.N * (dk * dk - b.DTaladro * b.DTaladro) * pk : 0)),
+        EscuadraParams e => e.B * (e.Lh * e.T + (e.Lv - e.T) * e.T + e.Ri * e.Ri * (1 - Math.PI / 4))
+                            - Math.PI * e.DTaladro * e.DTaladro / 4 * e.T * e.Zs.Length * (e.XsHorizontal.Length + e.YsVertical.Length),
         PlacaParams p => p.L * p.W * p.T - p.Agujeros.Sum(h => Math.PI * h.D * h.D / 4) * p.T
                          - (p.DCentral is double dc ? Math.PI * dc * dc / 4 * p.T : 0)
                          - (p.CajeraL is double cl && p.CajeraW is double cw && p.CajeraProf is double cp ? cl * cw * cp : 0),
@@ -80,14 +87,14 @@ public static class PlanoPieza
     /// Familia de una pieza sin decir cuál es (V7, E-057). Se prueban los lectores; una lectura solo es plausible si el
     /// volumen que describen sus parámetros se parece al de la pieza (±<see cref="TolVolumen"/>): un lector puede «leer»
     /// una pieza de otra familia tomando un taladro por eje, y ese volumen lo delata. Entre las plausibles gana la de menos
-    /// elementos sin reconocer; en caso de empate, la más específica (brida, casquillo, placa, eje). Devuelve null si ninguna lo es.
+    /// elementos sin reconocer; en caso de empate, la más específica (brida, casquillo, placa, escuadra, eje). Devuelve null si ninguna lo es.
     /// </summary>
     public static (string? Familia, int NoReconocidos, IReadOnlyList<string> Motivos) Detectar(PartDocument part)
     {
         var motivos = new List<string>();
         (string F, int N)? mejor = null;
         var vPieza = part.ComponentDefinition.MassProperties.Volume * 1000;     // cm³ → mm³
-        foreach (var f in new[] { "brida", "casquillo", "placa", "eje" })
+        foreach (var f in new[] { "brida", "casquillo", "placa", "escuadra", "eje" })
         {
             try
             {
@@ -220,6 +227,20 @@ public static class PlanoPieza
             Girar(part, 3, l.GiroGrados, log);
             if (Math.Abs(LectorBrida.Leer(part).GiroGrados) > 0.01) log("    · aviso: tras el giro ningún taladro queda a 90°");
         }
+    }
+
+    static void AlinearEscuadra(PartDocument part, Action<string> log)
+    {
+        var l = LectorEscuadra.Leer(part);
+        if (l.Eje == "X") Girar(part, 2, 90, log);          // extrusión X → Z
+        else if (l.Eje == "Y") Girar(part, 1, 90, log);     // extrusión Y → Z
+        l = LectorEscuadra.Leer(part);
+        // Esquina exterior al mínimo de X e Y (giros de 180° alrededor de un eje: no cambian la extrusión).
+        if (l.EsquinaEnMaxA && l.EsquinaEnMaxB) Girar(part, 3, 180, log);
+        else if (l.EsquinaEnMaxA) Girar(part, 2, 180, log);
+        else if (l.EsquinaEnMaxB) Girar(part, 1, 180, log);
+        l = LectorEscuadra.Leer(part);
+        if (l.Minimo is { } m) Trasladar(part, -m[0], -m[1], -m[2], log);
     }
 
     static void AlinearPlaca(PartDocument part, Action<string> log)

@@ -3787,6 +3787,57 @@
           "pie": "La misma placa general (PLG-S-0007) con acotación en paralelo (izquierda, QA 48) y con tabla de taladros (derecha, QA 100): una marca junto a cada taladro y una tabla con su posición desde la esquina inferior izquierda."
         }
       ]
+    },
+    {
+      "id": "E-062",
+      "fecha": "2026-10-08",
+      "titulo": "Lectura de escuadras (V4): las cinco familias se leen y se detectan",
+      "fase": "Lectura de piezas de cliente",
+      "contexto": "La escuadra en L era la única familia del generador sin lector. En la detección automática quedaba sin familia (E-057).",
+      "pasos": [
+        "Lector de escuadras (cad/tools/SyntheticGen/LectorEscuadra.cs):",
+        "- eje de extrusión: el único eje con exactamente dos caras planas perpendiculares, en los extremos y de igual área (las dos caras en L);",
+        "- en cada eje del perfil, tres niveles de caras planas (cara exterior de un ala, su cara interior y extremo de la otra ala): el nivel intermedio da el espesor y el lado de la esquina exterior;",
+        "- radio interior: cilindro cóncavo en el rincón;",
+        "- taladros pasantes de un mismo Ø en las dos alas, en las mismas posiciones a lo largo de la anchura.",
+        "Orientación de la copia (PlanoPieza.AlinearEscuadra): extrusión en Z, esquina exterior en el origen, ala horizontal a lo largo de X y vertical a lo largo de Y.",
+        "Órdenes SyntheticGen --leer-escuadra y --plano-escuadra. La escuadra entra en la detección automática (con su volumen) y en comparar_lectura.py."
+      ],
+      "decisiones": [
+        {
+          "decision": "Reconocer el perfil en L por los niveles de sus caras planas, sin buscar aristas ni vértices concretos.",
+          "justificacion": "Funciona igual con radio interior o sin él, y con la L en cualquiera de sus cuatro orientaciones."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Lectura de las 40 escuadras sintéticas comparada con su pieza.json (±0,01 mm).",
+          "resultado": "40 de 40 exactas."
+        },
+        {
+          "prueba": "A/B: plano original frente a plano hecho desde la lectura.",
+          "resultado": "40 de 40 iguales (puntuación media 99,2), todos «ok»."
+        },
+        {
+          "prueba": "Detección de la familia en las 240 piezas sintéticas.",
+          "resultado": "240 de 240 en su familia: las cinco familias tienen ya lector."
+        },
+        {
+          "prueba": "Detección en 119 piezas de Precious Plastic y 12 de Leister.",
+          "resultado": "Ninguna pieza real se lee como escuadra. La escuadra real («Squad») es de chapa plegada, no un perfil extruido, y el lector de ejes la sigue aceptando con 14 elementos sin reconocer, una de las asignaciones dudosas ya señaladas en E-057. Con la placa general (E-060 y E-061), las piezas reales de Precious Plastic reconocidas por completo pasan de 11 a 20: 10 placas, 7 casquillos, 2 varillas y 1 brida."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 27/27. Python 50/50."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/LectorEscuadra.cs, cad/tools/SyntheticGen/PlanoPieza.cs (AlinearEscuadra, Volumen, Detectar)",
+        "scripts/lectura/comparar_lectura.py",
+        "experiments/lectura/lectura_escuadras_sinteticas.md, experiments/lectura/AB_original_leido.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-061 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-062 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -183,7 +183,7 @@ Pendiente:
    - ✅ E-059: bridas (`--plano-brida`), exactas en las 50 sintéticas; 2 bridas reales salen «ok».
    - **Falta:**
      - ◐ placa general (E-060) y tabla de taladros (E-061) hechas. Falta el contorno con pestañas de las placas de chapa;
-     - escuadras, y chaflanes interiores y agujeros escalonados en bridas y casquillos;
+     - chaflanes interiores y agujeros escalonados en bridas y casquillos, y escuadras de chapa plegada (las extruidas, ✅ E-062);
      - agujeros interiores en los ejes y entrecaras (V5);
      - las roscas de un STEP.
 8. **V7:** complemento mínimo de Inventor para las demostraciones. ◐ E-057: compilado (`cad/tools/SyntheticGen.AddIn`). **Falta** instalarlo y probarlo (A13).
@@ -244,6 +244,11 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-08 (E-062):**
+
+- **V4, escuadras (E-062):** `--leer-escuadra`, `--plano-escuadra` y la escuadra en `--detectar`. 40 de 40 exactas y A/B del plano 40 de 40 iguales. Las cinco familias tienen lector, y la detección acierta las 240 sintéticas.
+- **Piezas reales de Precious Plastic reconocidas por completo:** 20 de 119 (10 placas, 7 casquillos, 2 varillas y 1 brida).
 
 **Actualización del 2026-10-08 (E-061):**
 
