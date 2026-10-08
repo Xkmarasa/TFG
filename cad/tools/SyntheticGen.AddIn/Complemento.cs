@@ -87,6 +87,8 @@ public class Complemento : ApplicationAddInServer
             if (string.IsNullOrEmpty(pieza.FullFileName)) { resultado["estado"] = "sin_guardar"; Avisar("Guarda la pieza antes de generar su plano."); return; }
             resultado["pieza"] = pieza.FullFileName;
             if (!string.IsNullOrEmpty(cfg.Perfil)) Opciones.Perfil = PerfilEstilo.Cargar(cfg.Perfil);
+            // El producto coloca las cotas solo con código propio: Colocador, reparación y resolución de cruces del Medidor (E-068).
+            Opciones.SinOptimizador = true;
             var entrada = Path.Combine(cfg.Salida, "_entrada");
             Directory.CreateDirectory(entrada);
             var copia = Path.Combine(entrada, Path.GetFileName(pieza.FullFileName));

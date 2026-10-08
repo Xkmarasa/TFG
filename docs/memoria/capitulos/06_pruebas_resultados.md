@@ -503,6 +503,24 @@ La Figura 8 muestra la placa PLA-S-0001 con v0.9: las líneas auxiliares de las 
 
 ![Placa PLA-S-0074 con v1.0: la vista lateral a la derecha permite escala 1:1 (antes, 1:2), las series van en el lado preferente y el texto del Ø, horizontal, queda en un hueco sin líneas.](img/2026-10-06_v10_PLA-S-0074_composicion.png)
 
+## Colocación solo con código propio (E-067, E-068)
+
+Sin el optimizador reutilizado, el producto coloca las cotas con el `Colocador`, la reparación y la resolución de cruces propias (capítulo 5). La comparación usa las mismas semillas y el mismo QA. Como el lector de la forma de las cotas se corrigió, el dataset v1.0 se volvió a medir con él sobre una copia, sin regenerarlo:
+
+| Familia | Planos | QA v1.0 (optimizador reutilizado) | QA propio | Mejor / igual / peor | Planos con cruces | Textos sobre líneas |
+|---|---|---|---|---|---|---|
+| Bridas | 50 | 97,6 | 98,9 | 20 / 30 / 0 | 20 → 10 | 15 → 5 |
+| Casquillos | 20 | 99,5 | 99,9 | 1 / 19 / 0 | 0 → 1 | 2 → 0 |
+| Ejes | 50 | 92,8 | 98,8 | 39 / 11 / 0 | 36 → 3 | 53 → 9 |
+| Escuadras | 40 | 98,9 | 98,9 | 0 / 40 / 0 | 4 → 4 | 0 → 0 |
+| Placas | 80 | 98,1 | 99,7 | 29 / 51 / 0 | 30 → 3 | 5 → 3 |
+| Placas generales | 40 | 97,7 | 99,4 | 20 / 20 / 0 | 22 → 4 | 1 → 1 |
+| **Total** | **280** | **97,2** | **99,3** | **109 / 171 / 0** | **112 → 25** | **76 → 18** |
+
+Con el lector corregido, v1.0 baja de las cifras publicadas antes (99,5 de media en las 240 piezas) a 97,2 en estos 280 planos. No es que los planos hayan cambiado: el lector antiguo no veía las auxiliares de muchas cotas, y con ellas los cruces y los textos que caían encima. La colocación propia queda por encima de v1.0 en todas las familias, salvo en las escuadras, donde las dos son iguales, y ningún plano empeora. Hay un efecto a revisar: en las bridas, los avisos de estilo de «jerarquía invertida» pasan de 1 a 11 planos y aparecen 2 solapes de texto, sin que baje ninguna puntuación. [PENDIENTE: revisión visual de una muestra de planos por el autor.]
+
+![Corte A-A del eje EJE-S-0003. Izquierda: v1.0, el optimizador reutilizado metió la profundidad del chavetero (35) dentro del rayado para evitar un cruce que no existía. Derecha: colocación propia, la cota queda fuera del corte.](img/2026-10-08_corte_chavetero_sin_optimizador.png)
+
 ## Incidencias de los validadores
 
 La comparación A/B reveló que el analizador reutilizado produce **falsos positivos**. Se verificaron por separado antes de descartarlos:
@@ -512,8 +530,10 @@ La comparación A/B reveló que el analizador reutilizado produce **falsos posit
 | Taladro «sin acotar» | Está definido por la nota «N× Ø», que es la práctica ISO para elementos repetidos | La nota cubre ese diámetro (±0,1 mm; en roscas, el Ø de la tabla de roscas) |
 | Diámetro «sin acotar» en la vista circular | Se acota con una cota lineal Ø en la vista longitudinal o en el corte, práctica válida en piezas de revolución | Existe una cota Ø o M de ese valor en el plano |
 | «Jerarquía invertida» en series (de 9 a 31 planos en placas) | El analizador mide la profundidad de cada cota respecto a sus anclajes, que en v1.0 están a distinta altura | Ordenadas por posición absoluta, **0 de 160 series** están invertidas |
-
 | Texto de cota «sobre geometría» en Ø y radios | El analizador usa la caja del texto alineada con los ejes; en un texto en diagonal es mucho mayor que el texto | Con la caja orientada del texto no toca nada |
+| Cruce del Ø con la profundidad del chavetero en el corte A-A (E-068) | El lector de la forma de las cotas toma el punto de la intención, y con `kCircularBottomPointIntent` Inventor devuelve el punto izquierdo de la circunferencia | Las auxiliares dibujadas (`ExtensionLineOne/Two`) parten del punto inferior: no hay cruce. Se corrigió el lector |
+
+El mismo lector producía también **falsos negativos** (E-068): en las cotas a una arista sin punto no había anclaje, y sus auxiliares no se medían. Los cruces y los textos sobre esas auxiliares no se detectaban, ni en el QA ni en el optimizador. Tras corregirlo, las versiones anteriores se vuelven a medir con `--reqa` antes de compararlas.
 
 **La revisión humana encontró lo que no veía ningún control automático.** Al comparar planos a simple vista, el autor señaló un texto de cota sobre la línea auxiliar de otra cota, un caso que no comprobaba ningún validador; se convirtió en la regla dura R-G3. Más tarde, una regla de colocación que el control puntuaba con 100 resultó peor al mirar los planos (una directriz cruzaba el texto de un símbolo de rugosidad) y se retiró. **La puntuación automática no sustituye a mirar el plano.**
 

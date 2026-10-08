@@ -207,13 +207,13 @@ Para trabajar con piezas de un cliente, el generador tiene que leer de su geomet
 - chavetero: un fondo plano con dos cilindros de extremo;
 - rosca: la función de rosca de Inventor.
 
-Lo que no encaja se informa como «no reconocido». Con una pieza de terceros se trabaja sobre una copia, que se gira si hace falta para que el eje quede horizontal y el chavetero hacia arriba. El plano se hace con el mismo pipeline que el de las piezas sintéticas, y si queda algo sin reconocer se marca «incompleto» (Figura 3).
+Lo que no encaja se informa como «no reconocido». Con una pieza de terceros se trabaja sobre una copia, que se gira si hace falta para que el eje quede horizontal y el chavetero hacia arriba. El plano se hace con el mismo pipeline que el de las piezas sintéticas, y si queda algo sin reconocer se marca «incompleto» (Figura 5).
 
 Después se añadieron los casquillos (E-052) y las placas (E-056). La placa se lee tal como la dibuja el generador: espesor, rejilla simétrica de 2 × N taladros, agujero central, cajera centrada y radios de esquina. En los taladros roscados, Inventor modela el diámetro menor de la rosca, así que la broca se toma de la información de rosca y no de la geometría. Por último se añadieron las bridas (E-059): disco, cubo, agujero central, taladros equidistantes en una circunferencia primitiva (con su cajeado, si lo tienen) y chaflán exterior. Por último, las escuadras en L (E-062): el eje de extrusión es el único con dos caras planas en los extremos, y en cada eje del perfil los tres niveles de caras dan el espesor y la esquina exterior. Las cinco familias tienen ya lector.
 
-**Placa general (E-060).** Las placas reales no tienen la rejilla simétrica de la familia. La placa admite ahora una lista de taladros por coordenadas: si los taladros no forman la rejilla, el lector describe cada uno por su posición, su Ø y su rosca. Las intenciones acotan cada coordenada distinta desde los cantos (R-P2) y ponen una nota por grupo de taladros iguales (R-P3). Para validarla se añadió una familia sintética, «placa general», con los taladros al azar (Figura 5).
+**Placa general (E-060).** Las placas reales no tienen la rejilla simétrica de la familia. La placa admite ahora una lista de taladros por coordenadas: si los taladros no forman la rejilla, el lector describe cada uno por su posición, su Ø y su rosca. Las intenciones acotan cada coordenada distinta desde los cantos (R-P2) y ponen una nota por grupo de taladros iguales (R-P3). Para validarla se añadió una familia sintética, «placa general», con los taladros al azar (Figura 4).
 
-**Tabla de taladros (R-P8, E-061).** Con muchas coordenadas distintas, la acotación en paralelo se llena de líneas que se cruzan. Por eso, cuando una serie tendría más de 3 coordenadas, las posiciones van en una tabla (Figura 6):
+**Tabla de taladros (R-P8, E-061).** Con muchas coordenadas distintas, la acotación en paralelo se llena de líneas que se cruzan. Por eso, cuando una serie tendría más de 3 coordenadas, las posiciones van en una tabla (Figura 3):
 
 - una marca junto a cada taladro;
 - una tabla con la marca, X, Y y el taladro, desde la esquina inferior izquierda.
@@ -244,7 +244,7 @@ La etiqueta es la función de Inventor que creó la cara: base, chaflán, redond
 - piezas **genéricas** (E-055), cuya geometría de partida no es ninguna familia:
   - formas de partida: un prisma (con escalón o resalte), un perfil en L, U o T, o un cuerpo de revolución de 1 a 4 escalones, macizo o hueco, con medidas al azar;
   - sobre ella se mecanizan de 1 a 4 elementos en caras elegidas al azar;
-  - al final se añaden chaflanes y redondeos en aristas al azar (Figura 4).
+  - al final se añaden chaflanes y redondeos en aristas al azar (Figura 6).
 
 Más tarde se añadieron **chapas** (E-064): placas de 1 a 4 mm con un contorno poligonal (entallas, pestañas y esquinas cortadas), con taladros, colisos y redondeos de esquina. Eran lo que más faltaba según la prueba con piezas reales (capítulo 6).
 
@@ -252,3 +252,17 @@ Antes de cortar, el generador comprueba que el contorno del elemento cabe en la 
 
 ![Doce piezas genéricas (prismas, perfiles y cuerpos de revolución) con las caras coloreadas según su etiqueta: base en gris, chaflán en naranja, redondeo en azul claro, taladro en verde, chavetero en rojo, ranura en rosa y cajera en azul.](img/2026-10-08_piezas_genericas.png)
 
+## Colocación solo con código propio (E-067, E-068)
+
+El producto tiene que ser del autor, y el optimizador global de colocación viene de 3DDescomposer. Un A/B sin él (E-067) mostró que bridas, casquillos y escuadras salían iguales, pero ejes y placas perdían calidad por cruces de líneas. Para prescindir de él se añadieron tres piezas propias:
+
+- **Esquina teórica.** En una placa con radio de esquina, el canto recto no llega a la esquina, y las auxiliares de las series X e Y se cruzaban junto a ella. Ahora las cotas se miden desde la intersección de los cantos prolongados, que es lo que indica la norma para las esquinas redondeadas (ISO 129-1).
+- **Resolución de cruces en el `Medidor`.** Para cada pareja de cotas que se cruzan se mueve la que tiene más libertad: primero un Ø o un radio, cuyo texto se prueba alrededor del elemento, y después una cota suelta, cuya línea se acerca o se aleja de la pieza. Las cotas de una serie no se mueven, porque su fila es un contrato (§12). Cada posición se aplica y se mide en Inventor, y solo se acepta si no añade ninguna otra violación.
+- **Reparación más robusta.** Inventor no siempre reproduce una posición de texto ya medida, porque elige el lado de las flechas según el estado anterior. Al fijar la posición final se comprueba la medida real, y si sale peor se prueban las demás posiciones igual de buenas. Los Ø y los radios que no quedan limpios se buscan también en los huecos libres de la hoja, una idea del plan de 3DDescomposer reescrita con código propio.
+
+**Un fallo de medida en el código reutilizado.** En los 31 ejes con cruce, el Ø del tramo cruzaba la profundidad del chavetero en el corte A-A. Al leer la geometría dibujada se vio que ese cruce no existía. El lector que comparten el optimizador y el QA toma los anclajes de una cota de su intención (`PointOnSheet`), y eso falla en dos casos:
+
+- con el punto inferior de una circunferencia (`kCircularBottomPointIntent`) devuelve el punto izquierdo, de modo que el lector «ve» una auxiliar que atraviesa el corte;
+- en las cotas a una arista sin punto no devuelve nada, y el lector las trataba sin auxiliares, así que no detectaba los cruces ni los textos sobre ellas.
+
+El lector toma ahora los anclajes de las auxiliares que Inventor dibuja de verdad. El optimizador antiguo «resolvía» el cruce inexistente metiendo la cota dentro del rayado; con el lector corregido la cota queda fuera del corte (Figura 10). El complemento de Inventor usa ya solo la colocación propia. Los resultados, medidos con el lector corregido en las dos versiones, están en el capítulo 6.

@@ -190,6 +190,10 @@ public static class Pipeline
         var series = new HashSet<GeneralDimension>(regs.Where(r => k.Intenciones?.FirstOrDefault(i => i.Id == r.Id)?.Grupo != null).Select(r => r.Dim!));
         var pendientesAntes = orden.Count(d => medidor.Violaciones(d) > 0);
         var reparadas = pendientesAntes > 0 ? medidor.Reparar(k.App, k.Sheet, series, log, d => regs.First(r => r.Dim == d).Id) : 0;
+        // Sin el optimizador reutilizado, los cruces de líneas los resuelve el Medidor (E-068).
+        var cruces = 0;
+        if (res == null && medidor.ParesQueSeCruzan().Count > 0)
+            cruces = medidor.ResolverCruces(k.App, k.Sheet, series, log, d => regs.First(r => r.Dim == d).Id);
         var pendientes = orden.Count(d => medidor.Violaciones(d) > 0);
 
         var movidas = 0;
@@ -206,8 +210,9 @@ public static class Pipeline
             }
             catch { }
         }
-        var resumen = new ResumenColocacion(dims.Count, movidas, Math.Round(res?.InitialScore ?? 0, 1), Math.Round(res?.FinalScore ?? 0, 1), res?.UnresolvedConflicts ?? 0, res?.LineCrossings ?? 0, revertidas, reparadas, pendientes);
-        log($"    colocación global{(res == null ? " (sin el optimizador reutilizado)" : "")}: {movidas}/{dims.Count} cotas movidas · coste {resumen.CosteInicial} → {resumen.CosteFinal} · cruces {res?.LineCrossings ?? 0} · reparadas {reparadas} · con violación dura {pendientes}");
+        var cruzadas = res?.LineCrossings ?? medidor.ParesQueSeCruzan().Count;
+        var resumen = new ResumenColocacion(dims.Count, movidas, Math.Round(res?.InitialScore ?? 0, 1), Math.Round(res?.FinalScore ?? 0, 1), res?.UnresolvedConflicts ?? 0, cruzadas, revertidas, reparadas, pendientes);
+        log($"    colocación global{(res == null ? $" (sin el optimizador reutilizado; {cruces} cruce(s) resuelto(s))" : "")}: {movidas}/{dims.Count} cotas movidas · coste {resumen.CosteInicial} → {resumen.CosteFinal} · cruces {cruzadas} · reparadas {reparadas} · con violación dura {pendientes}");
         return resumen;
     }
 

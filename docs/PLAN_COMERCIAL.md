@@ -124,4 +124,4 @@ La reorientación está integrada en la documentación del TFG desde la entrada 
 
 Precios, clientes y estrategia siguen solo en este documento.
 
-**Propiedad del producto (2026-10-08):** `docs/AUDITORIA_PROPIEDAD.md`. Inventaría código, datos, modelos y dependencias, y da un plan para que lo que se venda sea 100 % del autor. El punto principal: parte del código reutilizado de 3DDescomposer que usa el producto lleva criterios medidos en planos de la empresa con la que se hizo, y hay que sustituirlo por código propio.
+**Propiedad del producto (2026-10-08):** `docs/AUDITORIA_PROPIEDAD.md`. Inventaría código, datos, modelos y dependencias, y da un plan para que lo que se venda sea 100 % del autor. El punto principal: parte del código reutilizado de 3DDescomposer que usa el producto lleva criterios medidos en planos de la empresa con la que se hizo, y hay que sustituirlo por código propio. Hecho el paso 2 (E-068): la colocación del producto ya no usa el optimizador reutilizado y es mejor que la de v1.0 con el mismo QA (97,2 → 99,3).

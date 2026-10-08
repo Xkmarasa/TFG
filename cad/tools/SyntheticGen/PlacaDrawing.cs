@@ -126,6 +126,19 @@ public static class PlacaDrawing
         }
         GeometryIntent Intent(Ancla a, string vista) =>
             a.Tipo == "centro" ? k.Intent(Curva(a, vista), PointIntentEnum.kCenterPointIntent) : k.Intent(Curva(a, vista));
+        // Con radio de esquina el canto recto no llega a la esquina: las auxiliares de las dos series arrancarían al final de los
+        // tramos rectos y se cruzarían junto a ella. Se mide desde la esquina teórica, la intersección de los cantos prolongados
+        // (ISO 129-1), del lado en que va la cota.
+        bool Es(double v, double a) => Math.Abs(v - a) < 1e-9;
+        GeometryIntent IntentLineal(Ancla a, string vista, Lado? lado)
+        {
+            if (p.RadioEsquina is null || vista != Planta) return Intent(a, vista);
+            if (a.Tipo == "arista_x" && (Es(a.X, 0) || Es(a.X, p.L)) && lado is Lado.Abajo or Lado.Arriba)
+                return sheet.CreateGeometryIntent(VLine(a.X).Curve, HLine(lado == Lado.Abajo ? 0 : p.W).Curve);
+            if (a.Tipo == "arista_y" && (Es(a.Y, 0) || Es(a.Y, p.W)) && lado is Lado.Izquierda or Lado.Derecha)
+                return sheet.CreateGeometryIntent(HLine(a.Y).Curve, VLine(lado == Lado.Izquierda ? 0 : p.L).Curve);
+            return Intent(a, vista);
+        }
 
         var centrosRejilla = p.Agujeros.Select(h => (SX(h.X), SY(h.Y))).ToList();
         double anguloD1 = double.NaN;
@@ -143,7 +156,7 @@ public static class PlacaDrawing
                     case TipoCota.Lineal:
                     {
                         var a = Curva(it.Anclas[0], vista); var b = Curva(it.Anclas[1], vista);
-                        var ia = Intent(it.Anclas[0], vista); var ib = Intent(it.Anclas[1], vista);
+                        var ia = IntentLineal(it.Anclas[0], vista, it.Lado); var ib = IntentLineal(it.Anclas[1], vista, it.Lado);
                         var horiz = it.Orientacion == Orientacion.Horizontal;
                         double Cx(Seg g) => g.Kind is "circle" or "arc" ? g.Cx : (g.X1 + g.X2) / 2;
                         double Cy(Seg g) => g.Kind is "circle" or "arc" ? g.Cy : (g.Y1 + g.Y2) / 2;

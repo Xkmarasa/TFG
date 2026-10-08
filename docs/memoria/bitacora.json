@@ -4080,6 +4080,76 @@
         "cad/tools/SyntheticGen/Pipeline.cs (Opciones.SinOptimizador)"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-068",
+      "fecha": "2026-10-09",
+      "titulo": "Colocación solo con código propio: resolución de cruces y lector de auxiliares corregido",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "El A/B de E-067 mostró que, sin el optimizador reutilizado de 3DDescomposer, los ejes y las placas perdían calidad por cruces de líneas. Para que el producto coloque las cotas solo con código propio había que resolver esos cruces sin él.",
+      "pasos": [
+        "Placas con radio de esquina: las cotas de las series y las totales se miden desde la esquina teórica, la intersección de los cantos prolongados (ISO 129-1). Con radio, el canto recto no llega a la esquina y las auxiliares de las series X e Y arrancaban al final de los tramos rectos y se cruzaban junto a ella.",
+        "Resolución de cruces propia en el Medidor: para cada pareja de cotas cuyas líneas se cruzan se mueve la que tiene más libertad. Primero un Ø o un radio, cuyo texto se prueba alrededor del elemento; después una cota suelta, cuya línea se acerca o se aleja de la pieza. Las cotas de una serie no se mueven, porque su fila es un contrato. Cada posición se aplica y se mide en Inventor, y solo se acepta si deja menos cruces sin añadir ninguna violación dura.",
+        "Análisis de los 31 ejes con cruce: en todos, el Ø del tramo cruzaba la profundidad del chavetero en el corte A-A. Al leer la geometría dibujada se vio que el cruce no existía.",
+        "Corrección del lector de la forma de las cotas, que comparten el optimizador, el QA y el Medidor. Los anclajes de una cota lineal se toman de las líneas auxiliares que Inventor dibuja de verdad, no de la intención de la cota.",
+        "Reparación más robusta: si al volver a poner una posición ya medida Inventor no la reproduce, se prueban las demás posiciones igual de buenas. Además, los Ø y los radios que la primera fase no deja limpios se buscan también a más distancia (hasta 13 cm, cada 15°), en los huecos libres de la hoja.",
+        "El complemento de Inventor usa ya solo la colocación propia (Opciones.SinOptimizador).",
+        "A/B con las mismas semillas y el mismo QA: el dataset v1.0 (con el optimizador reutilizado) se volvió a medir con el lector corregido (--reqa sobre una copia) y se comparó con los planos nuevos sin el optimizador."
+      ],
+      "decisiones": [
+        {
+          "decision": "Medir desde la esquina teórica en las placas con radio, en lugar de mover cotas para evitar el cruce.",
+          "justificacion": "Es la práctica de la norma para esquinas redondeadas: la cota define la pieza desde la intersección de los cantos. El cruce desaparece al construir la cota, sin depender de la colocación."
+        },
+        {
+          "decision": "Corregir el lector de la forma de las cotas y volver a medir v1.0 con él, en lugar de comparar con las cifras antiguas.",
+          "justificacion": "El lector tenía dos fallos que cambiaban lo que se mide (abajo). Un A/B solo es válido si las dos versiones se miden con el mismo instrumento. La copia evita tocar el dataset v1.0."
+        },
+        {
+          "decision": "No mover las cotas de una serie para resolver un cruce.",
+          "justificacion": "La separación entre filas de una serie es un requisito ISO. Los cruces de las series se evitan al construirlas (esquina teórica)."
+        },
+        {
+          "decision": "Reutilizar del plan de 3DDescomposer solo la idea de llevar el texto de un Ø a un hueco libre de la hoja.",
+          "justificacion": "Las conclusiones de sus .md se pueden reutilizar. El código de búsqueda es propio y no usa ningún valor calibrado con los planos de la empresa."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Cruce fantasma en el corte A-A de los ejes: la cota de la profundidad del chavetero se acota hasta el punto inferior de la circunferencia (kCircularBottomPointIntent). Inventor la dibuja bien, pero PointOnSheet de esa intención devuelve el punto izquierdo de la circunferencia. El lector reutilizado construía una auxiliar por el centro del corte, que cualquier línea de Ø cruza.",
+          "solucion": "Anclajes desde las auxiliares dibujadas (ExtensionLineOne/Two). El optimizador antiguo «resolvía» el falso cruce metiendo la cota dentro del rayado; ahora queda fuera (Figura del capítulo 6)."
+        },
+        {
+          "problema": "En las cotas a una arista sin punto, PointOnSheet falla y el lector caía en los extremos de la línea de cota: sus auxiliares no existían para el optimizador ni para el QA. Los cruces y los textos sobre esas auxiliares no se detectaban.",
+          "solucion": "La misma corrección. Con ella, el QA de v1.0 baja de las cifras publicadas a 97,2 de media: eran problemas reales que no se veían."
+        },
+        {
+          "problema": "Inventor no siempre reproduce una posición de texto ya medida: según el estado anterior elige otro lado para las flechas o la directriz. La reparación podía acabar en una posición peor que la medida.",
+          "solucion": "Al fijar la posición final se comprueba la medida real; si sale peor, se prueban en orden las demás posiciones igual de buenas."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B de 280 planos (las cinco familias y las placas generales) con el mismo QA: v1.0 con el optimizador reutilizado frente al camino propio.",
+          "resultado": "QA medio de 97,2 a 99,3; 109 mejor, 171 igual y 0 peor. Planos con cruces de 112 a 25; textos sobre líneas de 76 a 18. Por familia: Brida o disco: 97,6 → 98,9; Casquillo: 99,5 → 99,9; Eje escalonado: 92,8 → 98,8; Escuadra en L: 98,9 → 98,9; Placa con taladros: 98,1 → 99,7; Placa general: 97,7 → 99,4."
+        },
+        {
+          "prueba": "Pruebas del generador (SyntheticGen.Tests).",
+          "resultado": "27/27."
+        }
+      ],
+      "referencias": [
+        "experiments/perfil_estilo/AB_colocacion_propia.md",
+        "cad/tools/SyntheticGen/Medidor.cs (Cruces, ResolverCruces, Fijar), cad/tools/SyntheticGen/PlacaDrawing.cs (IntentLineal)",
+        "cad/src/Inventor/DrawingLayoutHelpers.cs (TryGetDimensionShape: anclajes de las auxiliares dibujadas)",
+        "docs/AUDITORIA_PROPIEDAD.md (paso 2)"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-08_corte_chavetero_sin_optimizador.png",
+          "pie": "Corte A-A del eje EJE-S-0003. Izquierda: v1.0, el optimizador reutilizado metió la profundidad del chavetero (35) dentro del rayado para evitar un cruce que no existía. Derecha: colocación propia, la cota queda fuera del corte."
+        }
+      ]
     }
   ],
   "pendientes": [

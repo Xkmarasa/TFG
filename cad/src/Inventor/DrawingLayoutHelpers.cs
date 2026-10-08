@@ -2880,6 +2880,22 @@ internal static class DrawingLayoutHelpers
     /// divergieran, el optimizador "resolvería" cruces que el QA no mide o ignoraría los que sí
     /// marca — mismo principio anti-divergencia que TryGetCurveRadiusCm.
     /// </summary>
+    static LineSegment2d? TryExtension(Func<object> get)
+    {
+        try { return get() as LineSegment2d; } catch { return null; }
+    }
+
+    /// <summary>Extremo de una línea auxiliar más alejado de la recta de la línea de cota: el del lado de la geometría.</summary>
+    static (double X, double Y)? ExtremoGeometria(LineSegment2d? ext, Point2d s, double ux, double uy)
+    {
+        if (ext == null) return null;
+        double D(Point2d p) => Math.Abs((p.X - s.X) * uy - (p.Y - s.Y) * ux);
+        var a = ext.StartPoint; var b = ext.EndPoint;
+        if (Math.Max(D(a), D(b)) < 1e-6) return null;
+        var q = D(a) >= D(b) ? a : b;
+        return (q.X, q.Y);
+    }
+
     internal static DimensionShape? TryGetDimensionShape(GeneralDimension dim)
     {
         try
@@ -2896,10 +2912,17 @@ internal static class DrawingLayoutHelpers
                     var len = Math.Sqrt(dx * dx + dy * dy);
                     if (len < 1e-9) return null;
 
+                    // Anclajes: extremo del lado de la geometría de las auxiliares REALMENTE dibujadas (cambio del TFG, E-068).
+                    // PointOnSheet de la intención falla en las cotas a una arista sin punto, y entonces el anclaje caía en los
+                    // extremos de la línea de cota: sus auxiliares no existían ni para el optimizador ni para el QA. Con
+                    // kCircularBottom/TopPointIntent devuelve además un punto equivocado (el izquierdo de la circunferencia).
+                    // Solo si Inventor no da auxiliares se usa la intención, como antes.
                     double a1X, a1Y, a2X, a2Y;
-                    try { var p = linear.IntentOne.PointOnSheet; a1X = p.X; a1Y = p.Y; }
+                    if (ExtremoGeometria(TryExtension(() => linear.ExtensionLineOne), s, dx / len, dy / len) is var (x1, y1)) { a1X = x1; a1Y = y1; }
+                    else try { var p = linear.IntentOne.PointOnSheet; a1X = p.X; a1Y = p.Y; }
                     catch { a1X = s.X; a1Y = s.Y; }
-                    try { var p = linear.IntentTwo.PointOnSheet; a2X = p.X; a2Y = p.Y; }
+                    if (ExtremoGeometria(TryExtension(() => linear.ExtensionLineTwo), s, dx / len, dy / len) is var (x2, y2)) { a2X = x2; a2Y = y2; }
+                    else try { var p = linear.IntentTwo.PointOnSheet; a2X = p.X; a2Y = p.Y; }
                     catch { a2X = e.X; a2Y = e.Y; }
 
                     return new LinearShape(

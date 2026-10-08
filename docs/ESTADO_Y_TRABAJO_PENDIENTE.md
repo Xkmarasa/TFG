@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-067 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-068 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -247,6 +247,13 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-09 (E-068):**
+
+- **Colocación solo con código propio:** esquina teórica en las placas con radio, resolución de cruces en el `Medidor` y reparación más robusta. El complemento usa ya `SinOptimizador`. **Falta:** recompilarlo con Inventor cerrado (`dotnet build cad/tools/SyntheticGen.AddIn -c Release`).
+- **Lector de la forma de las cotas corregido** (`DrawingLayoutHelpers.TryGetDimensionShape`): anclajes desde las auxiliares dibujadas. El antiguo veía un cruce inexistente en el corte de los ejes y no veía las auxiliares de las cotas a una arista.
+- **A/B con el mismo QA** (280 planos, `experiments/perfil_estilo/AB_colocacion_propia.md`): QA medio de v1.0 vuelto a medir 97,2; propio 99,3 (109 mejor, 171 igual y 0 peor). Planos con cruces de 112 a 25.
+- **Ojo con las cifras antiguas:** las puntuaciones de QA publicadas hasta E-067 se midieron con el lector antiguo. Para comparar con ellas, volver a medir con `--reqa` sobre una copia.
 
 **Actualización del 2026-10-08 (E-067):**
 

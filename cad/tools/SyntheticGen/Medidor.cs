@@ -205,6 +205,126 @@ public sealed class Medidor
         && !(LineasFijas.Count > 0 && Toca(LineasFijas.ToArray(), caja))
         && !_dims.Any(d => (_caja.GetValueOrDefault(d) is LayoutBox b && caja.IntersectsInflated(b, 0)) || Toca(_lineas[d], caja));
 
+    static bool Cruzan(LayoutSegment[] a, LayoutSegment[] b)
+    {
+        foreach (var sa in a)
+            foreach (var sb in b)
+                if (SheetGeometry.SegmentsCross(sa, sb)) return true;
+        return false;
+    }
+
+    /// <summary>Número de cotas cuyas líneas (línea de cota, auxiliares o directriz) cruzan las de <paramref name="d"/>.</summary>
+    public int Cruces(GeneralDimension d) => _dims.Count(o => !ReferenceEquals(o, d) && Cruzan(_lineas[d], _lineas[o]));
+
+    /// <summary>Parejas de cotas cuyas líneas se cruzan.</summary>
+    public List<(GeneralDimension A, GeneralDimension B)> ParesQueSeCruzan()
+    {
+        var l = new List<(GeneralDimension, GeneralDimension)>();
+        for (var i = 0; i < _dims.Count; i++)
+            for (var j = i + 1; j < _dims.Count; j++)
+                if (Cruzan(_lineas[_dims[i]], _lineas[_dims[j]])) l.Add((_dims[i], _dims[j]));
+        return l;
+    }
+
+    /// <summary>
+    /// Resolución de cruces propia (E-068). Para cada pareja de cotas cuyas líneas se cruzan se mueve una de las dos: primero
+    /// la que tiene más libertad (un Ø o un radio, cuyo texto puede girar alrededor del elemento) y después una cota suelta,
+    /// cuya línea se puede acercar o alejar de la pieza. Las cotas de una serie no se mueven: su fila es un contrato (§12) y
+    /// sus cruces se evitan al construirlas (p. ej. la esquina teórica de las placas con radio). Cada candidata se aplica y se
+    /// MIDE; se acepta la primera que deja menos cruces sin añadir ninguna violación dura.
+    /// </summary>
+    public int ResolverCruces(Application app, Sheet sheet, ISet<GeneralDimension> enSerie, Action<string> log, Func<GeneralDimension, string> nombre)
+    {
+        var resueltos = 0;
+        foreach (var (a, b) in ParesQueSeCruzan())
+        {
+            if (!Cruzan(_lineas[a], _lineas[b])) continue;   // lo resolvió el movimiento de otra pareja
+            var movibles = new[] { a, b }.Where(x => !enSerie.Contains(x))
+                .OrderBy(x => x is DiameterGeneralDimension or RadiusGeneralDimension ? 0 : 1).ToList();
+            var hecho = false;
+            foreach (var d in movibles)
+                if (Separar(app, sheet, d, log, nombre)) { hecho = true; break; }
+            if (hecho) resueltos++;
+            else log($"    cruce sin resolver: {nombre(a)} × {nombre(b)}");
+        }
+        return resueltos;
+    }
+
+    bool Separar(Application app, Sheet sheet, GeneralDimension d, Action<string> log, Func<GeneralDimension, string> nombre)
+    {
+        Point2d o0;
+        try { o0 = d.Text.Origin; } catch { return false; }
+        if (_caja.GetValueOrDefault(d) is not LayoutBox b0) return false;
+        var c0 = Cruces(d); var v0 = Violaciones(d);
+        var cands = new List<(double Dx, double Dy)>();
+        var radial = d is DiameterGeneralDimension or RadiusGeneralDimension;
+        if (radial)
+        {
+            (double X, double Y)? centro = null;
+            try { dynamic g = ((dynamic)d).Intent.Geometry; centro = ((double)g.CenterPoint.X, (double)g.CenterPoint.Y); } catch { }
+            if (centro is not var (ccx, ccy)) return false;
+            foreach (var r in new[] { 1.5, 2.2, 3.0, 3.8, 4.6, 5.5, 6.5 })
+                for (var ang = 0; ang < 360; ang += 15)
+                    cands.Add((ccx + r * Math.Cos(ang * Math.PI / 180) - o0.X, ccy + r * Math.Sin(ang * Math.PI / 180) - o0.Y));
+        }
+        else
+        {
+            // La línea de cota se desplaza en perpendicular (más cerca o más lejos de la pieza); el texto, a lo largo.
+            var horizontal = b0.Width >= b0.Height;
+            for (var i = 1; i <= 16; i++)
+                foreach (var sg in new[] { 1, -1 })
+                    cands.Add(horizontal ? (0, sg * 0.4 * i) : (sg * 0.4 * i, 0));
+        }
+        var medidas = 0;
+        var neutras = new List<(double Dx, double Dy)> { (0, 0) };   // medidas sin más cruces ni violaciones que al empezar
+        foreach (var (dx, dy) in cands.OrderBy(c => c.Dx * c.Dx + c.Dy * c.Dy))
+        {
+            if (!radial && Violaciones(d, b0.Translate(dx, dy), conLineasPropias: false) > v0) continue;
+            if (++medidas > (radial ? 60 : 24)) break;
+            try
+            {
+                d.Text.Origin = app.TransientGeometry.CreatePoint2d(o0.X + dx, o0.Y + dy);
+                sheet.Update();
+                if (radial) sheet.Update();   // el texto de un Ø/radio se reorienta en la segunda actualización
+                Refrescar(d);
+                if (System.Environment.GetEnvironmentVariable("SG_DEBUG") == "1")
+                    log($"      [debug] cruces {nombre(d)} ({dx:0.0},{dy:0.0}) → {Cruces(d)} con {string.Join(", ", _dims.Where(o => !ReferenceEquals(o, d) && Cruzan(_lineas[d], _lineas[o])).Select(nombre))}; violaciones {Violaciones(d)}");
+                if (Cruces(d) < c0 && Violaciones(d) <= v0)
+                {
+                    log($"    cruces: {nombre(d)} {c0} → {Cruces(d)} (texto movido {Math.Sqrt(dx * dx + dy * dy) * 10:0} mm)");
+                    return true;
+                }
+                if (Cruces(d) <= c0 && Violaciones(d) <= v0) neutras.Add((dx, dy));
+            }
+            catch { }
+        }
+        // Ninguna candidata sirve: se deja donde estaba (o en una posición medida igual de buena, si Inventor no la reproduce).
+        Fijar(app, sheet, d, o0, neutras, () => Cruces(d) <= c0 && Violaciones(d) <= v0);
+        return false;
+    }
+
+    /// <summary>
+    /// Pone el texto en la primera de <paramref name="posiciones"/> (desplazamientos desde <paramref name="o0"/>) y comprueba
+    /// la medida real. Inventor no siempre reproduce una posición ya medida: al volver a poner el mismo origen puede elegir
+    /// otro lado para las flechas o la directriz según el estado anterior (E-068). Si la medida sale peor de lo aceptable,
+    /// se prueban en orden las demás posiciones, todas medidas antes igual de buenas, hasta que una lo reproduce.
+    /// </summary>
+    bool Fijar(Application app, Sheet sheet, GeneralDimension d, Point2d o0, IReadOnlyList<(double Dx, double Dy)> posiciones, Func<bool> aceptable)
+    {
+        foreach (var (dx, dy) in posiciones.Take(8))
+        {
+            try
+            {
+                d.Text.Origin = app.TransientGeometry.CreatePoint2d(o0.X + dx, o0.Y + dy);
+                sheet.Update(); sheet.Update();
+            }
+            catch { }
+            Refrescar(d);
+            if (aceptable()) return true;
+        }
+        return false;
+    }
+
     /// <summary>Cotas cuyas líneas (línea de cota, auxiliares o directriz) pasan sobre el texto de una nota o símbolo.</summary>
     public List<GeneralDimension> LineasSobreAnotaciones() =>
         _dims.Where(d => _anotaciones.Any(a => Toca(_lineas[d], a))).ToList();
@@ -226,12 +346,12 @@ public sealed class Medidor
             try { o0 = d.Text.Origin; } catch { continue; }
             var cands = new List<(double Dx, double Dy)>();
             var radial = d is DiameterGeneralDimension or RadiusGeneralDimension;
+            (double X, double Y)? centro = null;
             var horizontal = b0.Width >= b0.Height;
             if (radial)
             {
                 // Anillos alrededor del CENTRO del círculo o arco acotado (no del texto actual): así se exploran todas las
                 // direcciones y distancias desde el elemento, incluidas las de fuera de la pieza.
-                (double X, double Y)? centro = null;
                 try { dynamic g = ((dynamic)d).Intent.Geometry; centro = ((double)g.CenterPoint.X, (double)g.CenterPoint.Y); } catch { }
                 if (centro is var (ccx, ccy))
                     foreach (var r in new[] { 1.5, 2.2, 3.0, 3.8, 4.6, 5.5, 6.5, 8.0 })
@@ -253,6 +373,7 @@ public sealed class Medidor
             var mejor = (V: v0, Dx: 0.0, Dy: 0.0);
             var aplicado = (Dx: 0.0, Dy: 0.0);   // última posición puesta en Inventor
             var pruebas = 0;
+            var medidasV = new List<(double Dx, double Dy, int V)> { (0, 0, v0) };
             void Probar(IEnumerable<(double Dx, double Dy)> lista, int maximo)
             {
                 var medidas = 0;
@@ -273,6 +394,7 @@ public sealed class Medidor
                         var v = Violaciones(d);
                         if (System.Environment.GetEnvironmentVariable("SG_DEBUG") == "1")
                             log($"      [debug] {nombre(d)} ({dx:0.0},{dy:0.0}) → {v} · caja {(_caja[d] is LayoutBox q ? $"({q.MinX:0.0},{q.MinY:0.0})–({q.MaxX:0.0},{q.MaxY:0.0})" : "?")} · {_orientada[d]}");
+                        medidasV.Add((dx, dy, v));
                         if (v < mejor.V) mejor = (v, dx, dy);
                         if (v == 0) break;
                     }
@@ -280,6 +402,20 @@ public sealed class Medidor
                 }
             }
             Probar(cands, radial ? 60 : 14);
+            // Segunda fase de los Ø y radios (E-068), solo si la primera no ha dejado la cota limpia: direcciones cada 15° y
+            // distancias de hasta 13 cm, para llegar a los huecos libres de la hoja (idea del plan de 3DDescomposer: llevar el
+            // texto con directriz a una región libre cuando junto a la pieza no cabe). Se descartan las que caerían fuera del
+            // borde útil o sobre una vista según la caja actual del texto trasladada.
+            if (mejor.V > 0 && radial && centro is var (cx2, cy2))
+            {
+                var primera = cands.ToHashSet();
+                var amplia = new List<(double Dx, double Dy)>();
+                foreach (var r in new[] { 1.5, 2.2, 3.0, 3.8, 4.6, 5.5, 6.5, 8.0, 9.5, 11.0, 13.0 })
+                    for (var a = 0; a < 360; a += 15)
+                        amplia.Add((cx2 + r * Math.Cos(a * Math.PI / 180) - o0.X, cy2 + r * Math.Sin(a * Math.PI / 180) - o0.Y));
+                Probar(amplia.Where(x => !primera.Contains(x) && b0.Translate(x.Dx, x.Dy).ContainedIn(_util)
+                                         && !_obs.Any(o => o.Invades(b0.Translate(x.Dx, x.Dy), 0))), 40);
+            }
             // Segunda fase (E-049), solo si la primera no ha dejado la cota limpia: búsqueda más amplia para las cotas lineales
             // (hasta 9,6 cm a lo largo de su línea y, fuera de las series, hasta 4,8 cm de lado y en diagonal). Con filas más
             // juntas (un perfil de estilo, V3) el optimizador puede dejar una cota entre líneas a las que la primera fase no
@@ -305,13 +441,13 @@ public sealed class Medidor
             // Solo se vuelve a mover si la mejor no es la que ya está puesta: con el texto horizontal en línea, poner dos
             // veces la misma posición no da siempre el mismo resultado (Inventor elige el lado de la directriz según el
             // estado anterior), así que una posición medida como limpia se deja tal cual.
+            // Si la mejor no reproduce su medida al volver a ponerla, se prueban las demás igual de buenas (Fijar).
             if (aplicado != (mejor.Dx, mejor.Dy))
-                try
-                {
-                    d.Text.Origin = app.TransientGeometry.CreatePoint2d(o0.X + mejor.Dx, o0.Y + mejor.Dy);
-                    sheet.Update(); sheet.Update();
-                }
-                catch { }
+            {
+                var objetivo = mejor.V;
+                var iguales = medidasV.Where(m => m.V == objetivo && (m.Dx, m.Dy) != (mejor.Dx, mejor.Dy)).Select(m => (m.Dx, m.Dy));
+                Fijar(app, sheet, d, o0, new[] { (mejor.Dx, mejor.Dy) }.Concat(iguales).ToList(), () => Violaciones(d) <= objetivo);
+            }
             Refrescar(d);
             mejor.V = Violaciones(d);   // valor REAL final (lo que verá el QA)
             if (mejor.V < v0) { reparadas++; log($"    reparación: {nombre(d)} {v0} → {mejor.V} (texto movido {Math.Sqrt(mejor.Dx * mejor.Dx + mejor.Dy * mejor.Dy) * 10:0} mm)"); }
