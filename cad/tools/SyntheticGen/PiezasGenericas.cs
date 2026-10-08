@@ -18,7 +18,9 @@ public static class PiezasGenericas
     /// <summary>Cuerpo de partida. En los de revolución el eje es X, de 0 a L, y los tramos van en mm.</summary>
     sealed record Base(string Tipo, List<(double X0, double X1, double R)> Tramos, double Ri, double L);
 
-    public static void Run(Application app, int n, string outDir, int semilla, Action<string> log)
+    /// <param name="soloChapas">E-064: solo chapas finas con contorno poligonal (entallas, pestañas y esquinas cortadas),
+    /// que faltaban en el lote de E-055 y son donde más fallaba el clasificador en piezas reales (E-063).</param>
+    public static void Run(Application app, int n, string outDir, int semilla, Action<string> log, bool soloChapas = false)
     {
         Directory.CreateDirectory(outDir);
         var rnd = new Random(semilla);
@@ -26,20 +28,25 @@ public static class PiezasGenericas
         int ok = 0;
         for (var i = 1; i <= n; i++)
         {
-            var tipo = rnd.Next(3);
-            var id = $"GEN-{"PLR"[tipo]}-{i:0000}";
+            var tipo = soloChapas ? 3 : rnd.Next(3);
+            var id = $"GEN-{"PLRC"[tipo]}-{i:0000}";
             var path = Path.Combine(outDir, id + ".ipt");
             var r = new Random(rnd.Next());
             PartDocument? doc = null;
             try
             {
                 doc = (PartDocument)app.Documents.Add(DocumentTypeEnum.kPartDocumentObject, PartTemplate, false);
-                var b = tipo switch { 0 => Prisma(doc, r), 1 => Perfil(doc, r), _ => Revolucion(doc, r) };
-                var menu = new List<(string Nombre, double Peso, Action<PartDocument, Random, Base> F)>
-                {
-                    ("Taladro", 3, Taladro), ("Taladro cajeado", 1, TaladroCajeado), ("Patrón de taladros", 1, PatronTaladros),
-                    ("Coliso", 1.2, Coliso), ("Cajera", 1.5, Cajera), ("Ranura recta", 1.2, RanuraRecta), ("Plano", 0.6, Rebaje),
-                };
+                var b = tipo switch { 0 => Prisma(doc, r), 1 => Perfil(doc, r), 2 => Revolucion(doc, r), _ => Chapa(doc, r, hechos, fallos) };
+                var menu = b.Tipo == "chapa"
+                    ? new List<(string Nombre, double Peso, Action<PartDocument, Random, Base> F)>
+                    {
+                        ("Taladro", 3, Taladro), ("Patrón de taladros", 1.5, PatronTaladros), ("Coliso", 1.5, Coliso),
+                    }
+                    : new List<(string Nombre, double Peso, Action<PartDocument, Random, Base> F)>
+                    {
+                        ("Taladro", 3, Taladro), ("Taladro cajeado", 1, TaladroCajeado), ("Patrón de taladros", 1, PatronTaladros),
+                        ("Coliso", 1.2, Coliso), ("Cajera", 1.5, Cajera), ("Ranura recta", 1.2, RanuraRecta), ("Plano", 0.6, Rebaje),
+                    };
                 if (b.Tipo == "revolucion")
                 {
                     menu.AddRange(new (string, double, Action<PartDocument, Random, Base>)[]
@@ -53,8 +60,16 @@ public static class PiezasGenericas
                     var (nombre, _, f) = Elegir(menu, r);
                     Probar(doc, nombre, () => f(doc, r, b), hechos, fallos);
                 }
-                if (r.NextDouble() < 0.6) Probar(doc, "Chaflán", () => Chaflan(doc, r), hechos, fallos);
-                if (r.NextDouble() < 0.5) Probar(doc, "Redondeo", () => Redondeo(doc, r), hechos, fallos);
+                if (b.Tipo == "chapa")
+                {
+                    // En chapa, redondeos en las esquinas del contorno (aristas a lo largo del espesor); sin chaflanes.
+                    if (r.NextDouble() < 0.5) Probar(doc, "Redondeo de esquinas", () => RedondeoEsquinas(doc, r), hechos, fallos);
+                }
+                else
+                {
+                    if (r.NextDouble() < 0.6) Probar(doc, "Chaflán", () => Chaflan(doc, r), hechos, fallos);
+                    if (r.NextDouble() < 0.5) Probar(doc, "Redondeo", () => Redondeo(doc, r), hechos, fallos);
+                }
                 foreach (PlanarSketch sk in doc.ComponentDefinition.Sketches) sk.Visible = false;
                 doc.Update();
                 doc.SaveAs(path, false);
@@ -200,6 +215,78 @@ public static class PiezasGenericas
         return new Base("perfil", new(), 0, a);
     }
 
+    /// <summary>
+    /// Chapa (E-064): rectángulo de 1 a 4 mm de espesor con un contorno poligonal: entallas rectangulares hacia dentro,
+    /// pestañas hacia fuera y esquinas cortadas a 45°. Todo forma parte del contorno: etiqueta «base», como en la lectura de
+    /// placas (las caras del canto son base).
+    /// </summary>
+    static Base Chapa(PartDocument d, Random r, IDictionary<string, int> hechos, IDictionary<string, int> fallos)
+    {
+        var cd = d.ComponentDefinition; var tg = Tg(d);
+        double L = Math.Round(U(r, 60, 400)), W = Math.Round(U(r, 40, Math.Min(300, L))), T = new[] { 1.0, 1.5, 2, 3, 4 }[r.Next(5)];
+        var sk = cd.Sketches.Add(cd.WorkPlanes[3]);
+        sk.SketchLines.AddAsTwoPointRectangle(tg.CreatePoint2d(0, 0), tg.CreatePoint2d(Cm(L), Cm(W)));
+        cd.Features.ExtrudeFeatures.AddByDistanceExtent(sk.Profiles.AddForSolid(), $"{T} mm",
+            PartFeatureExtentDirectionEnum.kPositiveExtentDirection, PartFeatureOperationEnum.kNewBodyOperation).Name = "Chapa";
+        // Rectángulo (mm) en el plano XY, cortado o añadido a todo el espesor.
+        void Rect(string nombre, double x0, double y0, double x1, double y1, bool cortar) => Probar(d, nombre, () =>
+        {
+            var s2 = cd.Sketches.Add(cd.WorkPlanes[3]);
+            s2.SketchLines.AddAsTwoPointRectangle(tg.CreatePoint2d(Cm(x0), Cm(y0)), tg.CreatePoint2d(Cm(x1), Cm(y1)));
+            if (cortar) PiezasAleatorias.Cortar(cd, s2.Profiles.AddForSolid(), $"{2 * T + 2} mm", nombre, simetrico: true);
+            else cd.Features.ExtrudeFeatures.AddByDistanceExtent(s2.Profiles.AddForSolid(), $"{T} mm",
+                PartFeatureExtentDirectionEnum.kPositiveExtentDirection, PartFeatureOperationEnum.kJoinOperation).Name = nombre;
+        }, hechos, fallos);
+        // Entallas y pestañas en lados al azar.
+        for (var i = 0; i < r.Next(0, 6); i++)
+        {
+            var lado = r.Next(4); var largoLado = lado % 2 == 0 ? L : W;
+            var w = Math.Round(U(r, 5, Math.Min(40, largoLado / 4))); var p0 = Math.Round(U(r, 0.15, 0.85) * (largoLado - w));
+            var prof = Math.Round(U(r, 3, Math.Min(25, (lado % 2 == 0 ? W : L) / 4)));
+            var pestaña = r.NextDouble() < 0.35;
+            var (a, bb) = (pestaña ? -prof : -1, pestaña ? 0 : prof);       // hacia fuera (pestaña) o hacia dentro (entalla)
+            switch (lado)
+            {
+                case 0: Rect(pestaña ? "Pestaña" : "Entalla", p0, a, p0 + w, bb, !pestaña); break;                       // abajo
+                case 1: Rect(pestaña ? "Pestaña" : "Entalla", L - bb, p0, L - a, p0 + w, !pestaña); break;               // derecha
+                case 2: Rect(pestaña ? "Pestaña" : "Entalla", p0, W - bb, p0 + w, W - a, !pestaña); break;               // arriba
+                default: Rect(pestaña ? "Pestaña" : "Entalla", a, p0, bb, p0 + w, !pestaña); break;                      // izquierda
+            }
+        }
+        // Esquinas cortadas a 45°.
+        foreach (var (cx, cy, sx, sy) in new[] { (0.0, 0.0, 1, 1), (L, 0.0, -1, 1), (L, W, -1, -1), (0.0, W, 1, -1) })
+        {
+            if (r.NextDouble() > 0.3) continue;
+            var c = Math.Round(U(r, 3, Math.Min(15, Math.Min(L, W) / 6)));
+            Probar(d, "Esquina cortada", () =>
+            {
+                var s3 = cd.Sketches.Add(cd.WorkPlanes[3]);
+                var p1 = tg.CreatePoint2d(Cm(cx - sx), Cm(cy - sy)); var p2 = tg.CreatePoint2d(Cm(cx + sx * c), Cm(cy - sy)); var p3 = tg.CreatePoint2d(Cm(cx - sx), Cm(cy + sy * c));
+                var l1 = s3.SketchLines.AddByTwoPoints(p1, p2); var l2 = s3.SketchLines.AddByTwoPoints(l1.EndSketchPoint, p3);
+                s3.SketchLines.AddByTwoPoints(l2.EndSketchPoint, l1.StartSketchPoint);
+                PiezasAleatorias.Cortar(cd, s3.Profiles.AddForSolid(), $"{2 * T + 2} mm", "Esquina cortada", simetrico: true);
+            }, hechos, fallos);
+        }
+        return new Base("chapa", new(), 0, L);
+    }
+
+    /// <summary>Redondeos en esquinas del contorno de una chapa: aristas rectas a lo largo del espesor (Z).</summary>
+    static void RedondeoEsquinas(PartDocument d, Random r)
+    {
+        var cd = d.ComponentDefinition; var to = ((Application)d.Parent).TransientObjects;
+        var verticales = new List<Edge>();
+        foreach (Edge e in Cuerpo(d).Edges)
+            if (e.Geometry is LineSegment ls && Math.Abs(ls.StartPoint.X - ls.EndPoint.X) < 1e-6 && Math.Abs(ls.StartPoint.Y - ls.EndPoint.Y) < 1e-6) verticales.Add(e);
+        for (var intento = 0; intento < 5; intento++)
+        {
+            var ed = to.CreateEdgeCollection();
+            foreach (var e in verticales.OrderBy(_ => r.Next()).Take(1 + r.Next(intento < 2 ? 4 : 1))) ed.Add(e);
+            try { cd.Features.FilletFeatures.AddSimple(ed, $"{U(r, 1, 6) / (1 + intento):0.##} mm").Name = "Redondeo"; return; }
+            catch { }
+        }
+        throw new InvalidOperationException("redondeo imposible");
+    }
+
     static Base Revolucion(PartDocument d, Random r)
     {
         var cd = d.ComponentDefinition; var tg = Tg(d);
@@ -341,7 +428,7 @@ public static class PiezasGenericas
         var (cara, n, u, v, c) = Sitio(d, r, (l1, l2) => { rad = Math.Max(0.1, l2 * U(r, 0.08, 0.3)); return Circulo(rad + 0.1); });
         var sk = d.ComponentDefinition.Sketches.Add(cara);
         sk.SketchCircles.AddByCenterRadius(sk.ModelToSketchSpace(Pt(Tg(d), c, u, v, 0, 0)), rad);
-        var pasante = r.NextDouble() < 0.55;
+        var pasante = b.Tipo == "chapa" || r.NextDouble() < 0.55;
         PiezasAleatorias.Cortar(d.ComponentDefinition, sk.Profiles.AddForSolid(), pasante ? Pasante(d, n) : $"{Espesor(d, n) * 10 * U(r, 0.15, 0.6):0.##} mm", pasante ? "Taladro pasante" : "Taladro ciego");
     }
 
@@ -371,7 +458,7 @@ public static class PiezasGenericas
         });
         var sk = d.ComponentDefinition.Sketches.Add(cara);
         foreach (var (a, bb) in Centros(nk, paso, circ)) sk.SketchCircles.AddByCenterRadius(sk.ModelToSketchSpace(Pt(Tg(d), c, u, v, a, bb)), rad);
-        PiezasAleatorias.Cortar(d.ComponentDefinition, sk.Profiles.AddForSolid(), r.NextDouble() < 0.6 ? Pasante(d, n) : $"{Espesor(d, n) * 10 * U(r, 0.15, 0.5):0.##} mm", "Taladros en patrón");
+        PiezasAleatorias.Cortar(d.ComponentDefinition, sk.Profiles.AddForSolid(), b.Tipo == "chapa" || r.NextDouble() < 0.6 ? Pasante(d, n) : $"{Espesor(d, n) * 10 * U(r, 0.15, 0.5):0.##} mm", "Taladros en patrón");
     }
 
     static IEnumerable<(double, double)> Centros(int n, double paso, bool circ)
@@ -393,7 +480,7 @@ public static class PiezasGenericas
         // Arcos de extremo por tres puntos: el punto medio, hacia fuera, fija el sentido sea cual sea la orientación del boceto.
         sk.SketchArcs.AddByThreePoints(l1.StartSketchPoint, P(-l / 2 - w / 2, 0), l2.StartSketchPoint);
         sk.SketchArcs.AddByThreePoints(l1.EndSketchPoint, P(l / 2 + w / 2, 0), l2.EndSketchPoint);
-        PiezasAleatorias.Cortar(d.ComponentDefinition, sk.Profiles.AddForSolid(), r.NextDouble() < 0.5 ? Pasante(d, n) : $"{Espesor(d, n) * 10 * U(r, 0.15, 0.5):0.##} mm", "Chavetero coliso");
+        PiezasAleatorias.Cortar(d.ComponentDefinition, sk.Profiles.AddForSolid(), b.Tipo == "chapa" || r.NextDouble() < 0.5 ? Pasante(d, n) : $"{Espesor(d, n) * 10 * U(r, 0.15, 0.5):0.##} mm", "Chavetero coliso");
     }
 
     static void Cajera(PartDocument d, Random r, Base b)

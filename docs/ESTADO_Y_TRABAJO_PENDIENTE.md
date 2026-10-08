@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-063 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-064 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -176,7 +176,8 @@ Pendiente:
    - ✅ E-055: piezas genéricas (`--piezas-genericas`). Entrenado solo con ellas, el modelo reconoce los elementos de las cinco familias con un F1 medio de 0,86, frente a 0,71 (F1 sobre las clases de cada familia).
    - ✅ E-058 (V11): confianza calibrada con piezas genéricas (ECE 0,054 → 0,032). Con umbral 0,8 se revisa el 21 % de las caras, el resto acierta el 99,5 % y el 95 % de los errores va a revisión.
    - ◐ E-063: en piezas reales sencillas, con etiquetas de la lectura con reglas, exactitud 0,72–0,75 y F1 0,90–0,94.
-   - **Falta:** chapas finas con contorno poligonal en las piezas genéricas; etiquetar a mano piezas complejas; los casos que fallan en sintéticas (ranuras estrechas, radios interiores a lo largo de una arista).
+   - ✅ E-064: con chapas en las genéricas, exactitud en piezas reales de 0,94–0,955.
+   - **Falta:** etiquetar a mano piezas complejas; equilibrar las formas de partida (las chapas empeoran algo las familias sintéticas); los casos que fallan en sintéticas (ranuras estrechas, radios interiores a lo largo de una arista).
 7. **V4:** plantilla de familia y lectura de las piezas del cliente.
    - ◐ E-051 y E-052: lectura geométrica de ejes y casquillos y plano desde un .ipt o un STEP.
    - ✅ E-056: placas (`--plano-placa`). Exacta en las sintéticas (A/B 80 de 80 iguales), pero ninguna de las 25 placas reales encaja en la familia: tienen contornos y taladros a medida.
@@ -245,6 +246,10 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-08 (E-064):**
+
+- **Chapas en las piezas genéricas (`--chapas-genericas`):** en piezas reales, la exactitud sube de 0,72 a 0,94 (0,955 con las familias), el ECE baja de 0,117 a 0,043 y, con umbral 0,8, solo hay que revisar el 14 % de las caras. A cambio, la generalización a las familias sintéticas baja de 0,86 a 0,82.
 
 **Actualización del 2026-10-08 (E-063):**
 

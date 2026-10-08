@@ -19,9 +19,13 @@ OUT = os.path.join(RAIZ, "experiments", "ml_v9")
 
 
 def main():
-    gen = cargar([sys.argv[1]]); gen = gen[gen["etiqueta"].isin(CLASES)]
-    fam = cargar([sys.argv[2]]); fam = fam[fam["etiqueta"].isin(CLASES)]
-    reales = cargar(sys.argv[3:]); reales = reales[reales["etiqueta_lectura"].isin(CLASES)]
+    args = sys.argv[1:]
+    nombre = "reales"
+    if "--salida" in args:
+        i = args.index("--salida"); nombre = args[i + 1]; del args[i:i + 2]
+    gen = cargar(args[0].split("+")); gen = gen[gen["etiqueta"].isin(CLASES)]     # varios archivos unidos con «+»
+    fam = cargar([args[1]]); fam = fam[fam["etiqueta"].isin(CLASES)]
+    reales = cargar(args[2:]); reales = reales[reales["etiqueta_lectura"].isin(CLASES)]
     res = {"caras": len(reales), "piezas": int(reales["pieza"].nunique()),
            "clases": reales["etiqueta_lectura"].value_counts().to_dict(),
            "familias": reales.groupby("familia")["pieza"].nunique().to_dict(),
@@ -34,11 +38,11 @@ def main():
           "Familias: " + ", ".join(f"{k} {v}" for k, v in res["familias"].items()) + ". Clases: "
           + ", ".join(f"{k} {v}" for k, v in res["clases"].items()) + ".", "",
           "| Entrenamiento | Exactitud | F1 macro (clases presentes) | ECE | Confianza media |", "|---|---|---|---|---|"]
-    for clave, nombre in (("solo_genericas", "Solo genéricas"), ("genericas_y_familias", "Genéricas + cinco familias")):
+    for clave, titulo in (("solo_genericas", "Solo genéricas"), ("genericas_y_familias", "Genéricas + cinco familias")):
         r = res[clave]
-        md.append(f"| {nombre} | {r['metricas']['exactitud']:.3f} | {r['metricas']['f1_macro_clases_reales']:.2f} | {r['ece']:.3f} | {r['confianza_media']:.2f} |")
-    for clave, nombre in (("solo_genericas", "solo genéricas"), ("genericas_y_familias", "genéricas + cinco familias")):
-        md += ["", f"Revisión de las caras dudosas ({nombre}, confianza calibrada):", "",
+        md.append(f"| {titulo} | {r['metricas']['exactitud']:.3f} | {r['metricas']['f1_macro_clases_reales']:.2f} | {r['ece']:.3f} | {r['confianza_media']:.2f} |")
+    for clave, titulo in (("solo_genericas", "solo genéricas"), ("genericas_y_familias", "genéricas + cinco familias")):
+        md += ["", f"Revisión de las caras dudosas ({titulo}, confianza calibrada):", "",
                "| Umbral | Caras a revisar | Exactitud del resto | Errores que van a revisión |", "|---|---|---|---|"]
         for x in res[clave]["revision"]:
             ea = x["exactitud_automaticas"]
@@ -48,8 +52,8 @@ def main():
     for c, v in res["solo_genericas"]["metricas"]["por_clase"].items():
         md.append(f"| {c} | {v['precision']:.2f} | {v['recall']:.2f} | {v['f1-score']:.2f} | {int(v['support'])} |")
     os.makedirs(OUT, exist_ok=True)
-    json.dump(res, open(os.path.join(OUT, "reales.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
-    open(os.path.join(OUT, "reales.md"), "w", encoding="utf-8", newline="\n").write("\n".join(md) + "\n")
+    json.dump(res, open(os.path.join(OUT, f"{nombre}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
+    open(os.path.join(OUT, f"{nombre}.md"), "w", encoding="utf-8", newline="\n").write("\n".join(md) + "\n")
     print("\n".join(md))
 
 

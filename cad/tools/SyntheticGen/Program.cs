@@ -47,6 +47,9 @@ switch (mode)
     case "--piezas-genericas":
         PiezasGenericas.Run(app, int.Parse(args[1]), Path.GetFullPath(args[2]), args.Length > 3 ? int.Parse(args[3]) : 20261009, Log);
         break;
+    case "--chapas-genericas":
+        PiezasGenericas.Run(app, int.Parse(args[1]), Path.GetFullPath(args[2]), args.Length > 3 ? int.Parse(args[3]) : 20261010, Log, soloChapas: true);
+        break;
     case "--imagenes-piezas":
         PiezasGenericas.Imagenes(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;

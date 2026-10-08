@@ -246,6 +246,8 @@ La etiqueta es la función de Inventor que creó la cara: base, chaflán, redond
   - sobre ella se mecanizan de 1 a 4 elementos en caras elegidas al azar;
   - al final se añaden chaflanes y redondeos en aristas al azar (Figura 4).
 
+Más tarde se añadieron **chapas** (E-064): placas de 1 a 4 mm con un contorno poligonal (entallas, pestañas y esquinas cortadas), con taladros, colisos y redondeos de esquina. Eran lo que más faltaba según la prueba con piezas reales (capítulo 6).
+
 Antes de cortar, el generador comprueba que el contorno del elemento cabe en la cara elegida: cada punto del contorno debe coincidir con el punto de la cara más cercano a él. Un elemento que Inventor no acepta se borra y se cuenta como fallido, sin dejar funciones con errores en el árbol. En el lote de 400 piezas genéricas se añadieron 1.323 elementos y se descartó el 11 % de los intentos.
 
 ![Doce piezas genéricas (prismas, perfiles y cuerpos de revolución) con las caras coloreadas según su etiqueta: base en gris, chaflán en naranja, redondeo en azul claro, taladro en verde, chavetero en rojo, ranura en rosa y cajera en azul.](img/2026-10-08_piezas_genericas.png)

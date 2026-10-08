@@ -3895,6 +3895,59 @@
         "experiments/ml_v9/reales.md, experiments/ml_v9/reales.json"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-064",
+      "fecha": "2026-10-08",
+      "titulo": "Chapas finas con contorno poligonal en las piezas genéricas (V9): de 0,72 a 0,94 en piezas reales",
+      "fase": "Aprendizaje automático — reconocimiento de elementos",
+      "contexto": "En piezas reales (E-063), los errores del clasificador se concentraban en una chapa de contorno poligonal: las caras finas del canto parecían paredes de ranura. A las piezas genéricas de E-055 les faltaban chapas finas.",
+      "pasos": [
+        "Nueva forma de partida en el generador de piezas genéricas: «chapa» (SyntheticGen --chapas-genericas <n> <carpeta> [semilla], identificadores GEN-C-…). Es un rectángulo de 1 a 4 mm de espesor con un contorno poligonal:",
+        "- entallas rectangulares hacia dentro;",
+        "- pestañas hacia fuera;",
+        "- esquinas cortadas a 45°.",
+        "El contorno es parte de la forma («base»), como en la lectura de placas. Encima van taladros, patrones de taladros y colisos, siempre pasantes, y redondeos en las esquinas del contorno.",
+        "Lote de 200 chapas (semilla 20261010): 3.394 caras (base 2.333, taladro 470, chavetero 372 y redondeo 219).",
+        "Evaluación con las genéricas más las chapas: en piezas reales (scripts/ml/reconocimiento_reales.py --salida reales_con_chapas) y dejando fuera cada familia sintética (scripts/ml/reconocimiento_genericas.py --salida genericas_con_chapas). Los scripts admiten varios archivos de entrenamiento unidos con «+»."
+      ],
+      "decisiones": [
+        {
+          "decision": "Un generador aparte para las chapas, sin cambiar el lote de E-055.",
+          "justificacion": "Así los resultados de E-055 siguen siendo reproducibles y se puede medir el efecto de añadir las chapas."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Añadir las chapas empeora algo la generalización a las familias sintéticas: el F1 medio de las clases de cada familia pasa de 0,86 a 0,82 (placas, de 0,97 a 0,88; casquillos, de 0,93 a 0,83).",
+          "solucion": "Las placas sintéticas son gruesas (6 a 25 mm) y las chapas desplazan algo el modelo. Es un compromiso: para el producto importan las piezas reales. Queda equilibrar las formas de partida, por ejemplo con pesos."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Piezas reales (202 caras de 23 piezas con etiquetas de la lectura).",
+          "resultado": "Solo con genéricas y chapas: exactitud de 0,72 a 0,94, F1 de 0,90 a 0,95 y ECE de 0,117 a 0,043. Añadiendo las familias: exactitud 0,955 y ECE 0,025. Con umbral 0,8 todos los errores van a revisión, revisando el 14 % de las caras (el 10 % con las familias); antes, la mitad."
+        },
+        {
+          "prueba": "Una familia sintética fuera del entrenamiento.",
+          "resultado": "Solo con genéricas y chapas: bridas 0,94, casquillos 0,83, ejes 0,76, escuadras 0,69 y placas 0,88, con una media de 0,82 (sin las chapas, 0,86)."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Python 50/50 y C# 27/27."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/PiezasGenericas.cs (Chapa, RedondeoEsquinas)",
+        "scripts/ml/reconocimiento_reales.py, scripts/ml/reconocimiento_genericas.py",
+        "experiments/ml_v9/reales_con_chapas.md, experiments/ml_v9/genericas_con_chapas.md"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-08_chapas_genericas.png",
+          "pie": "Ocho chapas genéricas del lote de E-064, con las caras coloreadas según su etiqueta: contorno con entallas, pestañas y esquinas cortadas (base, gris), taladros (verde), colisos (rojo) y redondeos de esquina (azul claro)."
+        }
+      ]
     }
   ],
   "pendientes": [

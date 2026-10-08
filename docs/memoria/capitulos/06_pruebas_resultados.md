@@ -473,7 +473,17 @@ Con umbral 0,8, una persona revisa una de cada cinco caras y casi todos los erro
 | Solo genéricas | 0,72 | 0,90 | 0,117 |
 | Genéricas + cinco familias | 0,75 | 0,94 | 0,107 |
 
-Los chaflanes y los taladros se reconocen bien (F1 de 1,00 y 0,91). Los errores son caras base que el modelo toma por ranura o chavetero, y 45 de los 56 están en una sola chapa con un contorno de muchos lados pequeños. A las piezas genéricas les faltan chapas finas con contorno poligonal. La confianza está peor calibrada que en las sintéticas, pero con umbral 0,8 todos los errores van a revisión, a cambio de revisar la mitad de las caras. Las piezas que se pueden medir así son las sencillas; las complejas, que son las que más necesitan el clasificador, siguen sin verdad. [PENDIENTE: etiquetar a mano algunas piezas complejas.]
+Los chaflanes y los taladros se reconocen bien (F1 de 1,00 y 0,91). Los errores son caras base que el modelo toma por ranura o chavetero, y 45 de los 56 están en una sola chapa con un contorno de muchos lados pequeños. A las piezas genéricas les faltaban chapas finas con contorno poligonal. La confianza estaba peor calibrada que en las sintéticas: con umbral 0,8 todos los errores iban a revisión, pero a cambio de revisar la mitad de las caras.
+
+**Chapas en el entrenamiento (E-064).** Se añadieron 200 chapas genéricas (capítulo 5):
+
+| Entrenamiento | Exactitud en piezas reales | ECE | Caras a revisar (umbral 0,8) |
+|---|---|---|---|
+| Genéricas | 0,72 | 0,117 | 50 % |
+| Genéricas + chapas | 0,94 | 0,043 | 14 % |
+| Genéricas + chapas + cinco familias | 0,955 | 0,025 | 10 % |
+
+En los tres casos, con umbral 0,8 todos los errores van a revisión. El precio es una pequeña pérdida con las familias sintéticas dejadas fuera: el F1 medio baja de 0,86 a 0,82, sobre todo en placas y casquillos, porque las placas sintéticas son gruesas. Para el producto importan las piezas reales. Las piezas que se pueden medir así son las sencillas; las complejas, que son las que más necesitan el clasificador, siguen sin verdad. [PENDIENTE: etiquetar a mano algunas piezas complejas.]
 
 **Interpretación.** Con datos sintéticos los modelos **reaprenden las reglas del generador**. El árbol del Modelo 1 reencuentra por sí solo «se acota desde el canto de origen», con su excepción en la cajera. El circuito de datos, entrenamiento y evaluación queda **verificado**, pero estas cifras no miden calidad profesional. El lado de colocación es la decisión más difícil, porque depende de la composición de la hoja, que no está entre los rasgos. Es precisamente una decisión de estilo (nivel C), que solo podrán enseñar los planos de referencia.
 

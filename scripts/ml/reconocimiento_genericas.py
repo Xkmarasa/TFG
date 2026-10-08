@@ -20,11 +20,14 @@ OUT = os.path.join(RAIZ, "experiments", "ml_v9")
 
 def main():
     args = sys.argv[1:]
+    nombre = "genericas"
+    if "--salida" in args:
+        i = args.index("--salida"); nombre = args[i + 1]; del args[i:i + 2]
     ale_ruta = None
     if "--aleatorias" in args:
         i = args.index("--aleatorias"); ale_ruta = args[i + 1]; del args[i:i + 2]
     fam = cargar([args[0]]); fam = fam[fam["etiqueta"].isin(CLASES)]
-    gen = cargar([args[1]]); gen = gen[gen["etiqueta"].isin(CLASES)]
+    gen = cargar(args[1].split("+")); gen = gen[gen["etiqueta"].isin(CLASES)]     # varios archivos unidos con «+»
     ale = None
     if ale_ruta:
         ale = cargar([ale_ruta]); ale = ale[ale["etiqueta"].isin(CLASES)]
@@ -79,8 +82,8 @@ def main():
             pr = ", ".join(f"{k} {n}" for k, n in sorted(v["predicciones"].items(), key=lambda x: -x[1]))
             md.append(f"| {p} | {v['caras']} | {pr} | {v['confianza_media']:.2f} | {v['caras_dudosas']} |")
     os.makedirs(OUT, exist_ok=True)
-    json.dump(res, open(os.path.join(OUT, "genericas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    open(os.path.join(OUT, "genericas.md"), "w", encoding="utf-8", newline="\n").write("\n".join(md) + "\n")
+    json.dump(res, open(os.path.join(OUT, f"{nombre}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    open(os.path.join(OUT, f"{nombre}.md"), "w", encoding="utf-8", newline="\n").write("\n".join(md) + "\n")
     print("\n".join(md))
 
 
