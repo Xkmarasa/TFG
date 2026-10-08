@@ -119,7 +119,7 @@ public static class PlanoPieza
                 res.Add(new { archivo = f, familia = fam, no_reconocidos = n, motivos });
             }
             catch (Exception ex) { res.Add(new { archivo = f, error = ex.Message }); }
-            finally { try { part?.Close(true); } catch { } }
+            finally { try { part?.Close(true); } catch { } Inv.Liberar(app); }
         }
         Directory.CreateDirectory(Path.GetDirectoryName(salida)!);
         File.WriteAllText(salida, JsonSerializer.Serialize(res, Json), new UTF8Encoding(false));
@@ -142,7 +142,7 @@ public static class PlanoPieza
                 log($"{Path.GetFileName(f)}: {(fam ?? "sin familia")} — {string.Join("; ", d.Motivos)}");
             }
             catch (Exception ex) { log($"  ✗ {Path.GetFileName(f)}: {ex.Message}"); }
-            finally { try { part?.Close(true); } catch { } }
+            finally { try { part?.Close(true); } catch { } Inv.Liberar(app); }
             if (fam != null) hechos.AddRange(Plano(app, fam, f, outRoot, log));
         }
         return hechos;
@@ -162,7 +162,7 @@ public static class PlanoPieza
                 res.Add(new { archivo = f, eje = l.Eje, parametros = l.Params, no_reconocido = l.NoReconocido, avisos = l.Avisos });
             }
             catch (Exception ex) { res.Add(new { archivo = f, error = ex.Message }); log($"  ✗ {Path.GetFileName(f)}: {ex.Message}"); }
-            finally { try { part?.Close(true); } catch { } }
+            finally { try { part?.Close(true); } catch { } Inv.Liberar(app); }
         }
         Directory.CreateDirectory(Path.GetDirectoryName(salida)!);
         File.WriteAllText(salida, JsonSerializer.Serialize(res, Json), new UTF8Encoding(false));
@@ -317,6 +317,7 @@ public static class PlanoPieza
                 hechos.Add((dir, info.GetValueOrDefault("estado")?.ToString()));
                 try { kit?.Doc.Close(true); } catch { }
                 try { part?.Close(true); } catch { }
+                Inv.Liberar(app);
             }
         }
         log($"Planos de piezas leídas: {ok} hechos, {mal} sin hacer");

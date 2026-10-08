@@ -3701,6 +3701,92 @@
           "pie": "Dos placas generales sintéticas. Izquierda: tres coordenadas distintas por eje (QA 100). Derecha: ocho coordenadas (QA 48); la acotación en paralelo llena la placa de auxiliares, y las notas apiladas chocan con la cota de los radios y con la del espesor."
         }
       ]
+    },
+    {
+      "id": "E-061",
+      "fecha": "2026-10-08",
+      "titulo": "Tabla de taladros en la placa general (R-P8) y liberación de documentos en Inventor",
+      "fase": "Lectura de piezas de cliente",
+      "contexto": "En la placa general (E-060), la acotación en paralelo dejaba de ser legible con muchas coordenadas: la puntuación de QA caía a 48,5 con 8 o más. Los delineantes resuelven ese caso con una tabla de taladros o con cotas por coordenadas, como en los planos de Autodesk (E-038, E-041).",
+      "pasos": [
+        "Regla R-P8 (criterios y catálogo de reglas, que pasa a 39). Con más de 3 coordenadas distintas en una serie, las posiciones de los taladros van en una tabla:",
+        "- una marca A1…An junto a cada taladro;",
+        "- la tabla, con marca, X, Y y taladro, desde la esquina inferior izquierda.",
+        "L y W siguen acotadas, y con 3 coordenadas o menos todo sigue como en E-060.",
+        "Intenciones: nuevo tipo «Tabla» y una intención TT. Con tabla no hay cotas de posición de taladros ni notas de grupo.",
+        "Builder: la tabla es una tabla propia (CustomTables), arriba a la derecha y dentro del marco. La posición de cada fila se mide en la vista: centro de la circunferencia respecto a los cantos. Si no coincide con la esperada, la fila queda sin validar. Con tabla, la vista lateral va siempre debajo y las vistas dejan sitio a la tabla.",
+        "QA: el analizador reutilizado no lee tablas y daba por sin cota el Ø de los taladros. Igual que con las notas «N× Ø», el Ø de cada grupo de la tabla cuenta como definido, dentro del mecanismo de falsos positivos de cobertura ya documentado.",
+        "Las filas TT-A1… heredan el estado de la intención de la tabla, en C# y en el informe de justificación.",
+        "Lector de placas: un cilindro pasante con un solo bucle de aristas es una entalla semicircular en el canto, no un taladro. Se informa como no reconocida.",
+        "Inv.Liberar: cierra, sin guardar, los documentos ocultos que nadie referencia. Se llama al conectar y tras cada pieza de todos los lotes y lecturas. Inventor llegó a tener 226 documentos cargados (1,6 GB) y se colgó dos veces; ahora acaba los lotes con 0."
+      ],
+      "decisiones": [
+        {
+          "decision": "Umbral de 3 coordenadas por serie.",
+          "justificacion": "Es donde cae la calidad de la acotación en paralelo en E-060: 97,8 con 3 o menos y 88,7 con 4–5."
+        },
+        {
+          "decision": "Tabla propia en lugar de la tabla de taladros automática de Inventor.",
+          "justificacion": "Por la API, la tabla automática fallaba o se colgaba en documentos sin ventana, y su origen no admite una esquina redondeada. Con la tabla propia, además, cada fila se mide en la vista y se valida."
+        },
+        {
+          "decision": "Contar como definido el Ø de los grupos de la tabla en el QA.",
+          "justificacion": "Es la misma situación que las notas «N× Ø»: el analizador solo reconoce cotas de Ø sobre la propia circunferencia. Se aplica solo a planos con tabla."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "La primera tabla se salía del marco y partía «Ø13,5 pasante» en dos líneas.",
+          "solucion": "Margen de 1,5 cm y columnas más anchas."
+        },
+        {
+          "problema": "El informe marcaba «Revisar» un plano con tabla: las filas no tenían estado.",
+          "solucion": "Heredan el de la intención TT."
+        },
+        {
+          "problema": "En placas reales, algunas «filas» no se encontraban en la vista: eran entallas semicirculares en el canto, con el centro fuera de la placa.",
+          "solucion": "Un taladro completo tiene dos bucles de aristas, y las entallas se informan aparte."
+        },
+        {
+          "problema": "Inventor se ralentizaba hasta colgarse en sesiones largas.",
+          "solucion": "Inv.Liberar (pasos)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B de las 40 placas generales con las mismas semillas: acotación en paralelo (E-060) frente a tabla (E-061).",
+          "resultado": "Puntuación media de 82,0 a 99,3: 32 mejores, 8 iguales y 0 peores. Los planos con líneas que se cruzan bajan de 36 a 8. La placa PLG-S-0007 pasa de 48 a 100."
+        },
+        {
+          "prueba": "A/B de las 80 placas en rejilla.",
+          "resultado": "80 de 80 iguales."
+        },
+        {
+          "prueba": "Lectura de las placas sintéticas con el cambio de las entallas.",
+          "resultado": "Igual que antes: 66 de 80 en rejilla y 25 de 40 generales exactas."
+        },
+        {
+          "prueba": "25 placas reales de Precious Plastic.",
+          "resultado": "Puntuación media de 81,3 a 96,7, con todas las filas de las tablas validadas. Muchos «taladros Ø2» eran entallas de las pestañas: una placa pasa de 91 taladros leídos a 2. Las entallas no se acotan y el plano lo dice («incompleto», error de cobertura en R = 1 mm)."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 27/27 (nueva: R-P8). Python 50/50 (nueva: filas de tabla en el informe)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen.Intenciones/IntencionesPlaca.cs (ConTabla, Marcas), cad/tools/SyntheticGen.Intenciones/Modelo.cs (TipoCota.Tabla)",
+        "cad/tools/SyntheticGen/PlacaDrawing.cs (TablaTaladros), cad/tools/SyntheticGen/Pipeline.cs, cad/tools/SyntheticGen/LectorPlaca.cs, cad/tools/SyntheticGen/Inv.cs (Liberar)",
+        "docs/criterios_acotacion_sinteticos.md (R-P8), docs/normativa/catalogo_reglas.json",
+        "experiments/lectura/AB_placa_general_tabla.md, experiments/perfil_estilo/AB_placa_tabla_rejilla.md",
+        "UNE-EN ISO 129-1:2019, Dibujos técnicos. Indicación de las dimensiones y tolerancias. Parte 1: Principios generales. [verificar en AENORmás el apartado de la acotación por coordenadas con tabla]"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-08_tabla_taladros.png",
+          "pie": "La misma placa general (PLG-S-0007) con acotación en paralelo (izquierda, QA 48) y con tabla de taladros (derecha, QA 100): una marca junto a cada taladro y una tabla con su posición desde la esquina inferior izquierda."
+        }
+      ]
     }
   ],
   "pendientes": [

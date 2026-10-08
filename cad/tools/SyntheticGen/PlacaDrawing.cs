@@ -14,9 +14,16 @@ namespace SyntheticGen;
 /// </summary>
 public static class PlacaDrawing
 {
+    /// <summary>Anchos de columna de la tabla de taladros (cm): marca, X, Y, taladro.</summary>
+    static readonly double[] AnchosTabla = { 1.4, 1.6, 1.6, 4.0 };
+    const double MargenTabla = 1.5;   // desde el borde de la hoja: el marco está a 1 cm
+
     public static DrawingKit Build(Application app, PartDocument part, PlacaParams p, string id, Action<string> log, NormaDibujo? norma = null)
     {
         norma ??= Opciones.Perfil.Norma;
+        var tabla = IntencionesPlaca.ConTabla(p);
+        // Con tabla (arriba a la derecha), las vistas deben acabar antes de ella: hoja A3 de 42 cm, vistas desde x = 4,4.
+        var anchoMax = tabla ? 42 - MargenTabla - AnchosTabla.Sum() - 0.5 - 4.4 : 30;
         // COMPOSICIÓN (§73–74): vista del espesor debajo de la planta (habitual) o a su derecha. Se evalúan las dos y se
         // elige la que permite la escala normalizada MAYOR; a igual escala, debajo. Con corte A-A (cajera), siempre debajo.
         (List<DimensionIntent> I, List<VistaPlan> P, (double Arriba, double Abajo, double Izquierda, double Derecha) R, double S) Componer(bool derecha)
@@ -29,12 +36,12 @@ public static class PlacaDrawing
             {
                 var w = derecha ? Cm(p.L) * cand + r0.Izquierda + r0.Derecha + 2.5 + Cm(p.T) * cand + 1.0 : Cm(p.L) * cand + r0.Izquierda + r0.Derecha + 0.5;
                 var h = derecha ? Cm(p.W) * cand + r0.Arriba + r0.Abajo + 0.9 : Cm(p.W) * cand + r0.Arriba + 3.5 + Cm(p.T) * cand + 0.9;
-                if (w <= 30 && h <= 21.5) { s0 = cand; break; }
+                if (w <= anchoMax && h <= 21.5) { s0 = cand; break; }
             }
             return (i0, p0, r0, s0);
         }
         var debajo = Componer(false);
-        var aDerecha = debajo.P.Any(v => v.EsCorte) ? debajo : Componer(true);
+        var aDerecha = debajo.P.Any(v => v.EsCorte) || tabla ? debajo : Componer(true);
         var der = aDerecha.S > debajo.S;
         var (intents, plan, res, s) = der ? aDerecha : debajo;
         log($"    composición: vista lateral {(der ? "a la derecha" : "debajo")} · escala {DrawingKit.EscalaTexto(s)}" + (der ? $" (debajo sería {DrawingKit.EscalaTexto(debajo.S)})" : ""));
@@ -233,6 +240,9 @@ public static class PlacaDrawing
                         creada = k.Records.Any(r => r.Id == it.Id && r.Ok);
                         break;
                     }
+                    case TipoCota.Tabla:
+                        creada = TablaTaladros(k, it, p, cs, SX, SY, x0, y0, s, CircleAt, centrosRejilla, log);
+                        break;
                     case TipoCota.LineaCentros:
                     {
                         var ents = app.TransientObjects.CreateObjectCollection();
@@ -258,6 +268,56 @@ public static class PlacaDrawing
 
         k.NotaGeneral(s, id);
         return k;
+    }
+
+    /// <summary>
+    /// R-P8 (E-061): marca junto a cada taladro y tabla con su posición desde la esquina inferior izquierda, medida en la
+    /// propia vista (centro de la circunferencia respecto a los cantos), no copiada de los parámetros: si no coincide con
+    /// la esperada, la fila queda sin validar.
+    /// </summary>
+    static bool TablaTaladros(DrawingKit k, DimensionIntent it, PlacaParams p, List<Seg> cs, Func<double, double> SX, Func<double, double> SY,
+        double x0, double y0, double s, Func<double, double, double, Seg?> CircleAt, List<(double, double)> centros, Action<string> log)
+    {
+        var sheet = k.Sheet; var filas = new List<string[]>(); var todas = true;
+        foreach (var (marca, h) in IntencionesPlaca.Marcas(p))
+        {
+            var c = CircleAt(h.X, h.Y, h.D);
+            if (c == null) { log($"    ✗ {marca}: taladro no encontrado en la vista"); todas = false; continue; }
+            var xm = Math.Round((c.Cx - x0) / s * 10, 3); var ym = Math.Round((c.Cy - y0) / s * 10, 3);
+            var ok = Math.Abs(xm - h.X) < 0.05 && Math.Abs(ym - h.Y) < 0.05;
+            todas &= ok;
+            // Marca en la dirección más despejada de los otros taladros, fuera de la circunferencia.
+            var ang = Colocador.DireccionDespejada(c.Cx, c.Cy, centros) * Math.PI / 180;
+            double dx = Math.Cos(ang), dy = Math.Sin(ang), dist = c.R + 0.2;
+            var tx = c.Cx + dist * dx - (dx < -0.3 ? 0.55 : dx < 0.3 ? 0.27 : 0);
+            var ty = c.Cy + dist * dy + (dy > 0.3 ? 0.35 : dy > -0.3 ? 0.17 : 0);
+            k.Note(tx, ty, marca);
+            var desc = h.Rosca != null ? $"{h.Rosca}-6H pasante" : $"Ø{h.D:0.#} pasante";
+            filas.Add(new[] { marca, $"{xm:0.#}", $"{ym:0.#}", desc });
+            k.Records.Add(new DimRecord($"TT-{marca}", "tabla", "planta", h.X, xm, $"{marca}: X {xm:0.#} · Y {ym:0.#} · {desc}",
+                $"posición del taladro {marca}", it.Regla, it.Norma, ok, tx, ty));
+        }
+        try
+        {
+            var titulos = new[] { "MARCA", "X", "Y", "TALADRO" };
+            var contenido = filas.SelectMany(f => f).ToArray();
+            var ancho = AnchosTabla.Sum();
+            var pt = k.P(sheet.Width - MargenTabla - ancho, sheet.Height - MargenTabla);
+            var t = sheet.CustomTables.Add("TALADROS · origen: esquina inf. izq.", pt, 4, filas.Count, ref titulos, contenido, AnchosTabla);
+            k.Records.Add(new DimRecord(it.Id, "tabla", "planta", filas.Count, filas.Count, t.Title, it.Feature, it.Regla, it.Norma, todas,
+                pt.X, pt.Y));
+            // El Ø de cada grupo de taladros queda definido en la tabla (para el QA: no es una circunferencia sin cota).
+            foreach (var g in p.Agujeros.GroupBy(h => (h.D, h.Rosca)))
+                k.Records.Add(new DimRecord($"TT-Ø{g.Key.D:0.##}{g.Key.Rosca}", "tabla", "planta", g.Key.D, g.Key.D,
+                    $"{g.Count()}× {(g.Key.Rosca != null ? g.Key.Rosca + "-6H" : $"Ø{g.Key.D:0.#}")} (tabla)", "Ø de taladros en la tabla", it.Regla, it.Norma, todas));
+            return true;
+        }
+        catch (Exception ex)
+        {
+            log($"    ✗ tabla de taladros: {ex.Message}");
+            k.Records.Add(new DimRecord(it.Id, "tabla", "planta", filas.Count, null, "", it.Feature, it.Regla, it.Norma, false));
+            return false;
+        }
     }
 }
 

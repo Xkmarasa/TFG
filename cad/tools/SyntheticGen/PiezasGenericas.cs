@@ -62,7 +62,7 @@ public static class PiezasGenericas
                 if (i % 25 == 0) log($"  {i}/{n}");
             }
             catch (Exception ex) { log($"  ✗ {id}: {ex.Message}"); }
-            finally { try { doc?.Close(true); } catch { } }
+            finally { try { doc?.Close(true); } catch { } Inv.Liberar(app); }
         }
         log($"Piezas genéricas: {ok}/{n} guardadas");
         log("  elementos añadidos: " + string.Join(", ", hechos.Select(kv => $"{kv.Key} {kv.Value}")));
@@ -132,7 +132,7 @@ public static class PiezasGenericas
                 v.SaveAsBitmap(Path.Combine(outDir, Path.GetFileNameWithoutExtension(f) + ".png"), 700, 520);
             }
             catch (Exception ex) { log($"  ✗ {Path.GetFileName(f)}: {ex.Message}"); }
-            finally { try { doc?.Close(true); } catch { } }
+            finally { try { doc?.Close(true); } catch { } Inv.Liberar(app); }
         }
     }
 

@@ -46,7 +46,7 @@ public static class Caras
                 n++;
             }
             catch (Exception ex) { log($"  ✗ {Path.GetFileName(f)}: {ex.Message}"); }
-            finally { try { part?.Close(true); } catch { } }
+            finally { try { part?.Close(true); } catch { } Inv.Liberar(app); }
         }
         log($"Caras: {caras} de {n} piezas → {salida}");
     }

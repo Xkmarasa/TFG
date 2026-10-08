@@ -16,7 +16,7 @@ namespace SyntheticGen;
 // Todo lo de este proyecto es PURO (sin Inventor): se prueba con SyntheticGen.Tests sin abrir el CAD.
 // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-public enum TipoCota { Lineal, Diametro, Radio, Nota, Rugosidad, LineaCentros, Angular }
+public enum TipoCota { Lineal, Diametro, Radio, Nota, Rugosidad, LineaCentros, Angular, Tabla }
 
 public enum Orientacion { Horizontal, Vertical, Libre }
 
@@ -117,7 +117,7 @@ public sealed class DimensionIntent
     /// <summary>Cómo se representa en el plano: cota, nota, símbolo o línea de centros (una característica no siempre es una cota).</summary>
     public string Representacion => (Estado == EstadoIntencion.Candidata ? Tipo : TipoFinal) switch
     {
-        TipoCota.Nota => "nota", TipoCota.Rugosidad => "simbolo", TipoCota.LineaCentros => "linea_centros", _ => "cota",
+        TipoCota.Nota => "nota", TipoCota.Rugosidad => "simbolo", TipoCota.LineaCentros => "linea_centros", TipoCota.Tabla => "tabla", _ => "cota",
     };
 
     /// <summary>Vistas candidatas con su adecuación: la natural 1,0; las demás admisibles decrecen; la alternativa (otra
@@ -138,6 +138,7 @@ public sealed class DimensionIntent
         : LadoPreferido == SyntheticGen.Lado.Interior ? "junto al elemento"
         : Tipo is TipoCota.Diametro or TipoCota.Radio ? "radial, en la dirección despejada"
         : Tipo is TipoCota.Nota or TipoCota.Rugosidad ? "con directriz"
+        : Tipo is TipoCota.Tabla ? "tabla fuera de las vistas, con marcas junto a cada elemento"
         : "individual";
 
     /// <summary>Nivel de cada decisión que lleva esta intención. Sirve para saber qué puede aprender un modelo de los

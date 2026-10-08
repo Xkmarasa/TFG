@@ -87,6 +87,7 @@ public static class Batch
             try { kit?.Doc.Close(true); } catch { }
             try { part?.Close(true); } catch { }
             log($"  → {info["estado"]} · {info.GetValueOrDefault("n_cotas_autovalidadas")}/{info.GetValueOrDefault("n_cotas")} cotas autovalidadas · {info.GetValueOrDefault("segundos")} s");
+            Inv.Liberar(app);
             if (i % 10 == 0) GC.Collect();
         }
         log($"Lote {fam.Nombre}: {ok} ok, {fail} fallidas, {skip} ya hechas");

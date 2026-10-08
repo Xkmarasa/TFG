@@ -52,7 +52,8 @@ def informe(pieza: dict, catalogo: dict | None = None, scorecard: dict | None = 
     incidencias = qa.get("Incidencias") or []
     cotas = []
     for c in pieza.get("cotas") or []:
-        i = intenciones.get(c.get("Id"), {})
+        # Las filas de una tabla de taladros (TT-A1…) heredan la intención de la tabla (TT), E-061.
+        i = intenciones.get(c.get("Id")) or intenciones.get(str(c.get("Id")).split("-")[0], {})
         rid = _regla_id(c.get("Regla"))
         r = cat.get(rid, {})
         niveles = {k: NIVEL.get(v, "?") for k, v in (i.get("NivelesDecision") or {}).items()}
@@ -66,7 +67,7 @@ def informe(pieza: dict, catalogo: dict | None = None, scorecard: dict | None = 
             "valor_esperado_mm": c.get("ValorEsperadoMm"),
             "valor_medido_mm": c.get("ValorMedidoMm"),
             "medida_ok": bool(c.get("Ok")),
-            "estado": c.get("Estado"),
+            "estado": c.get("Estado") or i.get("Estado"),
             "motivo": c.get("Motivo"),
             "regla": rid,
             "regla_texto": r.get("descripcion") or (c.get("Regla") or "")[len(rid):].strip(),

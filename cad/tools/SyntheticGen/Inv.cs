@@ -20,7 +20,8 @@ public static class Inv
             var app = (Application)obj;
             WaitReady(app);
             app.SilentOperation = true;
-            log($"Conectado a Inventor {app.SoftwareVersion.DisplayVersion} en marcha");
+            var n = Liberar(app);
+            log($"Conectado a Inventor {app.SoftwareVersion.DisplayVersion} en marcha" + (n > 0 ? $" ({n} documentos ocultos liberados)" : ""));
             return app;
         }
         var type = Type.GetTypeFromProgID("Inventor.Application") ?? throw new InvalidOperationException("Inventor no instalado");
@@ -30,6 +31,25 @@ public static class Inv
         started.SilentOperation = true;
         log($"Inventor {started.SoftwareVersion.DisplayVersion} arrancado");
         return started;
+    }
+
+    /// <summary>
+    /// Cierra, sin guardar, los documentos ocultos que nadie referencia. Al abrir un plano, Inventor carga sus piezas, y
+    /// siguen en memoria aunque el plano se cierre: en una sesión con varios lotes llegaron a acumularse 226 documentos y
+    /// Inventor se volvía lento hasta colgarse. Los documentos con ventana (los del usuario) no se tocan.
+    /// </summary>
+    public static int Liberar(Application app)
+    {
+        var total = 0;
+        for (var pasada = 0; pasada < 5; pasada++)            // al cerrar un plano, sus piezas quedan sin referencias
+        {
+            var cerrar = new List<Document>();
+            foreach (Document d in app.Documents)
+                try { if (d.Views.Count == 0 && d.ReferencingDocuments.Count == 0) cerrar.Add(d); } catch { }
+            if (cerrar.Count == 0) break;
+            foreach (var d in cerrar) try { d.Close(true); total++; } catch { }
+        }
+        return total;
     }
 
     static void WaitReady(Application app)

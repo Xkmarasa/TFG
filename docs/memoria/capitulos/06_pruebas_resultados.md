@@ -125,7 +125,7 @@ Hacía falta ampliar la escala de grados con tres nuevos:
 - **MBD-PMI:** modelo con cotas y tolerancias semánticas, sin plano ortográfico;
 - **SOLO-PLANO:** plano humano sin 3D.
 
-Las láminas del NIST resultaron ser vistas isométricas anotadas (Figura 6) y no planos de vistas. Su STEP AP242, en cambio, enlaza cada cota con su cara, el mismo papel que el enlace N1 de `pieza.json`. Sirven, por tanto, para comparar qué se acota, no dónde se coloca.
+Las láminas del NIST resultaron ser vistas isométricas anotadas (Figura 7) y no planos de vistas. Su STEP AP242, en cambio, enlaza cada cota con su cara, el mismo papel que el enlace N1 de `pieza.json`. Sirven, por tanto, para comparar qué se acota, no dónde se coloca.
 
 Los planos del Shredder Pro de Precious Plastic siguen las convenciones del TFG: primer diedro, mm y tolerancias generales ISO 2768. Su eje de cuchillas (tramo hexagonal con entrecaras, muñones con ajuste g6, chavetero en corte y roscas en detalle) cubre dos de los huecos de las reglas: las entrecaras y la rosca por designación. Las piezas de chapa cortada por láser, en cambio, apenas llevan cotas porque las define el DXF, y no sirven como referencia de acotación.
 
@@ -350,7 +350,7 @@ Con las placas, la familia en la que el perfil decide toda la colocación:
 
 Un delineante es mucho menos regular que un perfil generado, y la confianza lo refleja. [PENDIENTE: validar con planos de un autor o de una empresa, separados por autor (duda 11).]
 
-## Planos de piezas leídas de su geometría (E-051, E-052, E-056, E-057, E-059, E-060)
+## Planos de piezas leídas de su geometría (E-051, E-052, E-056, E-057, E-059 a E-061)
 
 - **Ejes sintéticos.** El lector recupera exactamente los parámetros de los 50 ejes, comparados con los de su `pieza.json` (±0,01 mm). Los planos hechos desde la lectura coinciden con los originales, salvo el símbolo de rugosidad del asiento con ajuste: el ajuste h6 no está en la geometría y se añade al revisar. Su puntuación es igual o mejor en los 50.
 - **Casquillos (E-052).** Se añadió la lectura de casquillos y tubos. Recupera exactamente los 20 casquillos sintéticos, y sus planos desde la lectura son iguales a los originales.
@@ -391,6 +391,8 @@ El informe de justificación marca «Revisar» cuando falta una cota prevista o 
 | 8 o más | 8 | 48,5 | 0 |
 
 No hay errores, pero sí avisos de líneas que se cruzan: con muchos taladros dispersos, la acotación en paralelo deja de ser legible. Es el caso en que los delineantes usan una tabla de taladros o cotas por coordenadas. Ahora se hace el plano de las 25 placas reales: 1 «ok» y 24 «incompletas», porque su contorno tiene pestañas y entallas. Las de pocos taladros sacan de 88 a 100 de QA; las perforadas, de 0 a 54.
+
+**Tabla de taladros (E-061).** Con las mismas semillas, la tabla sube la puntuación media de las 40 placas generales de 82,0 a 99,3: 32 mejoran, 8 quedan igual y ninguna empeora. Las 80 placas en rejilla no cambian. En las 25 placas reales, la media pasa de 81,3 a 96,7, con todas las filas de las tablas validadas en la vista. Además, se vio que muchos de los «taladros» de esas placas eran entallas semicirculares de las pestañas: ahora se informan como no reconocidas y el plano lo indica.
 
 Para un piloto, esto indica que hace falta:
 
@@ -465,7 +467,7 @@ Con umbral 0,8, una persona revisa una de cada cinco caras y casi todos los erro
 
 **Interpretación.** Con datos sintéticos los modelos **reaprenden las reglas del generador**. El árbol del Modelo 1 reencuentra por sí solo «se acota desde el canto de origen», con su excepción en la cajera. El circuito de datos, entrenamiento y evaluación queda **verificado**, pero estas cifras no miden calidad profesional. El lado de colocación es la decisión más difícil, porque depende de la composición de la hoja, que no está entre los rasgos. Es precisamente una decisión de estilo (nivel C), que solo podrán enseñar los planos de referencia.
 
-La Figura 7 muestra la placa PLA-S-0001 con v0.9: las líneas auxiliares de las columnas de taladros parten de la fila inferior y cruzan toda la placa. La Figura 8 muestra el resultado de v1.0 en una placa que además cambia de composición.
+La Figura 8 muestra la placa PLA-S-0001 con v0.9: las líneas auxiliares de las columnas de taladros parten de la fila inferior y cruzan toda la placa. La Figura 9 muestra el resultado de v1.0 en una placa que además cambia de composición.
 
 ![Placa PLA-S-0001 generada con v0.9: las líneas auxiliares de la serie superior atraviesan la placa desde la fila inferior de taladros.](img/2026-09-30_v09_PLA-S-0001.png)
 

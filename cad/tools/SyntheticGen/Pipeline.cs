@@ -223,7 +223,8 @@ public static class Pipeline
         //  · una cota LINEAL con símbolo Ø o M en la vista longitudinal o en el corte (práctica ISO en piezas de revolución);
         //  · una cota Ø o R de ese valor en otra vista (p. ej. hombros que el corte muestra detrás del plano de corte);
         //  · la nota de un chaflán c×45° sobre un Ø acotado: la arista del chaflán se ve como circunferencia de Ø ± 2c.
-        static bool EsDiametral(DimRecord r) => r.Tipo is "nota" or "diametro"
+        //  · la columna «taladro» de una tabla de taladros (R-P8, E-061).
+        static bool EsDiametral(DimRecord r) => r.Tipo is "nota" or "diametro" || (r.Tipo == "tabla" && r.Feature.StartsWith("Ø"))
             || (r.Tipo == "lineal" && (r.Texto.Contains('Ø') || r.Texto.StartsWith("M") || r.Feature.Contains("Ø") || r.Feature.Contains("diámetro") || r.Feature.Contains("agujero")));
         var diametros = records.Where(r => r.Ok && EsDiametral(r)).Select(r => r.ValorEsperadoMm)
             .Concat(records.Where(r => r.Ok && r.Tipo == "radio").Select(r => 2 * r.ValorEsperadoMm)).ToList();
@@ -285,7 +286,8 @@ public static class Pipeline
         }
         foreach (var r in k.Records)
         {
-            var it = k.Intenciones.FirstOrDefault(i => i.Id == r.Id);
+            // Las filas de una tabla (TT-A1…) heredan la intención de la tabla (TT); su medida va en su propio Ok.
+            var it = k.Intenciones.FirstOrDefault(i => i.Id == r.Id) ?? k.Intenciones.FirstOrDefault(i => r.Id.StartsWith(i.Id + "-"));
             if (it == null) continue;
             r.Estado = it.Estado.ToString(); r.Motivo = it.Motivo; r.Grupo = it.Grupo; r.Lado = it.Lado?.ToString();
             r.Fila = it.Grupo != null ? it.Fila : null; r.Prioridad = it.Prioridad; r.FuenteRegla = it.FuenteRegla;

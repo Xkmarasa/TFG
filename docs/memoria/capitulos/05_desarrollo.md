@@ -197,7 +197,7 @@ También registra el estilo del texto de Ø y radios, las notas y las rugosidade
 
 **Estimación.** Las cotas paralelas de cada lado de cada vista se agrupan en filas. De cada serie salen la primera fila, los pasos y un voto de lado. Ese voto solo cuenta si ninguno de los dos lados posibles tiene una vista vecina, porque entonces el lado lo impone la composición y no el estilo. Los parámetros categóricos salen de la mayoría. El resultado se puede cargar directamente en el generador.
 
-## Plano de una pieza que el generador no ha modelado (E-051, E-052, E-056, E-057, E-059, E-060)
+## Plano de una pieza que el generador no ha modelado (E-051, E-052, E-056, E-057, E-059 a E-061)
 
 Para trabajar con piezas de un cliente, el generador tiene que leer de su geometría los parámetros de la familia. Se empezó por los ejes, con reglas geométricas explícitas. El lector toma el eje de revolución del cilindro mayor y clasifica cada cara de la B-rep:
 
@@ -212,6 +212,15 @@ Lo que no encaja se informa como «no reconocido». Con una pieza de terceros se
 Después se añadieron los casquillos (E-052) y las placas (E-056). La placa se lee tal como la dibuja el generador: espesor, rejilla simétrica de 2 × N taladros, agujero central, cajera centrada y radios de esquina. En los taladros roscados, Inventor modela el diámetro menor de la rosca, así que la broca se toma de la información de rosca y no de la geometría. Por último se añadieron las bridas (E-059): disco, cubo, agujero central, taladros equidistantes en una circunferencia primitiva (con su cajeado, si lo tienen) y chaflán exterior. Solo las escuadras quedan sin lector.
 
 **Placa general (E-060).** Las placas reales no tienen la rejilla simétrica de la familia. La placa admite ahora una lista de taladros por coordenadas: si los taladros no forman la rejilla, el lector describe cada uno por su posición, su Ø y su rosca. Las intenciones acotan cada coordenada distinta desde los cantos (R-P2) y ponen una nota por grupo de taladros iguales (R-P3). Para validarla se añadió una familia sintética, «placa general», con los taladros al azar (Figura 5).
+
+**Tabla de taladros (R-P8, E-061).** Con muchas coordenadas distintas, la acotación en paralelo se llena de líneas que se cruzan. Por eso, cuando una serie tendría más de 3 coordenadas, las posiciones van en una tabla (Figura 6):
+
+- una marca junto a cada taladro;
+- una tabla con la marca, X, Y y el taladro, desde la esquina inferior izquierda.
+
+La posición de cada fila se mide en la propia vista y se compara con la esperada, como el resto de cotas.
+
+![La misma placa general (PLG-S-0007) con acotación en paralelo (izquierda, QA 48) y con tabla de taladros (derecha, QA 100).](img/2026-10-08_tabla_taladros.png)
 
 ![Dos placas generales sintéticas. Izquierda: tres coordenadas distintas por eje (QA 100). Derecha: ocho coordenadas (QA 48); la acotación en paralelo llena la placa de líneas auxiliares, y las notas apiladas chocan con la cota de los radios y con la del espesor.](img/2026-10-08_placa_general.png)
 

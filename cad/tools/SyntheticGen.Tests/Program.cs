@@ -41,6 +41,23 @@ Caso("Placa general (E-060): una cota por X e Y distinta, una nota por grupo de 
     Check(it.Single(i => i.Grupo == "serie-x" && i.ValorMm == 20).AnclasEquivalentes?.Count == 2, "los dos taladros de x=20 deben ser anclas equivalentes");
     Check(!it.Any(i => i.Tipo == TipoCota.LineaCentros), "la placa general no tiene la alineación R-P2b de la rejilla");
 });
+Caso("R-P8 (E-061): con más de 3 coordenadas por serie, tabla de taladros en vez de cotas de posición y notas", () =>
+{
+    var muchas = new PlacaParams(300, 200, 10, 0, 0, 0, 0, 9, null, null, null, null, null, null, null, new[]
+    {
+        new TaladroXY(20, 20, 9), new TaladroXY(60, 50, 9), new TaladroXY(100, 80, 9), new TaladroXY(140, 110, 6.8, "M8"), new TaladroXY(180, 20, 9),
+    });
+    Check(IntencionesPlaca.ConTabla(muchas), "5 coordenadas por serie → tabla");
+    var it = IntencionesPlaca.Derivar(muchas);
+    Check(it.Count(i => i.Tipo == TipoCota.Tabla) == 1, "falta la intención de la tabla");
+    var x = it.Where(i => i.Grupo == "serie-x").Select(i => i.Feature).ToList();
+    Check(x.SequenceEqual(new[] { "longitud total" }), $"con tabla, la serie X solo lleva la longitud total: {string.Join(", ", x)}");
+    Check(!it.Any(i => i.Tipo == TipoCota.Nota && i.Id.StartsWith("T")), "con tabla no hay notas de taladros");
+    var marcas = IntencionesPlaca.Marcas(muchas);
+    Check(marcas[0].Marca == "A1" && marcas[0].T.X == 20 && marcas[^1].T.X == 180, "marcas ordenadas por X");
+    Check(!IntencionesPlaca.ConTabla(new PlacaParams(200, 100, 10, 0, 0, 0, 0, 9, null, null, null, null, null, null, null,
+        new[] { new TaladroXY(20, 20, 9), new TaladroXY(120, 50, 9), new TaladroXY(170, 80, 9) })), "3 coordenadas → en paralelo");
+});
 Caso("Placa en rejilla: Agujeros = Xs × Ys con el Ø y la rosca de la rejilla", () =>
 {
     var ag = conCentral.Agujeros;

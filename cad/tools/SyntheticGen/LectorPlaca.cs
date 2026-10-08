@@ -67,7 +67,14 @@ public static class LectorPlaca
                     var bp = P(c.BasePoint);
                     var conv = Convexidad(f, bp, V(c.AxisVector));
                     if (conv > 0) esquinas.Add((c.Radius, bp[a1], bp[a2]));
-                    else if (fa[k] - mn[k] < Tol && mx[k] - fb[k] < Tol) taladros.Add((c.Radius, bp[a1], bp[a2], f));
+                    else if (fa[k] - mn[k] < Tol && mx[k] - fb[k] < Tol)
+                    {
+                        // Un taladro completo tiene dos bucles de aristas (entrada y salida); una entalla semicircular en
+                        // el canto, uno solo (E-061): no es un taladro y no cabe en la tabla.
+                        int bucles = 2; try { bucles = f.EdgeLoops.Count; } catch { }
+                        if (bucles >= 2) taladros.Add((c.Radius, bp[a1], bp[a2], f));
+                        else no.Add($"entalla circular Ø{Mm(2 * c.Radius)} en el canto ({Mm(bp[a1] - mn[a1])}, {Mm(bp[a2] - mn[a2])}) mm");
+                    }
                     else ciegos.Add((c.Radius, bp[a1], bp[a2], fa[k], fb[k]));
                     break;
                 }

@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-060 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-061 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -182,7 +182,7 @@ Pendiente:
    - ✅ E-057: detección de la familia (`--detectar`, `--plano-auto`) con la comprobación del volumen.
    - ✅ E-059: bridas (`--plano-brida`), exactas en las 50 sintéticas; 2 bridas reales salen «ok».
    - **Falta:**
-     - ◐ placa general (E-060): taladros por coordenadas hechos. Faltan la tabla de taladros para muchas coordenadas y el contorno con pestañas;
+     - ◐ placa general (E-060) y tabla de taladros (E-061) hechas. Falta el contorno con pestañas de las placas de chapa;
      - escuadras, y chaflanes interiores y agujeros escalonados en bridas y casquillos;
      - agujeros interiores en los ejes y entrecaras (V5);
      - las roscas de un STEP.
@@ -244,6 +244,16 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-08 (E-061):**
+
+- **Tabla de taladros (R-P8):** con más de 3 coordenadas por serie, marcas A1…An y tabla (marca, X, Y, taladro) medida en la vista.
+  - A/B en las 40 placas generales: de 82,0 a 99,3 (32 mejores, 8 iguales, 0 peores).
+  - Rejilla: 80 de 80 iguales.
+  - Placas reales: de 81,3 a 96,7.
+- **Entallas:** el lector de placas ya no toma las entallas semicirculares del canto por taladros.
+- **Inventor:** `Inv.Liberar` cierra los documentos ocultos sin referencias al conectar y tras cada pieza (llegó a haber 226 cargados y se colgó). Ya no hace falta reiniciarlo entre lotes.
+- **Siguiente:** contorno con pestañas de las placas de chapa (o el «modo chapa», duda del tutor) y V5.
 
 **Actualización del 2026-10-08 (E-060):**
 

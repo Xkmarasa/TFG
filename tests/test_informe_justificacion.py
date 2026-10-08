@@ -98,3 +98,13 @@ def test_intencion_prevista_sin_validar_es_revisar():
     inf = informe(dict(PIEZA, intenciones=intenciones), CATALOGO)
     assert inf["resumen"]["nota"] == "Revisar" and [x["id"] for x in inf["pendientes"]] == ["C1"]
     assert "Cotas previstas que el plano no tiene" in a_html(inf)
+
+
+def test_filas_de_tabla_heredan_la_intencion_de_la_tabla():
+    """E-061: las filas TT-A1… de una tabla de taladros no tienen intención propia; heredan la de la tabla (TT)."""
+    pieza = {"id": "PLG-S-0001", "estado": "ok", "qa_3ddescomposer": {"Puntuacion": 100, "Errores": 0, "Incidencias": []},
+             "intenciones": [{"Id": "TT", "Estado": "Validada", "NivelesDecision": {}}],
+             "cotas": [{"Id": "TT", "Tipo": "tabla", "Ok": True, "Regla": "R-P8 tabla", "Texto": "TALADROS"},
+                       {"Id": "TT-A1", "Tipo": "tabla", "Ok": True, "Regla": "R-P8 tabla", "Texto": "A1: X 20 · Y 20"}]}
+    r = informe(pieza)
+    assert r["resumen"]["medidas_en_modelo"] == 2 and r["resumen"]["nota"] == "Sin incidencias graves"

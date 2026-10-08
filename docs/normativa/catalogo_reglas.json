@@ -369,6 +369,19 @@
    "nota_contraste": ""
   },
   {
+   "id": "R-P8",
+   "familia": "Placas con taladros (PLA)",
+   "descripcion": "Placa general (taladros en cualquier posición, E-060/E-061): con 3 coordenadas distintas por serie o menos, R-P2 y R-P3 como arriba (una cota por coordenada y una nota por grupo de taladros iguales). Con más, tabla de taladros: una marca A1…An junto a cada taladro y una tabla con marca, X, Y y taladro, desde la esquina inferior izquierda. L y W siguen acotadas",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 0,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
    "id": "R-L1",
    "familia": "Escuadras en L (ESC, v0.4)",
    "descripcion": "Vista principal: perfil en L; vista superior (ala horizontal) y lateral (ala vertical) con sus taladros",

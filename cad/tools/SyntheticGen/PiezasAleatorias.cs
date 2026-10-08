@@ -57,7 +57,7 @@ public static class PiezasAleatorias
                 if (i % 20 == 0) log($"  {i}/{n}");
             }
             catch (Exception ex) { log($"  ✗ {id}: {ex.Message}"); }
-            finally { try { doc?.Close(true); } catch { } }
+            finally { try { doc?.Close(true); } catch { } Inv.Liberar(app); }
         }
         log($"Piezas aleatorias: {ok}/{n} guardadas, {extras} elementos añadidos");
     }

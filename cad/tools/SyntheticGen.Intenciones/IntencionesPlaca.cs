@@ -8,6 +8,20 @@ namespace SyntheticGen;
 public static class IntencionesPlaca
 {
     const string N129 = "UNE-EN ISO 129-1";
+
+    /// <summary>
+    /// R-P8 (E-061): con más de estas coordenadas distintas en una serie, las posiciones de los taladros van en una tabla.
+    /// La acotación en paralelo de E-060 sacaba 97,8 de QA con 3 coordenadas o menos y caía a 88,7 con 4–5 y a 48,5 con 8.
+    /// </summary>
+    public const int MaxCoordenadasSerie = 3;
+
+    /// <summary>¿Lleva la placa tabla de taladros (R-P8)?</summary>
+    public static bool ConTabla(PlacaParams p) => p.Taladros is { Count: > 0 } t
+        && Math.Max(t.Select(h => Math.Round(h.X, 2)).Distinct().Count(), t.Select(h => Math.Round(h.Y, 2)).Distinct().Count()) > MaxCoordenadasSerie;
+
+    /// <summary>Taladros de la tabla, en el orden de sus marcas (A1, A2…): por X y, a igual X, por Y.</summary>
+    public static IReadOnlyList<(string Marca, TaladroXY T)> Marcas(PlacaParams p) =>
+        p.Agujeros.OrderBy(h => Math.Round(h.X, 2)).ThenBy(h => Math.Round(h.Y, 2)).Select((h, i) => ($"A{i + 1}", h)).ToList();
     public const string Planta = "planta", Corte = "corte A-A", Alzado = "alzado";
 
     /// <param name="alzadoDerecha">Composición con la vista del espesor a la DERECHA de la planta en lugar de debajo:
@@ -172,7 +186,8 @@ public static class IntencionesPlaca
     static List<DimensionIntent> DerivarGeneral(PlacaParams p, bool alzadoDerecha)
     {
         var l = new List<DimensionIntent>();
-        var ag = p.Agujeros;
+        var tabla = ConTabla(p);
+        var ag = tabla ? new List<TaladroXY>() : p.Agujeros;     // con tabla, las posiciones de los taladros no se acotan
         static double R(double v) => Math.Round(v, 2);
         var xs = ag.GroupBy(h => R(h.X)).Select(g => (v: g.Key, what: "columna de taladros", b: Ancla.Centro(g.Key, g.Min(h => h.Y), g.OrderBy(h => h.Y).First().D),
                                                      eq: g.Select(h => Ancla.Centro(h.X, h.Y, h.D)).ToList())).ToList();
@@ -225,6 +240,16 @@ public static class IntencionesPlaca
                 Regla = rosca != null ? "R-P3 nota de roscas iguales N× M (UNE-EN ISO 6410)" : "R-P3 nota de taladros iguales N× Ø",
                 Norma = rosca != null ? "UNE-EN ISO 6410-1" : N129, FuenteRegla = Fuentes.Tabla,
                 Anclas = { Ancla.Circulo(h0.X, h0.Y, h0.D) },
+            });
+        }
+        if (tabla)
+        {
+            var n = p.Agujeros.Count;
+            l.Add(new DimensionIntent
+            {
+                Id = "TT", Tipo = TipoCota.Tabla, Feature = $"tabla de taladros ({n})", ValorMm = n, Prioridad = "P0", VistasPermitidas = { Planta },
+                Regla = $"R-P8 tabla de taladros (marca, X, Y, Ø) desde la esquina inferior izquierda: más de {MaxCoordenadasSerie} coordenadas por serie",
+                Norma = N129, Anclas = { Ancla.Circulo(p.Agujeros[0].X, p.Agujeros[0].Y, p.Agujeros[0].D) },
             });
         }
         Comunes(p, l, alzadoDerecha);
