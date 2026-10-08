@@ -21,7 +21,8 @@
    - añadir al perfil la isométrica y las tablas;
    - validar el aprendizaje con planos humanos de varios autores, separados por autor, y calibrar la confianza de cada parámetro (V11).
 0. **Reconocimiento de elementos (V9):**
-   - etiquetar a mano unas cuantas piezas reales para medir el acierto fuera de los datos sintéticos;
+   - etiquetar a mano unas cuantas piezas reales complejas: las sencillas ya se miden con las etiquetas de la lectura con reglas (E-063);
+   - añadir a las piezas genéricas chapas finas con contorno poligonal, que es donde más falla el clasificador en piezas reales (E-063);
    - ampliar las piezas genéricas con los casos que aún fallan (E-055): ranuras estrechas, radios interiores a lo largo de una arista y agujeros hechos en la propia revolución;
    - extender la lectura con reglas a las escuadras, y añadir a las familias los chaflanes de agujeros y cubos y los agujeros escalonados que tienen las bridas y los adaptadores reales (E-059);
    - en la placa general, el contorno con pestañas y entallas de las placas de chapa, y la colocación de las notas de taladros cuando hay varios grupos (E-060); la tabla de taladros ya está hecha (E-061);

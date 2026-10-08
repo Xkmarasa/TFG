@@ -50,6 +50,9 @@ switch (mode)
     case "--imagenes-piezas":
         PiezasGenericas.Imagenes(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;
+    case "--etiquetar-lectura":
+        EtiquetasLectura.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
+        break;
     case "--caras":
         Caras.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;

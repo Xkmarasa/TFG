@@ -200,6 +200,27 @@ def confianza_por_familias(df_fam: pd.DataFrame, df_gen: pd.DataFrame, k: int = 
     return out
 
 
+def evaluar_reales(df_entreno: pd.DataFrame, df_reales: pd.DataFrame, calibrar: bool = True, k: int = 5) -> dict:
+    """E-063: acierto en piezas reales con etiquetas «de plata» (las de la lectura con reglas en piezas que su lector
+    reconoce por completo, columna «etiqueta_lectura»). Devuelve las métricas, las de cada pieza y la curva de revisión
+    con la confianza calibrada (isotónica, validación agrupada por piezas del entrenamiento)."""
+    from sklearn.calibration import CalibratedClassifierCV
+
+    X, y, g = matriz(df_entreno), df_entreno["etiqueta"].to_numpy(dtype=object), df_entreno["pieza"].to_numpy(dtype=object)
+    m = CalibratedClassifierCV(modelo(), method="isotonic", cv=list(GroupKFold(n_splits=k).split(X, y, g))) if calibrar else modelo()
+    m.fit(X, y)
+    pr = m.predict_proba(matriz(df_reales))
+    pred = m.classes_[pr.argmax(axis=1)]; conf = pr.max(axis=1)
+    yr = df_reales["etiqueta_lectura"].to_numpy(dtype=object); ok = pred == yr
+    piezas = {}
+    for p in sorted(df_reales["pieza"].unique()):
+        s = (df_reales["pieza"] == p).to_numpy()
+        piezas[p] = {"familia": df_reales["familia"].to_numpy()[s][0], "caras": int(s.sum()),
+                     "exactitud": round(float(ok[s].mean()), 3), "errores": int((~ok[s]).sum())}
+    return {"metricas": _metricas(yr, pred), "ece": ece(conf, ok), "revision": revision(conf, ok), "piezas": piezas,
+            "confianza_media": round(float(conf.mean()), 3)}
+
+
 def predecir(df_entreno: pd.DataFrame, df_nuevo: pd.DataFrame) -> pd.DataFrame:
     """Predicción y confianza (probabilidad de la clase elegida) de cada cara nueva."""
     m = modelo().fit(matriz(df_entreno), df_entreno["etiqueta"].values)

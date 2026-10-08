@@ -466,6 +466,15 @@ Dentro de las propias genéricas, la validación por piezas da un F1 de 0,80, po
 
 Con umbral 0,8, una persona revisa una de cada cinco caras y casi todos los errores pasan por sus manos.
 
+**Piezas reales (E-063).** En las piezas reales no hay etiquetas, porque un STEP no trae las funciones de Inventor. Pero en las piezas que su lector con reglas reconoce por completo, la lectura sabe qué es cada cara. Ese etiquetado coincide con el del generador en las 3.503 caras de las 240 piezas sintéticas, así que sirve de verdad «de plata». Con él se midió el clasificador en 202 caras de 23 piezas reales: 10 placas, 9 casquillos, 2 bridas y 2 varillas.
+
+| Entrenamiento | Exactitud | F1 (clases presentes) | ECE |
+|---|---|---|---|
+| Solo genéricas | 0,72 | 0,90 | 0,117 |
+| Genéricas + cinco familias | 0,75 | 0,94 | 0,107 |
+
+Los chaflanes y los taladros se reconocen bien (F1 de 1,00 y 0,91). Los errores son caras base que el modelo toma por ranura o chavetero, y 45 de los 56 están en una sola chapa con un contorno de muchos lados pequeños. A las piezas genéricas les faltan chapas finas con contorno poligonal. La confianza está peor calibrada que en las sintéticas, pero con umbral 0,8 todos los errores van a revisión, a cambio de revisar la mitad de las caras. Las piezas que se pueden medir así son las sencillas; las complejas, que son las que más necesitan el clasificador, siguen sin verdad. [PENDIENTE: etiquetar a mano algunas piezas complejas.]
+
 **Interpretación.** Con datos sintéticos los modelos **reaprenden las reglas del generador**. El árbol del Modelo 1 reencuentra por sí solo «se acota desde el canto de origen», con su excepción en la cajera. El circuito de datos, entrenamiento y evaluación queda **verificado**, pero estas cifras no miden calidad profesional. El lado de colocación es la decisión más difícil, porque depende de la composición de la hoja, que no está entre los rasgos. Es precisamente una decisión de estilo (nivel C), que solo podrán enseñar los planos de referencia.
 
 La Figura 8 muestra la placa PLA-S-0001 con v0.9: las líneas auxiliares de las columnas de taladros parten de la fila inferior y cruzan toda la placa. La Figura 9 muestra el resultado de v1.0 en una placa que además cambia de composición.

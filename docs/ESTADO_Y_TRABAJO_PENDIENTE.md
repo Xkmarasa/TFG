@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-062 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-063 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -175,7 +175,8 @@ Pendiente:
    - E-054: piezas aleatorias (familia + elementos de otras). La mejora aparente era una fuga.
    - ✅ E-055: piezas genéricas (`--piezas-genericas`). Entrenado solo con ellas, el modelo reconoce los elementos de las cinco familias con un F1 medio de 0,86, frente a 0,71 (F1 sobre las clases de cada familia).
    - ✅ E-058 (V11): confianza calibrada con piezas genéricas (ECE 0,054 → 0,032). Con umbral 0,8 se revisa el 21 % de las caras, el resto acierta el 99,5 % y el 95 % de los errores va a revisión.
-   - **Falta:** medir el acierto en piezas reales etiquetadas a mano, y añadir los casos que fallan (ranuras estrechas, radios interiores a lo largo de una arista).
+   - ◐ E-063: en piezas reales sencillas, con etiquetas de la lectura con reglas, exactitud 0,72–0,75 y F1 0,90–0,94.
+   - **Falta:** chapas finas con contorno poligonal en las piezas genéricas; etiquetar a mano piezas complejas; los casos que fallan en sintéticas (ranuras estrechas, radios interiores a lo largo de una arista).
 7. **V4:** plantilla de familia y lectura de las piezas del cliente.
    - ◐ E-051 y E-052: lectura geométrica de ejes y casquillos y plano desde un .ipt o un STEP.
    - ✅ E-056: placas (`--plano-placa`). Exacta en las sintéticas (A/B 80 de 80 iguales), pero ninguna de las 25 placas reales encaja en la familia: tienen contornos y taladros a medida.
@@ -244,6 +245,13 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-08 (E-063):**
+
+- **V9 en piezas reales (E-063):** etiquetas de la lectura con reglas (`--etiquetar-lectura`), validadas en 3.503 de 3.503 caras sintéticas.
+  - En 202 caras de 23 piezas reales: exactitud 0,72–0,75 y F1 0,90–0,94.
+  - Los errores se concentran en una chapa de contorno poligonal. Falta añadir chapas finas a las piezas genéricas.
+- **Presentación comercial:** actualizada (versión 10, solo con resultados sobre datos propios): cinco familias leídas, reconocimiento y confianza.
 
 **Actualización del 2026-10-08 (E-062):**
 

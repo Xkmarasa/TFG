@@ -3838,6 +3838,63 @@
         "experiments/lectura/lectura_escuadras_sinteticas.md, experiments/lectura/AB_original_leido.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-063",
+      "fecha": "2026-10-08",
+      "titulo": "Reconocimiento de elementos en piezas reales (V9) con etiquetas de la lectura con reglas",
+      "fase": "Aprendizaje automático — reconocimiento de elementos",
+      "contexto": "El clasificador de caras de E-055 solo se había medido con piezas sintéticas. En las reales no había etiquetas: un STEP no trae las funciones de Inventor. Pero en las piezas que su lector con reglas reconoce por completo, la propia lectura sabe qué es cada cara.",
+      "pasos": [
+        "Etiquetador (cad/tools/SyntheticGen/EtiquetasLectura.cs, SyntheticGen --etiquetar-lectura). Para cada pieza que la detección asigna a una familia sin elementos sin reconocer, etiqueta cada cara con las reglas geométricas de esa familia. Usa las mismas convenciones que el generador:",
+        "- placa: taladros pasantes, cajera (suelo, paredes y radios) y radios de esquina;",
+        "- escuadra: radio interior y taladros;",
+        "- piezas de revolución: chaflanes, redondeos, taladros, chavetero y ranura DIN 471.",
+        "Cada fila lleva los descriptores de Caras.Describir, en el mismo orden de caras.",
+        "Validación del etiquetador con las 240 piezas sintéticas, comparando con la etiqueta del generador (la función de Inventor que creó cada cara).",
+        "Etiquetado de las piezas reales reconocidas por completo: 20 de Precious Plastic y 3 de Leister, de uso de investigación en el TFG.",
+        "Evaluación (src/drawing_ai/ml/reconocimiento.py, evaluar_reales; scripts/ml/reconocimiento_reales.py → experiments/ml_v9/reales.{md,json}). Dos entrenamientos, solo genéricas y genéricas más las cinco familias, ambos con la confianza calibrada."
+      ],
+      "decisiones": [
+        {
+          "decision": "Usar como verdad las etiquetas de la lectura con reglas («de plata») y solo en piezas reconocidas por completo.",
+          "justificacion": "Es la única verdad disponible sin etiquetar a mano. En esas piezas cada cara tiene una explicación geométrica, y el etiquetador coincide al 100 % con el generador en las sintéticas."
+        },
+        {
+          "decision": "No mezclar estas piezas con el entrenamiento.",
+          "justificacion": "Son de terceros y solo sirven para evaluar en el TFG. El modelo se entrena con datos propios."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Las piezas reconocidas por completo son las más sencillas, con solo tres clases (base, taladro y chaflán).",
+          "solucion": "Se informa como límite. Las piezas complejas, que son las que más necesitan el clasificador, no tienen verdad sin etiquetado manual."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Etiquetador frente a las etiquetas del generador (240 piezas sintéticas).",
+          "resultado": "3.503 de 3.503 caras coinciden."
+        },
+        {
+          "prueba": "Clasificador en 202 caras de 23 piezas reales (10 placas, 9 casquillos, 2 bridas y 2 varillas).",
+          "resultado": "Solo con genéricas: exactitud 0,72 y F1 0,90 sobre las clases presentes; con genéricas y familias, 0,75 y 0,94. Chaflanes F1 1,00 y taladros 0,91. Los errores son caras base predichas como ranura o chavetero: 45 de los 56 están en una sola chapa de 58 caras con un contorno de muchos lados pequeños. Sin ella, la exactitud del resto ronda el 92 %. A las generadas les faltan chapas finas con contorno poligonal."
+        },
+        {
+          "prueba": "Confianza calibrada en piezas reales.",
+          "resultado": "Peor calibrada que en las sintéticas: ECE 0,117, frente a 0,032. Aun así, con umbral 0,8 todos los errores van a revisión, a cambio de revisar la mitad de las caras (genéricas y familias: 45 %)."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Python 50/50 y C# 27/27."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/EtiquetasLectura.cs",
+        "src/drawing_ai/ml/reconocimiento.py (evaluar_reales), scripts/ml/reconocimiento_reales.py",
+        "experiments/ml_v9/reales.md, experiments/ml_v9/reales.json"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

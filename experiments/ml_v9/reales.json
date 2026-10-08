@@ -1,0 +1,533 @@
+{
+ "caras": 202,
+ "piezas": 23,
+ "clases": {
+  "base": 170,
+  "taladro": 19,
+  "chaflan": 13
+ },
+ "familias": {
+  "brida": 2,
+  "casquillo": 9,
+  "eje": 2,
+  "placa": 10
+ },
+ "solo_genericas": {
+  "metricas": {
+   "f1_macro": 0.542,
+   "f1_macro_clases_reales": 0.903,
+   "exactitud": 0.723,
+   "por_clase": {
+    "base": {
+     "precision": 1.0,
+     "recall": 0.671,
+     "f1-score": 0.803,
+     "support": 170.0
+    },
+    "chaflan": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 13.0
+    },
+    "taladro": {
+     "precision": 0.826,
+     "recall": 1.0,
+     "f1-score": 0.905,
+     "support": 19.0
+    },
+    "chavetero": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 0.0
+    },
+    "ranura": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 0.0
+    }
+   },
+   "confusion": {
+    "etiquetas": [
+     "base",
+     "chaflan",
+     "taladro",
+     "chavetero",
+     "ranura"
+    ],
+    "matriz": [
+     [
+      114,
+      0,
+      4,
+      1,
+      51
+     ],
+     [
+      0,
+      13,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      19,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "ece": 0.1167,
+  "revision": [
+   {
+    "umbral": 0.5,
+    "revisadas": 0.059,
+    "exactitud_automaticas": 0.737,
+    "errores_detectados": 0.107
+   },
+   {
+    "umbral": 0.6,
+    "revisadas": 0.223,
+    "exactitud_automaticas": 0.783,
+    "errores_detectados": 0.393
+   },
+   {
+    "umbral": 0.7,
+    "revisadas": 0.371,
+    "exactitud_automaticas": 0.913,
+    "errores_detectados": 0.804
+   },
+   {
+    "umbral": 0.8,
+    "revisadas": 0.495,
+    "exactitud_automaticas": 1.0,
+    "errores_detectados": 1.0
+   },
+   {
+    "umbral": 0.9,
+    "revisadas": 0.584,
+    "exactitud_automaticas": 1.0,
+    "errores_detectados": 1.0
+   }
+  ],
+  "piezas": {
+   "EXTPRO-V1 1110.01-A Flange spacer": {
+    "familia": "casquillo",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "EXTPRO-V1 1110.03-A Motor side flange - QTY_1": {
+    "familia": "brida",
+    "caras": 13,
+    "exactitud": 0.923,
+    "errores": 1
+   },
+   "EXTPRO-V1 1140.01-A Barrel": {
+    "familia": "casquillo",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "EXTPRO-V1 3000.03-A Bottom shelf": {
+    "familia": "placa",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "EXTPRO-V1 3000.05-A Barrel support 2 - QTY_1": {
+    "familia": "placa",
+    "caras": 8,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "LT_FlangeConnector_125_317_3D": {
+    "familia": "casquillo",
+    "caras": 8,
+    "exactitud": 0.75,
+    "errores": 2
+   },
+   "LT_FlangeConnector_125_318_3D": {
+    "familia": "casquillo",
+    "caras": 8,
+    "exactitud": 0.75,
+    "errores": 2
+   },
+   "LT_OutletFlange_152_372_3D": {
+    "familia": "brida",
+    "caras": 12,
+    "exactitud": 0.833,
+    "errores": 2
+   },
+   "SHRPRO-V1 1100.05-A Bearing housing spacer": {
+    "familia": "casquillo",
+    "caras": 4,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1100.06-A Bearing spacer 6mm 1": {
+    "familia": "casquillo",
+    "caras": 4,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1100.07-A Bearing spacer 6mm 2": {
+    "familia": "casquillo",
+    "caras": 4,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1100.08-A Bearing spacer 1mm 1": {
+    "familia": "casquillo",
+    "caras": 4,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1110.13-A Tube box": {
+    "familia": "casquillo",
+    "caras": 4,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1110.14-A M12 Threaded rod box 1": {
+    "familia": "eje",
+    "caras": 5,
+    "exactitud": 0.6,
+    "errores": 2
+   },
+   "SHRPRO-V1 1110.15-A M12 Threaded rod box 2": {
+    "familia": "eje",
+    "caras": 5,
+    "exactitud": 0.6,
+    "errores": 2
+   },
+   "SHRPRO-V1 1300.08-A Hopper top plate": {
+    "familia": "placa",
+    "caras": 58,
+    "exactitud": 0.224,
+    "errores": 45
+   },
+   "SHRPRO-V1 1400.01-A Cover frame 1": {
+    "familia": "placa",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1400.02-A Cover frame 2": {
+    "familia": "placa",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1400.03-A Cover frame 3": {
+    "familia": "placa",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1400.04-A Cover frame 4": {
+    "familia": "placa",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1400.05-A Cover frame 5": {
+    "familia": "placa",
+    "caras": 7,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1400.06-A Cover frame 6": {
+    "familia": "placa",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1420.01-A Elec box front": {
+    "familia": "placa",
+    "caras": 10,
+    "exactitud": 1.0,
+    "errores": 0
+   }
+  },
+  "confianza_media": 0.79
+ },
+ "genericas_y_familias": {
+  "metricas": {
+   "f1_macro": 0.566,
+   "f1_macro_clases_reales": 0.943,
+   "exactitud": 0.752,
+   "por_clase": {
+    "base": {
+     "precision": 1.0,
+     "recall": 0.706,
+     "f1-score": 0.828,
+     "support": 170.0
+    },
+    "chaflan": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 13.0
+    },
+    "taladro": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 19.0
+    },
+    "chavetero": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 0.0
+    },
+    "ranura": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 0.0
+    }
+   },
+   "confusion": {
+    "etiquetas": [
+     "base",
+     "chaflan",
+     "taladro",
+     "chavetero",
+     "ranura"
+    ],
+    "matriz": [
+     [
+      120,
+      0,
+      0,
+      1,
+      49
+     ],
+     [
+      0,
+      13,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      19,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "ece": 0.107,
+  "revision": [
+   {
+    "umbral": 0.5,
+    "revisadas": 0.054,
+    "exactitud_automaticas": 0.77,
+    "errores_detectados": 0.12
+   },
+   {
+    "umbral": 0.6,
+    "revisadas": 0.193,
+    "exactitud_automaticas": 0.847,
+    "errores_detectados": 0.5
+   },
+   {
+    "umbral": 0.7,
+    "revisadas": 0.361,
+    "exactitud_automaticas": 0.953,
+    "errores_detectados": 0.88
+   },
+   {
+    "umbral": 0.8,
+    "revisadas": 0.45,
+    "exactitud_automaticas": 1.0,
+    "errores_detectados": 1.0
+   },
+   {
+    "umbral": 0.9,
+    "revisadas": 0.505,
+    "exactitud_automaticas": 1.0,
+    "errores_detectados": 1.0
+   }
+  ],
+  "piezas": {
+   "EXTPRO-V1 1110.01-A Flange spacer": {
+    "familia": "casquillo",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "EXTPRO-V1 1110.03-A Motor side flange - QTY_1": {
+    "familia": "brida",
+    "caras": 13,
+    "exactitud": 0.923,
+    "errores": 1
+   },
+   "EXTPRO-V1 1140.01-A Barrel": {
+    "familia": "casquillo",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "EXTPRO-V1 3000.03-A Bottom shelf": {
+    "familia": "placa",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "EXTPRO-V1 3000.05-A Barrel support 2 - QTY_1": {
+    "familia": "placa",
+    "caras": 8,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "LT_FlangeConnector_125_317_3D": {
+    "familia": "casquillo",
+    "caras": 8,
+    "exactitud": 0.875,
+    "errores": 1
+   },
+   "LT_FlangeConnector_125_318_3D": {
+    "familia": "casquillo",
+    "caras": 8,
+    "exactitud": 0.75,
+    "errores": 2
+   },
+   "LT_OutletFlange_152_372_3D": {
+    "familia": "brida",
+    "caras": 12,
+    "exactitud": 0.833,
+    "errores": 2
+   },
+   "SHRPRO-V1 1100.05-A Bearing housing spacer": {
+    "familia": "casquillo",
+    "caras": 4,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1100.06-A Bearing spacer 6mm 1": {
+    "familia": "casquillo",
+    "caras": 4,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1100.07-A Bearing spacer 6mm 2": {
+    "familia": "casquillo",
+    "caras": 4,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1100.08-A Bearing spacer 1mm 1": {
+    "familia": "casquillo",
+    "caras": 4,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1110.13-A Tube box": {
+    "familia": "casquillo",
+    "caras": 4,
+    "exactitud": 0.5,
+    "errores": 2
+   },
+   "SHRPRO-V1 1110.14-A M12 Threaded rod box 1": {
+    "familia": "eje",
+    "caras": 5,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1110.15-A M12 Threaded rod box 2": {
+    "familia": "eje",
+    "caras": 5,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1300.08-A Hopper top plate": {
+    "familia": "placa",
+    "caras": 58,
+    "exactitud": 0.276,
+    "errores": 42
+   },
+   "SHRPRO-V1 1400.01-A Cover frame 1": {
+    "familia": "placa",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1400.02-A Cover frame 2": {
+    "familia": "placa",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1400.03-A Cover frame 3": {
+    "familia": "placa",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1400.04-A Cover frame 4": {
+    "familia": "placa",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1400.05-A Cover frame 5": {
+    "familia": "placa",
+    "caras": 7,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1400.06-A Cover frame 6": {
+    "familia": "placa",
+    "caras": 6,
+    "exactitud": 1.0,
+    "errores": 0
+   },
+   "SHRPRO-V1 1420.01-A Elec box front": {
+    "familia": "placa",
+    "caras": 10,
+    "exactitud": 1.0,
+    "errores": 0
+   }
+  },
+  "confianza_media": 0.809
+ }
+}

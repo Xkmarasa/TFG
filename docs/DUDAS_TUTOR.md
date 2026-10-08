@@ -80,6 +80,8 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
 
 **Pregunta adicional.** ¿Las piezas de chapa entran en el alcance? Si entran, ¿basta con un plano mínimo (contorno, espesor y distancias clave)?
 
+**Avance (E-060, E-061).** Con la placa general y la tabla de taladros ya se hace el plano de las 25 placas de chapa de esa fuente, con una puntuación media de 96,7. Pero 24 de ellas salen «incompletas», porque su contorno tiene pestañas y entallas que la familia no acota. Antes de modelar el contorno, conviene saber si el objetivo para chapa es ese plano mínimo o el contorno completo.
+
 **Depende de la respuesta:** cómo se leen las cifras de la comparación (48 % y 74 %) y si hace falta un «modo funcional» del generador.
 
 ### 5. Reglas que faltan según los planos reales (prioridad alta)
