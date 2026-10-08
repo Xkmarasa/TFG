@@ -24,6 +24,28 @@ Caso("R-P2b: columna alineada con el agujero central → cota al centro + línea
     Check(x.Single(i => i.ValorMm == 75).Feature.StartsWith("centro"), "la cota x=75 debe referirse al agujero central");
     Check(it.Count(i => i.Tipo == TipoCota.LineaCentros) == 1, "falta la línea de centros común");
 });
+Caso("Placa general (E-060): una cota por X e Y distinta, una nota por grupo de taladros iguales", () =>
+{
+    var general = new PlacaParams(200, 100, 10, 0, 0, 0, 0, 9, null, null, null, null, null, null, null, new[]
+    {
+        new TaladroXY(20, 20, 9), new TaladroXY(20, 80, 9), new TaladroXY(120, 50, 9), new TaladroXY(170, 80, 6.8, "M8"),
+    });
+    var it = IntencionesPlaca.Derivar(general);
+    var x = it.Where(i => i.Grupo == "serie-x").Select(i => i.ValorMm).ToList();
+    var y = it.Where(i => i.Grupo == "serie-y").Select(i => i.ValorMm).ToList();
+    Check(x.SequenceEqual(new[] { 20.0, 120, 170, 200 }), $"serie X: {string.Join(", ", x)}");
+    Check(y.SequenceEqual(new[] { 20.0, 50, 80, 100 }), $"serie Y: {string.Join(", ", y)}");
+    var notas = it.Where(i => i.Tipo == TipoCota.Nota && i.Id.StartsWith("T")).ToList();
+    Check(notas.Count == 2 && notas[0].TextoNota == "3× Ø9 pasante" && notas[1].TextoNota == "1× M8-6H pasante",
+        $"notas: {string.Join(" | ", notas.Select(n => n.TextoNota))}");
+    Check(it.Single(i => i.Grupo == "serie-x" && i.ValorMm == 20).AnclasEquivalentes?.Count == 2, "los dos taladros de x=20 deben ser anclas equivalentes");
+    Check(!it.Any(i => i.Tipo == TipoCota.LineaCentros), "la placa general no tiene la alineación R-P2b de la rejilla");
+});
+Caso("Placa en rejilla: Agujeros = Xs × Ys con el Ø y la rosca de la rejilla", () =>
+{
+    var ag = conCentral.Agujeros;
+    Check(ag.Count == 6 && ag.All(h => h.D == 5 && h.Rosca == "M6"), $"{ag.Count} taladros");
+});
 Caso("Prioridades P0/P1/P3 fijadas en la intención (§5)", () =>
 {
     var it = IntencionesPlaca.Derivar(conCentral);

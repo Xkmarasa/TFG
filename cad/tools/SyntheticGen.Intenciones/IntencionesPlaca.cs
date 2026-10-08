@@ -14,6 +14,7 @@ public static class IntencionesPlaca
     /// el espesor se ve entonces en horizontal (§73–74: se elige la composición que permite la escala mayor).</param>
     public static List<DimensionIntent> Derivar(PlacaParams p, bool alzadoDerecha = false)
     {
+        if (p.Taladros != null) return DerivarGeneral(p, alzadoDerecha);
         var l = new List<DimensionIntent>();
 
         // R-P2: series en paralelo desde el canto izquierdo (X) y desde el canto inferior (Y). La total cierra cada serie.
@@ -83,6 +84,14 @@ public static class IntencionesPlaca
             Anclas = { Ancla.Circulo(p.Xs.Last(), p.W - p.My, p.DTaladro) },
         });
 
+        Comunes(p, l, alzadoDerecha);
+        return l;
+    }
+
+    /// <summary>Intenciones que no dependen de cómo estén dispuestos los taladros: agujero central, cajera, radios de
+    /// esquina, espesor y rugosidad general (en este orden, el de siempre).</summary>
+    static void Comunes(PlacaParams p, List<DimensionIntent> l, bool alzadoDerecha)
+    {
         // R-P4: agujero central con Ø y ajuste H7 (vista donde es circunferencia) + rugosidad funcional R-G2.
         if (p.DCentral is double dc)
         {
@@ -153,6 +162,72 @@ public static class IntencionesPlaca
             Id = "RG", Tipo = TipoCota.Rugosidad, Feature = "resto de superficies", ValorMm = 3.2, Ra = 3.2, Prioridad = "P3",
             Regla = "R-G1 rugosidad general del plano (símbolo mayoritario)", Norma = "UNE-EN ISO 1302", VistasPermitidas = { "general" },
         });
+    }
+
+    /// <summary>
+    /// Placa general (E-060): taladros en cualquier posición. R-P2 igual que en la rejilla, pero con una cota por cada X
+    /// (y cada Y) distinta de los taladros; cualquier taladro con esa coordenada sirve de ancla. R-P3: una nota por cada
+    /// grupo de taladros iguales (mismo Ø y misma rosca).
+    /// </summary>
+    static List<DimensionIntent> DerivarGeneral(PlacaParams p, bool alzadoDerecha)
+    {
+        var l = new List<DimensionIntent>();
+        var ag = p.Agujeros;
+        static double R(double v) => Math.Round(v, 2);
+        var xs = ag.GroupBy(h => R(h.X)).Select(g => (v: g.Key, what: "columna de taladros", b: Ancla.Centro(g.Key, g.Min(h => h.Y), g.OrderBy(h => h.Y).First().D),
+                                                     eq: g.Select(h => Ancla.Centro(h.X, h.Y, h.D)).ToList())).ToList();
+        var ys = ag.GroupBy(h => R(h.Y)).Select(g => (v: g.Key, what: "fila de taladros", b: Ancla.Centro(g.OrderByDescending(h => h.X).First().X, g.Key, g.OrderByDescending(h => h.X).First().D),
+                                                     eq: g.Select(h => Ancla.Centro(h.X, h.Y, h.D)).ToList())).ToList();
+        if (p.DCentral is double dc0)
+        {
+            xs.Add((p.L / 2, "centro agujero central", Ancla.Centro(p.L / 2, p.W / 2, dc0), new List<Ancla>()));
+            ys.Add((p.W / 2, "centro agujero central", Ancla.Centro(p.L / 2, p.W / 2, dc0), new List<Ancla>()));
+        }
+        if (p.CajeraL is double cl0 && p.CajeraW is double cw0)
+        {
+            xs.Add((p.L / 2 - cl0 / 2, "cajera (canto izquierdo)", Ancla.AristaX(p.L / 2 - cl0 / 2), new List<Ancla>()));
+            ys.Add((p.W / 2 - cw0 / 2, "cajera (canto inferior)", Ancla.AristaY(p.W / 2 - cw0 / 2), new List<Ancla>()));
+        }
+        xs.Add((p.L, "longitud total", Ancla.AristaX(p.L), new List<Ancla>()));
+        ys.Add((p.W, "anchura total", Ancla.AristaY(p.W), new List<Ancla>()));
+        // Una sola cota por coordenada; si coinciden, manda el agujero central (elemento funcional).
+        xs = xs.GroupBy(t => Math.Round(t.v, 3)).Select(g => g.OrderBy(t => t.what.StartsWith("centro") ? 0 : 1).First()).OrderBy(t => t.v).ToList();
+        ys = ys.GroupBy(t => Math.Round(t.v, 3)).Select(g => g.OrderBy(t => t.what.StartsWith("centro") ? 0 : 1).First()).OrderBy(t => t.v).ToList();
+        string PrioSerie(string what) => what.StartsWith("columna") || what.StartsWith("fila") || what.StartsWith("centro") ? "P0" : "P1";
+        for (var i = 0; i < xs.Count; i++)
+            l.Add(new DimensionIntent
+            {
+                Id = $"X{i + 1}", Tipo = TipoCota.Lineal, Feature = xs[i].what, ValorMm = xs[i].v, Prioridad = PrioSerie(xs[i].what),
+                Regla = "R-P2 cotas en paralelo desde el canto izquierdo", Norma = N129, Orientacion = Orientacion.Horizontal,
+                Anclas = { Ancla.AristaX(0), xs[i].b }, AnclasEquivalentes = xs[i].eq.Count > 1 ? xs[i].eq : null, Grupo = "serie-x",
+                Referencia = "canto izquierdo", VistasPermitidas = { Planta },
+            });
+        for (var j = 0; j < ys.Count; j++)
+            l.Add(new DimensionIntent
+            {
+                Id = $"Y{j + 1}", Tipo = TipoCota.Lineal, Feature = ys[j].what, ValorMm = ys[j].v, Prioridad = PrioSerie(ys[j].what),
+                Regla = "R-P2 cotas en paralelo desde el canto inferior", Norma = N129, Orientacion = Orientacion.Vertical,
+                Anclas = { Ancla.AristaY(0), ys[j].b }, AnclasEquivalentes = ys[j].eq.Count > 1 ? ys[j].eq : null, Grupo = "serie-y",
+                Referencia = "canto inferior", VistasPermitidas = { Planta },
+            });
+
+        // R-P3: una nota por grupo de taladros iguales, de mayor a menor Ø; la directriz va al taladro más alto y a la derecha.
+        var grupos = ag.GroupBy(h => (D: R(h.D), h.Rosca)).OrderByDescending(g => g.Key.D).ToList();
+        for (var g = 0; g < grupos.Count; g++)
+        {
+            var n = grupos[g].Count(); var (d, rosca) = grupos[g].Key;
+            var h0 = grupos[g].OrderByDescending(h => h.Y).ThenByDescending(h => h.X).First();
+            l.Add(new DimensionIntent
+            {
+                Id = $"T{g + 1}", Tipo = TipoCota.Nota, ValorMm = d, Prioridad = "P0", VistasPermitidas = { Planta },
+                Feature = rosca != null ? $"taladros roscados {n}×{rosca}" : $"taladros pasantes {n}×Ø{d}",
+                TextoNota = rosca != null ? $"{n}× {rosca}-6H pasante" : $"{n}× Ø{d:0.#} pasante",
+                Regla = rosca != null ? "R-P3 nota de roscas iguales N× M (UNE-EN ISO 6410)" : "R-P3 nota de taladros iguales N× Ø",
+                Norma = rosca != null ? "UNE-EN ISO 6410-1" : N129, FuenteRegla = Fuentes.Tabla,
+                Anclas = { Ancla.Circulo(h0.X, h0.Y, h0.D) },
+            });
+        }
+        Comunes(p, l, alzadoDerecha);
         return l;
     }
 

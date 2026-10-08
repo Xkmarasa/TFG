@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-059 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-060 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -182,7 +182,7 @@ Pendiente:
    - ✅ E-057: detección de la familia (`--detectar`, `--plano-auto`) con la comprobación del volumen.
    - ✅ E-059: bridas (`--plano-brida`), exactas en las 50 sintéticas; 2 bridas reales salen «ok».
    - **Falta:**
-     - una familia «placa general»: contorno y taladros por coordenadas o en tabla, que es lo que muestran las placas reales;
+     - ◐ placa general (E-060): taladros por coordenadas hechos. Faltan la tabla de taladros para muchas coordenadas y el contorno con pestañas;
      - escuadras, y chaflanes interiores y agujeros escalonados en bridas y casquillos;
      - agujeros interiores en los ejes y entrecaras (V5);
      - las roscas de un STEP.
@@ -244,6 +244,14 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-08 (E-060):**
+
+- **V4, placa general (E-060):** la placa admite taladros en cualquier posición (`--lote placa-general`; el lector la usa si no hay rejilla).
+  - A/B de la rejilla: 80 de 80 iguales.
+  - 40 placas generales «ok»; lectura correcta de todos los taladros y planos desde la lectura iguales. Calidad: 97,8 con 3 coordenadas por eje o menos, y 48,5 con 8 o más (cruces de la acotación en paralelo).
+  - 25 de 25 placas reales con plano (1 «ok» y 24 «incompletas» por el contorno).
+- **Siguiente:** tabla de taladros (o cotas por coordenadas) cuando hay muchas coordenadas, y mejor colocación de las notas de taladros.
 
 **Actualización del 2026-10-08 (E-059):**
 

@@ -64,6 +64,42 @@ public static class Placa
         return new PlacaParams(L, W, t, nx, mx, px, my, ta, dc, cl, cw, cp, re, cr, rosca);
     }
 
+    /// <summary>
+    /// Placa general (E-060): de 3 a 10 taladros en 1–3 grupos (Ø de paso ISO 273 o rosca métrica) en posiciones al azar
+    /// sobre una rejilla de 5 mm, con 5 mm de pared como mínimo hasta los cantos, el agujero central y entre taladros.
+    /// Agujero central y radios de esquina opcionales; sin cajera.
+    /// </summary>
+    public static PlacaParams SampleGeneral(Random rnd)
+    {
+        var L = 5.0 * rnd.Next(16, 61); var W = 5.0 * rnd.Next(10, Math.Min(41, (int)(L / 5) + 1));
+        var t = Espesores[rnd.Next(Espesores.Length)];
+        double? dc = rnd.NextDouble() < 0.3 ? Centrales.Where(d => d < Math.Min(L, W) / 2.5).DefaultIfEmpty(0).Max() : null;
+        if (dc == 0) dc = null;
+        double? re = rnd.NextDouble() < 0.4 ? new[] { 3.0, 5, 8 }[rnd.Next(3)] : null;
+        var roscas = new[] { ("M6", 5.0), ("M8", 6.8), ("M10", 8.5), ("M12", 10.2) };
+        var grupos = Enumerable.Range(0, 1 + rnd.Next(3)).Select(_ => rnd.NextDouble() < 0.35
+            ? (D: roscas[rnd.Next(roscas.Length)].Item2, Rosca: (string?)null, N: 1 + rnd.Next(4))
+            : (D: Taladros[rnd.Next(Taladros.Length)], Rosca: (string?)null, N: 1 + rnd.Next(4))).ToList();
+        // La rosca se asigna después para que el Ø de broca y la métrica vayan juntos.
+        grupos = grupos.Select(g => roscas.Any(r => r.Item2 == g.D) ? (g.D, (string?)roscas.First(r => r.Item2 == g.D).Item1, g.N) : g)
+                       .GroupBy(g => (g.D, g.Item2)).Select(gg => (gg.Key.D, gg.Key.Item2, gg.Sum(x => x.N))).ToList();
+        var taladros = new List<TaladroXY>();
+        foreach (var (d, rosca, n) in grupos)
+            for (var i = 0; i < n; i++)
+                for (var intento = 0; intento < 60; intento++)
+                {
+                    var x = 5.0 * rnd.Next(1, (int)(L / 5)); var y = 5.0 * rnd.Next(1, (int)(W / 5));
+                    var pared = d / 2 + 5 + (re is double r0 && (x < r0 + d || x > L - r0 - d) && (y < r0 + d || y > W - r0 - d) ? r0 : 0);
+                    if (x < pared || x > L - pared || y < pared || y > W - pared) continue;
+                    if (dc is double dcc && Math.Sqrt(Math.Pow(x - L / 2, 2) + Math.Pow(y - W / 2, 2)) < dcc / 2 + d / 2 + 5) continue;
+                    if (taladros.Any(h => Math.Sqrt(Math.Pow(h.X - x, 2) + Math.Pow(h.Y - y, 2)) < h.D / 2 + d / 2 + 5)) continue;
+                    taladros.Add(new TaladroXY(x, y, d, rosca)); break;
+                }
+        if (taladros.Count < 2) return SampleGeneral(rnd);
+        var principal = taladros.GroupBy(h => h.D).OrderByDescending(g => g.Count()).First().Key;
+        return new PlacaParams(L, W, t, 0, 0, 0, 0, principal, dc, null, null, null, re, null, null, taladros);
+    }
+
     public static PartDocument BuildPart(Application app, PlacaParams p, string path, Action<string> log)
     {
         var doc = (PartDocument)app.Documents.Add(DocumentTypeEnum.kPartDocumentObject, PartTemplate, false);
@@ -96,7 +132,21 @@ public static class Placa
             // Taladros de la rejilla (HoleFeature pasante o roscado) y agujero central, desde la cara superior.
             Point Mp(double x, double y) => tg.CreatePoint(Cm(x), Cm(y), Cm(p.T));
             var rejilla = p.Xs.SelectMany(x => p.Ys.Select(y => Mp(x, y))).ToList();
-            if (p.Rosca is string rosca)
+            if (p.Taladros != null)
+            {
+                // Placa general: un HoleFeature por grupo de taladros iguales.
+                foreach (var g in p.Taladros.GroupBy(h => (h.D, h.Rosca)))
+                {
+                    var pts = g.Select(h => Mp(h.X, h.Y)).ToList();
+                    if (g.Key.Rosca is string rg)
+                    {
+                        var paso = rg switch { "M6" => "1", "M8" => "1.25", "M10" => "1.5", _ => "1.75" };
+                        Holes.Crear(app, cd, CaraSuperior(), pts, g.Key.D, $"Taladros roscados {rg}", log, Holes.Tipo.Roscado, $"{rg}x{paso}");
+                    }
+                    else Holes.Crear(app, cd, CaraSuperior(), pts, g.Key.D, $"Taladros Ø{g.Key.D}", log);
+                }
+            }
+            else if (p.Rosca is string rosca)
             {
                 var paso = rosca switch { "M6" => "1", "M8" => "1.25", "M10" => "1.5", _ => "1.75" };
                 Holes.Crear(app, cd, CaraSuperior(), rejilla, p.DTaladro, $"Taladros roscados {rosca}", log, Holes.Tipo.Roscado, $"{rosca}x{paso}");

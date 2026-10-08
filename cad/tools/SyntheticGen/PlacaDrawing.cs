@@ -76,10 +76,13 @@ public static class PlacaDrawing
         Seg VLine(double x) => verts.Where(c => Math.Abs(c.X1 - SX(x)) < 2e-3).OrderByDescending(c => c.Length).First();
         Seg HLine(double y) => hors.Where(c => Math.Abs(c.Y1 - SY(y)) < 2e-3).OrderByDescending(c => c.Length).First();
         // En roscados nativos el Ø modelado lo fija la tabla de roscas: se toma la menor circunferencia con ese centro.
+        bool Roscado(double x, double y, double d) => p.Taladros == null
+            ? p.Rosca != null && Math.Abs(d - p.DTaladro) < 1e-9
+            : p.Taladros.Any(h => h.Rosca != null && Math.Abs(h.X - x) < 1e-6 && Math.Abs(h.Y - y) < 1e-6);
         Seg? CircleAt(double x, double y, double d)
         {
             var enCentro = cs.Where(c => c.Kind == "circle" && Math.Abs(c.Cx - SX(x)) < 2e-3 && Math.Abs(c.Cy - SY(y)) < 2e-3).ToList();
-            return enCentro.FirstOrDefault(c => Math.Abs(c.R - Cm(d / 2) * s) < 2e-3) ?? (p.Rosca != null && Math.Abs(d - p.DTaladro) < 1e-9 ? enCentro.OrderBy(c => c.R).FirstOrDefault() : null);
+            return enCentro.FirstOrDefault(c => Math.Abs(c.R - Cm(d / 2) * s) < 2e-3) ?? (Roscado(x, y, d) ? enCentro.OrderBy(c => c.R).FirstOrDefault() : null);
         }
         var sc = k.Curves(side); var sh = sc.Where(c => c.IsHorizontal()).ToList();
         // Caras extremas del espesor: horizontales si la vista va debajo; verticales si va a la derecha.
@@ -117,7 +120,7 @@ public static class PlacaDrawing
         GeometryIntent Intent(Ancla a, string vista) =>
             a.Tipo == "centro" ? k.Intent(Curva(a, vista), PointIntentEnum.kCenterPointIntent) : k.Intent(Curva(a, vista));
 
-        var centrosRejilla = p.Xs.SelectMany(x => p.Ys.Select(y => (SX(x), SY(y)))).ToList();
+        var centrosRejilla = p.Agujeros.Select(h => (SX(h.X), SY(h.Y))).ToList();
         double anguloD1 = double.NaN;
 
         // ── Creación en orden de prioridad (§45, §81): P0 primero ──
@@ -192,8 +195,9 @@ public static class PlacaDrawing
                     }
                     case TipoCota.Nota:
                     {
-                        if (it.Id == "T1")
-                            creada = k.Leader(it.Id, nombreVista, Curva(it.Anclas[0], vista), SX(p.L) + res.Derecha + 0.6, SY(p.W) + 0.8,
+                        if (it.Id.StartsWith("T") && int.TryParse(it.Id[1..], out var nNota))
+                            // Notas de taladros: arriba a la derecha de la planta; en la placa general, una debajo de otra.
+                            creada = k.Leader(it.Id, nombreVista, Curva(it.Anclas[0], vista), SX(p.L) + res.Derecha + 0.6, SY(p.W) + 0.8 - 1.1 * (nNota - 1),
                                 it.TextoNota!, it.ValorMm, it.Feature, it.Regla, it.Norma);
                         else
                         {
@@ -254,6 +258,19 @@ public static class PlacaDrawing
 
         k.NotaGeneral(s, id);
         return k;
+    }
+}
+
+/// <summary>Placa general (E-060): los mismos elementos que la placa, pero con los taladros en cualquier posición.</summary>
+public sealed class FamiliaPlacaGeneral : IFamilia
+{
+    public string Codigo => "PLG"; public string Carpeta => "placas_generales"; public string Nombre => "Placa general";
+    public object Sample(Random rnd) => Placa.SampleGeneral(rnd);
+    public (PartDocument, DrawingKit) Build(Application app, object p, string ipt, string id, Action<string> log)
+    {
+        var pp = (PlacaParams)p;
+        var part = Placa.BuildPart(app, pp, ipt, log);
+        return (part, PlacaDrawing.Build(app, part, pp, id, log));
     }
 }
 

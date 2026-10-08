@@ -52,9 +52,32 @@ def comparar_casquillo(leido, verdad):
 
 
 def comparar_placa(leido, verdad):
+    if verdad.get("Taladros") is not None:
+        return comparar_placa_general(leido, verdad)
     difs = comparar_casquillo_campos(leido, verdad, PLACA)
     if (leido.get("Rosca") or None) != (verdad.get("Rosca") or None):
         difs.append(f"Rosca: {leido.get('Rosca')} leída, {verdad.get('Rosca')} real")
+    return difs
+
+
+def comparar_placa_general(leido, verdad):
+    """Placa general (E-060): el contorno y los elementos comunes, y los taladros como conjunto (posición, Ø y rosca)."""
+    comunes = ("L", "W", "T", "DCentral", "CajeraL", "CajeraW", "CajeraProf", "RadioEsquina", "CajeraRadio")
+    difs = comparar_casquillo_campos(leido, verdad, comunes)
+    if leido.get("Taladros") is None:
+        return difs + ["Taladros: leída como rejilla, real general"]
+    def clave(h):
+        return (round(float(h["X"]), 1), round(float(h["Y"]), 1))
+    lt = {clave(h): h for h in leido["Taladros"]}
+    vt = {clave(h): h for h in verdad["Taladros"]}
+    for k in sorted(set(vt) - set(lt)):
+        difs.append(f"taladro en {k} no leído")
+    for k in sorted(set(lt) - set(vt)):
+        difs.append(f"taladro en {k} leído de más")
+    for k in sorted(set(lt) & set(vt)):
+        a, b = lt[k], vt[k]
+        if not igual(a["D"], b["D"]) or (a.get("Rosca") or None) != (b.get("Rosca") or None):
+            difs.append(f"taladro en {k}: Ø{a['D']} {a.get('Rosca') or ''} leído, Ø{b['D']} {b.get('Rosca') or ''} real")
     return difs
 
 
@@ -99,7 +122,7 @@ def main():
         difs += [f"no reconocido: {x}" for x in r.get("no_reconocido") or []]
         exactas += not difs
         filas.append((pid, difs))
-    md = [f"# Lectura de {familia} sintéticas (E-051, E-052, E-056, E-059)", "",
+    md = [f"# Lectura de {familia} sintéticas (E-051, E-052, E-056, E-059, E-060)", "",
           f"Piezas: {len(filas)}. Lectura exacta (±{TOL} mm; sin los ajustes, que no están en la geometría): **{exactas}**.", ""]
     md += [f"- **{pid}:** " + "; ".join(difs) for pid, difs in filas if difs]
     texto = "\n".join(md) + "\n"

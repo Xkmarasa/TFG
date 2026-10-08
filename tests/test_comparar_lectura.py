@@ -28,3 +28,13 @@ def test_brida_angulo_modulo_paso():
     # 90° y 30° dan el mismo juego de 6 taladros (paso 60°).
     assert cl.comparar_brida(dict(verdad, AnguloInicial=30), verdad) == []
     assert cl.comparar_brida(dict(verdad, AnguloInicial=0), verdad)[0].startswith("AnguloInicial")
+
+
+def test_placa_general_por_conjunto_de_taladros():
+    verdad = {"L": 200, "W": 100, "T": 10, "DCentral": None, "CajeraL": None, "CajeraW": None, "CajeraProf": None,
+              "RadioEsquina": None, "CajeraRadio": None,
+              "Taladros": [{"X": 20, "Y": 20, "D": 9, "Rosca": None}, {"X": 170, "Y": 80, "D": 6.8, "Rosca": "M8"}]}
+    leido = dict(verdad, Taladros=list(reversed(verdad["Taladros"])))     # el orden no importa
+    assert cl.comparar_placa(leido, verdad) == []
+    leido = dict(verdad, Taladros=[{"X": 20, "Y": 20, "D": 9, "Rosca": None}, {"X": 170, "Y": 80, "D": 6.75, "Rosca": "M8"}])
+    assert cl.comparar_placa(leido, verdad) == ["taladro en (170.0, 80.0): Ø6.75 M8 leído, Ø6.8 M8 real"]

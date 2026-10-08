@@ -24,7 +24,7 @@
    - etiquetar a mano unas cuantas piezas reales para medir el acierto fuera de los datos sintéticos;
    - ampliar las piezas genéricas con los casos que aún fallan (E-055): ranuras estrechas, radios interiores a lo largo de una arista y agujeros hechos en la propia revolución;
    - extender la lectura con reglas a las escuadras, y añadir a las familias los chaflanes de agujeros y cubos y los agujeros escalonados que tienen las bridas y los adaptadores reales (E-059);
-   - una familia de placa general, con contorno y taladros por coordenadas o en tabla: ninguna placa real de las probadas encaja en la familia sintética (E-056);
+   - en la placa general (E-060), una tabla de taladros o cotas por coordenadas cuando haya muchas coordenadas distintas, mejor colocación de las notas de taladros, y el contorno con pestañas y entallas de las placas de chapa;
    - probar el complemento de Inventor instalado (V7, E-057).
 0. **Casos pendientes de colocación:**
    - recolocar notas y símbolos cuando una línea auxiliar anclada los atraviesa;

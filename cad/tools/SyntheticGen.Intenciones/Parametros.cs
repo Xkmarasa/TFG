@@ -57,10 +57,20 @@ public sealed record EscuadraParams(double Lh, double Lv, double T, double B, do
 
 /// <summary>Placa L×W×t con rejilla de taladros pasantes (nx × 2) a márgenes mx/my, y opcionalmente agujero central
 /// con ajuste H7 o cajera rectangular centrada, y radios en las 4 esquinas.</summary>
+/// <summary>Taladro pasante de una placa general, por sus coordenadas desde la esquina inferior izquierda (mm).</summary>
+public sealed record TaladroXY(double X, double Y, double D, string? Rosca = null);
+
+/// <param name="Taladros">placa general (E-060): taladros en cualquier posición. Si es null, la rejilla de 2 filas × Nx
+/// columnas simétrica de siempre (Mx, Px, My, DTaladro, Rosca).</param>
 public sealed record PlacaParams(double L, double W, double T, int Nx, double Mx, double Px, double My,
-    double DTaladro, double? DCentral, double? CajeraL, double? CajeraW, double? CajeraProf, double? RadioEsquina, double? CajeraRadio = null, string? Rosca = null)
+    double DTaladro, double? DCentral, double? CajeraL, double? CajeraW, double? CajeraProf, double? RadioEsquina, double? CajeraRadio = null, string? Rosca = null,
+    IReadOnlyList<TaladroXY>? Taladros = null)
 {
     public IEnumerable<double> Xs => Enumerable.Range(0, Nx).Select(i => Mx + i * Px);
-    public IEnumerable<double> Ys => new[] { My, W - My };
+    public IEnumerable<double> Ys => Nx > 0 ? new[] { My, W - My } : Array.Empty<double>();
+
+    /// <summary>Todos los taladros (sin el agujero central), sea rejilla o placa general.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyList<TaladroXY> Agujeros => Taladros ?? Xs.SelectMany(x => Ys.Select(y => new TaladroXY(x, y, DTaladro, Rosca))).ToList();
 }
 

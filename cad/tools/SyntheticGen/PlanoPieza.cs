@@ -70,7 +70,7 @@ public static class PlanoPieza
                          + (b.DCubo is double dc && b.HCubo is double hc ? (dc * dc - b.DAgujero * b.DAgujero) * hc : 0)
                          - b.N * b.DTaladro * b.DTaladro * b.E
                          - (b.DCajeado is double dk && b.ProfCajeado is double pk ? b.N * (dk * dk - b.DTaladro * b.DTaladro) * pk : 0)),
-        PlacaParams p => p.L * p.W * p.T - 2 * p.Nx * Math.PI * p.DTaladro * p.DTaladro / 4 * p.T
+        PlacaParams p => p.L * p.W * p.T - p.Agujeros.Sum(h => Math.PI * h.D * h.D / 4) * p.T
                          - (p.DCentral is double dc ? Math.PI * dc * dc / 4 * p.T : 0)
                          - (p.CajeraL is double cl && p.CajeraW is double cw && p.CajeraProf is double cp ? cl * cw * cp : 0),
         _ => double.NaN,

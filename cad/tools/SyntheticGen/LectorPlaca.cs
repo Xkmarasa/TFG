@@ -5,7 +5,8 @@ namespace SyntheticGen;
 /// <summary>
 /// Lectura de una placa que el generador no ha modelado (V4, E-056), como <see cref="LectorEje"/> y <see cref="LectorCasquillo"/>:
 ///  · espesor: la dirección normal a las caras planas mayores;
-///  · rejilla de taladros pasantes de 2 filas × N columnas, simétrica (márgenes iguales a los dos lados y paso constante);
+///  · rejilla de taladros pasantes de 2 filas × N columnas, simétrica (márgenes iguales a los dos lados y paso constante) o,
+///    si los taladros no la forman, cada taladro pasante por sus coordenadas (placa general, E-060);
 ///  · agujero central pasante en el centro de la placa;
 ///  · cajera rectangular centrada, con su profundidad y el radio de sus rincones;
 ///  · radio de las cuatro esquinas;
@@ -83,42 +84,69 @@ public static class LectorPlaca
         var central = taladros.Where(t => Math.Abs(t.U - c1) < Tol && Math.Abs(t.V - c2) < Tol).ToList();
         if (central.Count == 1) dc = Mm(2 * central[0].R);
         var resto = taladros.Except(central).ToList();
-        if (resto.Count == 0) return new(null, eje, no.Append("sin rejilla de taladros (la familia placa la necesita)").ToList(), av);
-        var grupos = resto.GroupBy(t => Math.Round(t.R, 4)).OrderByDescending(g => g.Count()).ToList();
-        var rej = grupos[0].ToList();
-        foreach (var g in grupos.Skip(1)) foreach (var t in g) no.Add($"taladro Ø{Mm(2 * t.R)} en ({Mm(t.U - mn[a1])}, {Mm(t.V - mn[a2])}) mm fuera de la rejilla");
-        var us = Distintos(rej.Select(t => t.U)); var vs = Distintos(rej.Select(t => t.V));
-        // Filas: el eje con dos coordenadas distintas. Con 2 × 2 se deja la orientación como está (filas a lo largo de a1).
-        string filasEn; List<double> cols, filas; double largo, ancho, lo1, lo2;
-        if (vs.Count == 2 && us.Count >= 2) { filasEn = "XYZ"[a1].ToString(); cols = us; filas = vs; largo = L1; ancho = L2; lo1 = mn[a1]; lo2 = mn[a2]; }
-        else if (us.Count == 2 && vs.Count >= 2) { filasEn = "XYZ"[a2].ToString(); cols = vs; filas = us; largo = L2; ancho = L1; lo1 = mn[a2]; lo2 = mn[a1]; }
-        else return new(null, eje, no.Append($"los {rej.Count} taladros de Ø{Mm(2 * rej[0].R)} no forman una rejilla de 2 filas").ToList(), av);
-        if (rej.Count != cols.Count * 2) return new(null, eje, no.Append($"rejilla incompleta: {rej.Count} taladros para {cols.Count} × 2 posiciones").ToList(), av);
-        var pasos = cols.Zip(cols.Skip(1), (x, y) => y - x).ToList();
-        if (pasos.Any(p => Math.Abs(p - pasos[0]) > Tol)) return new(null, eje, no.Append("columnas de la rejilla con pasos distintos").ToList(), av);
-        double mX = cols[0] - lo1, mXd = lo1 + largo - cols[^1], mY = filas[0] - lo2, mYd = lo2 + ancho - filas[1];
-        if (Math.Abs(mX - mXd) > Tol || Math.Abs(mY - mYd) > Tol)
-            return new(null, eje, no.Append($"rejilla no centrada (márgenes {Mm(mX)}/{Mm(mXd)} y {Mm(mY)}/{Mm(mYd)} mm)").ToList(), av);
-
-        // Rosca: función de taladro roscado o rosca cosmética sobre las caras de la rejilla.
-        string? rosca = null; double? broca = null;
-        var carasRej = new HashSet<Face>(rej.Select(t => t.F));
+        // Rosca de cada cara: función de taladro roscado (con su broca: Inventor modela el diámetro menor de la rosca) o
+        // rosca cosmética.
+        var roscaCara = new Dictionary<Face, (string Rosca, double? Broca)>();
         try
         {
             foreach (HoleFeature h in cd.Features.HoleFeatures)
-                if (h.Tapped && h.Faces.Cast<Face>().Any(carasRej.Contains))
+                if (h.Tapped)
                 {
-                    // El taladro roscado se modela con el diámetro menor de la rosca; el parámetro de la familia es la broca.
                     var ti = (HoleTapInfo)h.TapInfo;
-                    rosca = Designacion(ti.ThreadDesignation);
-                    if (ti.TapDrillDiameter is double bd && bd > 0) broca = Math.Round(bd, 2);
+                    double? bd = ti.TapDrillDiameter is double b0 && b0 > 0 ? Math.Round(b0, 2) : null;
+                    foreach (Face f in h.Faces) roscaCara[f] = (Designacion(ti.ThreadDesignation), bd);
                 }
-            if (rosca == null)
-                foreach (ThreadFeature th in cd.Features.ThreadFeatures)
-                    if (th.Faces.Cast<Face>().Any(carasRej.Contains))
-                        rosca = Designacion(((ThreadInfo)th.ThreadInfo).ThreadDesignation);
+            foreach (ThreadFeature th in cd.Features.ThreadFeatures)
+                foreach (Face f in th.Faces)
+                    if (!roscaCara.ContainsKey(f)) roscaCara[f] = (Designacion(((ThreadInfo)th.ThreadInfo).ThreadDesignation), null);
         }
         catch { av.Add("no se pudo consultar la rosca de los taladros"); }
+
+        // Rejilla de 2 filas × N simétrica, si los taladros la forman. Si no, placa general (E-060): cada taladro por sus
+        // coordenadas desde la esquina mínima.
+        string? noRejilla = null;
+        var rej = new List<(double R, double U, double V, Face F)>();
+        string filasEn = "XYZ"[a1].ToString(); var cols = new List<double>(); var filas = new List<double>();
+        double largo = L1, ancho = L2, lo1 = mn[a1], lo2 = mn[a2], mX = 0, mY = 0;
+        var pasos = new List<double>();
+        var grupos = resto.GroupBy(t => Math.Round(t.R, 4)).ToList();
+        if (resto.Count == 0) noRejilla = "sin taladros fuera del centro";
+        else if (grupos.Count > 1) noRejilla = $"taladros de {grupos.Count} diámetros distintos";
+        else
+        {
+            rej = grupos[0].ToList();
+            var us = Distintos(rej.Select(t => t.U)); var vs = Distintos(rej.Select(t => t.V));
+            // Filas: el eje con dos coordenadas distintas. Con 2 × 2 se deja la orientación como está (filas a lo largo de a1).
+            if (vs.Count == 2 && us.Count >= 2) { cols = us; filas = vs; }
+            else if (us.Count == 2 && vs.Count >= 2) { filasEn = "XYZ"[a2].ToString(); cols = vs; filas = us; largo = L2; ancho = L1; lo1 = mn[a2]; lo2 = mn[a1]; }
+            else noRejilla = $"los {rej.Count} taladros no forman una rejilla de 2 filas";
+            if (noRejilla == null && rej.Count != cols.Count * 2) noRejilla = $"rejilla incompleta ({rej.Count} taladros para {cols.Count} × 2 posiciones)";
+            if (noRejilla == null)
+            {
+                pasos = cols.Zip(cols.Skip(1), (x, y) => y - x).ToList();
+                if (pasos.Any(q => Math.Abs(q - pasos[0]) > Tol)) noRejilla = "columnas con pasos distintos";
+            }
+            if (noRejilla == null)
+            {
+                mX = cols[0] - lo1; mY = filas[0] - lo2;
+                double mXd = lo1 + largo - cols[^1], mYd = lo2 + ancho - filas[1];
+                if (Math.Abs(mX - mXd) > Tol || Math.Abs(mY - mYd) > Tol) noRejilla = $"rejilla no centrada (márgenes {Mm(mX)}/{Mm(mXd)} y {Mm(mY)}/{Mm(mYd)} mm)";
+            }
+        }
+        string? rosca = null; double? broca = null; List<TaladroXY>? general = null;
+        if (noRejilla == null)
+            foreach (var t in rej)
+                if (roscaCara.TryGetValue(t.F, out var rc)) { rosca = rc.Rosca; broca = rc.Broca ?? broca; }
+        if (noRejilla != null)
+        {
+            av.Add($"{noRejilla}: se describe cada taladro por sus coordenadas (placa general)");
+            filasEn = L2 > L1 + Tol ? "XYZ"[a2].ToString() : "XYZ"[a1].ToString();   // el lado largo, a lo largo de X
+            largo = L1; ancho = L2;
+            general = resto.Select(t => roscaCara.TryGetValue(t.F, out var rc)
+                    ? new TaladroXY(Mm(t.U - mn[a1]), Mm(t.V - mn[a2]), rc.Broca ?? Mm(2 * t.R), rc.Rosca)
+                    : new TaladroXY(Mm(t.U - mn[a1]), Mm(t.V - mn[a2]), Mm(2 * t.R)))
+                .OrderBy(h => h.X).ThenBy(h => h.Y).ToList();
+        }
 
         // Cajera: un único suelo intermedio, centrado; su caja da largo y ancho, la profundidad se mide desde la cara de entrada.
         double? cl = null, cw = null, cp = null, cr = null; var haciaMenos = false;
@@ -156,10 +184,14 @@ public static class LectorPlaca
             else no.Add($"{esquinas.Count} redondeos exteriores con {radios.Count} radios (se esperan 4 esquinas iguales)");
         }
 
-        if (rosca == null && System.IO.Path.GetExtension(part.FullFileName).ToLowerInvariant() is ".stp" or ".step")
-            av.Add("un STEP no trae las roscas: comprobar si los taladros de la rejilla son roscados");
-        var p = new PlacaParams(Mm(largo), Mm(ancho), Mm(T), cols.Count, Mm(mX), Mm(pasos.Count > 0 ? pasos[0] : 0), Mm(mY),
-            broca ?? Mm(2 * rej[0].R), dc, cl, cw, cp, re, cr, rosca);
+        if (rosca == null && (general == null || general.All(h => h.Rosca == null))
+            && System.IO.Path.GetExtension(part.FullFileName).ToLowerInvariant() is ".stp" or ".step")
+            av.Add("un STEP no trae las roscas: comprobar si algún taladro es roscado");
+        var p = general == null
+            ? new PlacaParams(Mm(largo), Mm(ancho), Mm(T), cols.Count, Mm(mX), Mm(pasos.Count > 0 ? pasos[0] : 0), Mm(mY),
+                broca ?? Mm(2 * rej[0].R), dc, cl, cw, cp, re, cr, rosca)
+            : new PlacaParams(Mm(largo), Mm(ancho), Mm(T), 0, 0, 0, 0,
+                general.GroupBy(h => h.D).OrderByDescending(g => g.Count()).Select(g => g.Key).FirstOrDefault(), dc, cl, cw, cp, re, cr, null, general);
         return new(p, eje, no, av, haciaMenos, filasEn, mn);
     }
 

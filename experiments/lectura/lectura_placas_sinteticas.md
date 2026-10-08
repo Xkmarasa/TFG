@@ -1,4 +1,4 @@
-# Lectura de placas sintéticos (E-051, E-052, E-056)
+# Lectura de placas sintéticas (E-051, E-052, E-056, E-059, E-060)
 
 Piezas: 80. Lectura exacta (±0.01 mm; sin los ajustes, que no están en la geometría): **66**.
 

@@ -3630,6 +3630,77 @@
         "experiments/lectura/lectura_bridas_sinteticas.md, experiments/lectura/AB_original_leido.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-060",
+      "fecha": "2026-10-08",
+      "titulo": "Placa general (V4): taladros en cualquier posición; la acotación en paralelo no escala a muchos taladros",
+      "fase": "Lectura de piezas de cliente",
+      "contexto": "Ninguna de las 25 placas reales de Precious Plastic encajaba en la familia placa, que exige una rejilla simétrica de 2 × N taladros (E-056). Hacía falta una placa con los taladros en cualquier posición, que es lo que tienen las placas reales.",
+      "pasos": [
+        "Parámetros: PlacaParams admite una lista de taladros por coordenadas (TaladroXY: X, Y, Ø y rosca). Si la lista no está, la placa es la rejilla de siempre.",
+        "Intenciones (IntencionesPlaca.DerivarGeneral):",
+        "- R-P2 con una cota por cada X y cada Y distinta desde los cantos, con todos los taladros de esa coordenada como anclas equivalentes;",
+        "- R-P3 con una nota por grupo de taladros iguales (mismo Ø y misma rosca);",
+        "- el agujero central, la cajera, los radios, el espesor y la rugosidad, como en la rejilla.",
+        "Builder: las notas de taladros se apilan arriba a la derecha, la rosca se busca taladro a taladro y los centros de todos los taladros se tienen en cuenta al colocar.",
+        "Nueva familia sintética «placa-general» (PLG, SyntheticGen --lote placa-general): de 2 a 11 taladros en 1–3 grupos (Ø de paso ISO 273 o rosca métrica), al azar, con 5 mm de pared mínima; agujero central y radios de esquina opcionales.",
+        "Lector: si los taladros no forman la rejilla, devuelve la placa general en lugar de rechazarla, con la rosca y la broca de cada taladro.",
+        "comparar_lectura.py compara los taladros de una placa general como conjunto (posición, Ø y rosca)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Mantener intacto el camino de la rejilla.",
+          "justificacion": "Así las 80 placas del dataset no cambian (A/B), y la placa general es un caso más, no una reescritura."
+        },
+        {
+          "decision": "Generar placas generales con parámetros conocidos antes de probar con placas reales.",
+          "justificacion": "Sin la verdad del generador no se puede medir si la lectura es exacta ni si el plano es correcto."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Con muchas coordenadas distintas, las líneas de cota y las auxiliares de la acotación en paralelo se cruzan, y la puntuación de QA cae (hasta 0 con 8 coordenadas).",
+          "solucion": "Pendiente. Es el caso en que los delineantes usan una tabla de taladros o cotas por coordenadas, como en los planos de Autodesk (E-038, E-041). Se deja como siguiente paso."
+        },
+        {
+          "problema": "Las notas de varios grupos de taladros, apiladas, chocan con la nota de los radios y con la cota del espesor de la vista lateral (Figura de la memoria).",
+          "solucion": "Pendiente, junto con la tabla de taladros."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B de las 80 placas en rejilla con las mismas semillas y el mismo QA.",
+          "resultado": "80 de 80 iguales."
+        },
+        {
+          "prueba": "40 placas generales sintéticas.",
+          "resultado": "Las 40 en estado «ok», con todas sus cotas comprobadas en el modelo. Ningún error de QA, pero muchos avisos de cruce de líneas. Puntuación media según las coordenadas distintas por eje: 97,8 con 3 o menos (8 placas), 88,7 con 4–5 (14), 86,8 con 6–7 (10) y 48,5 con 8 o más (8)."
+        },
+        {
+          "prueba": "Lectura de las 40 placas generales.",
+          "resultado": "25 exactas. Las 15 restantes solo difieren en la broca de los taladros roscados, por la tabla de Inventor (como en E-056). Las posiciones y las roscas de todos los taladros se leen bien. Los 40 planos desde la lectura son iguales a los originales. Las 80 placas en rejilla se siguen leyendo igual (66 exactas)."
+        },
+        {
+          "prueba": "25 placas reales de Precious Plastic.",
+          "resultado": "Ahora se hace el plano de las 25 (antes, de ninguna): 1 «ok» y 24 «incompletas», porque su contorno tiene pestañas y entallas (caras inclinadas) que la familia no cubre. Las de pocos taladros sacan de 88 a 100 de QA. Las perforadas, con 49 a 93 taladros, de 0 a 54."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 26/26 (dos nuevas: intenciones de la placa general y taladros de la rejilla). Python 49/49 (comparación por conjunto de taladros)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen.Intenciones/Parametros.cs, cad/tools/SyntheticGen.Intenciones/IntencionesPlaca.cs",
+        "cad/tools/SyntheticGen/Placa.cs (SampleGeneral), cad/tools/SyntheticGen/PlacaDrawing.cs (FamiliaPlacaGeneral), cad/tools/SyntheticGen/LectorPlaca.cs",
+        "experiments/lectura/placas_generales.md, experiments/lectura/lectura_placas_generales.md, experiments/lectura/AB_placas_generales_original_leido.md, experiments/perfil_estilo/AB_placa_general_rejilla.md"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-08_placa_general.png",
+          "pie": "Dos placas generales sintéticas. Izquierda: tres coordenadas distintas por eje (QA 100). Derecha: ocho coordenadas (QA 48); la acotación en paralelo llena la placa de auxiliares, y las notas apiladas chocan con la cota de los radios y con la del espesor."
+        }
+      ]
     }
   ],
   "pendientes": [

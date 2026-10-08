@@ -87,7 +87,7 @@ switch (mode)
     case "--lote":
     {
         // --lote <eje|brida|placa> <desde> <hasta> <carpeta_salida>
-        IFamilia fam = args[1] switch { "eje" => new FamiliaEje(), "brida" => new FamiliaBrida(), "placa" => new FamiliaPlaca(), "escuadra" => new FamiliaEscuadra(), "casquillo" => new FamiliaCasquillo(), _ => throw new ArgumentException("familia desconocida: " + args[1]) };
+        IFamilia fam = args[1] switch { "eje" => new FamiliaEje(), "brida" => new FamiliaBrida(), "placa" => new FamiliaPlaca(), "escuadra" => new FamiliaEscuadra(), "casquillo" => new FamiliaCasquillo(), "placa-general" => new FamiliaPlacaGeneral(), _ => throw new ArgumentException("familia desconocida: " + args[1]) };
         Batch.Run(fam, int.Parse(args[2]), int.Parse(args[3]), Path.GetFullPath(args[4]), Log, args.Contains("--rehacer"));
         break;
     }
