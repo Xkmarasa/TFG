@@ -350,6 +350,16 @@ Con las placas, la familia en la que el perfil decide toda la colocación:
 
 Un delineante es mucho menos regular que un perfil generado, y la confianza lo refleja. [PENDIENTE: validar con planos de un autor o de una empresa, separados por autor (duda 11).]
 
+**¿Vale la confianza? (V11, E-065).** Con los mismos perfiles conocidos, se anotó el nivel de confianza y el acierto de cada parámetro aprendido a partir de 1 a 20 planos (3.150 parámetros). Un parámetro numérico acierta si se desvía 0,5 mm o menos:
+
+| Confianza | Parámetros | Aciertos |
+|---|---|---|
+| Baja | 1.051 | 75,0 % |
+| Media | 861 | 96,2 % |
+| Alta | 1.238 | 99,9 % |
+
+Los niveles significan lo que dicen. Revisando solo los parámetros de confianza baja, un tercio del total, se cazan unos 9 de cada 10 errores.
+
 ## Planos de piezas leídas de su geometría (E-051, E-052, E-056, E-057, E-059 a E-062)
 
 - **Ejes sintéticos.** El lector recupera exactamente los parámetros de los 50 ejes, comparados con los de su `pieza.json` (±0,01 mm). Los planos hechos desde la lectura coinciden con los originales, salvo el símbolo de rugosidad del asiento con ajuste: el ajuste h6 no está en la geometría y se añade al revisar. Su puntuación es igual o mejor en los 50.

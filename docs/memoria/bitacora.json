@@ -3948,6 +3948,44 @@
           "pie": "Ocho chapas genéricas del lote de E-064, con las caras coloreadas según su etiqueta: contorno con entallas, pestañas y esquinas cortadas (base, gris), taladros (verde), colisos (rojo) y redondeos de esquina (azul claro)."
         }
       ]
+    },
+    {
+      "id": "E-065",
+      "fecha": "2026-10-08",
+      "titulo": "Confianza del perfil de estilo aprendido (V11 en V6): los niveles sirven para decidir qué revisar",
+      "fase": "Aprendizaje automático — estilo",
+      "contexto": "El aprendizaje del perfil de estilo (E-050) da a cada parámetro una confianza (alta, media o baja) según cuántas evidencias tiene y cuánto coinciden. Faltaba comprobar que esos niveles se corresponden con el acierto real, que es lo que pide la confianza por decisión (V11).",
+      "pasos": [
+        "Script scripts/estilo/confianza_estilo.py → experiments/estilo/confianza_v11.{md,json}.",
+        "Con los tres perfiles conocidos de E-050 (v1.0, el de ejemplo y el holgado), se aprende el perfil a partir de N planos al azar (N = 1, 3, 5, 10 y 20; 30 repeticiones). Para cada parámetro se anota su nivel de confianza y si acierta.",
+        "Un parámetro numérico (primera fila o paso) acierta si se desvía 0,5 mm o menos; uno categórico, si coincide."
+      ],
+      "decisiones": [
+        {
+          "decision": "Medir el acierto por nivel en vez de calibrar una probabilidad.",
+          "justificacion": "El perfil es para leerlo y corregirlo, y tres niveles son más fáciles de entender que una probabilidad. Basta con que cada nivel signifique lo que dice."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Acierto por nivel de confianza (3.150 parámetros aprendidos).",
+          "resultado": "Baja: 75,0 % (1.051). Media: 96,2 % (861). Alta: 99,9 % (1.238). En las filas la diferencia es mayor: la confianza baja acierta el 36–47 % y la alta el 100 %."
+        },
+        {
+          "prueba": "Qué revisar.",
+          "resultado": "Revisando los parámetros de confianza baja (un tercio del total) se cazan unos 9 de cada 10 errores. Revisando también los de confianza media (61 % del total), el 99,6 %."
+        },
+        {
+          "prueba": "Límite.",
+          "resultado": "Son perfiles generados. Con planos humanos (Autodesk, E-050) las filas salen con confianza baja, que es lo esperable con un delineante irregular."
+        }
+      ],
+      "referencias": [
+        "scripts/estilo/confianza_estilo.py",
+        "experiments/estilo/confianza_v11.md, experiments/estilo/confianza_v11.json"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

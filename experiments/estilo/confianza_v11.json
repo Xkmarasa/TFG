@@ -1,0 +1,119 @@
+{
+ "por_nivel": {
+  "baja": {
+   "aciertos": 788,
+   "total": 1051,
+   "tasa": 0.75
+  },
+  "media": {
+   "aciertos": 828,
+   "total": 861,
+   "tasa": 0.962
+  },
+  "alta": {
+   "aciertos": 1237,
+   "total": 1238,
+   "tasa": 0.999
+  }
+ },
+ "por_parametro": {
+  "PrimeraFilaCm": {
+   "baja": {
+    "total": 121,
+    "tasa": 0.471
+   },
+   "media": {
+    "total": 210,
+    "tasa": 0.957
+   },
+   "alta": {
+    "total": 119,
+    "tasa": 1.0
+   }
+  },
+  "PasoFilaCm": {
+   "baja": {
+    "total": 73,
+    "tasa": 0.356
+   },
+   "media": {
+    "total": 115,
+    "tasa": 0.93
+   },
+   "alta": {
+    "total": 262,
+    "tasa": 1.0
+   }
+  },
+  "LadoHorizontales": {
+   "baja": {
+    "total": 334,
+    "tasa": 0.751
+   },
+   "media": {
+    "total": 112,
+    "tasa": 0.911
+   },
+   "alta": {
+    "total": 4,
+    "tasa": 0.75
+   }
+  },
+  "LadoVerticales": {
+   "baja": {
+    "total": 253,
+    "tasa": 0.727
+   },
+   "media": {
+    "total": 154,
+    "tasa": 0.961
+   },
+   "alta": {
+    "total": 43,
+    "tasa": 1.0
+   }
+  },
+  "TextoRadialHorizontal": {
+   "baja": {
+    "total": 90,
+    "tasa": 1.0
+   },
+   "media": {
+    "total": 90,
+    "tasa": 1.0
+   },
+   "alta": {
+    "total": 270,
+    "tasa": 1.0
+   }
+  },
+  "ToleranciaGeneral": {
+   "baja": {
+    "total": 90,
+    "tasa": 1.0
+   },
+   "media": {
+    "total": 90,
+    "tasa": 1.0
+   },
+   "alta": {
+    "total": 270,
+    "tasa": 1.0
+   }
+  },
+  "RugosidadGeneralRa": {
+   "baja": {
+    "total": 90,
+    "tasa": 1.0
+   },
+   "media": {
+    "total": 90,
+    "tasa": 1.0
+   },
+   "alta": {
+    "total": 270,
+    "tasa": 1.0
+   }
+  }
+ }
+}

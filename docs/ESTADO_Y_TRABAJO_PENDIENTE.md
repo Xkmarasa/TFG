@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-064 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-065 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -169,7 +169,7 @@ Pendiente:
    - **Falta:** el lado en bridas, casquillos y escuadras, que hoy fija su composición; la isométrica y las tablas, que todavía no forman parte del perfil.
 3. **V1:** medida del tiempo ahorrado y de las correcciones por plano. ✅ E-048: protocolo, plantilla y cálculo (`docs/PROTOCOLO_MEDIDA_TIEMPO.md`). **Falta** medir (A12 y A7).
 4. **V5:** reglas para piezas reales (Ø de conos, entrecaras, rosca por designación, chavetero interior); cierra las referencias externas.
-5. **V6:** aprender el perfil de estilo desde planos de referencia (el aprendizaje automático del TFG), con confianza por decisión (V11). ✅ E-050: `src/drawing_ai/estilo/aprender.py`. Con perfiles conocidos, los recupera exactamente; con 10 placas basta. **Falta:** planos humanos de varios autores y la calibración de la confianza.
+5. **V6:** aprender el perfil de estilo desde planos de referencia (el aprendizaje automático del TFG), con confianza por decisión (V11). ✅ E-050: `src/drawing_ai/estilo/aprender.py`. Con perfiles conocidos, los recupera exactamente; con 10 placas basta. ✅ E-065: la confianza vale (alta acierta el 99,9 %, baja el 75 %). **Falta:** planos humanos de varios autores.
 6. **V9:** reconocer elementos en piezas no generadas, entrenando con datos sintéticos propios.
    - ◐ E-053: clasificador de caras con F1 de 1,00 por piezas, que generaliza poco a familias no vistas.
    - E-054: piezas aleatorias (familia + elementos de otras). La mejora aparente era una fuga.
@@ -246,6 +246,10 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-08 (E-065):**
+
+- **V11 en el estilo:** los niveles de confianza del perfil aprendido aciertan el 75,0 % (baja), el 96,2 % (media) y el 99,9 % (alta). Revisando los de confianza baja se cazan unos 9 de cada 10 errores.
 
 **Actualización del 2026-10-08 (E-064):**
 
