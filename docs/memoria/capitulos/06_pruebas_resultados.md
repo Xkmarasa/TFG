@@ -125,7 +125,7 @@ Hacía falta ampliar la escala de grados con tres nuevos:
 - **MBD-PMI:** modelo con cotas y tolerancias semánticas, sin plano ortográfico;
 - **SOLO-PLANO:** plano humano sin 3D.
 
-Las láminas del NIST resultaron ser vistas isométricas anotadas (Figura 1) y no planos de vistas. Su STEP AP242, en cambio, enlaza cada cota con su cara, el mismo papel que el enlace N1 de `pieza.json`. Sirven, por tanto, para comparar qué se acota, no dónde se coloca.
+Las láminas del NIST resultaron ser vistas isométricas anotadas (Figura 5) y no planos de vistas. Su STEP AP242, en cambio, enlaza cada cota con su cara, el mismo papel que el enlace N1 de `pieza.json`. Sirven, por tanto, para comparar qué se acota, no dónde se coloca.
 
 Los planos del Shredder Pro de Precious Plastic siguen las convenciones del TFG: primer diedro, mm y tolerancias generales ISO 2768. Su eje de cuchillas (tramo hexagonal con entrecaras, muñones con ajuste g6, chavetero en corte y roscas en detalle) cubre dos de los huecos de las reglas: las entrecaras y la rosca por designación. Las piezas de chapa cortada por láser, en cambio, apenas llevan cotas porque las define el DXF, y no sirven como referencia de acotación.
 
@@ -287,6 +287,105 @@ La densidad de cotas por vista es parecida. Difieren dos cosas:
 
 La muestra es pequeña y de un solo origen. Indica una tendencia, no una regla.
 
+## Informe de justificación de los 240 planos (E-045)
+
+Se generó el informe de justificación de cada plano del dataset, descrito en el capítulo 5.
+
+- Las 3.145 cotas tienen su valor medido en el modelo y su regla.
+- 235 planos salen «Sin incidencias graves».
+- 5 salen «Revisar»: BRI-S-0011, EJE-S-0034, PLA-S-0050, PLA-S-0059 y PLA-S-0068. Son los mismos que ya tenían un texto sobre una línea (E-031), así que el informe coincide con el control de calidad.
+- Ninguna de las 38 reglas tiene todavía el apartado de la norma contrastado. Es la tarea A4 del autor. [PENDIENTE: contraste de las reglas con el texto de las normas UNE en AENORmás.]
+
+Cada aviso del control de calidad aparece junto a la cota a la que afecta. Por ejemplo, en EJE-S-0001 las líneas auxiliares largas de la serie de longitudes.
+
+## Perfil de estilo (E-046)
+
+**A/B del perfil por defecto frente a v1.0.** Se regeneraron los 240 planos con las mismas semillas y se midieron con el mismo control de calidad. Los 240 quedaron iguales: la puntuación y las incidencias de cada categoría coinciden. El cambio se adoptó.
+
+**Un perfil distinto.** Se generaron 40 planos con un perfil de ejemplo, inventado para la prueba: filas a 10 y 7 mm, series horizontales arriba, texto de Ø alineado, ISO 2768-f y Ra 6,3.
+
+| Familia | Planos | Perfil por defecto | Perfil de ejemplo | Mejor / igual / peor |
+|---|---|---|---|---|
+| Bridas | 10 | 100,0 | 100,0 | 0 / 10 / 0 |
+| Placas | 20 | 99,9 | 99,9 | 1 / 18 / 1 |
+| Ejes | 10 | 99,4 | 98,9 | 0 / 9 / 1 |
+
+El estilo cambia sin que cambie la acotación, y la calidad se mantiene en 38 de los 40 planos. En un eje la regla de legibilidad no se cumple: con filas más juntas, el optimizador lleva un Ø a la zona de la serie de longitudes y la reparación no encuentra una posición libre dentro de su radio de búsqueda. La garantía que se busca es que la regla se cumpla con cualquier perfil, así que esta limitación se trata a continuación.
+
+**Reparación en dos fases (E-049).** Para que la regla se cumpla con cualquier perfil, la reparación tiene ahora una segunda fase. Busca más lejos y en diagonal, y solo actúa cuando la primera no ha dejado la cota limpia. Así los planos que ya se reparaban no cambian. Resultados:
+
+- **Perfil por defecto (240 planos):** 1 mejor, 239 iguales y ninguno peor. Los planos con un texto sobre una línea pasan de 5 a 4. En los 4 que quedan, lo que se cruza es una línea auxiliar con el texto de una nota, y hay que mover la nota, no la cota.
+- **Perfil de ejemplo:** el eje que fallaba sube de 95 a 100. En los 40 planos probados ya no queda ningún texto sobre una línea.
+
+**Etapa 2 de la migración (E-047).** Las filas de ejes, bridas, casquillos y escuadras pasaron a salir del perfil. Con el perfil por defecto, los 160 planos de esas familias quedaron iguales. Con el de ejemplo, sus filas se acercan y la puntuación no cambia frente a la del perfil por defecto en ninguna de las cuatro familias.
+
+## Aprendizaje del perfil de estilo (E-050)
+
+Para validar el aprendizaje hace falta conocer el estilo verdadero, así que se usaron tres perfiles conocidos con planos sintéticos de las cinco familias:
+
+- el de la versión 1.0 (240 planos);
+- el de ejemplo (60);
+- uno «holgado» con filas más separadas y verticales a la izquierda (50).
+
+Se aprendió el perfil a partir de N planos elegidos al azar, con 30 repeticiones por N, y se comparó con el verdadero.
+
+- **Con todos los planos,** los tres perfiles se recuperan exactamente.
+- **Texto radial, tolerancia y rugosidad generales:** se aciertan desde el primer plano.
+- **Filas:** error medio de 0,1–0,2 mm con 10 planos y exactas con 20.
+- **Lado preferente:** necesita más planos cuando se mezclan familias. En bridas, casquillos y escuadras el lado todavía lo decide la composición de la familia y no el perfil, así que esos planos no son evidencia del lado.
+
+Con las placas, la familia en la que el perfil decide toda la colocación:
+
+| Perfil | Planos | N = 1 | N = 3 | N = 10 |
+|---|---|---|---|---|
+| v1.0 | 80 | paso con 1,9 mm de error | paso con 0,3 mm de error | exacto |
+| Ejemplo | 20 | lado de las horizontales en el 27 % | lado de las horizontales en el 80 % | exacto |
+| Holgado | 10 | lado de las verticales en el 93 % | exacto | exacto |
+
+**Con unos 10 planos de una familia que sigue el perfil, el estilo se reproduce exactamente.** Es el orden de magnitud que puede aportar una empresa, y la confianza de cada parámetro indica cuándo faltan evidencias. Estos resultados son con perfiles generados. Como primera prueba con planos humanos, se aplicó a los 11 planos de pieza de los ejemplos de Autodesk (solo en local, y aquí en agregado):
+
+- el texto horizontal de los Ø se aprende con confianza alta (10 de 11 planos);
+- las filas salen con confianza baja: la separación entre filas va de 4 a 16 mm;
+- no hay evidencias de tolerancia ni de rugosidad generales, porque son planos ANSI.
+
+Un delineante es mucho menos regular que un perfil generado, y la confianza lo refleja. [PENDIENTE: validar con planos de un autor o de una empresa, separados por autor (duda 11).]
+
+## Planos de piezas leídas de su geometría (E-051, E-052, E-056, E-057, E-059)
+
+- **Ejes sintéticos.** El lector recupera exactamente los parámetros de los 50 ejes, comparados con los de su `pieza.json` (±0,01 mm). Los planos hechos desde la lectura coinciden con los originales, salvo el símbolo de rugosidad del asiento con ajuste: el ajuste h6 no está en la geometría y se añade al revisar. Su puntuación es igual o mejor en los 50.
+- **Casquillos (E-052).** Se añadió la lectura de casquillos y tubos. Recupera exactamente los 20 casquillos sintéticos, y sus planos desde la lectura son iguales a los originales.
+- **Placas (E-056).** Lee exactamente 66 de las 80 placas sintéticas. Las otras 14 solo difieren en la broca de los taladros roscados, porque la tabla de roscas de Inventor da 6,75 y 10,25 mm para M8 y M12 donde el generador usa 6,8 y 10,2. Los 80 planos hechos desde la lectura son iguales a los originales.
+- **Bridas (E-059).** Lee exactamente las 50 bridas sintéticas, y sus 50 planos desde la lectura son iguales a los originales.
+- **Piezas reales.** Se probó con las 12 piezas de revolución de Precious Plastic, leídas con las dos familias, y ninguna es un eje o un casquillo «de libro». El lector no inventa nada:
+  - en 4 hace un plano sin elementos sin reconocer: dos varillas, un tubo y un tubo largo al que le falta la longitud total;
+  - en 7 hace el plano y lo marca «incompleto», con la lista de lo que no reconoce (agujeros, entrecaras, superficies libres);
+  - en 1 falla.
+  - Un STEP no trae las roscas: las varillas M12 salen como Ø12, y el informe lo avisa.
+- **El eje de acoplamiento** se lee bien, incluido un chavetero que no está centrado en su tramo, y su plano sale con una puntuación de 100. En ese plano, el control de cada cota contra el modelo detecta que el chavetero mide 74,96 mm, no 75, y deja esa cota para revisarla.
+
+El informe de justificación marca «Revisar» cuando falta una cota prevista o hay elementos sin reconocer. Así, de los 24 planos intentados (12 piezas con dos familias), solo 3 salen sin incidencias graves.
+
+- **Placas reales.** Ninguna de las 25 placas de Precious Plastic encaja en la familia:
+  - en 14, los taladros no forman una rejilla de 2 filas; 9 no tienen rejilla y 2 la tienen descentrada;
+  - 23 tienen además caras inclinadas (pestañas, entallas o chaflanes).
+
+  Son placas de chapa cortadas por láser, con contornos y taladros a medida. La familia sintética es demasiado estrecha para ellas: hace falta una placa general con taladros por coordenadas.
+- **Detección de la familia (E-057).**
+  - En las 240 piezas sintéticas, ejes, casquillos y placas se detectan todos en su familia.
+  - Las escuadras quedan sin familia. Antes del lector de bridas (E-059), las bridas se leían como casquillos con valona, que geométricamente lo son, con sus taladros sin reconocer; ahora se detectan como bridas.
+  - En 119 piezas reales de Precious Plastic, 10 se reconocen por completo: 7 casquillos y separadores, 2 varillas y 1 placa. Los planos automáticos de las 10 salen «ok», con una puntuación de QA de 96 a 100 y todas las cotas comprobadas en el modelo.
+  - Otras 16 piezas se leen con elementos sin reconocer, y en algunas la familia es dudosa: por ejemplo, una escuadra leída como eje. El plano queda «incompleto» y lo señala.
+- **Bridas reales (E-059).**
+  - La brida del lado del motor de Precious Plastic y la brida de salida de Leister se leen por completo, y sus planos salen «ok» (QA 100 y 95).
+  - Las tres bridas del cilindro de Precious Plastic tienen un chaflán en el agujero o en el cubo, que la familia no cubre: sus planos salen «incompletos».
+  - Los adaptadores de boquilla de Leister, con agujeros escalonados, quedan sin familia.
+  - En total, 11 de las 119 piezas reales de Precious Plastic se reconocen ya por completo.
+
+Para un piloto, esto indica que hace falta:
+
+- ampliar la familia con agujeros interiores y entrecaras (V5 y la familia casquillo);
+- leer el ajuste o pedirlo al cliente.
+
 ## Primeros modelos de aprendizaje automático (Fase 6)
 
 Se entrenaron modelos pequeños para las decisiones del plan con las 240 piezas:
@@ -303,9 +402,59 @@ Se entrenaron modelos pequeños para las decisiones del plan con las 240 piezas:
 | 4. Importancia (exactitud) | mayoritaria 0,47 | 0,987 | 0,996 |
 | Lado de colocación, estilo (exactitud / F1 macro) | mayoritaria 0,668 | 0,89 / 0,69 | 0,897 / 0,709 |
 
+**Reconocimiento de elementos por caras (V9, E-053).** Es la segunda parte de la IA reorientada: reconocer, en la geometría de una pieza, qué elemento creó cada cara. Se entrenó un bosque aleatorio con 3.503 caras de las 240 piezas sintéticas. Las etiquetas salen de la función de Inventor que creó cada cara.
+
+| Evaluación | Clase mayoritaria | Heurística por tipo de superficie | Bosque aleatorio |
+|---|---|---|---|
+| Por piezas (F1 macro) | 0,09 | 0,49 | 1,00 |
+| Familia fuera: bridas / escuadras | — | 0,94 / 0,64 | 0,89 / 0,73 |
+| Familia fuera: placas / ejes | — | 0,41 / 0,48 | 0,47 / 0,26 |
+
+Dentro de las mismas familias el modelo es casi perfecto, pero generaliza poco a un tipo de pieza que no ha visto. Hay dos razones:
+
+- algunas clases solo existen en una familia, como el chavetero y la ranura en los ejes;
+- incluso con las clases vistas, el F1 se queda en 0,46–0,61.
+
+Quitar descriptores no ayuda: el límite es la variedad de los datos sintéticos. En las piezas reales de Precious Plastic, la confianza del modelo baja donde la pieza no se parece a las sintéticas y señala las caras dudosas.
+
+**Datos más variados (E-054, E-055).** Se probaron dos formas de dar variedad a los datos (capítulo 5). La tabla da, para cada familia dejada fuera del entrenamiento, el F1 medio de las clases que esa familia tiene:
+
+| Familia de prueba | Heurística | Cuatro familias | Cuatro familias + aleatorias | Solo genéricas |
+|---|---|---|---|---|
+| Bridas | 0,94 | 0,89 | 0,92 | 0,94 |
+| Casquillos | 1,00 | 1,00 | 0,98 | 0,93 |
+| Ejes | 0,57 | 0,36 | 0,49 | 0,78 |
+| Escuadras | 0,64 | 0,73 | 0,64 | 0,69 |
+| Placas | 0,41 | 0,58 | 0,52 | 0,97 |
+| **Media** | 0,71 | 0,71 | 0,71 | **0,86** |
+
+Esta métrica no cuenta como clase aparte cada clase ajena que el modelo predice; esos errores ya bajan la exhaustividad de la clase verdadera. Los resultados con el F1 macro sobre todas las clases están en `experiments/ml_v9/`.
+
+- **Piezas aleatorias (el modelo de una familia con elementos de otras).** La primera prueba daba F1 de 0,96 a 1,00 en ejes, escuadras y placas, pero era una fuga: las aleatorias construidas sobre la familia de prueba comparten su forma base. Sin ellas, la mejora desaparece.
+- **Piezas genéricas (no parten de ninguna familia).** Un modelo entrenado solo con ellas, sin ver ninguna pieza de las familias, llega a una media de 0,86. Mejora mucho en ejes y placas, iguala en bridas y queda algo por debajo en casquillos y escuadras. Añadir las familias o las aleatorias apenas cambia el resultado.
+
+Lo que generaliza es la variedad de la forma base, no la de los elementos sobre las mismas formas. Los errores que quedan son de tres tipos:
+
+- **convenciones de etiquetado:** el agujero central de una brida está hecho en la propia revolución, así que su etiqueta es «base», pero el modelo lo ve como taladro;
+- **formas parecidas:** el radio interior de las escuadras se confunde con el chavetero, y la cajera con el coliso;
+- **elementos pequeños:** la ranura DIN 471 de los ejes (F1 0,28).
+
+Dentro de las propias genéricas, la validación por piezas da un F1 de 0,80, por debajo del 1,00 de las familias: es una tarea más difícil y, por eso, más parecida a la de las piezas reales. Para las familias conocidas, los lectores con reglas siguen siendo la referencia. El clasificador es el camino para piezas genéricas, con la confianza para señalar las caras dudosas. [PENDIENTE: medir el acierto en piezas reales etiquetadas a mano.]
+
+**Confianza y revisión (V11, E-058).** La confianza del modelo sirve para mandar a revisar lo dudoso también en familias que no ha visto. Se calibró con regresión isotónica usando solo piezas genéricas, y el error de calibración (ECE) bajó de 0,054 a 0,032. La tabla muestra qué pasa si se mandan a revisar las caras por debajo de un umbral de confianza calibrada (cinco familias, exactitud global 0,90):
+
+| Umbral | Caras a revisar | Exactitud del resto | Errores que van a revisión |
+|---|---|---|---|
+| 0,6 | 10 % | 97,6 % | 68 % |
+| 0,7 | 16 % | 98,8 % | 85 % |
+| 0,8 | 21 % | 99,5 % | 95 % |
+| 0,9 | 26 % | 99,8 % | 98 % |
+
+Con umbral 0,8, una persona revisa una de cada cinco caras y casi todos los errores pasan por sus manos.
+
 **Interpretación.** Con datos sintéticos los modelos **reaprenden las reglas del generador**. El árbol del Modelo 1 reencuentra por sí solo «se acota desde el canto de origen», con su excepción en la cajera. El circuito de datos, entrenamiento y evaluación queda **verificado**, pero estas cifras no miden calidad profesional. El lado de colocación es la decisión más difícil, porque depende de la composición de la hoja, que no está entre los rasgos. Es precisamente una decisión de estilo (nivel C), que solo podrán enseñar los planos de referencia.
 
-La Figura 2 muestra la placa PLA-S-0001 con v0.9: las líneas auxiliares de las columnas de taladros parten de la fila inferior y cruzan toda la placa. La Figura 3 muestra el resultado de v1.0 en una placa que además cambia de composición.
+La Figura 6 muestra la placa PLA-S-0001 con v0.9: las líneas auxiliares de las columnas de taladros parten de la fila inferior y cruzan toda la placa. La Figura 7 muestra el resultado de v1.0 en una placa que además cambia de composición.
 
 ![Placa PLA-S-0001 generada con v0.9: las líneas auxiliares de la serie superior atraviesan la placa desde la fila inferior de taladros.](img/2026-09-30_v09_PLA-S-0001.png)
 

@@ -21,10 +21,14 @@ public static class EjeDrawing
     public static DrawingKit Build(Application app, PartDocument part, EjeParams p, string id, Action<string> log)
     {
         var k = new DrawingKit(app, log);
-        k.Preparar(IntencionesFamilias.Eje(p), "alzado");
+        // D1 (E-047): la serie de longitudes toma su lado, fila y distancia del Colocador con la norma del perfil. Abajo
+        // queda reservado para las cotas locales (ranura, chavetero) y el corte A-A, así que la serie va arriba.
+        var n = Opciones.Perfil.Norma;
+        k.Preparar(IntencionesFamilias.Eje(p), "alzado", n, IntencionesFamilias.OcupadosEje);
         var sheet = k.Sheet;
         int filasLong = p.Tramos.Count + (p.Ranura != null ? 1 : 0);
         bool top = p.Chavetero != null;
+        var reservaSerie = n.PrimeraFilaCm + n.PasoFilaCm * filasLong;   // filas de la serie + margen de una fila
 
         // Escala y posiciones: se busca la mayor escala normalizada que cabe con las filas de cotas.
         double s = 1, frontY = 0, topY = 0, cx = 20.5;
@@ -32,10 +36,10 @@ public static class EjeDrawing
         {
             var w = Cm(p.Longitud) * cand; var h = Cm(p.DMax) * cand;
             var dk = top ? Cm(p.Tramos[p.Chavetero!.Tramo].D) * cand : 0;
-            var total = (1.2 + 0.8 * filasLong) + h + (top ? 2.6 + 1.6 + dk + 1.2 : 0);
+            var total = reservaSerie + h + (top ? 2.6 + 1.6 + dk + 1.2 : 0);
             if (w > 28 || total > 20.5) continue;
             s = cand;
-            frontY = 27.6 - (1.2 + 0.8 * filasLong) - h / 2;
+            frontY = 27.6 - reservaSerie - h / 2;
             topY = frontY - h / 2 - 3.2 - 1.6 - dk / 2;   // centro del corte A-A
             break;
         }
@@ -55,7 +59,8 @@ public static class EjeDrawing
 
         Seg VertAt(double xmm) => verts.Where(c => Math.Abs(c.X1 - SX(xmm)) < 2e-3).OrderByDescending(c => c.Length).First();
 
-        // R-E3: longitudes en paralelo desde la cara izquierda (x=0), filas por encima de la vista.
+        // R-E3: longitudes en paralelo desde la cara izquierda (x=0). Lado y fila de cada una: los del Colocador (por encima
+        // de la vista, la menor más cerca).
         var baseI = k.Intent(endLeft);
         var targets = Enumerable.Range(1, p.Tramos.Count).Select(i => p.X0(i)).ToList(); // hombros + extremo derecho
         if (p.Ranura is { } rg) targets = targets.Append(rg.X).OrderBy(x => x).ToList();
@@ -63,7 +68,8 @@ public static class EjeDrawing
         for (var i = 0; i < targets.Count; i++)
         {
             var xt = targets[i];
-            var ty = yTop + 1.2 + 0.8 * i;
+            var dist = k.Intencion($"L{i + 1}")?.DistanciaCm is double d and > 0 ? d : n.PrimeraFilaCm + n.PasoFilaCm * i;
+            var ty = yTop + dist;
             k.Linear($"L{i + 1}", "alzado", k.P((SX(0) + SX(xt)) / 2, ty), baseI, k.Intent(VertAt(xt)),
                 DimensionTypeEnum.kHorizontalDimensionType, xt,
                 i == targets.Count - 1 ? "longitud total" : p.Ranura != null && Math.Abs(xt - p.Ranura.X) < 1e-6 ? "ranura DIN 471 (situación)" : $"hombro en x={xt}",
@@ -75,7 +81,7 @@ public static class EjeDrawing
         {
             if (p.Chavetero is { } c && c.Tramo == i)
             {
-                var xc = p.X0(i) + p.Tramos[i].L / 2; var xl = SX(xc - c.Largo / 2); var xr = SX(xc + c.Largo / 2);
+                var xc = p.CentroChavetero(c); var xl = SX(xc - c.Largo / 2); var xr = SX(xc + c.Largo / 2);
                 return xm < (xa + xb) / 2 ? (xr + xb) / 2 : (xa + xl) / 2;
             }
             return xm + (xb - xa) * 0.25;
@@ -103,7 +109,7 @@ public static class EjeDrawing
             if (p.Chavetero is { } chk && chk.Tramo == i)
             {
                 // Con chavetero, el centro lo ocupa la línea de corte A-A: la cota va al hueco libre mayor del tramo.
-                var xcK = p.X0(i) + t.L / 2; var xLk = SX(xcK - chk.Largo / 2); var xRk = SX(xcK + chk.Largo / 2);
+                var xcK = p.CentroChavetero(chk); var xLk = SX(xcK - chk.Largo / 2); var xRk = SX(xcK + chk.Largo / 2);
                 // Hueco izquierdo salvo que no quepa: la etiqueta de la línea de corte queda a su derecha.
                 xm = (xLk - xa) >= 0.5 ? (xa + xLk) / 2 : (xRk + xb) / 2;
             }
@@ -170,7 +176,7 @@ public static class EjeDrawing
         if (p.Chavetero is { } ch)
         {
             var r = p.Tramos[ch.Tramo].D / 2;
-            var xc = p.X0(ch.Tramo) + p.Tramos[ch.Tramo].L / 2;
+            var xc = p.CentroChavetero(ch);
             var xL = SX(xc - ch.Largo / 2); var xR = SX(xc + ch.Largo / 2);
             // En alzado, los extremos del chavetero son curvas que acaban en la silueta superior del tramo.
             GeometryIntent? Extremo(double xs)
@@ -196,7 +202,7 @@ public static class EjeDrawing
             // Corte A-A por el centro del chavetero, bajo la vista principal.
             // Los extremos de la línea de corte salen por fuera de las series de cotas (arriba, la de longitudes; abajo, las del
             // chavetero): las etiquetas «A / …» que Inventor escribe junto a cada extremo quedaban atravesadas por sus líneas (R-G3).
-            var sec = k.Section(front, k.P(SX(xc), yTop + 1.2 + 0.8 * (targets.Count - 1) + 0.9), k.P(SX(xc), yBot - 3.4), k.P(SX(xc), topY), "A");
+            var sec = k.Section(front, k.P(SX(xc), yTop + n.PrimeraFilaCm + n.PasoFilaCm * (targets.Count - 1) + 0.9), k.P(SX(xc), yBot - 3.4), k.P(SX(xc), topY), "A");
             if (sec != null)
             {
                 var sc = k.Curves(sec);
@@ -227,9 +233,8 @@ public static class EjeDrawing
         }
 
         // Notas generales (esquina inferior izquierda, fuera del cajetín).
-        k.Note(2.5, 4.2, $"Cotas en mm. Escala {DrawingKit.EscalaTexto(s)}. Tolerancias generales UNE-EN 22768-1 (ISO 2768-m).\n" +
-                         $"Plano SINTÉTICO generado automáticamente ({id}) — pendiente de verificación.");
-        k.RugosidadGeneral(21.5, 5.6, 3.2);
+        k.NotaGeneral(s, id);
+        k.RugosidadGeneral(21.5, 5.6, Opciones.Perfil.RugosidadGeneralRa);
         return k;
     }
 }

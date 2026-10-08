@@ -12,7 +12,8 @@ public static class IntencionesFamilias
     const string N129 = "UNE-EN ISO 129-1";
 
     static DimensionIntent I(string id, TipoCota tipo, double v, string feature, string regla, string norma, string vista,
-        string? grupo = null, Orientacion o = Orientacion.Libre, string? vistaAlt = null, string? ajusteEje = null, string? ajusteAgujero = null, double? ra = null)
+        string? grupo = null, Orientacion o = Orientacion.Libre, string? vistaAlt = null, string? ajusteEje = null, string? ajusteAgujero = null, double? ra = null,
+        Lado? lado = null)
     {
         var vistas = new List<string> { vista };
         if (vistaAlt != null) vistas.Add(vistaAlt);
@@ -21,9 +22,15 @@ public static class IntencionesFamilias
             Id = id, Tipo = tipo, ValorMm = v, Feature = feature, Regla = regla, Norma = norma, Grupo = grupo, Orientacion = o,
             Prioridad = Clasificacion.Prioridad(feature, regla),
             FuenteRegla = Clasificacion.UsaTabla(norma, regla, tipo == TipoCota.Nota ? "nota" : "", feature) ? Fuentes.Tabla : Fuentes.Heuristica,
-            VistasPermitidas = vistas, AjusteEje = ajusteEje, AjusteAgujero = ajusteAgujero, Ra = ra,
+            VistasPermitidas = vistas, AjusteEje = ajusteEje, AjusteAgujero = ajusteAgujero, Ra = ra, LadoPreferido = lado,
         };
     }
+
+    /// <summary>Etapa 2 de la migración en los ejes (D1, E-047): en el alzado, el lado de abajo queda para las cotas locales
+    /// (ranura y chavetero) y el corte A-A, así que la serie de longitudes va arriba con cualquier perfil; el perfil fija
+    /// sus filas.</summary>
+    public static readonly IReadOnlyDictionary<string, IReadOnlyCollection<Lado>> OcupadosEje =
+        new Dictionary<string, IReadOnlyCollection<Lado>> { ["alzado"] = new[] { Lado.Abajo } };
 
     static DimensionIntent RugosidadGeneral() =>
         I("RG", TipoCota.Rugosidad, 3.2, "resto de superficies", "R-G1 rugosidad general del plano (símbolo mayoritario)", "UNE-EN ISO 1302", "general", ra: 3.2);
@@ -49,31 +56,33 @@ public static class IntencionesFamilias
                 l.Add(I($"D{i + 1}", TipoCota.Diametro, t.D, $"tramo {i + 1} (cilindro Ø{t.D}, con chavetero)",
                     "R-E2b Ø del tramo con chavetero en el corte A-A (vista circular)", N129, "corte A-A", ajusteEje: ajuste));
             else if (p.Rosca != null && i == p.Tramos.Count - 1)
-                l.Add(I($"D{i + 1}", TipoCota.Lineal, t.D, $"tramo {i + 1} roscado {p.Rosca}", "R-E8 rosca exterior designada por su métrica", "UNE-EN ISO 6410-1", "alzado", o: Orientacion.Vertical));
+                l.Add(I($"D{i + 1}", TipoCota.Lineal, t.D, $"tramo {i + 1} roscado {p.Rosca}", "R-E8 rosca exterior designada por su métrica", "UNE-EN ISO 6410-1", "alzado", o: Orientacion.Vertical, lado: Lado.Interior));
             else
-                l.Add(I($"D{i + 1}", TipoCota.Lineal, t.D, $"tramo {i + 1} (cilindro Ø{t.D})", "R-E2 diámetro en vista longitudinal con símbolo Ø", N129, "alzado", o: Orientacion.Vertical, ajusteEje: ajuste));
+                l.Add(I($"D{i + 1}", TipoCota.Lineal, t.D, $"tramo {i + 1} (cilindro Ø{t.D})", "R-E2 diámetro en vista longitudinal con símbolo Ø", N129, "alzado", o: Orientacion.Vertical, ajusteEje: ajuste, lado: Lado.Interior));
             if (i == p.TramoAjuste)
                 l.Add(p.Chavetero?.Tramo == i
                     ? I($"S{i + 1}", TipoCota.Rugosidad, 0.8, $"asiento h6 del tramo {i + 1}", "R-G2 Ra 0,8 en superficies de ajuste de eje (rectificado), indicada en el corte", "UNE-EN ISO 1302", "corte A-A", ra: 0.8)
                     : I($"S{i + 1}", TipoCota.Rugosidad, 0.8, $"asiento h6 del tramo {i + 1}", "R-G2 Ra 0,8 en superficies de ajuste de eje (rectificado)", "UNE-EN ISO 1302", "alzado", ra: 0.8));
         }
         // R-E4 chaflanes y R-E5 radios de acuerdo.
-        l.Add(I("C1", TipoCota.Nota, p.Chaflan, "chaflán extremo izquierdo", "R-E4 chaflán por nota c×45°", N129, "alzado"));
-        l.Add(I("C2", TipoCota.Nota, p.Chaflan, "chaflán extremo derecho", "R-E4 chaflán por nota c×45°", N129, "alzado"));
+        // En los ejes leídos de un modelo puede faltar el chaflán de un extremo o no haber redondeos (E-051).
+        if (p.Chaflan > 0 && !p.SinChaflanIzq) l.Add(I("C1", TipoCota.Nota, p.Chaflan, "chaflán extremo izquierdo", "R-E4 chaflán por nota c×45°", N129, "alzado"));
+        if (p.Chaflan > 0 && !p.SinChaflanDer) l.Add(I("C2", TipoCota.Nota, p.Chaflan, "chaflán extremo derecho", "R-E4 chaflán por nota c×45°", N129, "alzado"));
+        if (p.Redondeo > 0)
         for (var i = 0; i < p.Tramos.Count - 1; i++)
             l.Add(I($"R{i + 1}", TipoCota.Radio, p.Redondeo, $"redondeo del escalón {i + 1}", "R-E5 radio de acuerdo con R", N129, "alzado"));
         // R-E9 ranura DIN 471.
         if (p.Ranura is { } rn)
         {
-            l.Add(I("G1", TipoCota.Lineal, rn.M, "ranura DIN 471 (ancho m)", "R-E9 ranura para anillo: ancho", "DIN 471", "alzado", o: Orientacion.Horizontal));
-            l.Add(I("G2", TipoCota.Lineal, rn.D2, "ranura DIN 471 (Ø de fondo d2)", "R-E9 ranura para anillo: Ø de fondo", "DIN 471", "alzado", o: Orientacion.Vertical));
+            l.Add(I("G1", TipoCota.Lineal, rn.M, "ranura DIN 471 (ancho m)", "R-E9 ranura para anillo: ancho", "DIN 471", "alzado", o: Orientacion.Horizontal, lado: Lado.Abajo));
+            l.Add(I("G2", TipoCota.Lineal, rn.D2, "ranura DIN 471 (Ø de fondo d2)", "R-E9 ranura para anillo: Ø de fondo", "DIN 471", "alzado", o: Orientacion.Vertical, lado: Lado.Interior));
         }
         // R-E6 chavetero: largo y situación en alzado (serie bajo la vista); ancho y d − t1 en el corte.
         if (p.Chavetero is { } ch)
         {
-            var r = p.Tramos[ch.Tramo].D / 2; var xc = p.X0(ch.Tramo) + p.Tramos[ch.Tramo].L / 2;
-            l.Add(I("K1", TipoCota.Lineal, ch.Largo, "chavetero (longitud)", "R-E6 chavetero: longitud en la vista principal", N129, "alzado", "serie-chavetero", Orientacion.Horizontal));
-            l.Add(I("K2", TipoCota.Lineal, xc - ch.Largo / 2, "chavetero (situación)", "R-E6 situación desde la cara de referencia", N129, "alzado", "serie-chavetero", Orientacion.Horizontal));
+            var r = p.Tramos[ch.Tramo].D / 2; var xc = p.CentroChavetero(ch);
+            l.Add(I("K1", TipoCota.Lineal, ch.Largo, "chavetero (longitud)", "R-E6 chavetero: longitud en la vista principal", N129, "alzado", "serie-chavetero", Orientacion.Horizontal, lado: Lado.Abajo));
+            l.Add(I("K2", TipoCota.Lineal, xc - ch.Largo / 2, "chavetero (situación)", "R-E6 situación desde la cara de referencia", N129, "alzado", "serie-chavetero", Orientacion.Horizontal, lado: Lado.Abajo));
             l.Add(I("K3", TipoCota.Lineal, ch.B, $"chavetero (ancho, chaveta {ch.B}×{ch.T1})", "R-E6 ancho del chavetero en el corte", "DIN 6885-1 / UNE 17102-1", "corte A-A", o: Orientacion.Horizontal));
             l.Add(I("K4", TipoCota.Lineal, 2 * r - ch.T1, $"chavetero (profundidad: d − t1, t1 = {ch.T1})", "R-E6 profundidad del chavetero como d − t1 en el corte", "DIN 6885-1 / UNE 17102-1", "corte A-A", o: Orientacion.Vertical));
         }
@@ -101,7 +110,8 @@ public static class IntencionesFamilias
         if (p.DCubo != null)
             l.Add(I("E2", TipoCota.Lineal, p.Altura, "altura total (disco + cubo)", "R-B5 altura total desde la misma cara de referencia", N129, "corte A-A", "serie-espesor", Orientacion.Horizontal));
         l.Add(I("S1", TipoCota.Rugosidad, 1.6, "agujero central H7", "R-G2 Ra 1,6 en agujeros con ajuste", "UNE-EN ISO 1302", "corte A-A", ra: 1.6));
-        l.Add(I("C1", TipoCota.Nota, p.Chaflan, "chaflán exterior", "R-B6 chaflán por nota c×45°", N129, "corte A-A"));
+        if (p.Chaflan > 0)   // las bridas leídas pueden no tener chaflán (E-059)
+            l.Add(I("C1", TipoCota.Nota, p.Chaflan, "chaflán exterior", "R-B6 chaflán por nota c×45°", N129, "corte A-A"));
         l.Add(RugosidadGeneral());
         return l;
     }
@@ -112,15 +122,18 @@ public static class IntencionesFamilias
         {
             I("C1", TipoCota.Lineal, p.L, "longitud total", "R-C3 longitud desde la cara de la valona", N129, "corte A-A", "serie-x", Orientacion.Horizontal),
             I("C2", TipoCota.Lineal, p.De, "diámetro exterior", "R-C2 Ø exterior en el corte", N129, "corte A-A", o: Orientacion.Vertical),
-            I("C3", TipoCota.Lineal, p.Di, "agujero (ajuste)", "R-C2 Ø interior con ajuste H7", "UNE-EN ISO 286-1", "corte A-A", o: Orientacion.Vertical, ajusteAgujero: "H7"),
-            I("S1", TipoCota.Rugosidad, 0.8, "agujero H7 (superficie de deslizamiento)", "R-G2 Ra 0,8 en el agujero de un casquillo", "UNE-EN ISO 1302", "corte A-A", ra: 0.8),
+            p.SinAjuste
+                ? I("C3", TipoCota.Lineal, p.Di, "agujero", "R-C2 Ø interior en el corte", N129, "corte A-A", o: Orientacion.Vertical)
+                : I("C3", TipoCota.Lineal, p.Di, "agujero (ajuste)", "R-C2 Ø interior con ajuste H7", "UNE-EN ISO 286-1", "corte A-A", o: Orientacion.Vertical, ajusteAgujero: "H7"),
         };
+        if (!p.SinAjuste)
+            l.Add(I("S1", TipoCota.Rugosidad, 0.8, "agujero H7 (superficie de deslizamiento)", "R-G2 Ra 0,8 en el agujero de un casquillo", "UNE-EN ISO 1302", "corte A-A", ra: 0.8));
         if (p.Dv is double dv && p.Tv is double tv)
         {
             l.Add(I("C4", TipoCota.Lineal, dv, "diámetro de la valona", "R-C2 Ø de valona en el corte", N129, "corte A-A", o: Orientacion.Vertical));
             l.Add(I("C5", TipoCota.Lineal, tv, "espesor de la valona", "R-C3 espesor de valona desde la cara de referencia", N129, "corte A-A", "serie-x", Orientacion.Horizontal));
         }
-        l.Add(I("C6", TipoCota.Nota, p.Chaflan, "chaflanes", "R-C4 chaflanes por nota", N129, "corte A-A"));
+        if (p.Chaflan > 0) l.Add(I("C6", TipoCota.Nota, p.Chaflan, "chaflanes", "R-C4 chaflanes por nota", N129, "corte A-A"));
         if (p.DEngrase is double de && p.XEngrase is double xe)
         {
             // §7: el taladro radial se acota donde se ve como circunferencia → exige la vista superior.
@@ -162,12 +175,14 @@ public static class IntencionesFamilias
 
     /// <summary>Plan de vistas de las familias en etapa 1: los roles que exigen sus intenciones (primera vista admisible de
     /// cada una), en el orden en que aparecen. En casquillos, el taladro de engrase exige la vista superior (§7).</summary>
-    public static List<VistaPlan> PlanVistas(IReadOnlyList<DimensionIntent> intents, string principal)
+    public static List<VistaPlan> PlanVistas(IReadOnlyList<DimensionIntent> intents, string principal,
+        IReadOnlyDictionary<string, IReadOnlyCollection<Lado>>? ocupados = null)
     {
         var roles = new List<string> { principal };
         foreach (var r in intents.Where(i => i.VistasPermitidas.Count > 0 && i.VistasPermitidas[0] != "general").Select(i => i.VistasPermitidas[0]))
             if (!roles.Contains(r)) roles.Add(r);
         return roles.Select(r => new VistaPlan(r, r.StartsWith("corte"), r == principal ? "vista principal de la familia (§6)" : "exigida por " +
-            string.Join(", ", intents.Where(i => i.VistasPermitidas.FirstOrDefault() == r).Select(i => i.Id)), Array.Empty<Lado>())).ToList();
+            string.Join(", ", intents.Where(i => i.VistasPermitidas.FirstOrDefault() == r).Select(i => i.Id)),
+            ocupados != null && ocupados.TryGetValue(r, out var o) ? o : Array.Empty<Lado>())).ToList();
     }
 }

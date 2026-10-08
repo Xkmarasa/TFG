@@ -1,0 +1,1471 @@
+{
+ "caras": 3503,
+ "piezas": 240,
+ "clases": {
+  "chaflan": 210,
+  "base": 1593,
+  "taladro": 1099,
+  "ranura": 45,
+  "chavetero": 160,
+  "redondeo": 270,
+  "cajera": 126
+ },
+ "por_piezas": {
+  "modelo": {
+   "f1_macro": 0.998,
+   "exactitud": 0.994,
+   "por_clase": {
+    "base": {
+     "precision": 0.992,
+     "recall": 0.994,
+     "f1-score": 0.993,
+     "support": 1593.0
+    },
+    "chaflan": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 210.0
+    },
+    "redondeo": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 270.0
+    },
+    "taladro": {
+     "precision": 0.992,
+     "recall": 0.989,
+     "f1-score": 0.99,
+     "support": 1099.0
+    },
+    "chavetero": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 160.0
+    },
+    "ranura": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 45.0
+    },
+    "cajera": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 126.0
+    }
+   },
+   "confusion": {
+    "etiquetas": [
+     "base",
+     "chaflan",
+     "redondeo",
+     "taladro",
+     "chavetero",
+     "ranura",
+     "cajera"
+    ],
+    "matriz": [
+     [
+      1584,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      210,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      270,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      12,
+      0,
+      0,
+      1087,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      160,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      45,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      126
+     ]
+    ]
+   }
+  },
+  "mayoritaria": {
+   "f1_macro": 0.089,
+   "exactitud": 0.455,
+   "por_clase": {
+    "base": {
+     "precision": 0.455,
+     "recall": 1.0,
+     "f1-score": 0.625,
+     "support": 1593.0
+    },
+    "chaflan": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 210.0
+    },
+    "redondeo": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 270.0
+    },
+    "taladro": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 1099.0
+    },
+    "chavetero": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 160.0
+    },
+    "ranura": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 45.0
+    },
+    "cajera": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 126.0
+    }
+   },
+   "confusion": {
+    "etiquetas": [
+     "base",
+     "chaflan",
+     "redondeo",
+     "taladro",
+     "chavetero",
+     "ranura",
+     "cajera"
+    ],
+    "matriz": [
+     [
+      1593,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      210,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      270,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1099,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      160,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      45,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      126,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "heuristica": {
+   "f1_macro": 0.489,
+   "exactitud": 0.827,
+   "por_clase": {
+    "base": {
+     "precision": 0.767,
+     "recall": 1.0,
+     "f1-score": 0.868,
+     "support": 1593.0
+    },
+    "chaflan": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 210.0
+    },
+    "redondeo": {
+     "precision": 1.0,
+     "recall": 0.507,
+     "f1-score": 0.673,
+     "support": 270.0
+    },
+    "taladro": {
+     "precision": 0.888,
+     "recall": 0.871,
+     "f1-score": 0.879,
+     "support": 1099.0
+    },
+    "chavetero": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 160.0
+    },
+    "ranura": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 45.0
+    },
+    "cajera": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1-score": 0.0,
+     "support": 126.0
+    }
+   },
+   "confusion": {
+    "etiquetas": [
+     "base",
+     "chaflan",
+     "redondeo",
+     "taladro",
+     "chavetero",
+     "ranura",
+     "cajera"
+    ],
+    "matriz": [
+     [
+      1593,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      210,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      132,
+      0,
+      137,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      142,
+      0,
+      0,
+      957,
+      0,
+      0,
+      0
+     ],
+     [
+      96,
+      0,
+      0,
+      64,
+      0,
+      0,
+      0
+     ],
+     [
+      45,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      70,
+      0,
+      0,
+      56,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "confianza_media_aciertos": 0.973,
+  "confianza_media_fallos": 0.698
+ },
+ "por_familias": {
+  "bridas": {
+   "modelo": {
+    "f1_macro": 0.886,
+    "exactitud": 0.848,
+    "por_clase": {
+     "base": {
+      "precision": 0.794,
+      "recall": 0.791,
+      "f1-score": 0.793,
+      "support": 244.0
+     },
+     "chaflan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 50.0
+     },
+     "taladro": {
+      "precision": 0.863,
+      "recall": 0.866,
+      "f1-score": 0.864,
+      "support": 372.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "chaflan",
+      "taladro"
+     ],
+     "matriz": [
+      [
+       193,
+       0,
+       51
+      ],
+      [
+       0,
+       50,
+       0
+      ],
+      [
+       50,
+       0,
+       322
+      ]
+     ]
+    }
+   },
+   "heuristica": {
+    "f1_macro": 0.945,
+    "exactitud": 0.925,
+    "por_clase": {
+     "base": {
+      "precision": 0.83,
+      "recall": 1.0,
+      "f1-score": 0.907,
+      "support": 244.0
+     },
+     "chaflan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 50.0
+     },
+     "taladro": {
+      "precision": 1.0,
+      "recall": 0.866,
+      "f1-score": 0.928,
+      "support": 372.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "chaflan",
+      "taladro"
+     ],
+     "matriz": [
+      [
+       244,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0
+      ],
+      [
+       50,
+       0,
+       322
+      ]
+     ]
+    }
+   },
+   "clases_no_vistas": [],
+   "modelo_clases_vistas": {
+    "f1_macro": 0.886,
+    "exactitud": 0.848,
+    "por_clase": {
+     "base": {
+      "precision": 0.794,
+      "recall": 0.791,
+      "f1-score": 0.793,
+      "support": 244.0
+     },
+     "chaflan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 50.0
+     },
+     "taladro": {
+      "precision": 0.863,
+      "recall": 0.866,
+      "f1-score": 0.864,
+      "support": 372.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "chaflan",
+      "taladro"
+     ],
+     "matriz": [
+      [
+       193,
+       0,
+       51
+      ],
+      [
+       0,
+       50,
+       0
+      ],
+      [
+       50,
+       0,
+       322
+      ]
+     ]
+    }
+   }
+  },
+  "casquillos": {
+   "modelo": {
+    "f1_macro": 1.0,
+    "exactitud": 1.0,
+    "por_clase": {
+     "base": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 110.0
+     },
+     "chaflan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+     },
+     "taladro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "chaflan",
+      "taladro"
+     ],
+     "matriz": [
+      [
+       110,
+       0,
+       0
+      ],
+      [
+       0,
+       60,
+       0
+      ],
+      [
+       0,
+       0,
+       7
+      ]
+     ]
+    }
+   },
+   "heuristica": {
+    "f1_macro": 1.0,
+    "exactitud": 1.0,
+    "por_clase": {
+     "base": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 110.0
+     },
+     "chaflan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+     },
+     "taladro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "chaflan",
+      "taladro"
+     ],
+     "matriz": [
+      [
+       110,
+       0,
+       0
+      ],
+      [
+       0,
+       60,
+       0
+      ],
+      [
+       0,
+       0,
+       7
+      ]
+     ]
+    }
+   },
+   "clases_no_vistas": [],
+   "modelo_clases_vistas": {
+    "f1_macro": 1.0,
+    "exactitud": 1.0,
+    "por_clase": {
+     "base": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 110.0
+     },
+     "chaflan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+     },
+     "taladro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "chaflan",
+      "taladro"
+     ],
+     "matriz": [
+      [
+       110,
+       0,
+       0
+      ],
+      [
+       0,
+       60,
+       0
+      ],
+      [
+       0,
+       0,
+       7
+      ]
+     ]
+    }
+   }
+  },
+  "ejes": {
+   "modelo": {
+    "f1_macro": 0.257,
+    "exactitud": 0.477,
+    "por_clase": {
+     "base": {
+      "precision": 0.884,
+      "recall": 0.729,
+      "f1-score": 0.799,
+      "support": 439.0
+     },
+     "chaflan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 100.0
+     },
+     "redondeo": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 137.0
+     },
+     "taladro": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+     },
+     "chavetero": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 160.0
+     },
+     "ranura": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 45.0
+     },
+     "cajera": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "chaflan",
+      "redondeo",
+      "taladro",
+      "chavetero",
+      "ranura",
+      "cajera"
+     ],
+     "matriz": [
+      [
+       320,
+       0,
+       1,
+       118,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       100,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       137,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       42,
+       0,
+       64,
+       0,
+       0,
+       0,
+       54
+      ],
+      [
+       0,
+       0,
+       0,
+       45,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "heuristica": {
+    "f1_macro": 0.477,
+    "exactitud": 0.767,
+    "por_clase": {
+     "base": {
+      "precision": 0.757,
+      "recall": 1.0,
+      "f1-score": 0.862,
+      "support": 439.0
+     },
+     "chaflan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 100.0
+     },
+     "redondeo": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 137.0
+     },
+     "taladro": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+     },
+     "chavetero": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 160.0
+     },
+     "ranura": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 45.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "chaflan",
+      "redondeo",
+      "taladro",
+      "chavetero",
+      "ranura"
+     ],
+     "matriz": [
+      [
+       439,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       100,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       137,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       96,
+       0,
+       0,
+       64,
+       0,
+       0
+      ],
+      [
+       45,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "clases_no_vistas": [
+    "chavetero",
+    "ranura"
+   ],
+   "modelo_clases_vistas": {
+    "f1_macro": 0.461,
+    "exactitud": 0.621,
+    "por_clase": {
+     "base": {
+      "precision": 1.0,
+      "recall": 0.729,
+      "f1-score": 0.843,
+      "support": 439.0
+     },
+     "chaflan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 100.0
+     },
+     "redondeo": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 137.0
+     },
+     "taladro": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "chaflan",
+      "redondeo",
+      "taladro"
+     ],
+     "matriz": [
+      [
+       320,
+       0,
+       1,
+       118
+      ],
+      [
+       0,
+       100,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       137
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  "escuadras": {
+   "modelo": {
+    "f1_macro": 0.735,
+    "exactitud": 0.955,
+    "por_clase": {
+     "base": {
+      "precision": 0.928,
+      "recall": 1.0,
+      "f1-score": 0.962,
+      "support": 320.0
+     },
+     "redondeo": {
+      "precision": 1.0,
+      "recall": 0.138,
+      "f1-score": 0.242,
+      "support": 29.0
+     },
+     "taladro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 210.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "redondeo",
+      "taladro"
+     ],
+     "matriz": [
+      [
+       320,
+       0,
+       0
+      ],
+      [
+       25,
+       4,
+       0
+      ],
+      [
+       0,
+       0,
+       210
+      ]
+     ]
+    }
+   },
+   "heuristica": {
+    "f1_macro": 0.636,
+    "exactitud": 0.927,
+    "por_clase": {
+     "base": {
+      "precision": 0.889,
+      "recall": 1.0,
+      "f1-score": 0.941,
+      "support": 320.0
+     },
+     "redondeo": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 29.0
+     },
+     "taladro": {
+      "precision": 0.995,
+      "recall": 0.943,
+      "f1-score": 0.968,
+      "support": 210.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "redondeo",
+      "taladro"
+     ],
+     "matriz": [
+      [
+       320,
+       0,
+       0
+      ],
+      [
+       28,
+       0,
+       1
+      ],
+      [
+       12,
+       0,
+       198
+      ]
+     ]
+    }
+   },
+   "clases_no_vistas": [],
+   "modelo_clases_vistas": {
+    "f1_macro": 0.735,
+    "exactitud": 0.955,
+    "por_clase": {
+     "base": {
+      "precision": 0.928,
+      "recall": 1.0,
+      "f1-score": 0.962,
+      "support": 320.0
+     },
+     "redondeo": {
+      "precision": 1.0,
+      "recall": 0.138,
+      "f1-score": 0.242,
+      "support": 29.0
+     },
+     "taladro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 210.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "redondeo",
+      "taladro"
+     ],
+     "matriz": [
+      [
+       320,
+       0,
+       0
+      ],
+      [
+       25,
+       4,
+       0
+      ],
+      [
+       0,
+       0,
+       210
+      ]
+     ]
+    }
+   }
+  },
+  "placas": {
+   "modelo": {
+    "f1_macro": 0.466,
+    "exactitud": 0.816,
+    "por_clase": {
+     "base": {
+      "precision": 0.865,
+      "recall": 1.0,
+      "f1-score": 0.928,
+      "support": 480.0
+     },
+     "redondeo": {
+      "precision": 0.552,
+      "recall": 0.356,
+      "f1-score": 0.433,
+      "support": 104.0
+     },
+     "taladro": {
+      "precision": 1.0,
+      "recall": 0.939,
+      "f1-score": 0.969,
+      "support": 510.0
+     },
+     "chavetero": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+     },
+     "cajera": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 126.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "redondeo",
+      "taladro",
+      "chavetero",
+      "cajera"
+     ],
+     "matriz": [
+      [
+       480,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       20,
+       37,
+       0,
+       47,
+       0
+      ],
+      [
+       31,
+       0,
+       479,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       24,
+       30,
+       0,
+       72,
+       0
+      ]
+     ]
+    }
+   },
+   "heuristica": {
+    "f1_macro": 0.414,
+    "exactitud": 0.746,
+    "por_clase": {
+     "base": {
+      "precision": 0.654,
+      "recall": 1.0,
+      "f1-score": 0.791,
+      "support": 480.0
+     },
+     "redondeo": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 104.0
+     },
+     "taladro": {
+      "precision": 0.885,
+      "recall": 0.843,
+      "f1-score": 0.863,
+      "support": 510.0
+     },
+     "cajera": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 126.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "redondeo",
+      "taladro",
+      "cajera"
+     ],
+     "matriz": [
+      [
+       480,
+       0,
+       0,
+       0
+      ],
+      [
+       104,
+       0,
+       0,
+       0
+      ],
+      [
+       80,
+       0,
+       430,
+       0
+      ],
+      [
+       70,
+       0,
+       56,
+       0
+      ]
+     ]
+    }
+   },
+   "clases_no_vistas": [
+    "cajera"
+   ],
+   "modelo_clases_vistas": {
+    "f1_macro": 0.611,
+    "exactitud": 0.91,
+    "por_clase": {
+     "base": {
+      "precision": 0.904,
+      "recall": 1.0,
+      "f1-score": 0.95,
+      "support": 480.0
+     },
+     "redondeo": {
+      "precision": 1.0,
+      "recall": 0.356,
+      "f1-score": 0.525,
+      "support": 104.0
+     },
+     "taladro": {
+      "precision": 1.0,
+      "recall": 0.939,
+      "f1-score": 0.969,
+      "support": 510.0
+     },
+     "chavetero": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+     }
+    },
+    "confusion": {
+     "etiquetas": [
+      "base",
+      "redondeo",
+      "taladro",
+      "chavetero"
+     ],
+     "matriz": [
+      [
+       480,
+       0,
+       0,
+       0
+      ],
+      [
+       20,
+       37,
+       0,
+       47
+      ],
+      [
+       31,
+       0,
+       479,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "reales": {
+  "EXTPRO-V1 1100.01-A Nozzle": {
+   "caras": 29,
+   "predicciones": {
+    "redondeo": 4,
+    "base": 16,
+    "ranura": 1,
+    "cajera": 5,
+    "chavetero": 3
+   },
+   "confianza_media": 0.723,
+   "caras_dudosas": 6
+  },
+  "EXTPRO-V1 1100.03-A Screw tip": {
+   "caras": 14,
+   "predicciones": {
+    "chaflan": 1,
+    "base": 7,
+    "redondeo": 4,
+    "ranura": 1,
+    "cajera": 1
+   },
+   "confianza_media": 0.607,
+   "caras_dudosas": 10
+  },
+  "EXTPRO-V1 1120.02-A Coupling shaft": {
+   "caras": 19,
+   "predicciones": {
+    "chaflan": 4,
+    "taladro": 1,
+    "cajera": 5,
+    "base": 9
+   },
+   "confianza_media": 0.759,
+   "caras_dudosas": 6
+  },
+  "EXTPRO-V1 1121.01-A Transition Piece": {
+   "caras": 52,
+   "predicciones": {
+    "taladro": 13,
+    "chaflan": 10,
+    "base": 7,
+    "cajera": 8,
+    "chavetero": 14
+   },
+   "confianza_media": 0.622,
+   "caras_dudosas": 27
+  },
+  "EXTPRO-V1 1130.01-A Barrel inlet": {
+   "caras": 10,
+   "predicciones": {
+    "chaflan": 2,
+    "chavetero": 3,
+    "base": 4,
+    "cajera": 1
+   },
+   "confianza_media": 0.813,
+   "caras_dudosas": 1
+  },
+  "EXTPRO-V1 1140.01-A Barrel": {
+   "caras": 6,
+   "predicciones": {
+    "chaflan": 2,
+    "base": 4
+   },
+   "confianza_media": 0.83,
+   "caras_dudosas": 0
+  },
+  "EXTPRO-V1 1200.03-A Insulation": {
+   "caras": 10,
+   "predicciones": {
+    "chavetero": 3,
+    "base": 6,
+    "cajera": 1
+   },
+   "confianza_media": 0.667,
+   "caras_dudosas": 4
+  },
+  "SHRPRO-V1 1110.13-A Tube box": {
+   "caras": 4,
+   "predicciones": {
+    "base": 2,
+    "ranura": 2
+   },
+   "confianza_media": 0.647,
+   "caras_dudosas": 2
+  },
+  "SHRPRO-V1 1110.14-A M12 Threaded rod box 1": {
+   "caras": 5,
+   "predicciones": {
+    "chaflan": 2,
+    "base": 3
+   },
+   "confianza_media": 0.944,
+   "caras_dudosas": 0
+  },
+  "SHRPRO-V1 1110.15-A M12 Threaded rod box 2": {
+   "caras": 5,
+   "predicciones": {
+    "chaflan": 2,
+    "base": 3
+   },
+   "confianza_media": 0.965,
+   "caras_dudosas": 0
+  },
+  "SHRPRO-V1 1120.13-A Shaft 1": {
+   "caras": 37,
+   "predicciones": {
+    "chaflan": 2,
+    "cajera": 5,
+    "redondeo": 8,
+    "base": 22
+   },
+   "confianza_media": 0.741,
+   "caras_dudosas": 12
+  },
+  "SHRPRO-V1 1130.02-A Shaft 2": {
+   "caras": 42,
+   "predicciones": {
+    "chaflan": 2,
+    "cajera": 10,
+    "redondeo": 8,
+    "base": 22
+   },
+   "confianza_media": 0.732,
+   "caras_dudosas": 12
+  }
+ }
+}

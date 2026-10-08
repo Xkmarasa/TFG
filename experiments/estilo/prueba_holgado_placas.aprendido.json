@@ -1,0 +1,16 @@
+{
+  "Nombre": "Aprendido de «Perfil de prueba holgado (validación V6)»",
+  "Descripcion": "Aprendido de 10 planos (drawing_ai.estilo.aprender).",
+  "Norma": {
+    "PrimeraFilaCm": 1.4,
+    "PasoFilaCm": 1.0,
+    "LadoHorizontales": "Abajo",
+    "LadoVerticales": "Izquierda",
+    "SeparacionMinTextoCm": 0.2,
+    "MargenRadialCm": 1.3
+  },
+  "TextoRadialHorizontal": true,
+  "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-c)",
+  "RugosidadGeneralRa": 1.6,
+  "Plantilla": null
+}

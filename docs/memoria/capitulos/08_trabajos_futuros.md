@@ -16,6 +16,16 @@
    - un «modo chapa» del generador, si el tutor lo considera dentro del alcance: plano mínimo (contorno, espesor y distancias clave) cuando la pieza se define por su archivo de corte (E-040);
    - una variante de R-P2 para placas simétricas: situación desde el eje de simetría o tabla de taladros cuando hay muchos (E-041);
    - buscar escuadras y bloques mecanizados con 3D y plano de taller, que siguen siendo las familias con menos referencias.
+0. **Perfil de estilo y su aprendizaje:**
+   - que el lado de bridas, casquillos y escuadras salga también del perfil, recomponiendo su hoja;
+   - añadir al perfil la isométrica y las tablas;
+   - validar el aprendizaje con planos humanos de varios autores, separados por autor, y calibrar la confianza de cada parámetro (V11).
+0. **Reconocimiento de elementos (V9):**
+   - etiquetar a mano unas cuantas piezas reales para medir el acierto fuera de los datos sintéticos;
+   - ampliar las piezas genéricas con los casos que aún fallan (E-055): ranuras estrechas, radios interiores a lo largo de una arista y agujeros hechos en la propia revolución;
+   - extender la lectura con reglas a las escuadras, y añadir a las familias los chaflanes de agujeros y cubos y los agujeros escalonados que tienen las bridas y los adaptadores reales (E-059);
+   - una familia de placa general, con contorno y taladros por coordenadas o en tabla: ninguna placa real de las probadas encaja en la familia sintética (E-056);
+   - probar el complemento de Inventor instalado (V7, E-057).
 0. **Casos pendientes de colocación:**
    - recolocar notas y símbolos cuando una línea auxiliar anclada los atraviesa;
    - el cruce del Ø con la cota del chavetero en el corte de los ejes.

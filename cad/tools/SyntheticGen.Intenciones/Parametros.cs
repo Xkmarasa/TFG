@@ -6,15 +6,20 @@ namespace SyntheticGen;
 /// <summary>Un tramo cilíndrico del eje (mm).</summary>
 public sealed record Tramo(double D, double L);
 
-/// <summary>Chavetero en un tramo: ancho b, profundidad en eje t1 y longitud l (mm), centrado en el tramo.</summary>
-public sealed record Chavetero(int Tramo, double B, double T1, double Largo);
+/// <summary>Chavetero en un tramo: ancho b, profundidad en eje t1 y longitud l (mm). Centrado en el tramo, salvo que
+/// <paramref name="X"/> dé su comienzo (mm desde la cara izquierda): así lo traen los ejes leídos de un modelo (E-051).</summary>
+public sealed record Chavetero(int Tramo, double B, double T1, double Largo, double? X = null);
 
 /// <summary>Ranura para anillo elástico (DIN 471): en el tramo indicado, empieza en X (mm desde la cara izquierda).</summary>
 public sealed record Ranura(int Tramo, double X, double D2, double M);
 
+/// <param name="TramoAjuste">tramo con ajuste h6; −1 si no se conoce (ejes leídos: el ajuste no está en la geometría).</param>
+/// <param name="SinChaflanIzq">el extremo izquierdo no lleva chaflán (ejes leídos); igual <paramref name="SinChaflanDer"/>.</param>
 public sealed record EjeParams(IReadOnlyList<Tramo> Tramos, double Chaflan, double Redondeo, Chavetero? Chavetero, int TramoAjuste,
-    Ranura? Ranura = null, string? Rosca = null)
+    Ranura? Ranura = null, string? Rosca = null, bool SinChaflanIzq = false, bool SinChaflanDer = false)
 {
+    /// <summary>Posición del centro del chavetero (mm desde la cara izquierda).</summary>
+    public double CentroChavetero(Chavetero ch) => ch.X is double x ? x + ch.Largo / 2 : X0(ch.Tramo) + Tramos[ch.Tramo].L / 2;
     public double Longitud => Tramos.Sum(t => t.L);
     public double X0(int i) => Tramos.Take(i).Sum(t => t.L);
     public double DMax => Tramos.Max(t => t.D);
@@ -34,7 +39,9 @@ public sealed record BridaParams(double D, double E, double DAgujero, double? DC
 /// chaflanes exterior e interior y, opcionalmente, taladro radial de engrase Øe a una distancia Xe.
 /// Eje de revolución: X.
 /// </summary>
-public sealed record CasquilloParams(double De, double Di, double L, double? Dv, double? Tv, double Chaflan, double? DEngrase, double? XEngrase)
+/// <param name="SinAjuste">el agujero no lleva ajuste conocido (casquillos leídos: el ajuste no está en la geometría, E-052).</param>
+public sealed record CasquilloParams(double De, double Di, double L, double? Dv, double? Tv, double Chaflan, double? DEngrase, double? XEngrase,
+    bool SinAjuste = false)
 {
     public double DMax => Dv ?? De;
 }

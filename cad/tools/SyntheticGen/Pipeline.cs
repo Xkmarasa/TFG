@@ -99,7 +99,7 @@ public static class Pipeline
         // previo (13 mm entre textos, 13 mm a las vistas), incompatible con las series ISO a 8 mm: cada par de cotas
         // contiguas contaba como solape y el optimizador deshacía las series (medido: QA 90 → 82 en 5 placas).
         // Aquí los parámetros salen de la NormaDibujo del TFG (§12, §63).
-        norma ??= NormaDibujo.Defecto;
+        norma ??= Opciones.Perfil.Norma;
         var orden = new List<GeneralDimension>(); var items = new List<DimensionLayoutOptimizer.Item>();
         foreach (var d in dims)
         {
@@ -115,6 +115,8 @@ public static class Pipeline
             items.Add(new DimensionLayoutOptimizer.Item(box, box.Width >= box.Height, Shape: inp.Shape, DisplacementWeight: coste,
                 RowBandCm: enSerie ? 0.1 : null));
         }
+        // Sin cotas que colocar (p. ej. una pieza leída cuyo builder no encontró su geometría) no hay nada que optimizar.
+        if (items.Count == 0) return new ResumenColocacion(0, 0, 0, 0, 0, 0);
         var borde = InventorSheet.Box(k.Sheet.Border.RangeBox);
         // MISMO borde útil que mide el QA (marco − 10 mm). Con un margen menor, el optimizador llevaba textos a una zona
         // que el analizador marca como fuera de hoja (EJE-S-0035 en el A/B del 2026-10-01).

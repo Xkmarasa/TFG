@@ -1,0 +1,501 @@
+{
+ "descripcion": "Reglas R-* del generador con su norma de referencia. «apartado» y «contrastada» los completa el autor al contrastar cada regla con el texto de la norma en AENORmás (tarea A4); mientras tanto, el informe de justificación muestra el apartado como pendiente.",
+ "fuente_reglas": "docs/criterios_acotacion_sinteticos.md",
+ "reglas": [
+  {
+   "id": "R-G1",
+   "familia": "Rugosidad superficial (todas las familias, v0.6)",
+   "descripcion": "Rugosidad general Ra 3,2 junto al cuadro de rotulación, con el símbolo entre paréntesis («resto de superficies»)",
+   "normas": [
+    "UNE-EN ISO 1302"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 240,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-G2",
+   "familia": "Rugosidad superficial (todas las familias, v0.6)",
+   "descripcion": "Superficies con ajuste: Ra 0,8 en asientos h6 de ejes y agujeros de casquillos; Ra 1,6 en agujeros H7 de bridas y placas. Si la vista principal está saturada (asiento con chavetero), se indica en el corte A-A",
+   "normas": [
+    "UNE-EN ISO 1302"
+   ],
+   "fuente": "tabla normalizada",
+   "cotas_en_dataset": 154,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-E1",
+   "familia": "Ejes escalonados (EJE)",
+   "descripcion": "Vista principal: alzado longitudinal con el eje horizontal (posición de mecanizado en torno)",
+   "normas": [
+    "UNE-EN ISO 128"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 0,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-E2",
+   "familia": "Ejes escalonados (EJE)",
+   "descripcion": "Diámetro de cada tramo en la vista longitudinal, con símbolo Ø",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 144,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-E3",
+   "familia": "Ejes escalonados (EJE)",
+   "descripcion": "Longitudes en paralelo desde la cara izquierda (hombros, ranuras y longitud total)",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 202,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-E4",
+   "familia": "Ejes escalonados (EJE)",
+   "descripcion": "Chaflanes de los extremos por nota «c×45°»",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 100,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-E5",
+   "familia": "Ejes escalonados (EJE)",
+   "descripcion": "Radios de acuerdo de los rincones con R",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 137,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-E2b",
+   "familia": "Ejes escalonados (EJE)",
+   "descripcion": "El Ø del tramo con chavetero (y su ajuste) se acota en el corte A-A, donde se ve como circunferencia. En la vista principal ese tramo concentra la línea de corte y las cotas del chavetero (v0.8; especificación §46)",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 32,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-E6",
+   "familia": "Ejes escalonados (EJE)",
+   "descripcion": "Chavetero: longitud y situación en la vista principal; ancho b y profundidad como d − t1 en el corte A-A",
+   "normas": [
+    "UNE-EN ISO 129-1",
+    "DIN 6885-1 / UNE 17102-1"
+   ],
+   "fuente": "mixta",
+   "cotas_en_dataset": 128,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-E7",
+   "familia": "Ejes escalonados (EJE)",
+   "descripcion": "Tramo de asiento/chavetero con ajuste h6",
+   "normas": [
+    "UNE-EN ISO 286-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 0,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-E8",
+   "familia": "Ejes escalonados (EJE)",
+   "descripcion": "Extremo roscado designado por su métrica (M20-6g) en lugar de Ø; rosca cosmética",
+   "normas": [
+    "UNE-EN ISO 6410-1"
+   ],
+   "fuente": "tabla normalizada",
+   "cotas_en_dataset": 11,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-E9",
+   "familia": "Ejes escalonados (EJE)",
+   "descripcion": "Ranura para anillo elástico: situación en la serie de longitudes, ancho m y Ø de fondo d2",
+   "normas": [
+    "DIN 471"
+   ],
+   "fuente": "tabla normalizada",
+   "cotas_en_dataset": 30,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-B1",
+   "familia": "Bridas y discos (BRI)",
+   "descripcion": "Vista principal circular (muestra el patrón de taladros) + corte A-A por el eje",
+   "normas": [
+    "UNE-EN ISO 128"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 0,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-B2b",
+   "familia": "Bridas y discos (BRI)",
+   "descripcion": "Ø concéntricos (exterior, cubo) acotados en el corte, en filas por magnitud junto al Ø H7 del agujero (§11): en la vista circular sus líneas se cruzaban en el centro (v1.0)",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 72,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-B2",
+   "familia": "Bridas y discos (BRI)",
+   "descripcion": "Diámetros exterior y de cubo en la vista circular con Ø",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 0,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-B3",
+   "familia": "Bridas y discos (BRI)",
+   "descripcion": "Agujero central con Ø y ajuste H7, acotado en el corte",
+   "normas": [
+    "UNE-EN ISO 286-1"
+   ],
+   "fuente": "tabla normalizada",
+   "cotas_en_dataset": 50,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-B4",
+   "familia": "Bridas y discos (BRI)",
+   "descripcion": "Circunferencia de taladros como línea de centros con su Ø; nota «N× Ø… pasante, equidistantes»",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "mixta",
+   "cotas_en_dataset": 91,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-B5",
+   "familia": "Bridas y discos (BRI)",
+   "descripcion": "En el corte: espesor del disco y altura total desde la misma cara (la altura del cubo se deduce)",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 72,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-B6",
+   "familia": "Bridas y discos (BRI)",
+   "descripcion": "Chaflán exterior por nota",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 50,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-B7",
+   "familia": "Bridas y discos (BRI)",
+   "descripcion": "Taladros cajeados: nota con Ø de paso, Ø y profundidad del cajeado; el corte A-A pasa por dos taladros opuestos para mostrarlo",
+   "normas": [
+    "DIN 974-1 / ISO 4762"
+   ],
+   "fuente": "tabla normalizada",
+   "cotas_en_dataset": 9,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-P1",
+   "familia": "Placas con taladros (PLA)",
+   "descripcion": "Vista principal: la cara taladrada; corte A-A por el centro solo si hay cajera (su profundidad no se ve en planta); si no, vista proyectada. Un agujero pasante ya queda definido en planta (v0.9, §32)",
+   "normas": [
+    "UNE-EN ISO 128"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 0,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-P2",
+   "familia": "Placas con taladros (PLA)",
+   "descripcion": "Situación de taladros, agujero central y cajera en paralelo desde la esquina de referencia; L y W cierran cada serie",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 643,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-P2b",
+   "familia": "Placas con taladros (PLA)",
+   "descripcion": "Si el agujero central coincide en X con una columna de taladros, la cota común va al agujero central y una línea de centros común une ambos (alineación explícita). La serie vertical se refiere a la columna más cercana a las cotas para acortar las líneas auxiliares (v0.9, §17)",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 11,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-P3",
+   "familia": "Placas con taladros (PLA)",
+   "descripcion": "Una nota «N× Ø… pasante», o «N× M…-6H pasante» si son roscados (rosca cosmética)",
+   "normas": [
+    "UNE-EN ISO 129-1",
+    "UNE-EN ISO 6410-1"
+   ],
+   "fuente": "tabla normalizada",
+   "cotas_en_dataset": 80,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-P4",
+   "familia": "Placas con taladros (PLA)",
+   "descripcion": "Agujero central con H7",
+   "normas": [
+    "UNE-EN ISO 286-1"
+   ],
+   "fuente": "tabla normalizada",
+   "cotas_en_dataset": 34,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-P5",
+   "familia": "Placas con taladros (PLA)",
+   "descripcion": "Cajera: largo, ancho y radios interiores «4× R» en planta; profundidad en el corte",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 56,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-P6",
+   "familia": "Placas con taladros (PLA)",
+   "descripcion": "Radios de esquina iguales con una sola cota «4× R»",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 26,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-P7",
+   "familia": "Placas con taladros (PLA)",
+   "descripcion": "Espesor en la vista inferior (corte o proyección)",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 80,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-L1",
+   "familia": "Escuadras en L (ESC, v0.4)",
+   "descripcion": "Vista principal: perfil en L; vista superior (ala horizontal) y lateral (ala vertical) con sus taladros",
+   "normas": [
+    "UNE-EN ISO 128"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 0,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-L2",
+   "familia": "Escuadras en L (ESC, v0.4)",
+   "descripcion": "En el perfil: longitud de cada ala desde la cara exterior de la otra, espesores y radio interior",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 189,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-L3",
+   "familia": "Escuadras en L (ESC, v0.4)",
+   "descripcion": "Taladros de cada ala en paralelo desde la cara exterior de la otra ala y desde el canto de referencia",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 260,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-L4",
+   "familia": "Escuadras en L (ESC, v0.4)",
+   "descripcion": "Anchura B una sola vez (vista superior); una nota de taladros por ala",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "mixta",
+   "cotas_en_dataset": 120,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-C1",
+   "familia": "Casquillos con valona (CAS, v0.5)",
+   "descripcion": "Vista frontal (circular) + corte longitudinal A-A, donde se acota la pieza",
+   "normas": [
+    "UNE-EN ISO 128"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 0,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-C2",
+   "familia": "Casquillos con valona (CAS, v0.5)",
+   "descripcion": "Ø exterior, Ø interior con H7 y Ø de valona en el corte",
+   "normas": [
+    "UNE-EN ISO 129-1",
+    "UNE-EN ISO 286-1"
+   ],
+   "fuente": "mixta",
+   "cotas_en_dataset": 55,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-C3",
+   "familia": "Casquillos con valona (CAS, v0.5)",
+   "descripcion": "Longitud total y espesor de valona desde la cara de la valona (referencia)",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 35,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-C4",
+   "familia": "Casquillos con valona (CAS, v0.5)",
+   "descripcion": "Chaflanes exterior e interior por nota",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "heurística",
+   "cotas_en_dataset": 20,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-C5",
+   "familia": "Casquillos con valona (CAS, v0.5)",
+   "descripcion": "Taladro de engrase: vista superior como base, donde el taladro se ve como circunferencia, con llamada «Ø… engrase»; situación de su eje en el corte desde la cara de referencia (v0.9, §7)",
+   "normas": [
+    "UNE-EN ISO 129-1"
+   ],
+   "fuente": "mixta",
+   "cotas_en_dataset": 14,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  },
+  {
+   "id": "R-G3",
+   "familia": "Regla dura de legibilidad del autor",
+   "descripcion": "Cualquier número se coloca en un sitio sin líneas ni otros elementos",
+   "normas": [],
+   "fuente": "regla del autor (legibilidad)",
+   "cotas_en_dataset": 0,
+   "apartado": null,
+   "contrastada": false,
+   "nota_contraste": ""
+  }
+ ]
+}

@@ -58,7 +58,7 @@ public sealed class DrawingKit
     public DrawingKit(Application app, Action<string> log)
     {
         App = app; _log = log;
-        Doc = (DrawingDocument)app.Documents.Add(DocumentTypeEnum.kDrawingDocumentObject, DrawingTemplate, false);
+        Doc = (DrawingDocument)app.Documents.Add(DocumentTypeEnum.kDrawingDocumentObject, Opciones.Perfil.Plantilla ?? DrawingTemplate, false);
         Sheet = Doc.Sheets[1];
         ConfigureStyles();
     }
@@ -78,9 +78,14 @@ public sealed class DrawingKit
             // Texto de Ø y radios HORIZONTAL, en línea con la directriz (no inclinado a lo largo de ella). Es legible sin
             // girar el plano y, sobre todo, Inventor da su caja exacta: con el texto inclinado la caja alineada con los ejes
             // era mucho mayor que el texto y la regla R-G3 (ningún número sobre líneas) se medía mal (D2, 2026-10-06).
+            // Es una decisión de estilo (nivel C): el perfil de la empresa puede pedir el texto alineado con la directriz,
+            // y entonces el Medidor usa la caja orientada.
+            var orientacion = Opciones.Perfil.TextoRadialHorizontal
+                ? DimensionTextOrientationEnum.kInlineHorizontalDimensionText
+                : DimensionTextOrientationEnum.kInlineAlignedDimensionText;
             var radial = def.DiameterDimensionStyle;
-            radial.DiameterExternalTextOrientation = DimensionTextOrientationEnum.kInlineHorizontalDimensionText;
-            def.RadialDimensionStyle.RadialTextOrientation = DimensionTextOrientationEnum.kInlineHorizontalDimensionText;
+            radial.DiameterExternalTextOrientation = orientacion;
+            def.RadialDimensionStyle.RadialTextOrientation = orientacion;
         }
         catch (Exception ex) { _log($"    ✗ estilos: {ex.Message}"); }
     }
@@ -95,14 +100,21 @@ public sealed class DrawingKit
     public Point2d P(double x, double y) => App.TransientGeometry.CreatePoint2d(x, y);
 
     /// <summary>Etapa 1 de la migración: fija las intenciones de la familia antes de crear nada y las asigna a vistas.
-    /// Desde aquí, el builder solo puede crear las cotas cuya intención esté aceptada (<see cref="Acepta"/>).</summary>
-    public void Preparar(List<DimensionIntent> intents, string vistaPrincipal)
+    /// Desde aquí, el builder solo puede crear las cotas cuya intención esté aceptada (<see cref="Acepta"/>).
+    /// Etapa 2 (D1): con <paramref name="norma"/>, el <see cref="Colocador"/> decide además el lado, la fila y la distancia
+    /// de cada serie según el perfil de estilo, y el builder los lee de la intención (<see cref="Intencion"/>).</summary>
+    public void Preparar(List<DimensionIntent> intents, string vistaPrincipal, NormaDibujo? norma = null,
+        IReadOnlyDictionary<string, IReadOnlyCollection<Lado>>? ocupados = null)
     {
         Intenciones = intents;
-        PlanVistas = IntencionesFamilias.PlanVistas(intents, vistaPrincipal);
+        PlanVistas = IntencionesFamilias.PlanVistas(intents, vistaPrincipal, ocupados);
         AsignadorVistas.Asignar(intents, PlanVistas);
         foreach (var it in intents.Where(i => i.Estado == EstadoIntencion.Rechazada)) _log($"    · {it.Id} rechazada: {it.Motivo}");
+        if (norma != null) Colocador.Colocar(intents, PlanVistas, norma);
     }
+
+    /// <summary>Intención de una cota por su id (null si no existe).</summary>
+    public DimensionIntent? Intencion(string id) => Intenciones?.FirstOrDefault(i => i.Id == id);
 
     /// <summary>¿Puede crearse la cota <paramref name="id"/>? Solo si su intención está aceptada. Una cota sin intención
     /// se crea pero se avisa: es un hueco de la capa de intención (la prueba de equivalencia debe impedirlo).</summary>
@@ -222,6 +234,12 @@ public sealed class DrawingKit
         Colocada(id, vista);
         return dim;
     }
+
+    /// <summary>Nota general del plano (esquina inferior izquierda, fuera del cajetín). La clase de tolerancia general sale
+    /// del perfil de estilo.</summary>
+    public void NotaGeneral(double escala, string id) =>
+        Note(2.5, 4.2, $"Cotas en mm. Escala {EscalaTexto(escala)}. Tolerancias generales {Opciones.Perfil.ToleranciaGeneral}.\n" +
+                       $"Plano SINTÉTICO generado automáticamente ({id}) — pendiente de verificación.");
 
     /// <summary>Nota de texto libre en la hoja (cm).</summary>
     public void Note(double x, double y, string text)

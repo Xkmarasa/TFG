@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Complemento mínimo de Inventor (V7, E-057): botón «Generar plano» para la pieza activa. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>SyntheticGen.AddIn</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Autodesk.Inventor.Interop">
+      <HintPath>C:\Program Files\Autodesk\Inventor 2027\Bin\Public Assemblies\Autodesk.Inventor.Interop.dll</HintPath>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+      <!-- Inventor carga su propia copia -->
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SyntheticGen\SyntheticGen.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Autodesk.SyntheticGen.AddIn.addin" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="SyntheticGen.AddIn.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

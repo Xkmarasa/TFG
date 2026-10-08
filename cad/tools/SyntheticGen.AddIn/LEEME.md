@@ -1,0 +1,37 @@
+# Complemento «Planos TFG» para Inventor 2027 (V7)
+
+Añade a la pestaña **Herramientas** de las piezas un botón **Generar plano**. Al pulsarlo:
+
+1. Se guarda una copia de la pieza activa en `<Salida>\_entrada`. La pieza abierta no se modifica.
+2. Se detecta la familia con los lectores (eje, casquillo o placa) y se hace el plano con el pipeline del generador: colocación, QA y estado.
+3. Si `Python` y `Repositorio` están configurados, se genera el informe de justificación (HTML).
+4. Se abren el plano (IDW) y el informe.
+
+Es una herramienta de **demostración**. Trabaja en el hilo de Inventor y bloquea la interfaz mientras genera, y solo reconoce las tres familias que tienen lector. Las piezas de demostración comercial tienen que ser propias o de clientes con contrato, nunca de `dataset/externo` ni de las muestras de Autodesk.
+
+## Instalación (la hace el autor: cambia la configuración de Inventor)
+
+1. Cierra Inventor y compila en Release:
+
+   ```bash
+   dotnet build cad/tools/SyntheticGen.AddIn -c Release
+   ```
+
+2. Revisa `SyntheticGen.AddIn.json` en la carpeta de salida (`bin\Release\net8.0-windows`):
+   - `Salida`: carpeta de los planos;
+   - `Repositorio` y `Python`: para el informe; pueden ser `null`;
+   - `Perfil`: ruta de un perfil de estilo (`cad/perfiles/*.json`) o `null`.
+3. Copia `Autodesk.SyntheticGen.AddIn.addin` a `%APPDATA%\Autodesk\Inventor 2027\Addins\` y comprueba que `<Assembly>` apunta a la DLL compilada.
+4. Abre Inventor. El complemento aparece en *Herramientas → Complementos* como «Planos TFG».
+
+Para desinstalarlo, borra el `.addin` de esa carpeta.
+
+## Probar sin instalar
+
+La misma lógica se puede usar desde la consola:
+
+```bash
+cad/tools/SyntheticGen/bin/Release/net8.0-windows/SyntheticGen.exe --plano-auto <pieza.ipt|carpeta> <carpeta_salida>
+```
+
+`--detectar <pieza|carpeta> <salida.json>` solo informa de la familia detectada.

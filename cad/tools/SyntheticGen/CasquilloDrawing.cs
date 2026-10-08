@@ -18,12 +18,14 @@ public static class CasquilloDrawing
     public static DrawingKit Build(Application app, PartDocument part, CasquilloParams p, string id, Action<string> log)
     {
         var k = new DrawingKit(app, log);
+        // D1 (E-047): filas desde el perfil de estilo; el lado de cada cota lo fija la composición de la familia.
+        var n = Opciones.Perfil.Norma;
         var intents = IntencionesFamilias.Casquillo(p);
         k.Preparar(intents, intents.Any(i => i.VistasPermitidas[0] == "superior") ? "superior" : "frontal");
         var sheet = k.Sheet; var tg = app.TransientGeometry;
 
         double s = 1;
-        foreach (var cand in new[] { 5.0, 2.0, 1.0, 0.5 })
+        foreach (var cand in new[] { 5.0, 2.0, 1.0, 0.5, 0.2, 0.1 })   // 1:5 y 1:10 para tubos largos leídos (E-052)
         {
             s = cand;
             var w = p.DEngrase != null ? Cm(p.L) * cand + 9 : Cm(p.DMax) * cand + 5 + Cm(p.L) * cand + 5;
@@ -83,7 +85,7 @@ public static class CasquilloDrawing
         var dirX = Math.Sign(M(p.L, 0).X - o.X);
 
         if (f0 != null && fL != null)
-            k.Linear("C1", "corte A-A", k.P((o.X + M(p.L, 0).X) / 2, yTop + 1.8 + (p.DEngrase != null ? 0.8 : 0)), k.Intent(f0), k.Intent(fL), DimensionTypeEnum.kHorizontalDimensionType,
+            k.Linear("C1", "corte A-A", k.P((o.X + M(p.L, 0).X) / 2, yTop + n.PrimeraFilaCortaCm + n.PasoFilaCm + (p.DEngrase != null ? n.PasoFilaCm : 0)), k.Intent(f0), k.Intent(fL), DimensionTypeEnum.kHorizontalDimensionType,
                 p.L, "longitud total", "R-C3 longitud desde la cara de la valona", N129);
         else log($"    ✗ C1: caras extremas no encontradas ({f0 != null}/{fL != null})");
         if (lUp != null && lDn != null)
@@ -93,9 +95,11 @@ public static class CasquilloDrawing
         if (iUp != null && iDn != null)
         {
             var dimI = k.Linear("C3", "corte A-A", k.P(M(tv + (p.L - tv) * 0.8, 0).X, o.Y), k.Intent(iUp), k.Intent(iDn), DimensionTypeEnum.kVerticalDimensionType,
-                p.Di, "agujero (ajuste)", "R-C2 Ø interior con ajuste H7", "UNE-EN ISO 286-1", "Ø");
-            if (dimI != null) { try { dimI.Tolerance.SetToFits(ToleranceTypeEnum.kLimitsFitsShowTolerance, "H7", ""); dimI.TolerancePrecision = 3; } catch (Exception e) { log($"    ✗ H7: {e.Message}"); } }
-            k.Rugosidad("S1", "corte A-A", iDn, M(tv + (p.L - tv) * 0.55, 0).X, (M(0, -ri).Y + M(0, -ro).Y) / 2 - 1.6 * Math.Sign(M(0, ri).Y - M(0, -ri).Y), 0.8,
+                p.Di, p.SinAjuste ? "agujero" : "agujero (ajuste)", p.SinAjuste ? "R-C2 Ø interior en el corte" : "R-C2 Ø interior con ajuste H7",
+                p.SinAjuste ? N129 : "UNE-EN ISO 286-1", "Ø");
+            // El ajuste y su rugosidad solo si se conocen (un casquillo leído de un modelo no los trae, E-052).
+            if (dimI != null && !p.SinAjuste) { try { dimI.Tolerance.SetToFits(ToleranceTypeEnum.kLimitsFitsShowTolerance, "H7", ""); dimI.TolerancePrecision = 3; } catch (Exception e) { log($"    ✗ H7: {e.Message}"); } }
+            if (!p.SinAjuste) k.Rugosidad("S1", "corte A-A", iDn, M(tv + (p.L - tv) * 0.55, 0).X, (M(0, -ri).Y + M(0, -ro).Y) / 2 - 1.6 * Math.Sign(M(0, ri).Y - M(0, -ri).Y), 0.8,
                 "agujero H7 (superficie de deslizamiento)", "R-G2 Ra 0,8 en el agujero de un casquillo");
         }
         else log("    ✗ C3: generatrices interiores no encontradas");
@@ -104,10 +108,10 @@ public static class CasquilloDrawing
             var vUp = LineThrough(M(tv / 2, rv), M(tv / 2 + 0.1, rv)); var vDn = LineThrough(M(tv / 2, -rv), M(tv / 2 + 0.1, -rv));
             var fv = LineThrough(M(tv, (ro + rv) / 2), M(tv, (ro + rv) / 2 + 0.2));
             if (vUp != null && vDn != null)
-                k.Linear("C4", "corte A-A", k.P(o.X - dirX * 1.2, o.Y), k.Intent(vUp), k.Intent(vDn), DimensionTypeEnum.kVerticalDimensionType,
+                k.Linear("C4", "corte A-A", k.P(o.X - dirX * n.PrimeraFilaCm, o.Y), k.Intent(vUp), k.Intent(vDn), DimensionTypeEnum.kVerticalDimensionType,
                     rv * 2, "diámetro de la valona", "R-C2 Ø de valona en el corte", N129, "Ø");
             if (f0 != null && fv != null)
-                k.Linear("C5", "corte A-A", k.P((o.X + M(tv, 0).X) / 2, yTop + 1.0), k.Intent(f0), k.Intent(fv), DimensionTypeEnum.kHorizontalDimensionType,
+                k.Linear("C5", "corte A-A", k.P((o.X + M(tv, 0).X) / 2, yTop + n.PrimeraFilaCortaCm), k.Intent(f0), k.Intent(fv), DimensionTypeEnum.kHorizontalDimensionType,
                     tv, "espesor de la valona", "R-C3 espesor de valona desde la cara de referencia", N129);
             else log("    ✗ C5: caras de la valona no encontradas");
         }
@@ -155,9 +159,8 @@ public static class CasquilloDrawing
             else log("    ✗ C7: paredes del taladro de engrase no encontradas");
         }
 
-        k.Note(2.5, 4.2, $"Cotas en mm. Escala {DrawingKit.EscalaTexto(s)}. Tolerancias generales UNE-EN 22768-1 (ISO 2768-m).\n" +
-                         $"Plano SINTÉTICO generado automáticamente ({id}) — pendiente de verificación.");
-        k.RugosidadGeneral(21.5, 5.6, 3.2);
+        k.NotaGeneral(s, id);
+        k.RugosidadGeneral(21.5, 5.6, Opciones.Perfil.RugosidadGeneralRa);
         return k;
     }
 }

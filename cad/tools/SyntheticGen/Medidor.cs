@@ -253,26 +253,54 @@ public sealed class Medidor
             var mejor = (V: v0, Dx: 0.0, Dy: 0.0);
             var aplicado = (Dx: 0.0, Dy: 0.0);   // última posición puesta en Inventor
             var pruebas = 0;
-            foreach (var (dx, dy) in cands.OrderBy(c => c.Dx * c.Dx + c.Dy * c.Dy))
+            void Probar(IEnumerable<(double Dx, double Dy)> lista, int maximo)
             {
-                // Predicción barata con la caja trasladada (sin mis líneas, que aún no se conocen). En Ø y radios no vale:
-                // Inventor reorienta el texto al moverlo y la caja real cambia, así que se mide cada candidata.
-                if (!radial && Violaciones(d, b0.Translate(dx, dy), conLineasPropias: false) > 0) continue;
-                if (++pruebas > (radial ? 60 : 14)) break;
-                try
+                var medidas = 0;
+                foreach (var (dx, dy) in lista.OrderBy(c => c.Dx * c.Dx + c.Dy * c.Dy))
                 {
-                    d.Text.Origin = app.TransientGeometry.CreatePoint2d(o0.X + dx, o0.Y + dy);
-                    aplicado = (dx, dy);
-                    sheet.Update();
-                    if (radial) sheet.Update();   // el texto de un Ø/radio se reorienta en la segunda actualización
-                    Refrescar(d);
-                    var v = Violaciones(d);
-                    if (System.Environment.GetEnvironmentVariable("SG_DEBUG") == "1")
-                        log($"      [debug] {nombre(d)} ({dx:0.0},{dy:0.0}) → {v} · caja {(_caja[d] is LayoutBox q ? $"({q.MinX:0.0},{q.MinY:0.0})–({q.MaxX:0.0},{q.MaxY:0.0})" : "?")} · {_orientada[d]}");
-                    if (v < mejor.V) mejor = (v, dx, dy);
-                    if (v == 0) break;
+                    // Predicción barata con la caja trasladada (sin mis líneas, que aún no se conocen). En Ø y radios no vale:
+                    // Inventor reorienta el texto al moverlo y la caja real cambia, así que se mide cada candidata.
+                    if (!radial && Violaciones(d, b0.Translate(dx, dy), conLineasPropias: false) > 0) continue;
+                    if (++medidas > maximo) break;
+                    pruebas++;
+                    try
+                    {
+                        d.Text.Origin = app.TransientGeometry.CreatePoint2d(o0.X + dx, o0.Y + dy);
+                        aplicado = (dx, dy);
+                        sheet.Update();
+                        if (radial) sheet.Update();   // el texto de un Ø/radio se reorienta en la segunda actualización
+                        Refrescar(d);
+                        var v = Violaciones(d);
+                        if (System.Environment.GetEnvironmentVariable("SG_DEBUG") == "1")
+                            log($"      [debug] {nombre(d)} ({dx:0.0},{dy:0.0}) → {v} · caja {(_caja[d] is LayoutBox q ? $"({q.MinX:0.0},{q.MinY:0.0})–({q.MaxX:0.0},{q.MaxY:0.0})" : "?")} · {_orientada[d]}");
+                        if (v < mejor.V) mejor = (v, dx, dy);
+                        if (v == 0) break;
+                    }
+                    catch (Exception ex) { if (System.Environment.GetEnvironmentVariable("SG_DEBUG") == "1") log($"      [debug] {nombre(d)}: {ex.Message}"); }
                 }
-                catch (Exception ex) { if (System.Environment.GetEnvironmentVariable("SG_DEBUG") == "1") log($"      [debug] {nombre(d)}: {ex.Message}"); }
+            }
+            Probar(cands, radial ? 60 : 14);
+            // Segunda fase (E-049), solo si la primera no ha dejado la cota limpia: búsqueda más amplia para las cotas lineales
+            // (hasta 9,6 cm a lo largo de su línea y, fuera de las series, hasta 4,8 cm de lado y en diagonal). Con filas más
+            // juntas (un perfil de estilo, V3) el optimizador puede dejar una cota entre líneas a las que la primera fase no
+            // llega. Los planos que ya se reparaban en la primera fase no cambian.
+            if (mejor.V > 0 && !radial)
+            {
+                var primera = cands.ToHashSet();
+                var amplia = new List<(double Dx, double Dy)>();
+                for (var i = 1; i <= 24; i++)
+                    foreach (var sg in new[] { 1, -1 })
+                        amplia.Add(horizontal ? (sg * 0.4 * i, 0) : (0, sg * 0.4 * i));
+                if (!enSerie.Contains(d))
+                    for (var i = 0; i <= 12; i++)
+                        for (var j = 1; j <= 12; j++)
+                            foreach (var si in i == 0 ? new[] { 1 } : new[] { 1, -1 })   // sin −0,0 (no se distinguiría de 0)
+                                foreach (var sj in new[] { 1, -1 })
+                                {
+                                    var a = si * 0.4 * i; var c = sj * 0.4 * j;   // a: a lo largo; c: de lado
+                                    amplia.Add(horizontal ? (a, c) : (c, a));
+                                }
+                Probar(amplia.Where(x => !primera.Contains(x)).Distinct(), 24);
             }
             // Solo se vuelve a mover si la mejor no es la que ya está puesta: con el texto horizontal en línea, poner dos
             // veces la misma posición no da siempre el mismo resultado (Inventor elige el lado de la directriz según el

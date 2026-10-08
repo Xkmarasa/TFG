@@ -106,3 +106,134 @@ El autor propuso validar con tres fuentes independientes de evidencia. Se analiz
 - validador de metadatos;
 - extractor de la huella de un plano, común a planos generados y de referencia;
 - prototipos del *scorecard* normativo y del comparador por decisiones.
+
+## Informe de justificación por plano (E-045)
+
+Primera tarea del orden de trabajo orientado a la aplicación industrial (E-044). El informe responde, para cada cota de un plano, a tres preguntas: por qué está, cómo se ha decidido y si es correcta. No hizo falta cambiar el generador, porque los datos ya estaban en `pieza.json`:
+
+- la regla, la norma y la fuente de cada regla;
+- el nivel de cada decisión;
+- el valor medido en el modelo;
+- el historial de estados de la intención;
+- el motivo de cada vista;
+- el control de calidad.
+
+**Catálogo de reglas.** Un script reúne las 38 reglas `R-*` de los criterios en `docs/normativa/catalogo_reglas.json`. Cada regla lleva:
+
+- su familia y su descripción;
+- las normas que registran sus cotas en el dataset;
+- su fuente: heurística, tabla normalizada o mixta.
+
+El apartado concreto de la norma lo anota el autor al contrastar cada regla con su texto en AENORmás (tarea A4). El script lo conserva al regenerar el catálogo y nunca lo inventa; mientras falte, el informe lo muestra como pendiente.
+
+**Informe.** Se genera en HTML, un solo archivo para leer o imprimir, y en JSON, para otras herramientas (Figura 1). Contiene:
+
+- una nota global y un resumen: cotas medidas en el modelo, puntuación de calidad, infracciones de la regla de legibilidad, reglas contrastadas y decisiones de estilo;
+- las vistas, con el motivo de cada una;
+- por cada cota:
+  - la regla y la norma;
+  - los niveles A/B/C de sus cinco decisiones: existencia, representación, vista, referencia y colocación;
+  - la comprobación en el modelo;
+  - los avisos del control de calidad que la afectan;
+- la calidad del plano según el validador A.
+
+La nota «Revisar» solo la deciden infracciones graves: textos sobre líneas, solapes, cotas fuera de la hoja, errores del control de calidad o cotas sin medir. Las cotas duplicadas no cuentan, porque en las escuadras son un falso positivo conocido del validador.
+
+![Informe de justificación del plano sintético EJE-S-0001: resumen, vistas con su motivo y, por cada cota, regla, norma (apartado pendiente de contraste), niveles A/B/C de sus decisiones y comprobación en el modelo.](img/2026-10-07_informe_justificacion.png)
+
+## Perfil de estilo de empresa (E-046)
+
+Las decisiones de nivel C (estilo) estaban repartidas como constantes en el código. Se reunieron en un **perfil de estilo**, un archivo JSON que se pasa al generador con `--perfil`:
+
+- las filas de cotas: distancia de la primera y paso entre filas;
+- el lado preferente de las cotas horizontales y de las verticales;
+- la orientación del texto de los Ø y los radios: horizontal o alineado con la directriz;
+- la clase de tolerancia general de la nota;
+- la rugosidad general;
+- la plantilla con el cajetín de la empresa.
+
+El perfil por defecto reproduce exactamente la versión 1.0. Al cargar un perfil se comprueba que no baje de los mínimos que el generador toma de UNE-EN ISO 129-1: primera línea de cota a 10 mm o más y líneas paralelas a 7 mm o más. También se comprueba que la rugosidad sea de la serie preferente. Así queda separado lo que una empresa puede elegir (nivel C) de lo que no puede cambiar: las cotas que exige la pieza (nivel A) y la regla de legibilidad.
+
+Hoy el perfil llega a toda la colocación de las placas y al optimizador global. También a lo que es común a todas las familias: estilo de cotas, plantilla, nota y rugosidad generales. En el resto de familias, las filas y los lados los calcula todavía cada constructor; llevarlos al perfil es la etapa 2 de la migración (D1). La Figura 2 muestra la misma placa con los dos perfiles.
+
+![La misma placa sintética (PLA-S-0001) con el perfil por defecto y con el perfil de ejemplo: filas de cotas más juntas y texto del Ø alineado con la directriz. El resto de la acotación es igual: el perfil solo cambia el estilo.](img/2026-10-08_perfil_estilo_placa.png)
+
+## Etapa 2 de la migración: la colocación sale del perfil (E-047)
+
+En las placas, el `Colocador` ya decidía el lado, la fila y la distancia de cada serie, y el perfil llegaba a ellas directamente. En las otras cuatro familias, cada constructor calculaba sus filas con constantes. La etapa 2 de la migración las lleva al perfil:
+
+- **Ejes:** la serie de longitudes pasa por el `Colocador`. El plan de vistas reserva el lado de abajo del alzado para la ranura, el chavetero y el corte A-A, y la serie va arriba con las filas que pida el perfil.
+- **Bridas, casquillos y escuadras:** las filas de las series y las distancias de las cotas sueltas salen del perfil. El lado de cada serie lo sigue fijando la composición de la familia. Depende de dónde están las otras vistas, y cambiarlo sería recomponer la hoja, no cambiar el estilo.
+
+## Medida del tiempo ahorrado (E-048)
+
+La validación humana necesita una medida en minutos, que es también lo que preguntará un cliente: cuánto tiempo le ahorra el sistema. Se definió un protocolo (`docs/PROTOCOLO_MEDIDA_TIEMPO.md`) con estos elementos:
+
+- **Medidas:** tiempo para delinear el plano a mano, tiempo para revisar y corregir el plano generado, y correcciones por tipo.
+- **Diseño cruzado:** la misma persona no delinea y revisa la misma pieza.
+- **Herramienta de cálculo:** da, por familia, el ahorro con su intervalo de confianza del 95 % (bootstrap de piezas) y los planos aceptados sin cambios.
+
+[PENDIENTE: las medidas las harán el autor y los evaluadores (tareas A12 y A7).]
+
+## Aprender el perfil de estilo (E-050)
+
+El aprendizaje automático del TFG se reorientó a aprender el estilo de un autor o de una empresa a partir de unos pocos planos suyos (duda 11). El objetivo que se aprende es el perfil de estilo, un conjunto de siete parámetros legibles, cada uno con su confianza:
+
+- primera fila y paso entre filas;
+- lado preferente de horizontales y de verticales;
+- texto de Ø y radios;
+- tolerancia y rugosidad generales.
+
+Es una elección deliberada frente a un modelo grande: cada empresa aporta pocos planos y tiene que poder revisar y corregir lo aprendido.
+
+**Evidencias.** La huella de cada plano registra, por cada cota lineal:
+
+- la orientación de su línea de cota;
+- la vista a la que pertenece, atribuida por sus anclajes;
+- el lado y la distancia de la línea de cota a la vista;
+- qué lados de esa vista tienen otra vista al lado.
+
+También registra el estilo del texto de Ø y radios, las notas y las rugosidades.
+
+**Estimación.** Las cotas paralelas de cada lado de cada vista se agrupan en filas. De cada serie salen la primera fila, los pasos y un voto de lado. Ese voto solo cuenta si ninguno de los dos lados posibles tiene una vista vecina, porque entonces el lado lo impone la composición y no el estilo. Los parámetros categóricos salen de la mayoría. El resultado se puede cargar directamente en el generador.
+
+## Plano de una pieza que el generador no ha modelado (E-051, E-052, E-056, E-057, E-059)
+
+Para trabajar con piezas de un cliente, el generador tiene que leer de su geometría los parámetros de la familia. Se empezó por los ejes, con reglas geométricas explícitas. El lector toma el eje de revolución del cilindro mayor y clasifica cada cara de la B-rep:
+
+- cilindros coaxiales: tramos, el fondo de una ranura o un agujero interior;
+- planos perpendiculares: hombros y extremos;
+- conos y toros coaxiales: chaflanes y redondeos;
+- chavetero: un fondo plano con dos cilindros de extremo;
+- rosca: la función de rosca de Inventor.
+
+Lo que no encaja se informa como «no reconocido». Con una pieza de terceros se trabaja sobre una copia, que se gira si hace falta para que el eje quede horizontal y el chavetero hacia arriba. El plano se hace con el mismo pipeline que el de las piezas sintéticas, y si queda algo sin reconocer se marca «incompleto» (Figura 3).
+
+Después se añadieron los casquillos (E-052) y las placas (E-056). La placa se lee tal como la dibuja el generador: espesor, rejilla simétrica de 2 × N taladros, agujero central, cajera centrada y radios de esquina. En los taladros roscados, Inventor modela el diámetro menor de la rosca, así que la broca se toma de la información de rosca y no de la geometría. Por último se añadieron las bridas (E-059): disco, cubo, agujero central, taladros equidistantes en una circunferencia primitiva (con su cajeado, si lo tienen) y chaflán exterior. Solo las escuadras quedan sin lector.
+
+**Detección de la familia (E-057).** Para no tener que indicar de qué familia es una pieza, se prueban todos los lectores. Un lector puede «leer» una pieza de otra familia, por ejemplo tomando un taladro de una escuadra como eje de revolución. Para detectarlo se compara el volumen que describen los parámetros leídos con el de la pieza: la lectura solo es plausible si difieren menos de un 25 %. Entre las plausibles gana la que deja menos elementos sin reconocer, y si no hay ninguna, la pieza queda sin familia.
+
+**Complemento de Inventor (V7).** Sobre la detección se montó un complemento mínimo con un botón «Generar plano» en la cinta de piezas. Guarda una copia de la pieza activa, detecta su familia, hace el plano y lo abre junto con su informe de justificación. Está compilado; lo instala el autor, porque cambia la configuración de Inventor. [PENDIENTE: probarlo instalado.]
+
+![Plano generado a partir de la lectura del STEP del eje de acoplamiento de la extrusora Precious Plastic (modelo CC BY-SA 4.0): tramos y chavetero real, no centrado, en el alzado y en el corte A-A. Sus agujeros interiores no los cubre la familia eje, así que el plano queda marcado «incompleto».](img/2026-10-08_eje_leido_precious_plastic.png)
+
+## Datos sintéticos para reconocer elementos (E-053 a E-055)
+
+El reconocimiento de elementos (V9) se entrena solo con piezas propias, así que no hay problemas de licencia. Cada cara de la B-rep se describe con rasgos que no dependen de dónde esté la pieza ni de cómo esté girada (`SyntheticGen --caras`):
+
+- tipo de superficie, área, radios y orientación respecto a la caja de la pieza;
+- convexidad, coaxialidad con el cilindro mayor, aristas, bucles, vecinas por tipo y posición relativa.
+
+La etiqueta es la función de Inventor que creó la cara: base, chaflán, redondeo, taladro, chavetero, ranura o cajera. Se probaron tres fuentes de piezas:
+
+- las 240 piezas de las cinco familias (E-053);
+- piezas **aleatorias**: el modelo de una familia con 1 a 3 elementos de otras (E-054);
+- piezas **genéricas** (E-055), cuya geometría de partida no es ninguna familia:
+  - formas de partida: un prisma (con escalón o resalte), un perfil en L, U o T, o un cuerpo de revolución de 1 a 4 escalones, macizo o hueco, con medidas al azar;
+  - sobre ella se mecanizan de 1 a 4 elementos en caras elegidas al azar;
+  - al final se añaden chaflanes y redondeos en aristas al azar (Figura 4).
+
+Antes de cortar, el generador comprueba que el contorno del elemento cabe en la cara elegida: cada punto del contorno debe coincidir con el punto de la cara más cercano a él. Un elemento que Inventor no acepta se borra y se cuenta como fallido, sin dejar funciones con errores en el árbol. En el lote de 400 piezas genéricas se añadieron 1.323 elementos y se descartó el 11 % de los intentos.
+
+![Doce piezas genéricas (prismas, perfiles y cuerpos de revolución) con las caras coloreadas según su etiqueta: base en gris, chaflán en naranja, redondeo en azul claro, taladro en verde, chavetero en rojo, ranura en rosa y cajera en azul.](img/2026-10-08_piezas_genericas.png)
+

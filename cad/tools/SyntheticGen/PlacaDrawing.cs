@@ -16,7 +16,7 @@ public static class PlacaDrawing
 {
     public static DrawingKit Build(Application app, PartDocument part, PlacaParams p, string id, Action<string> log, NormaDibujo? norma = null)
     {
-        norma ??= NormaDibujo.Defecto;
+        norma ??= Opciones.Perfil.Norma;
         // COMPOSICIÓN (§73–74): vista del espesor debajo de la planta (habitual) o a su derecha. Se evalúan las dos y se
         // elige la que permite la escala normalizada MAYOR; a igual escala, debajo. Con corte A-A (cajera), siempre debajo.
         (List<DimensionIntent> I, List<VistaPlan> P, (double Arriba, double Abajo, double Izquierda, double Derecha) R, double S) Componer(bool derecha)
@@ -205,7 +205,7 @@ public static class PlacaDrawing
                         break;
                     }
                     case TipoCota.Rugosidad when it.Vista == "general":
-                        k.RugosidadGeneral(21.5, 5.6, it.Ra!.Value);
+                        k.RugosidadGeneral(21.5, 5.6, Opciones.Perfil.RugosidadGeneralRa);   // estilo (perfil); la intención trae 3,2
                         creada = k.Records.Any(r => r.Id == "RG");
                         break;
                     case TipoCota.Rugosidad:
@@ -252,8 +252,7 @@ public static class PlacaDrawing
             }
         }
 
-        k.Note(2.5, 4.2, $"Cotas en mm. Escala {DrawingKit.EscalaTexto(s)}. Tolerancias generales UNE-EN 22768-1 (ISO 2768-m).\n" +
-                         $"Plano SINTÉTICO generado automáticamente ({id}) — pendiente de verificación.");
+        k.NotaGeneral(s, id);
         return k;
     }
 }
@@ -275,4 +274,6 @@ public static class Opciones
 {
     /// <summary>--v09: generador anterior (sin capa de intención ni colocación global), para comparaciones A/B.</summary>
     public static bool V09;
+    /// <summary>--perfil &lt;archivo.json&gt;: perfil de estilo de la empresa (V3). Por defecto, el de SyntheticGen 1.0.</summary>
+    public static PerfilEstilo Perfil = PerfilEstilo.Defecto;
 }

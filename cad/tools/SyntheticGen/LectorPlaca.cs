@@ -1,0 +1,212 @@
+using Inventor;
+
+namespace SyntheticGen;
+
+/// <summary>
+/// Lectura de una placa que el generador no ha modelado (V4, E-056), como <see cref="LectorEje"/> y <see cref="LectorCasquillo"/>:
+///  · espesor: la dirección normal a las caras planas mayores;
+///  · rejilla de taladros pasantes de 2 filas × N columnas, simétrica (márgenes iguales a los dos lados y paso constante);
+///  · agujero central pasante en el centro de la placa;
+///  · cajera rectangular centrada, con su profundidad y el radio de sus rincones;
+///  · radio de las cuatro esquinas;
+///  · rosca de los taladros, si el modelo la trae (función de taladro roscado o rosca cosmética; un STEP no la trae).
+/// Devuelve también la orientación (eje del espesor, lado de la cajera y eje de las filas) para que la copia se gire como
+/// espera el builder: espesor en Z con la cajera hacia +Z, filas a lo largo de X y la esquina mínima en el origen.
+/// Lo que no encaja en la familia se informa; nunca se inventa un parámetro.
+/// </summary>
+public static class LectorPlaca
+{
+    /// <param name="Eje">eje del espesor.</param>
+    /// <param name="CajeraHaciaMenos">la cajera se abre hacia el lado negativo del eje del espesor.</param>
+    /// <param name="FilasEn">eje a lo largo del cual van las filas de la rejilla (el builder las quiere a lo largo de X).</param>
+    /// <param name="Minimo">esquina mínima de la caja de la pieza (cm).</param>
+    public sealed record Lectura(PlacaParams? Params, string Eje, IReadOnlyList<string> NoReconocido, IReadOnlyList<string> Avisos,
+        bool CajeraHaciaMenos = false, string FilasEn = "X", double[]? Minimo = null);
+
+    const double Tol = 2e-3;   // cm
+    static double Mm(double cm) => Math.Round(cm * 10, 2);
+
+    public static Lectura Leer(PartDocument part)
+    {
+        var cd = part.ComponentDefinition;
+        var no = new List<string>(); var av = new List<string>();
+        if (cd.SurfaceBodies.Count != 1) return new(null, "?", new[] { $"{cd.SurfaceBodies.Count} sólidos (se espera uno)" }, av);
+        var body = cd.SurfaceBodies[1];
+        var rb = body.RangeBox; var mn = P(rb.MinPoint); var mx = P(rb.MaxPoint);
+
+        // Espesor: normal de la cara plana de mayor área.
+        Face? mayor = null; double aMayor = 0;
+        foreach (Face f in body.Faces) if (f.Geometry is Plane && f.Evaluator.Area > aMayor) { mayor = f; aMayor = f.Evaluator.Area; }
+        if (mayor == null) return new(null, "?", new[] { "sin caras planas" }, av);
+        var nm = V(((Plane)mayor.Geometry).Normal);
+        var k = Enumerable.Range(0, 3).MaxBy(i => Math.Abs(nm[i]));
+        if (Math.Abs(nm[k]) < 0.9999) return new(null, "?", new[] { "la cara mayor no es perpendicular a X, Y ni Z" }, av);
+        var eje = "XYZ"[k].ToString();
+        int a1 = k == 0 ? 1 : 0, a2 = k == 2 ? 1 : 2;     // los dos ejes del plano de la placa, en orden
+        var T = mx[k] - mn[k];
+        bool Paralelo(double[] d) => Math.Abs(Math.Abs(d[k]) - 1) < 1e-4;
+        bool Alineado(double[] d) => d.Count(x => Math.Abs(Math.Abs(x) - 1) < 1e-4) == 1;
+
+        var taladros = new List<(double R, double U, double V, Face F)>();       // pasantes
+        var ciegos = new List<(double R, double U, double V, double A, double B)>(); // cilindros cóncavos que no atraviesan
+        var esquinas = new List<(double R, double U, double V)>();
+        var suelos = new List<(Face F, double Z)>();
+        foreach (Face f in body.Faces)
+        {
+            var fr = f.Evaluator.RangeBox; var fa = P(fr.MinPoint); var fb = P(fr.MaxPoint);
+            switch (f.Geometry)
+            {
+                case Plane pl when Paralelo(V(pl.Normal)):
+                    var z = P(pl.RootPoint)[k];
+                    if (Math.Abs(z - mn[k]) > Tol && Math.Abs(z - mx[k]) > Tol) suelos.Add((f, z));
+                    break;
+                case Plane pl when Alineado(V(pl.Normal)): break;          // cantos de la placa y paredes de la cajera
+                case Cylinder c when Paralelo(V(c.AxisVector)):
+                {
+                    var bp = P(c.BasePoint);
+                    var conv = Convexidad(f, bp, V(c.AxisVector));
+                    if (conv > 0) esquinas.Add((c.Radius, bp[a1], bp[a2]));
+                    else if (fa[k] - mn[k] < Tol && mx[k] - fb[k] < Tol) taladros.Add((c.Radius, bp[a1], bp[a2], f));
+                    else ciegos.Add((c.Radius, bp[a1], bp[a2], fa[k], fb[k]));
+                    break;
+                }
+                default:
+                    no.Add($"{Tipo(f.Geometry)} en ({Mm(fa[a1] - mn[a1])}–{Mm(fb[a1] - mn[a1])}, {Mm(fa[a2] - mn[a2])}–{Mm(fb[a2] - mn[a2])}) mm");
+                    break;
+            }
+        }
+        double L1 = mx[a1] - mn[a1], L2 = mx[a2] - mn[a2];
+        double c1 = (mn[a1] + mx[a1]) / 2, c2 = (mn[a2] + mx[a2]) / 2;
+
+        // Taladros pasantes: el central (en el centro de la placa) y la rejilla (el grupo de radio con más taladros).
+        double? dc = null;
+        var central = taladros.Where(t => Math.Abs(t.U - c1) < Tol && Math.Abs(t.V - c2) < Tol).ToList();
+        if (central.Count == 1) dc = Mm(2 * central[0].R);
+        var resto = taladros.Except(central).ToList();
+        if (resto.Count == 0) return new(null, eje, no.Append("sin rejilla de taladros (la familia placa la necesita)").ToList(), av);
+        var grupos = resto.GroupBy(t => Math.Round(t.R, 4)).OrderByDescending(g => g.Count()).ToList();
+        var rej = grupos[0].ToList();
+        foreach (var g in grupos.Skip(1)) foreach (var t in g) no.Add($"taladro Ø{Mm(2 * t.R)} en ({Mm(t.U - mn[a1])}, {Mm(t.V - mn[a2])}) mm fuera de la rejilla");
+        var us = Distintos(rej.Select(t => t.U)); var vs = Distintos(rej.Select(t => t.V));
+        // Filas: el eje con dos coordenadas distintas. Con 2 × 2 se deja la orientación como está (filas a lo largo de a1).
+        string filasEn; List<double> cols, filas; double largo, ancho, lo1, lo2;
+        if (vs.Count == 2 && us.Count >= 2) { filasEn = "XYZ"[a1].ToString(); cols = us; filas = vs; largo = L1; ancho = L2; lo1 = mn[a1]; lo2 = mn[a2]; }
+        else if (us.Count == 2 && vs.Count >= 2) { filasEn = "XYZ"[a2].ToString(); cols = vs; filas = us; largo = L2; ancho = L1; lo1 = mn[a2]; lo2 = mn[a1]; }
+        else return new(null, eje, no.Append($"los {rej.Count} taladros de Ø{Mm(2 * rej[0].R)} no forman una rejilla de 2 filas").ToList(), av);
+        if (rej.Count != cols.Count * 2) return new(null, eje, no.Append($"rejilla incompleta: {rej.Count} taladros para {cols.Count} × 2 posiciones").ToList(), av);
+        var pasos = cols.Zip(cols.Skip(1), (x, y) => y - x).ToList();
+        if (pasos.Any(p => Math.Abs(p - pasos[0]) > Tol)) return new(null, eje, no.Append("columnas de la rejilla con pasos distintos").ToList(), av);
+        double mX = cols[0] - lo1, mXd = lo1 + largo - cols[^1], mY = filas[0] - lo2, mYd = lo2 + ancho - filas[1];
+        if (Math.Abs(mX - mXd) > Tol || Math.Abs(mY - mYd) > Tol)
+            return new(null, eje, no.Append($"rejilla no centrada (márgenes {Mm(mX)}/{Mm(mXd)} y {Mm(mY)}/{Mm(mYd)} mm)").ToList(), av);
+
+        // Rosca: función de taladro roscado o rosca cosmética sobre las caras de la rejilla.
+        string? rosca = null; double? broca = null;
+        var carasRej = new HashSet<Face>(rej.Select(t => t.F));
+        try
+        {
+            foreach (HoleFeature h in cd.Features.HoleFeatures)
+                if (h.Tapped && h.Faces.Cast<Face>().Any(carasRej.Contains))
+                {
+                    // El taladro roscado se modela con el diámetro menor de la rosca; el parámetro de la familia es la broca.
+                    var ti = (HoleTapInfo)h.TapInfo;
+                    rosca = Designacion(ti.ThreadDesignation);
+                    if (ti.TapDrillDiameter is double bd && bd > 0) broca = Math.Round(bd, 2);
+                }
+            if (rosca == null)
+                foreach (ThreadFeature th in cd.Features.ThreadFeatures)
+                    if (th.Faces.Cast<Face>().Any(carasRej.Contains))
+                        rosca = Designacion(((ThreadInfo)th.ThreadInfo).ThreadDesignation);
+        }
+        catch { av.Add("no se pudo consultar la rosca de los taladros"); }
+
+        // Cajera: un único suelo intermedio, centrado; su caja da largo y ancho, la profundidad se mide desde la cara de entrada.
+        double? cl = null, cw = null, cp = null, cr = null; var haciaMenos = false;
+        if (suelos.Count > 1) no.Add($"{suelos.Count} suelos intermedios (la familia admite una cajera)");
+        if (suelos.Count >= 1)
+        {
+            var (fs, zs) = suelos[0];
+            var sr = fs.Evaluator.RangeBox; var sa = P(sr.MinPoint); var sb = P(sr.MaxPoint);
+            var n = Normal(fs);
+            haciaMenos = n[k] < 0;
+            var dCentro = Math.Abs((sa[a1] + sb[a1]) / 2 - c1) + Math.Abs((sa[a2] + sb[a2]) / 2 - c2);
+            if (dCentro > Tol) no.Add("cajera no centrada en la placa");
+            else
+            {
+                var lc1 = sb[a1] - sa[a1]; var lc2 = sb[a2] - sa[a2];
+                (cl, cw) = filasEn == "XYZ"[a1].ToString() ? (Mm(lc1), Mm(lc2)) : (Mm(lc2), Mm(lc1));
+                cp = Mm(haciaMenos ? zs - mn[k] : mx[k] - zs);
+                var rincones = ciegos.Where(c => Math.Abs(c.A - Math.Min(zs, haciaMenos ? mn[k] : mx[k])) < Tol || Math.Abs(c.B - Math.Max(zs, haciaMenos ? mn[k] : mx[k])) < Tol).ToList();
+                var radios = Distintos(rincones.Select(c => c.R));
+                if (radios.Count == 1 && rincones.Count == 4) cr = Mm(radios[0]);
+                else if (rincones.Count > 0) no.Add($"{rincones.Count} rincones de cajera con {radios.Count} radios (se esperan 4 iguales)");
+                ciegos = ciegos.Except(rincones).ToList();
+            }
+        }
+        foreach (var c in ciegos) no.Add($"taladro ciego Ø{Mm(2 * c.R)} en ({Mm(c.U - mn[a1])}, {Mm(c.V - mn[a2])}) mm");
+
+        // Radio de esquina: cuatro cilindros convexos iguales, cada uno tangente a dos cantos.
+        double? re = null;
+        if (esquinas.Count > 0)
+        {
+            var radios = Distintos(esquinas.Select(e => e.R));
+            var enEsquina = esquinas.All(e => (Math.Abs(e.U - mn[a1] - e.R) < Tol || Math.Abs(mx[a1] - e.U - e.R) < Tol)
+                                           && (Math.Abs(e.V - mn[a2] - e.R) < Tol || Math.Abs(mx[a2] - e.V - e.R) < Tol));
+            if (esquinas.Count == 4 && radios.Count == 1 && enEsquina) re = Mm(radios[0]);
+            else no.Add($"{esquinas.Count} redondeos exteriores con {radios.Count} radios (se esperan 4 esquinas iguales)");
+        }
+
+        if (rosca == null && System.IO.Path.GetExtension(part.FullFileName).ToLowerInvariant() is ".stp" or ".step")
+            av.Add("un STEP no trae las roscas: comprobar si los taladros de la rejilla son roscados");
+        var p = new PlacaParams(Mm(largo), Mm(ancho), Mm(T), cols.Count, Mm(mX), Mm(pasos.Count > 0 ? pasos[0] : 0), Mm(mY),
+            broca ?? Mm(2 * rej[0].R), dc, cl, cw, cp, re, cr, rosca);
+        return new(p, eje, no, av, haciaMenos, filasEn, mn);
+    }
+
+    /// <summary>«M8x1.25» → «M8» (el generador guarda la métrica; el paso grueso sale de ella).</summary>
+    static string Designacion(string d)
+    {
+        var x = d.IndexOfAny(new[] { 'x', 'X', '×' });
+        return (x > 0 ? d[..x] : d).Trim();
+    }
+
+    /// <summary>+1 si la cara cilíndrica es convexa (la normal apunta hacia fuera del eje), −1 si es cóncava.</summary>
+    static int Convexidad(Face f, double[] bp, double[] dir)
+    {
+        try
+        {
+            var pr = f.Evaluator.ParamRangeRect;
+            double[] prm = { (pr.MinPoint.X + pr.MaxPoint.X) / 2, (pr.MinPoint.Y + pr.MaxPoint.Y) / 2 };
+            double[] pt = new double[3], nr = new double[3];
+            f.Evaluator.GetPointAtParam(ref prm, ref pt);
+            f.Evaluator.GetNormal(ref prm, ref nr);
+            var v = Enumerable.Range(0, 3).Select(i => pt[i] - bp[i]).ToArray();
+            var t = Enumerable.Range(0, 3).Sum(i => v[i] * dir[i]);
+            return Math.Sign(Enumerable.Range(0, 3).Sum(i => (v[i] - t * dir[i]) * nr[i]));
+        }
+        catch { return 0; }
+    }
+
+    static double[] Normal(Face f)
+    {
+        var pr = f.Evaluator.ParamRangeRect;
+        double[] prm = { (pr.MinPoint.X + pr.MaxPoint.X) / 2, (pr.MinPoint.Y + pr.MaxPoint.Y) / 2 }, nr = new double[3];
+        f.Evaluator.GetNormal(ref prm, ref nr);
+        return nr;
+    }
+
+    static List<double> Distintos(IEnumerable<double> xs)
+    {
+        var l = new List<double>();
+        foreach (var x in xs.OrderBy(x => x)) if (l.Count == 0 || x - l[^1] > Tol) l.Add(x);
+        return l;
+    }
+
+    static string Tipo(object g) => g switch
+    {
+        Cylinder => "cilindro no perpendicular a la placa", Cone => "cono", Plane => "plano inclinado",
+        Torus => "toro", Sphere => "esfera", _ => "superficie libre",
+    };
+    static double[] V(UnitVector u) => new[] { u.X, u.Y, u.Z };
+    static double[] P(Point p) => new[] { p.X, p.Y, p.Z };
+}

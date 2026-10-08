@@ -1,0 +1,859 @@
+{
+ "pieza": "EJE-S-0001",
+ "familia": "Eje escalonado",
+ "generador": "SyntheticGen 1.0 (2026-09-30)",
+ "fecha": "2026-10-06T12:49:27",
+ "sintetico": true,
+ "verificado_por_humano": false,
+ "hoja": {
+  "formato": "A3",
+  "ancho_cm": 42,
+  "alto_cm": 29.7
+ },
+ "vistas": [
+  {
+   "rol": "alzado",
+   "corte": false,
+   "motivo": "vista principal de la familia (§6)"
+  },
+  {
+   "rol": "corte A-A",
+   "corte": true,
+   "motivo": "exigida por D3, S3, K3, K4"
+  }
+ ],
+ "escalas": [
+  1
+ ],
+ "cotas": [
+  {
+   "id": "L1",
+   "texto": "5,5",
+   "tipo": "lineal",
+   "elemento": "ranura DIN 471 (situación)",
+   "vista": "alzado",
+   "zona": "superior",
+   "valor_esperado_mm": 5.5,
+   "valor_medido_mm": 5.5,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 5,5 mm = esperada",
+   "regla": "R-E3",
+   "regla_texto": "Longitudes en paralelo desde la cara izquierda (hombros, ranuras y longitud total)",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "C",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 5,5 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": []
+  },
+  {
+   "id": "L2",
+   "texto": "55",
+   "tipo": "lineal",
+   "elemento": "hombro en x=55",
+   "vista": "alzado",
+   "zona": "superior",
+   "valor_esperado_mm": 55,
+   "valor_medido_mm": 55,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 55 mm = esperada",
+   "regla": "R-E3",
+   "regla_texto": "Longitudes en paralelo desde la cara izquierda (hombros, ranuras y longitud total)",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "C",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 55 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": [
+    "Columna con familias mezcladas (LinealVertical+LinealHorizontal): 'Ø20', '55' — un delineante las agruparía por tipo (PRO-03/04)."
+   ]
+  },
+  {
+   "id": "L3",
+   "texto": "120",
+   "tipo": "lineal",
+   "elemento": "hombro en x=120",
+   "vista": "alzado",
+   "zona": "superior",
+   "valor_esperado_mm": 120,
+   "valor_medido_mm": 120,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 120 mm = esperada",
+   "regla": "R-E3",
+   "regla_texto": "Longitudes en paralelo desde la cara izquierda (hombros, ranuras y longitud total)",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "C",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 120 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": [
+    "Auxiliar de '120' de 12,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05)."
+   ]
+  },
+  {
+   "id": "L4",
+   "texto": "175",
+   "tipo": "lineal",
+   "elemento": "hombro en x=175",
+   "vista": "alzado",
+   "zona": "superior",
+   "valor_esperado_mm": 175,
+   "valor_medido_mm": 175,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 175 mm = esperada",
+   "regla": "R-E3",
+   "regla_texto": "Longitudes en paralelo desde la cara izquierda (hombros, ranuras y longitud total)",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "C",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 175 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": [
+    "Auxiliar de '175' de 17,5 cm (> 10) — la cota vive lejos de su elemento (PRO-05)."
+   ]
+  },
+  {
+   "id": "L5",
+   "texto": "255",
+   "tipo": "lineal",
+   "elemento": "longitud total",
+   "vista": "alzado",
+   "zona": "superior",
+   "valor_esperado_mm": 255,
+   "valor_medido_mm": 255,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 255 mm = esperada",
+   "regla": "R-E3",
+   "regla_texto": "Longitudes en paralelo desde la cara izquierda (hombros, ranuras y longitud total)",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "C",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 255 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": [
+    "Auxiliar de '255' de 25,5 cm (> 10) — la cota vive lejos de su elemento (PRO-05)."
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Ø20",
+   "tipo": "lineal",
+   "elemento": "tramo 1 (cilindro Ø20)",
+   "vista": "alzado",
+   "zona": "interior",
+   "valor_esperado_mm": 20,
+   "valor_medido_mm": 20,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 20 mm = esperada",
+   "regla": "R-E2",
+   "regla_texto": "Diámetro de cada tramo en la vista longitudinal, con símbolo Ø",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 20 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": [
+    "Columna con familias mezcladas (LinealVertical+LinealHorizontal): 'Ø20', '55' — un delineante las agruparía por tipo (PRO-03/04)."
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Ø30",
+   "tipo": "lineal",
+   "elemento": "tramo 2 (cilindro Ø30)",
+   "vista": "alzado",
+   "zona": "interior",
+   "valor_esperado_mm": 30,
+   "valor_medido_mm": 30,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 30 mm = esperada",
+   "regla": "R-E2",
+   "regla_texto": "Diámetro de cada tramo en la vista longitudinal, con símbolo Ø",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 30 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": []
+  },
+  {
+   "id": "D4",
+   "texto": "Ø15",
+   "tipo": "lineal",
+   "elemento": "tramo 4 (cilindro Ø15)",
+   "vista": "alzado",
+   "zona": "interior",
+   "valor_esperado_mm": 15,
+   "valor_medido_mm": 15,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 15 mm = esperada",
+   "regla": "R-E2",
+   "regla_texto": "Diámetro de cada tramo en la vista longitudinal, con símbolo Ø",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 15 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": []
+  },
+  {
+   "id": "C1",
+   "texto": "0,5×45°",
+   "tipo": "nota",
+   "elemento": "chaflán extremo izquierdo",
+   "vista": "alzado",
+   "zona": "superior-izquierda",
+   "valor_esperado_mm": 0.5,
+   "valor_medido_mm": 0.5,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 0,5 mm = esperada",
+   "regla": "R-E4",
+   "regla_texto": "Chaflanes de los extremos por nota «c×45°»",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 0,5 mm = esperada"
+   ],
+   "movida_mm": null,
+   "avisos": []
+  },
+  {
+   "id": "C2",
+   "texto": "0,5×45°",
+   "tipo": "nota",
+   "elemento": "chaflán extremo derecho",
+   "vista": "alzado",
+   "zona": "derecha",
+   "valor_esperado_mm": 0.5,
+   "valor_medido_mm": 0.5,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 0,5 mm = esperada",
+   "regla": "R-E4",
+   "regla_texto": "Chaflanes de los extremos por nota «c×45°»",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 0,5 mm = esperada"
+   ],
+   "movida_mm": null,
+   "avisos": []
+  },
+  {
+   "id": "R1",
+   "texto": "R0,5",
+   "tipo": "radio",
+   "elemento": "redondeo del escalón 1",
+   "vista": "alzado",
+   "zona": "superior",
+   "valor_esperado_mm": 0.5,
+   "valor_medido_mm": 0.5,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 0,5 mm = esperada",
+   "regla": "R-E5",
+   "regla_texto": "Radios de acuerdo de los rincones con R",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 0,5 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": [
+    "Columna con familias mezcladas (Radial+LinealHorizontal): 'R0,5', '6' — un delineante las agruparía por tipo (PRO-03/04)."
+   ]
+  },
+  {
+   "id": "R2",
+   "texto": "R0,5",
+   "tipo": "radio",
+   "elemento": "redondeo del escalón 2",
+   "vista": "alzado",
+   "zona": "superior",
+   "valor_esperado_mm": 0.5,
+   "valor_medido_mm": 0.5,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 0,5 mm = esperada",
+   "regla": "R-E5",
+   "regla_texto": "Radios de acuerdo de los rincones con R",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 0,5 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": [
+    "Columna con familias mezcladas (Radial+LinealHorizontal): 'R0,5', '6' — un delineante las agruparía por tipo (PRO-03/04)."
+   ]
+  },
+  {
+   "id": "R3",
+   "texto": "R0,5",
+   "tipo": "radio",
+   "elemento": "redondeo del escalón 3",
+   "vista": "alzado",
+   "zona": "superior",
+   "valor_esperado_mm": 0.5,
+   "valor_medido_mm": 0.5,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 0,5 mm = esperada",
+   "regla": "R-E5",
+   "regla_texto": "Radios de acuerdo de los rincones con R",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 0,5 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": [
+    "Columna con familias mezcladas (Radial+LinealHorizontal): 'R0,5', '6' — un delineante las agruparía por tipo (PRO-03/04)."
+   ]
+  },
+  {
+   "id": "G1",
+   "texto": "1,3",
+   "tipo": "lineal",
+   "elemento": "ranura DIN 471 (ancho m)",
+   "vista": "alzado",
+   "zona": "inferior",
+   "valor_esperado_mm": 1.3,
+   "valor_medido_mm": 1.3,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 1,3 mm = esperada",
+   "regla": "R-E9",
+   "regla_texto": "Ranura para anillo elástico: situación en la serie de longitudes, ancho m y Ø de fondo d2",
+   "norma": "DIN 471",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Funcional",
+   "prioridad": "P0",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 1,3 mm = esperada"
+   ],
+   "movida_mm": 4,
+   "avisos": [
+    "Columna con familias mezcladas (LinealHorizontal+LinealVertical): '1,3', 'Ø19' — un delineante las agruparía por tipo (PRO-03/04)."
+   ]
+  },
+  {
+   "id": "G2",
+   "texto": "Ø19",
+   "tipo": "lineal",
+   "elemento": "ranura DIN 471 (Ø de fondo d2)",
+   "vista": "alzado",
+   "zona": "interior",
+   "valor_esperado_mm": 19,
+   "valor_medido_mm": 19,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 19 mm = esperada",
+   "regla": "R-E9",
+   "regla_texto": "Ranura para anillo elástico: situación en la serie de longitudes, ancho m y Ø de fondo d2",
+   "norma": "DIN 471",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Funcional",
+   "prioridad": "P0",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 19 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": [
+    "Columna con familias mezcladas (LinealHorizontal+LinealVertical): '1,3', 'Ø19' — un delineante las agruparía por tipo (PRO-03/04)."
+   ]
+  },
+  {
+   "id": "K1",
+   "texto": "28",
+   "tipo": "lineal",
+   "elemento": "chavetero (longitud)",
+   "vista": "alzado",
+   "zona": "inferior",
+   "valor_esperado_mm": 28,
+   "valor_medido_mm": 28,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 28 mm = esperada",
+   "regla": "R-E6",
+   "regla_texto": "Chavetero: longitud y situación en la vista principal; ancho b y profundidad como d − t1 en el corte A-A",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "C",
+    "colocacion": "C"
+   },
+   "importancia": "Funcional",
+   "prioridad": "P0",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 28 mm = esperada"
+   ],
+   "movida_mm": 4,
+   "avisos": []
+  },
+  {
+   "id": "K2",
+   "texto": "133,5",
+   "tipo": "lineal",
+   "elemento": "chavetero (situación)",
+   "vista": "alzado",
+   "zona": "inferior",
+   "valor_esperado_mm": 133.5,
+   "valor_medido_mm": 133.5,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 133,5 mm = esperada",
+   "regla": "R-E6",
+   "regla_texto": "Chavetero: longitud y situación en la vista principal; ancho b y profundidad como d − t1 en el corte A-A",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "C",
+    "colocacion": "C"
+   },
+   "importancia": "Funcional",
+   "prioridad": "P0",
+   "historial": [
+    "Candidata→Aceptada: vista natural «alzado»",
+    "Aceptada→Colocada: creada en «alzado»",
+    "Colocada→Validada: medida en el modelo 133,5 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": []
+  },
+  {
+   "id": "K3",
+   "texto": "6",
+   "tipo": "lineal",
+   "elemento": "chavetero (ancho, chaveta 6×3,5)",
+   "vista": "corte A-A",
+   "zona": "superior",
+   "valor_esperado_mm": 6,
+   "valor_medido_mm": 6,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 6 mm = esperada",
+   "regla": "R-E6",
+   "regla_texto": "Chavetero: longitud y situación en la vista principal; ancho b y profundidad como d − t1 en el corte A-A",
+   "norma": "DIN 6885-1 / UNE 17102-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Funcional",
+   "prioridad": "P0",
+   "historial": [
+    "Candidata→Aceptada: vista natural «corte A-A»",
+    "Aceptada→Colocada: creada en «corte A-A»",
+    "Colocada→Validada: medida en el modelo 6 mm = esperada"
+   ],
+   "movida_mm": 8.9,
+   "avisos": [
+    "Columna con familias mezcladas (Radial+LinealHorizontal): 'R0,5', '6' — un delineante las agruparía por tipo (PRO-03/04)."
+   ]
+  },
+  {
+   "id": "D3",
+   "texto": "Ø20",
+   "tipo": "diametro",
+   "elemento": "tramo 3 (cilindro Ø20, con chavetero)",
+   "vista": "corte A-A",
+   "zona": "inferior-izquierda",
+   "valor_esperado_mm": 20,
+   "valor_medido_mm": 20,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 20 mm = esperada",
+   "regla": "R-E2b",
+   "regla_texto": "El Ø del tramo con chavetero (y su ajuste) se acota en el corte A-A, donde se ve como circunferencia. En la vista principal ese tramo concentra la línea de corte y las cotas del chavetero (v0.8; especificación §46)",
+   "norma": "UNE-EN ISO 129-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Fabricacion",
+   "prioridad": "P1",
+   "historial": [
+    "Candidata→Aceptada: vista natural «corte A-A»",
+    "Aceptada→Colocada: creada en «corte A-A»",
+    "Colocada→Validada: medida en el modelo 20 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": [
+    "La línea de la cota 'n20' cruza la de '16,5'."
+   ]
+  },
+  {
+   "id": "S3",
+   "texto": "Ra 0,8",
+   "tipo": "rugosidad",
+   "elemento": "asiento h6 del tramo 3",
+   "vista": "corte A-A",
+   "zona": "izquierda",
+   "valor_esperado_mm": 0.8,
+   "valor_medido_mm": 0.8,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 0,8 mm = esperada",
+   "regla": "R-G2",
+   "regla_texto": "Superficies con ajuste: Ra 0,8 en asientos h6 de ejes y agujeros de casquillos; Ra 1,6 en agujeros H7 de bridas y placas. Si la vista principal está saturada (asiento con chavetero), se indica en el corte A-A",
+   "norma": "UNE-EN ISO 1302",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
+   "niveles": {
+    "existencia": "B",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Funcional",
+   "prioridad": "P0",
+   "historial": [
+    "Candidata→Aceptada: vista natural «corte A-A»",
+    "Aceptada→Colocada: creada en «corte A-A»",
+    "Colocada→Validada: medida en el modelo 0,8 mm = esperada"
+   ],
+   "movida_mm": null,
+   "avisos": []
+  },
+  {
+   "id": "K4",
+   "texto": "16,5",
+   "tipo": "lineal",
+   "elemento": "chavetero (profundidad: d − t1, t1 = 3,5)",
+   "vista": "corte A-A",
+   "zona": "derecha",
+   "valor_esperado_mm": 16.5,
+   "valor_medido_mm": 16.5,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 16,5 mm = esperada",
+   "regla": "R-E6",
+   "regla_texto": "Chavetero: longitud y situación en la vista principal; ancho b y profundidad como d − t1 en el corte A-A",
+   "norma": "DIN 6885-1 / UNE 17102-1",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Valores de tabla normalizada (DIN/ISO) aplicados por el generador; regla de presentación heurística",
+   "niveles": {
+    "existencia": "A",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Funcional",
+   "prioridad": "P0",
+   "historial": [
+    "Candidata→Aceptada: vista natural «corte A-A»",
+    "Aceptada→Colocada: creada en «corte A-A»",
+    "Colocada→Validada: medida en el modelo 16,5 mm = esperada"
+   ],
+   "movida_mm": 0,
+   "avisos": [
+    "La línea de la cota 'n20' cruza la de '16,5'."
+   ]
+  },
+  {
+   "id": "RG",
+   "texto": "Ra 3,2 (general)",
+   "tipo": "rugosidad",
+   "elemento": "resto de superficies",
+   "vista": "general",
+   "zona": null,
+   "valor_esperado_mm": 3.2,
+   "valor_medido_mm": 3.2,
+   "medida_ok": true,
+   "estado": "Validada",
+   "motivo": "medida en el modelo 3,2 mm = esperada",
+   "regla": "R-G1",
+   "regla_texto": "Rugosidad general Ra 3,2 junto al cuadro de rotulación, con el símbolo entre paréntesis («resto de superficies»)",
+   "norma": "UNE-EN ISO 1302",
+   "apartado": null,
+   "contrastada": false,
+   "fuente": "Heurística del generador basada en principios UNE-EN ISO (texto de la norma no contrastado)",
+   "niveles": {
+    "existencia": "B",
+    "representacion": "B",
+    "vista": "B",
+    "referencia": "B",
+    "colocacion": "C"
+   },
+   "importancia": "Informativa",
+   "prioridad": "P3",
+   "historial": [
+    "Candidata→Aceptada: anotación general de la hoja",
+    "Aceptada→Colocada: creada en «general»",
+    "Colocada→Validada: medida en el modelo 3,2 mm = esperada"
+   ],
+   "movida_mm": null,
+   "avisos": []
+  }
+ ],
+ "resumen": {
+  "cotas": 22,
+  "medidas_en_modelo": 22,
+  "reglas": 9,
+  "reglas_contrastadas": 0,
+  "decisiones_de_estilo": 29,
+  "qa_puntuacion": 98,
+  "qa_errores": 0,
+  "qa_avisos": 8,
+  "violaciones_duras": 0,
+  "conflictos_sin_resolver": 0,
+  "scorecard": {
+   "completitud_pct": "100.0",
+   "correccion_geom_pct": "100.0",
+   "redundancia": "0",
+   "duplicados": "0",
+   "texto_sobre_linea": "0",
+   "solape": "0",
+   "cruce_linea": "1",
+   "fuera_de_hoja": "0"
+  },
+  "nota": "Sin incidencias graves"
+ },
+ "avisos_qa": [
+  "Warning/cruce-linea: La línea de la cota 'n20' cruza la de '16,5'.",
+  "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealHorizontal+LinealVertical): '1,3', 'Ø19' — un delineante las agruparía por tipo (PRO-03/04).",
+  "Warning/pro-agrupacion-familias: Columna con familias mezcladas (LinealVertical+LinealHorizontal): 'Ø20', '55' — un delineante las agruparía por tipo (PRO-03/04).",
+  "Warning/pro-agrupacion-familias: Columna con familias mezcladas (Radial+LinealHorizontal): 'R0,5', '6' — un delineante las agruparía por tipo (PRO-03/04).",
+  "Warning/pro-estilo-lineas: Auxiliar de '120' de 12,0 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
+  "Warning/pro-estilo-lineas: Auxiliar de '175' de 17,5 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
+  "Warning/pro-estilo-lineas: Auxiliar de '255' de 25,5 cm (> 10) — la cota vive lejos de su elemento (PRO-05).",
+  "Warning/pro-estilo-lineas: … y 1 caso(s) más de pro-estilo-lineas."
+ ]
+}

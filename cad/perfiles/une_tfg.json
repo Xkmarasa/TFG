@@ -1,0 +1,16 @@
+{
+  "Nombre": "UNE-EN ISO (TFG, SyntheticGen 1.0)",
+  "Descripcion": "Perfil por defecto del generador: reproduce exactamente SyntheticGen 1.0. Criterios en docs/criterios_acotacion_sinteticos.md.",
+  "Norma": {
+    "PrimeraFilaCm": 1.2,
+    "PasoFilaCm": 0.8,
+    "LadoHorizontales": "Abajo",
+    "LadoVerticales": "Derecha",
+    "SeparacionMinTextoCm": 0.2,
+    "MargenRadialCm": 1.3
+  },
+  "TextoRadialHorizontal": true,
+  "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-m)",
+  "RugosidadGeneralRa": 3.2,
+  "Plantilla": null
+}

@@ -2629,6 +2629,1007 @@
         "https://www.hanomi.ai/blog/ai-that-learns-your-drafting-standards"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-045",
+      "fecha": "2026-10-07",
+      "titulo": "Informe de justificación por plano (V2) y catálogo de reglas con su norma (D3)",
+      "fase": "Desarrollo — explicabilidad",
+      "contexto": "Primera tarea del orden de trabajo de E-044: un informe que diga, para cada cota de un plano, por qué está, con qué regla y norma, con qué nivel se ha tomado cada decisión y si su valor es correcto. Es la explicabilidad que el TFG defiende y, a la vez, lo que distingue al sistema de las herramientas comerciales (E-044). Los datos ya estaban en pieza.json: regla, norma, fuente de la regla, niveles de decisión, valor medido en el modelo, historial de estados, motivo de cada vista y QA.",
+      "pasos": [
+        "Catálogo de reglas (D3, parte estructural): scripts/informes/catalogo_reglas.py lee las tablas de reglas de docs/criterios_acotacion_sinteticos.md y las normas que cada regla registra en las cotas del dataset, y escribe docs/normativa/catalogo_reglas.json. Son 38 reglas con familia, descripción, normas, fuente (heurística, tabla normalizada o mixta) y número de cotas en el dataset.",
+        "Cada regla lleva también los campos apartado, contrastada y nota_contraste. Los completa el autor al contrastar la regla con el texto de la norma en AENORmás (tarea A4). El script los conserva al regenerar el catálogo y nunca los inventa.",
+        "Informe (V2): src/drawing_ai/informes/justificacion.py construye el informe de un plano y lo escribe en HTML (para leerlo e imprimirlo) y en JSON (para otras herramientas). El HTML es un solo archivo, sin dependencias.",
+        "Contenido del informe de un plano:",
+        "- nota global y resumen: cotas medidas en el modelo, puntuación de calidad, infracciones de la regla de legibilidad, reglas contrastadas y número de decisiones de estilo;",
+        "- vistas y por qué está cada una;",
+        "- por cada cota: texto, elemento, regla con su descripción, norma con su apartado (o «pendiente de contraste»), niveles A/B/C de sus cinco decisiones (existencia, representación, vista, referencia y colocación), vista y zona, comprobación en el modelo, avisos del QA que la afectan e historial de estados;",
+        "- la calidad del plano según el validador A (scorecard) y la lista de avisos del QA.",
+        "Script scripts/informes/informe_justificacion.py: genera los informes de un plano, de una carpeta o del dataset entero en output/informes, con un índice. En experiments/informe_justificacion/ se guardan dos ejemplos (EJE-S-0001 y PLA-S-0050).",
+        "Figura: docs/memoria/img/2026-10-07_informe_justificacion.png."
+      ],
+      "decisiones": [
+        {
+          "decision": "Generar el informe a partir de pieza.json, sin tocar el generador.",
+          "justificacion": "Los datos ya existían; el informe solo los hace legibles. Así no hace falta repetir el A/B del generador y el informe sirve igual para los 240 planos actuales."
+        },
+        {
+          "decision": "El apartado de la norma sale como «pendiente de contraste» mientras el autor no lo anote en el catálogo.",
+          "justificacion": "Las reglas son heurísticas basadas en principios UNE-EN ISO (así lo registra el propio pieza.json). Afirmar un apartado sin haber leído la norma sería inventar una referencia."
+        },
+        {
+          "decision": "La nota «Revisar» la deciden las infracciones graves: textos sobre líneas, solapes, cotas fuera de la hoja, infracciones de la regla dura de legibilidad, errores del QA o cotas sin medir. Las cotas duplicadas no cuentan.",
+          "justificacion": "En las escuadras, las duplicadas son el falso positivo documentado del validador (situación Z en dos vistas). Con ellas, 10 escuadras correctas salían como «Revisar»."
+        },
+        {
+          "decision": "Mostrar los niveles de cada decisión por separado y contar las de nivel C.",
+          "justificacion": "Separa lo que exige la pieza o la norma de lo que es estilo de la empresa. Las decisiones de nivel C son las que el perfil de estilo (V3, siguiente tarea) debe poder configurar."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El texto de las cotas diametrales se guarda como «n20», porque Inventor escribe el símbolo Ø con la fuente GDT.",
+          "solucion": "El informe lo muestra como «Ø20», pero empareja los avisos del QA con el texto original, que es el que usa el QA."
+        },
+        {
+          "problema": "En pantallas estrechas, la tabla de cotas desbordaba la página.",
+          "solucion": "Cada tabla va en un contenedor con su propio desplazamiento horizontal."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Informes de los 240 planos del dataset.",
+          "resultado": "Las 3.145 cotas aparecen medidas en el modelo. Hay 5 planos con nota «Revisar» (BRI-S-0011, EJE-S-0034, PLA-S-0050, PLA-S-0059 y PLA-S-0068): son los 5 con un texto sobre una línea que ya estaban identificados (E-031). Los otros 235 salen «Sin incidencias graves». Ningún apartado de norma está contrastado todavía (0 de 38 reglas)."
+        },
+        {
+          "prueba": "Revisión del informe de EJE-S-0001 en el navegador.",
+          "resultado": "22 de 22 cotas medidas, calidad 98 con 8 avisos de estilo y 29 decisiones de nivel C. Cada aviso del QA aparece junto a la cota a la que afecta, por ejemplo las líneas auxiliares largas de la serie de longitudes."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Python 31/31: 5 nuevas (niveles, reglas y avisos; nota «Revisar»; escape del HTML y apartado pendiente; utilidades; el catálogo conserva lo que el autor ya ha contrastado)."
+        }
+      ],
+      "referencias": [
+        "src/drawing_ai/informes/justificacion.py",
+        "scripts/informes/informe_justificacion.py",
+        "scripts/informes/catalogo_reglas.py",
+        "docs/normativa/catalogo_reglas.json",
+        "experiments/informe_justificacion/",
+        "tests/test_informe_justificacion.py",
+        "docs/PLAN_COMERCIAL.md (V2, D3)"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-07_informe_justificacion.png",
+          "pie": "Informe de justificación del plano sintético EJE-S-0001: resumen, vistas con su motivo y, por cada cota, regla, norma (apartado pendiente de contraste), niveles A/B/C de sus decisiones y comprobación en el modelo."
+        }
+      ]
+    },
+    {
+      "id": "E-046",
+      "fecha": "2026-10-08",
+      "titulo": "Perfil de estilo de empresa como configuración (V3)",
+      "fase": "Desarrollo — estilo configurable",
+      "contexto": "Segunda tarea del orden de trabajo de E-044. Las decisiones de nivel C (estilo) estaban repartidas como constantes en el código: distancias entre filas, lados preferentes, orientación del texto de Ø y radios, plantilla, clase de tolerancia general y rugosidad general. Para adaptar el generador al estilo de una empresa sin tocar el código, se reúnen en un perfil que se carga desde un archivo. El informe de E-045 contaba ya cuántas decisiones de cada plano son de este nivel.",
+      "pasos": [
+        "Registro PerfilEstilo en la capa de intención (cad/tools/SyntheticGen.Intenciones/Perfil.cs), sin dependencia de Inventor. Contiene:",
+        "- la NormaDibujo: primera fila, paso entre filas, lados preferentes de las cotas horizontales y verticales, separación mínima entre textos y margen radial;",
+        "- la orientación del texto de Ø y radios (horizontal, como en v1.0, o alineado con la directriz);",
+        "- la clase de tolerancia general de la nota;",
+        "- la rugosidad general (R-G1);",
+        "- la plantilla .idw con el cajetín de la empresa.",
+        "Se lee y se escribe en JSON; un archivo parcial conserva los valores por defecto de lo que no fija.",
+        "Validación al cargar: el perfil no puede bajar de los mínimos de la norma (primera línea de cota a 10 mm o más y líneas paralelas a 7 mm o más, §12), los lados deben ser coherentes con la orientación y la rugosidad debe ser de la serie preferente de UNE-EN ISO 1302. Un perfil cambia cómo se presenta lo que la pieza exige; no puede quitar cotas ni saltarse la regla de legibilidad.",
+        "El generador acepta --perfil <archivo.json>. El perfil llega a la colocación de las placas, al optimizador global, al estilo de cotas, a la plantilla y a la nota y la rugosidad generales de las cinco familias. Cada pieza.json registra el nombre del perfil, y el informe de justificación lo muestra.",
+        "Perfiles en cad/perfiles/: une_tfg.json (el de SyntheticGen 1.0) y ejemplo_empresa.json, inventado para la demostración: filas a 10 y 7 mm, series horizontales arriba, texto de Ø alineado, ISO 2768-f y Ra 6,3.",
+        "Figura: docs/memoria/img/2026-10-08_perfil_estilo_placa.png."
+      ],
+      "decisiones": [
+        {
+          "decision": "El perfil por defecto reproduce exactamente la versión 1.0.",
+          "justificacion": "Así el cambio se puede adoptar con un A/B sin diferencias y todos los resultados anteriores siguen siendo válidos."
+        },
+        {
+          "decision": "Validar el perfil contra los mínimos de la norma al cargarlo.",
+          "justificacion": "Separa lo que es estilo de lo que es restricción. Una empresa puede elegir sus filas, pero no por debajo de lo que exige UNE-EN ISO 129-1 según los criterios del generador."
+        },
+        {
+          "decision": "Aplicarlo primero donde la colocación ya pasa por el Colocador (placas) y a lo que es global (estilos, plantilla, notas).",
+          "justificacion": "En ejes, bridas, casquillos y escuadras las filas y los lados los calcula todavía cada builder. Llevarlos al perfil es la etapa 2 de la migración (D1), que empieza en E-047 por los ejes."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Con el perfil de ejemplo, el eje EJE-S-0004 queda con un texto sobre una línea (95 en vez de 100). El optimizador, con filas más juntas, lleva la cota Ø25 a la zona de la serie de longitudes, y la reparación no encuentra ninguna posición libre: todas sus candidatas, a 2,4 cm de lado y 4,8 cm a lo largo como máximo, siguen tocando líneas.",
+          "solucion": "Queda anotado. Una de las garantías que se quieren vender es que la regla de legibilidad se cumpla con cualquier perfil, así que el siguiente paso es ampliar la búsqueda de la reparación y comprobarlo con un A/B."
+        },
+        {
+          "problema": "En las bridas se registra «circunferencia exterior no encontrada».",
+          "solucion": "No es nuevo: aparece igual con el perfil por defecto. Es el intento de acotar en la vista circular; después esos Ø se acotan en el corte (R-B2b), y las cotas producidas son las mismas con los dos perfiles."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B del perfil por defecto frente a v1.0: los 240 planos con las mismas semillas y el mismo QA.",
+          "resultado": "240 iguales, 0 mejores y 0 peores. Las mismas incidencias en cada categoría y familia. El cambio se adopta."
+        },
+        {
+          "prueba": "Perfil de ejemplo frente al perfil por defecto en 40 planos (20 placas, 10 ejes y 10 bridas).",
+          "resultado": "Bridas, 100 frente a 100. Placas, 99,9 frente a 99,9 (una mejor y una peor por un aviso de cruce). Ejes, 98,9 frente a 99,4: un plano con un texto sobre una línea. En las placas las filas pasan de 12, 20, 28 y 36 mm a 10, 17, 24 y 31 mm, y el texto de Ø sale alineado con la directriz; la nota general dice ISO 2768-f y la rugosidad general es Ra 6,3."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "SyntheticGen.Tests 24/24 (3 nuevas: perfil por defecto y JSON parcial; validación de los mínimos; el Colocador aplica el lado y las filas del perfil). Python 31/31."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen.Intenciones/Perfil.cs",
+        "cad/perfiles/une_tfg.json, cad/perfiles/ejemplo_empresa.json",
+        "cad/tools/SyntheticGen/DrawingKit.cs (plantilla, estilo radial, NotaGeneral)",
+        "experiments/perfil_estilo/AB_v10_perfil_defecto.md, experiments/perfil_estilo/AB_defecto_ejemplo.md",
+        "docs/PLAN_COMERCIAL.md (V3)"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-08_perfil_estilo_placa.png",
+          "pie": "La misma placa sintética (PLA-S-0001) con el perfil por defecto y con el perfil de ejemplo: filas de cotas más juntas y texto del Ø alineado con la directriz. El resto de la acotación es igual: el perfil solo cambia el estilo."
+        }
+      ]
+    },
+    {
+      "id": "E-047",
+      "fecha": "2026-10-08",
+      "titulo": "Etapa 2 de la migración (D1): la colocación de ejes, bridas, casquillos y escuadras sale del perfil de estilo",
+      "fase": "Desarrollo — estilo configurable",
+      "contexto": "Con el perfil de estilo de E-046, solo las placas, que ya pasaban por el Colocador, cambiaban sus filas y lados según el perfil. En las otras cuatro familias, cada builder calculaba sus filas con constantes (12 mm la primera, 8 mm de paso y 10 mm para algunas cotas sueltas). D1, reorientado en E-044, consiste en que esas decisiones salgan del perfil.",
+      "pasos": [
+        "DrawingKit.Preparar acepta la NormaDibujo del perfil y los lados ocupados de cada vista. Con ellos, el Colocador decide el lado, la fila y la distancia de cada intención antes de crear nada, y el builder los lee con DrawingKit.Intencion.",
+        "Ejes, migración completa de la serie de longitudes (R-E3). El plan de vistas del eje reserva el lado de abajo del alzado para las cotas locales (ranura y chavetero) y el corte A-A, como hacía la composición de v1.0. Así el Colocador manda la serie arriba, con las filas del perfil. La reserva de espacio para elegir la escala y el extremo de la línea de corte se calculan con la misma norma.",
+        "Lados explícitos en las intenciones del eje: los Ø de los tramos y el fondo de la ranura, junto al elemento (interior); el ancho de la ranura y la serie del chavetero, abajo. Así lo que se registra en pieza.json coincide con lo que se dibuja.",
+        "Bridas, casquillos y escuadras: las filas de las series y las distancias de las cotas sueltas salen del perfil. La primera fila es PrimeraFilaCm y el paso, PasoFilaCm. Las cotas sueltas usan PrimeraFilaCortaCm: la primera fila menos 2 mm, nunca por debajo de los 10 mm de §12, que en v1.0 da los 10 mm de antes. El lado de cada serie lo sigue fijando la composición de cada familia (vista superior bajo el perfil, lateral a su derecha), que aplica la excepción «salvo vista vecina» de §10.",
+        "Criterios actualizados (docs/criterios_acotacion_sinteticos.md): perfil de estilo y estado de la migración por familia."
+      ],
+      "decisiones": [
+        {
+          "decision": "En los ejes, reservar el lado de abajo del alzado en el plan de vistas, en lugar de fijar el lado de la serie en el builder.",
+          "justificacion": "Es la misma decisión de v1.0, pero expresada como dato del plan, que es donde el Colocador la puede tener en cuenta. Con cualquier perfil, la serie de longitudes no se cruza con las cotas del chavetero ni con el corte."
+        },
+        {
+          "decision": "En bridas, casquillos y escuadras, pasar al perfil las filas pero no el lado.",
+          "justificacion": "Su lado depende de dónde están las otras vistas. Un perfil que pidiera otro lado obligaría a recomponer la hoja, y eso es un cambio de composición, no de estilo. Las filas sí son estilo y se pueden cambiar sin riesgo."
+        },
+        {
+          "decision": "Una «primera fila corta» derivada de la primera fila, en lugar de una constante más en el perfil.",
+          "justificacion": "Mantiene exactamente v1.0 con el perfil por defecto. Con un perfil más apretado acerca también las cotas sueltas, pero sin bajar del mínimo de la norma."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El Colocador habría mandado la serie del chavetero y el ancho de la ranura arriba, porque el lado de abajo quedó reservado. El builder los dibuja abajo, así que pieza.json no habría dicho lo que se dibuja.",
+          "solucion": "Se les da un lado explícito (abajo) en su intención, como hacen las placas con la cajera."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B de D1 con el perfil por defecto frente a V3, con las mismas semillas: 50 ejes, 50 bridas, 40 escuadras y 20 casquillos.",
+          "resultado": "Los 160 planos quedan iguales. Las placas no cambian con D1."
+        },
+        {
+          "prueba": "Perfil de ejemplo con D1 (10 piezas de cada familia).",
+          "resultado": "La serie de longitudes de los ejes pasa de 12, 20, 28, 36 y 44 mm a 10, 17, 24, 31 y 38 mm. En las escuadras se acercan las series y las cotas sueltas, y con ellas toda la composición. La calidad no cambia: ejes 98,9, bridas 100, escuadras 99,4 y casquillos 100, igual que con V3. Sigue el caso de EJE-S-0004 de E-046, que es de la reparación."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "SyntheticGen.Tests 24/24."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/DrawingKit.cs (Preparar, Intencion)",
+        "cad/tools/SyntheticGen/EjeDrawing.cs, BridaDrawing.cs, CasquilloDrawing.cs, EscuadraDrawing.cs",
+        "cad/tools/SyntheticGen.Intenciones/IntencionesFamilias.cs (OcupadosEje, lados explícitos)",
+        "cad/tools/SyntheticGen.Intenciones/Modelo.cs (PrimeraFilaCortaCm)",
+        "docs/criterios_acotacion_sinteticos.md"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-048",
+      "fecha": "2026-10-08",
+      "titulo": "Protocolo y herramienta para medir el tiempo ahorrado y las correcciones (V1)",
+      "fase": "Validación — nivel C (humana)",
+      "contexto": "Tercera tarea del orden de trabajo de E-044. La pregunta de un cliente es cuánto tiempo le ahorra el sistema, y para el TFG es la parte medible de la validación humana. No había ningún procedimiento para medirlo ni sitio donde registrarlo.",
+      "pasos": [
+        "Protocolo docs/PROTOCOLO_MEDIDA_TIEMPO.md. Define:",
+        "- las medidas: tiempo manual, tiempo de revisión y corrección del plano generado, tiempo del generador, correcciones por tipo y planos aceptados sin cambios;",
+        "- siete tipos de corrección: falta, sobra, valor, vista, legibilidad, estilo y otra;",
+        "- el diseño cruzado: la misma persona no delinea y revisa la misma pieza; se reparten dos grupos por familia y, con un solo evaluador, se deja al menos un día entre modos;",
+        "- las reglas del cronómetro y el criterio del piloto: ahorro de al menos el 50 %;",
+        "- el uso de los datos en el TFG y en un piloto, con la licencia del cliente y confidencialidad.",
+        "Plantilla benchmark/tiempos/registro_plantilla.csv y carpeta benchmark/tiempos/registros/.",
+        "Cálculo: src/drawing_ai/validation/tiempos.py y scripts/validacion/tiempos.py → benchmark/results/tiempos.md. Valida cada fila (rechaza, por ejemplo, un plano «aceptado sin cambios» con correcciones) y calcula, por familia y en total, las medianas, el ahorro con su intervalo del 95 % (bootstrap), los aceptados sin cambios, las correcciones por plano y el tiempo del generador de esas piezas."
+      ],
+      "decisiones": [
+        {
+          "decision": "Mediana y bootstrap en lugar de media e intervalo normal.",
+          "justificacion": "Con pocas piezas y tiempos con colas (una pieza difícil dobla el tiempo), la mediana es más robusta y el bootstrap no supone normalidad."
+        },
+        {
+          "decision": "No dar el ahorro de una familia con menos de 3 medidas en cada modo.",
+          "justificacion": "Con una o dos medidas, el número dependería de la pieza concreta."
+        },
+        {
+          "decision": "Separar el tiempo del generador del tiempo de las personas.",
+          "justificacion": "El cliente paga horas de su personal. Los segundos de máquina se informan aparte para no mezclar magnitudes."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Pruebas con registros construidos para la prueba (no son medidas).",
+          "resultado": "Python 34/34 (3 nuevas: ahorro e intervalo, lectura con filas inválidas y modo con tilde, sin ahorro con pocas medidas)."
+        },
+        {
+          "prueba": "Resumen sin registros.",
+          "resultado": "benchmark/results/tiempos.md dice que todavía no hay registros. Medir es tarea del autor (A12) y de los evaluadores (A7)."
+        }
+      ],
+      "referencias": [
+        "docs/PROTOCOLO_MEDIDA_TIEMPO.md",
+        "benchmark/tiempos/",
+        "src/drawing_ai/validation/tiempos.py, scripts/validacion/tiempos.py",
+        "tests/test_tiempos.py",
+        "docs/PLAN_COMERCIAL.md (V1, fase 1)"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-049",
+      "fecha": "2026-10-08",
+      "titulo": "Reparación en dos fases: la regla de legibilidad se cumple también con otro perfil de estilo",
+      "fase": "Desarrollo — estilo configurable",
+      "contexto": "Con el perfil de ejemplo (E-046), el eje EJE-S-0004 quedaba con un texto sobre una línea. El optimizador global, con filas más juntas, llevaba una cota Ø a la zona de la serie de longitudes. La reparación no encontraba sitio: sus candidatas llegaban como mucho a 4,8 cm a lo largo de la línea de cota y a 2,4 cm de lado, y la predicción las descartaba todas. Que la regla R-G3 se cumpla con cualquier perfil es parte de lo que se quiere ofrecer.",
+      "pasos": [
+        "Medidor.Reparar en dos fases (cad/tools/SyntheticGen/Medidor.cs).",
+        "- Fase 1: exactamente las candidatas de antes, en el mismo orden y con el mismo máximo de medidas. Los planos que ya se reparaban salen igual.",
+        "- Fase 2: solo si la cota sigue incumpliendo y es lineal. Búsqueda más amplia: hasta 9,6 cm a lo largo de su línea y, si la cota no pertenece a una serie, hasta 4,8 cm de lado y en diagonal, con un máximo de 24 posiciones medidas en Inventor.",
+        "A/B completo con el perfil por defecto (240 planos) y con el perfil de ejemplo (10 ejes y 20 placas)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Una segunda fase en lugar de ampliar las candidatas de la primera.",
+          "justificacion": "Al ordenar por distancia, las nuevas candidatas diagonales se habrían probado antes que algunas de las de siempre y habrían cambiado reparaciones que ya funcionaban. Con dos fases, el cambio solo actúa donde antes no había solución."
+        },
+        {
+          "decision": "Las series siguen moviéndose solo a lo largo de su fila.",
+          "justificacion": "La fila de una serie es un contrato de la colocación (capa 6 de la arquitectura): cambiar de fila desordenaría la serie."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Quedan 4 planos con una incidencia de legibilidad (BRI-S-0011, PLA-S-0050, PLA-S-0059 y PLA-S-0068).",
+          "solucion": "En los 4, una línea auxiliar anclada de una cota atraviesa el texto de una nota o de un símbolo. Mover el texto de la cota no lo arregla: habría que mover la nota (tarea D2, aplazada por el plan salvo que aparezca en el piloto)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B con el perfil por defecto: 240 planos, mismas semillas y mismo QA.",
+          "resultado": "1 mejor (EJE-S-0034: su texto sobre una línea desaparece), 239 iguales y 0 peores. Los planos con textos sobre líneas pasan de 5 a 4. Se adopta."
+        },
+        {
+          "prueba": "Perfil de ejemplo: 10 ejes y 20 placas.",
+          "resultado": "EJE-S-0004 pasa de 95 a 100 (la cota Ø25 se mueve 59 mm a un sitio libre): ejes 98,9 → 99,4. Placas, iguales (99,9). Con el perfil de ejemplo ya no queda ningún texto sobre una línea en los 40 planos probados."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "SyntheticGen.Tests 24/24."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Medidor.cs (Reparar)",
+        "experiments/perfil_estilo/AB_reparacion_defecto.md, AB_reparacion_ejemplo.md, AB_d1_defecto.md"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-050",
+      "fecha": "2026-10-08",
+      "titulo": "Aprender el perfil de estilo a partir de los planos (V6): primera validación con perfiles conocidos",
+      "fase": "Aprendizaje automático — estilo",
+      "contexto": "Quinta tarea del orden de trabajo de E-044 y nueva orientación del aprendizaje automático del TFG (duda 11): aprender, de unos pocos planos de un autor o de una empresa, su perfil de estilo, en forma legible y editable y con una confianza por parámetro. Con el perfil de E-046 ya existe el objetivo que hay que aprender, y se puede validar sin datos de terceros: se generan planos con un perfil conocido y se comprueba si el aprendizaje lo recupera.",
+      "pasos": [
+        "Evidencias (bloque «estilo» de la huella, cad/tools/SyntheticGen/Huella.cs). Por cada cota lineal se registran:",
+        "- la orientación de su línea de cota y la vista a la que pertenece (atribuida por los anclajes, E-043);",
+        "- el lado y la distancia de la línea de cota al rectángulo de la vista;",
+        "- qué lados de esa vista tienen otra vista al lado.",
+        "Además, el estilo del texto de Ø y radios del documento, el texto de las notas generales y las rugosidades, con la general marcada.",
+        "Aprendizaje (src/drawing_ai/estilo/aprender.py). Agrupa las cotas paralelas de cada lado de cada vista; las que están a menos de 0,5 mm forman una fila. De cada serie (dos filas o más) salen la primera fila, los pasos entre filas y un voto de lado. El voto solo cuenta si ninguno de los dos lados posibles tiene una vista vecina, porque entonces lo impone la composición (§10). Los parámetros categóricos salen de la mayoría: texto radial, tolerancia general de la nota y rugosidad general.",
+        "El resultado es un perfil con los campos de PerfilEstilo, que el generador carga con --perfil, junto con la confianza de cada parámetro: evidencias, acuerdo y nivel alto, medio o bajo. Lo que no tiene evidencias se queda con el valor de v1.0 y confianza baja.",
+        "Validación (scripts/estilo/validar_aprendizaje.py). Tres perfiles conocidos, con planos generados de las cinco familias: el de v1.0 (240 planos), el de ejemplo (60) y uno nuevo «holgado» (cad/perfiles/prueba_holgado.json, 50: filas a 14 y 10 mm, verticales a la izquierda, ISO 2768-c y Ra 1,6). Se aprende a partir de N planos al azar (N = 1, 3, 5, 10, 20 y todos; 30 repeticiones) y se compara con el verdadero. La validación se repite solo con placas, la única familia cuyo lado también sale del perfil.",
+        "Prueba de ida y vuelta: los perfiles aprendidos se cargan en el generador sin errores (pasan su validación contra los mínimos de la norma)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Un estimador de pocos parámetros (medianas y mayorías) en lugar de un modelo de aprendizaje profundo.",
+          "justificacion": "Cada empresa aporta pocos planos (10–20; riesgo anotado en el plan) y tiene que poder leer y corregir lo aprendido. Un perfil de siete parámetros con su confianza cumple las dos cosas, y lo que se aprende se puede comprobar contra la verdad."
+        },
+        {
+          "decision": "Medir la distancia de la línea de cota, no la del texto.",
+          "justificacion": "La fila es la posición de la línea de cota. El texto se desplaza a lo largo de ella o se coloca a un lado según el estilo, y lo deformaría."
+        },
+        {
+          "decision": "No contar como preferencia el lado de las series que tienen una vista vecina, ni el de las cotas sueltas.",
+          "justificacion": "En esos casos el lado lo deciden la composición o el elemento acotado, no el estilo. Es la misma excepción que aplica el Colocador (§10)."
+        },
+        {
+          "decision": "Validar con perfiles conocidos y datos sintéticos propios.",
+          "justificacion": "Es la única forma de tener la verdad del estilo, y no plantea problemas de licencia. Las referencias externas solo sirven para una prueba cualitativa (TFG) y se publican en agregado."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Inventor devuelve el texto de la nota general sin el salto de línea, y la tolerancia no se reconocía.",
+          "solucion": "El patrón acepta un punto seguido de mayúscula como final de la frase."
+        },
+        {
+          "problema": "Con todas las familias, el lado preferente de las horizontales del perfil de ejemplo necesitaba los 60 planos (60 % de aciertos con 20).",
+          "solucion": "No es un fallo del aprendizaje. En bridas, casquillos y escuadras el lado todavía lo fija la composición del builder (D1 solo llevó sus filas al perfil), así que esos planos no reflejan el lado del perfil. Con solo placas, 10 planos bastan."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Con todos los planos de cada conjunto.",
+          "resultado": "Los tres perfiles se recuperan exactamente: primera fila, paso, lados, texto radial, tolerancia general y rugosidad general."
+        },
+        {
+          "prueba": "Curva de aprendizaje, todas las familias.",
+          "resultado": "Texto radial, tolerancia y rugosidad, bien desde 1 plano (100 %). Filas: error medio de 0,1–0,2 mm con 10 planos y exacto con 20. Lados: entre 60 % y 100 % con 20 planos, según el perfil, por la limitación anterior."
+        },
+        {
+          "prueba": "Curva de aprendizaje, solo placas.",
+          "resultado": "Con 10 planos, los tres perfiles exactos. Con 3, filas exactas en todos y lado de las horizontales del perfil de ejemplo en el 80 % de los casos. Con 1 plano, el paso entre filas aún falla (error de 1,6–1,9 mm) en los perfiles de v1.0 y de ejemplo."
+        },
+        {
+          "prueba": "Planos humanos: los 11 planos de pieza de los Inventor Sample Files (en local; solo se publica el agregado).",
+          "resultado": "Ø y radios con texto horizontal, con confianza alta (10 de 11 planos). La primera fila sale en 12,6 mm y el paso en 10,8 mm, pero con confianza baja: acuerdo del 31 % y del 10 %, con pasos de entre 4 y 16 mm. No hay evidencias de tolerancia general ni de rugosidad general: son planos ANSI sin nota ISO 2768 ni símbolo general, así que esos parámetros se quedan con el valor base y confianza baja. Con planos humanos el estilo es mucho menos regular que con un perfil generado, y la confianza lo refleja."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Python 38/38 (4 nuevas: filas, perfil conocido, el lado impuesto por una vista vecina no cuenta, sin evidencias se queda la base)."
+        }
+      ],
+      "referencias": [
+        "src/drawing_ai/estilo/aprender.py",
+        "scripts/estilo/validar_aprendizaje.py",
+        "experiments/estilo/validacion_v6_todas.md, experiments/estilo/validacion_v6_placas.md, experiments/estilo/*.aprendido.json",
+        "cad/perfiles/prueba_holgado.json",
+        "tests/test_estilo_aprender.py",
+        "docs/PLAN_COMERCIAL.md (V6, V11)"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-051",
+      "fecha": "2026-10-08",
+      "titulo": "Plano de un eje que el generador no ha modelado: lectura geométrica de la pieza (V4 y base de V9)",
+      "fase": "Desarrollo — piezas del cliente",
+      "contexto": "Hasta ahora el generador solo dibujaba las piezas que él mismo modelaba, a partir de sus parámetros. En un piloto, las piezas son del cliente. Para dibujar una pieza ajena hay que leer de su geometría los parámetros de la familia. Es la lectura que comparten V4 (dar de alta la familia del cliente) y V9 (reconocer elementos en piezas no generadas). Se empieza por los ejes y con reglas geométricas explícitas, sin aprendizaje automático: es la referencia con la que se comparará V9.",
+      "pasos": [
+        "LectorEje (cad/tools/SyntheticGen/LectorEje.cs) lee la B-rep de la pieza en Inventor, de un .ipt o de un STEP importado. Toma como eje el del cilindro de mayor área (tiene que ser X, Y o Z) y clasifica cada cara:",
+        "- cilindros coaxiales: tramos, o el fondo de una ranura DIN 471 si son estrechos (≤ 3 mm) y quedan entre dos mitades del mismo radio; un cilindro coaxial que se solapa con otro mayor es un agujero interior, fuera de la familia;",
+        "- planos perpendiculares al eje: hombros y extremos;",
+        "- conos coaxiales que llegan al radio del tramo extremo: chaflanes; toros coaxiales: redondeos;",
+        "- chavetero: un fondo plano paralelo al eje, por debajo de la superficie del tramo y que va justo de un extremo al otro, más dos cilindros de extremo perpendiculares al eje;",
+        "- rosca: la función de rosca de Inventor en el último tramo (un STEP no la trae).",
+        "Lo que no encaja se devuelve como «no reconocido», con su posición; nunca se inventa un parámetro. El ajuste h6 no está en la geometría: el tramo de ajuste queda sin fijar y se avisa.",
+        "Parámetros opcionales nuevos en EjeParams, que no cambian las piezas sintéticas: posición real del chavetero (X), chaflán solo en un extremo y redondeos opcionales.",
+        "PlanoPieza (cad/tools/SyntheticGen/PlanoPieza.cs): --leer-eje (solo lectura) y --plano-eje (lectura y plano con el pipeline de siempre). Con una pieza de terceros se trabaja sobre una copia: si el eje no está en X o el chavetero no mira hacia +Y, la copia se gira con una función de movimiento de Inventor y se vuelve a leer. Si queda algo sin reconocer, el plano se marca «incompleto».",
+        "Batch.Finalizar: lo que sigue a crear las cotas (colocación, QA, guardado y pieza.json) se extrajo a una función común para los lotes y para las piezas leídas, sin cambiar el orden.",
+        "El informe de justificación muestra el modelo de origen, el eje original, los avisos de la lectura y lo no reconocido, y en ese caso da «Revisar».",
+        "Figura: docs/memoria/img/2026-10-08_eje_leido_precious_plastic.png."
+      ],
+      "decisiones": [
+        {
+          "decision": "Reglas geométricas explícitas antes que un modelo aprendido.",
+          "justificacion": "Para los ejes, la geometría define cada elemento sin ambigüedad (cilindros coaxiales, hombros, toros), y una regla se puede comprobar contra la verdad de las piezas sintéticas. El reconocimiento aprendido (V9) se reserva para lo que las reglas no resuelvan, y esta lectura le sirve de referencia."
+        },
+        {
+          "decision": "Girar una copia de la pieza en lugar de cambiar el builder para otras orientaciones.",
+          "justificacion": "El builder ya está validado con el eje en X y el chavetero hacia +Y. Girar la copia es un cambio local que no toca el plano de las piezas sintéticas, y el archivo del cliente no se modifica nunca."
+        },
+        {
+          "decision": "Dibujar aunque haya elementos no reconocidos, pero marcando el plano «incompleto».",
+          "justificacion": "Lo que sí se reconoce ahorra trabajo al delineante, siempre que el plano diga claramente qué falta. No dibujar nada sería peor para el piloto, y dibujar sin avisar sería engañoso."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Los toros de los redondeos cóncavos tienen radio menor negativo en Inventor.",
+          "solucion": "Se toma su valor absoluto."
+        },
+        {
+          "problema": "En un eje real el chavetero no está centrado en su tramo, como suponía el generador, y el corte A-A caía fuera de él.",
+          "solucion": "El chavetero lleva su posición real; el generador la usa si existe y, si no, lo centra como antes."
+        },
+        {
+          "problema": "Las caras de un eje hexagonal y la boca cónica de un agujero se tomaban por un chavetero y por un chaflán.",
+          "solucion": "El chavetero exige profundidad positiva y un fondo que vaya justo de un extremo al otro. El chaflán tiene que llegar al radio del tramo extremo."
+        },
+        {
+          "problema": "Al repetir el plano de una pieza de terceros, Inventor no sobrescribía la copia anterior (E_INVALIDARG).",
+          "solucion": "Antes de guardar se cierra el documento que la ejecución anterior dejó cargado y se borra esa copia, que es un archivo propio de la carpeta de salida."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Lectura de los 50 ejes sintéticos (la verdad está en su pieza.json).",
+          "resultado": "50 de 50 exactos (±0,01 mm): tramos, chaflán, redondeo, chavetero, ranura y rosca."
+        },
+        {
+          "prueba": "Plano hecho desde la lectura frente al plano original, con el mismo QA.",
+          "resultado": "Las mismas cotas, salvo el símbolo Ra 0,8 del asiento con ajuste, que falta en los 50 porque el ajuste no está en la geometría. Puntuación: 12 mejores, 38 iguales y 0 peores."
+        },
+        {
+          "prueba": "12 piezas de revolución reales de Precious Plastic (CC BY-SA 4.0; uso de investigación en el TFG).",
+          "resultado": "Ninguna es un eje escalonado puro: tienen agujeros interiores, zonas hexagonales o son tubos y varillas. En 4 se hace el plano marcado «incompleto», con lo no reconocido en la lista (agujeros, caras planas). 7 no se leen, con el motivo (tubos, varillas de un solo diámetro, una pieza de transición). 1 da error al guardar la copia. El eje de acoplamiento se lee bien (Ø60×48, Ø42×9, Ø30×213 y chavetero 8×4 DIN): en su plano el chavetero mide 74,96 mm en el modelo frente a los 75 leídos, y esa cota queda sin validar para revisarla. (Resultado con la lectura de ejes sola; con la de casquillos y las barras de un tramo, ver E-052.)"
+        },
+        {
+          "prueba": "A/B de la generación normal de los 50 ejes con los parámetros opcionales nuevos (mismas semillas y mismo QA).",
+          "resultado": "50 iguales, 0 mejores y 0 peores: los parámetros opcionales no cambian las piezas sintéticas."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "SyntheticGen.Tests 24/24; Python 39/39 (nueva: una pieza leída con elementos no reconocidos da «Revisar»)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/LectorEje.cs, PlanoPieza.cs, Batch.cs (Finalizar)",
+        "cad/tools/SyntheticGen.Intenciones/Parametros.cs (Chavetero.X, SinChaflanIzq/Der)",
+        "scripts/lectura/comparar_lectura.py, scripts/lectura/resumen_externos.py",
+        "experiments/lectura/lectura_ejes_sinteticos.md, AB_original_leido.md, externos_precious_plastic.md",
+        "docs/PLAN_COMERCIAL.md (V4, V9)"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-08_eje_leido_precious_plastic.png",
+          "pie": "Plano generado a partir de la lectura del STEP del eje de acoplamiento de la extrusora Precious Plastic (modelo CC BY-SA 4.0): tramos, chavetero real (no centrado) en el alzado y en el corte A-A. Sus agujeros interiores no los cubre la familia eje, así que el plano queda marcado «incompleto»."
+        }
+      ]
+    },
+    {
+      "id": "E-052",
+      "fecha": "2026-10-08",
+      "titulo": "Lectura de casquillos y tubos, barras de un tramo y control de las cotas previstas en el informe",
+      "fase": "Desarrollo — piezas del cliente",
+      "contexto": "En E-051, siete de las doce piezas reales de Precious Plastic no eran ejes: eran tubos o varillas. Los tubos son de la familia casquillo, que el generador ya dibuja, así que se añadió su lectura. Al revisar los resultados aparecieron tres casos que el informe tenía que dejar claros: una cota prevista que el plano no llega a tener, una pieza sin plano y la falta de roscas en un STEP.",
+      "pasos": [
+        "LectorCasquillo (cad/tools/SyntheticGen/LectorCasquillo.cs) reconoce:",
+        "- el agujero: un único cilindro interior coaxial, que se solapa a lo largo del eje con uno mayor;",
+        "- el tubo y la valona (si existe): uno o dos radios exteriores, la valona en un extremo;",
+        "- los chaflanes (conos coaxiales) y el taladro radial (cilindro perpendicular al eje).",
+        "También devuelve dónde están la valona y la boca del taladro.",
+        "El builder del casquillo trabaja en coordenadas absolutas, así que la copia se gira y se traslada para que el eje quede sobre X, la valona en x = 0 y el taladro hacia +Y. Se añadieron las escalas 1:5 y 1:10 para tubos largos; las piezas sintéticas siempre caben a escalas mayores, que se prueban antes.",
+        "CasquilloParams.SinAjuste: en un casquillo leído no se pone el H7 ni su Ra 0,8, porque el ajuste no está en la geometría.",
+        "PlanoPieza se generalizó a familias (eje y casquillo), cada una con su lector, su alineación de la copia y su builder: --leer-casquillo y --plano-casquillo.",
+        "El lector de ejes admite barras de un solo tramo, como las varillas.",
+        "Si la pieza viene de un STEP, se avisa de que no trae las roscas cosméticas.",
+        "El optimizador global ya no falla si no hay cotas que colocar.",
+        "Informe de justificación:",
+        "- una intención aceptada que no acaba validada (cota prevista que el plano no tiene o que no coincide con el modelo) se lista y da «Revisar»;",
+        "- una pieza sin plano da «Sin plano (error)» o «Sin plano (no es de la familia)».",
+        "En los 240 planos sintéticos todas las intenciones acaban validadas o rechazadas, así que su veredicto no cambia (5 a revisar).",
+        "scripts/lectura/comparar_lectura.py compara la lectura con la verdad para las dos familias. scripts/lectura/resumen_externos.py da, para cada pieza real, el mejor resultado entre las familias probadas."
+      ],
+      "decisiones": [
+        {
+          "decision": "No poner el ajuste H7 en un casquillo leído.",
+          "justificacion": "Sería afirmar una tolerancia que el cliente no ha dado. Queda para la revisión, igual que el h6 de los ejes."
+        },
+        {
+          "decision": "Que una cota prevista y no validada dé «Revisar».",
+          "justificacion": "Antes el informe solo miraba las cotas creadas. Si el builder no encontraba la geometría de una intención, el plano parecía correcto aunque le faltara una cota, como la longitud total del tubo largo."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "En los tubos reales, el builder del casquillo creaba una sola cota.",
+          "solucion": "Usa coordenadas absolutas (eje sobre X y valona en x = 0). Se traslada la copia, además de girarla."
+        },
+        {
+          "problema": "En el tubo largo (578 mm), la longitud total no se crea.",
+          "solucion": "Con una pared de 5 mm y chaflanes de 3 mm por dentro y por fuera, el extremo no tiene cara plana, y el builder ancla la longitud en esa cara. Queda como limitación conocida, y el informe la marca para revisar."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Lectura de los 20 casquillos sintéticos.",
+          "resultado": "20 de 20 exactos (De, Di, L, valona, chaflán y taladro de engrase, ±0,01 mm)."
+        },
+        {
+          "prueba": "Plano desde la lectura frente al original (20 casquillos y 50 ejes, mismo QA).",
+          "resultado": "Casquillos, 20 iguales. Ejes, 12 mejores y 38 iguales (les falta solo la rugosidad del ajuste)."
+        },
+        {
+          "prueba": "Las 12 piezas reales de Precious Plastic con las dos familias (mejor resultado por pieza).",
+          "resultado": "4 planos sin elementos sin reconocer: dos varillas como ejes de un tramo (Ø12×330 y Ø12×240, pero son M12, y la rosca no viene en el STEP), el tubo Tube box y el Barrel (sin su longitud total). 7 planos «incompletos», con la lista de lo no reconocido. 1 error (la punta del husillo, con una esfera en el extremo). De sus 24 informes, 3 salen sin incidencias graves."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "SyntheticGen.Tests 24/24; Python 40/40 (nueva: una intención prevista sin validar da «Revisar»)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/LectorCasquillo.cs, PlanoPieza.cs, CasquilloDrawing.cs, Pipeline.cs",
+        "cad/tools/SyntheticGen.Intenciones/Parametros.cs (CasquilloParams.SinAjuste)",
+        "src/drawing_ai/informes/justificacion.py",
+        "scripts/lectura/comparar_lectura.py, scripts/lectura/resumen_externos.py",
+        "experiments/lectura/lectura_casquillos_sinteticos.md, AB_original_leido.md, externos_precious_plastic.md"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-053",
+      "fecha": "2026-10-08",
+      "titulo": "Reconocimiento de elementos por caras con aprendizaje automático (V9): primer experimento",
+      "fase": "Aprendizaje automático — reconocimiento de elementos",
+      "contexto": "Segunda parte de la IA del TFG reorientada (duda 11): reconocer elementos (taladros, chaveteros, ranuras, cajeras, chaflanes, redondeos) en la geometría de piezas que no ha generado el sistema, entrenando solo con datos sintéticos propios, sin problemas de licencia. Los lectores con reglas de E-051 y E-052 sirven de referencia para las familias conocidas. El aprendizaje haría falta para piezas genéricas.",
+      "pasos": [
+        "Descriptores de cara (cad/tools/SyntheticGen/Caras.cs, SyntheticGen --caras), una fila por cara de la B-rep:",
+        "- tipo de superficie, área (relativa y absoluta) y radios (absolutos y relativos a la diagonal de la pieza);",
+        "- orientación del eje o de la normal respecto a los ejes de la caja de la pieza, ordenados por extensión;",
+        "- convexidad, si es coaxial con el cilindro mayor, número de aristas, bucles y vecinas (por tipo) y posición relativa en la caja.",
+        "Etiqueta: la función de Inventor que creó la cara (chaflán, redondeo, taladro, chavetero, ranura, cajera o base). Es la verdad del generador, no la de un lector con reglas, y un STEP no la trae.",
+        "Datos: 3.503 caras de las 240 piezas sintéticas, y las caras de las 12 piezas reales de Precious Plastic sin etiqueta.",
+        "Modelo (src/drawing_ai/ml/reconocimiento.py): bosque aleatorio con 300 árboles y clases equilibradas. Referencias: la clase mayoritaria y una heurística por tipo de superficie (cono → chaflán, toro → redondeo, cilindro cóncavo no coaxial → taladro).",
+        "Evaluación (scripts/ml/reconocimiento_caras.py → experiments/ml_v9/):",
+        "- validación cruzada agrupada por piezas;",
+        "- validación dejando fuera una familia entera, con el F1 sobre las clases vistas en el entrenamiento;",
+        "- predicción con su confianza sobre las piezas reales.",
+        "Ablación de grupos de descriptores (posición, orientación y tamaños absolutos)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Etiquetar con la función de Inventor y no con los lectores de reglas.",
+          "justificacion": "Así el modelo no aprende las reglas ni sus errores, sino el elemento que de verdad creó cada cara."
+        },
+        {
+          "decision": "Evaluar dejando fuera una familia entera, además de por piezas.",
+          "justificacion": "La validación por piezas mide si el modelo reaprende el generador. Lo que interesa para piezas genéricas es si reconoce elementos en un tipo de pieza que no ha visto."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Al dejar fuera los ejes, el modelo queda peor que la heurística.",
+          "solucion": "El chavetero y la ranura solo existen en los ejes, y la cajera solo en las placas: si su familia queda fuera, el modelo nunca los ha visto. Se informa aparte el F1 sobre las clases vistas. Aun así, la generalización es moderada."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Validación cruzada por piezas.",
+          "resultado": "F1 macro 1,00 (exactitud 0,99) frente a 0,49 de la heurística y 0,09 de la clase mayoritaria. Confianza media de 0,97 en los aciertos y 0,70 en los fallos. Como en la Fase 6, con datos de las mismas familias el modelo reaprende el generador."
+        },
+        {
+          "prueba": "Una familia fuera del entrenamiento.",
+          "resultado": "F1 macro: casquillos 1,00, bridas 0,89, escuadras 0,73, placas 0,47 y ejes 0,26. Sobre las clases vistas: ejes 0,46 y placas 0,61. La heurística da 0,94 en bridas y 0,48 en ejes. Quitar los descriptores de posición, orientación o tamaño absoluto no mejora la generalización. El límite está en la variedad de los datos, no en los descriptores."
+        },
+        {
+          "prueba": "Piezas reales de Precious Plastic (sin etiqueta).",
+          "resultado": "Predicciones coherentes donde la pieza se parece a las sintéticas: varillas y tubo con caras base y chaflanes, con confianza de 0,83 a 0,96. Fallos donde no se parece: agujeros interiores predichos como cajera o chavetero. En esos casos la confianza baja (0,61 a 0,76 de media) y señala entre 6 y 27 caras dudosas por pieza."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Python 42/42 (2 nuevas: matriz y heurística; clases no vistas al dejar fuera una familia)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Caras.cs",
+        "src/drawing_ai/ml/reconocimiento.py, scripts/ml/reconocimiento_caras.py",
+        "experiments/ml_v9/resultados.md, experiments/ml_v9/resultados.json",
+        "tests/test_reconocimiento.py",
+        "Breiman, L. (2001). Random Forests. Machine Learning, 45(1), 5-32. [verificar la cita en referencias.bib]"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-054",
+      "fecha": "2026-10-08",
+      "titulo": "Piezas aleatorias con elementos cruzados entre familias (V9): la mejora aparente era una fuga",
+      "fase": "Aprendizaje automático — reconocimiento de elementos",
+      "contexto": "En E-053 el clasificador de caras generalizaba poco a una familia que no había visto (F1 macro de 0,26 a 0,89). Una causa probable es que algunas clases solo existían en una familia: el chavetero y la ranura en los ejes, la cajera en las placas. La hipótesis era que, si cada clase aparece en varias familias (aleatorización del dominio), el modelo dejaría de asociar «chavetero» con «eje».",
+      "pasos": [
+        "Generador de piezas aleatorias (cad/tools/SyntheticGen/PiezasAleatorias.cs, SyntheticGen --piezas-aleatorias <n> <carpeta> [semilla]). Cada pieza parte del modelo de una familia con parámetros al azar y recibe entre 1 y 3 elementos de otras familias:",
+        "- chaveteros interiores y ranuras exteriores en bridas y casquillos;",
+        "- taladros transversales y axiales en ejes;",
+        "- colisos, taladros laterales y chaflanes de canto en placas y escuadras.",
+        "Lote de 300 piezas (semilla 20261008): 389 elementos añadidos. Los intentos fallidos se registran (chaflanes de canto 50, chaveteros interiores 87, colisos 35); en E-055 se vio que muchos se debían a un fallo del corte, que borraba el boceto con el primer intento.",
+        "Descriptores de las 5.820 caras con SyntheticGen --caras (output/caras/aleatorias.jsonl).",
+        "Evaluación dejando fuera una familia (scripts/ml/reconocimiento_aleatorias.py → experiments/ml_v9/aleatorias.{md,json}) con tres variantes de entrenamiento: las cuatro familias; solo las aleatorias; las cuatro familias más las aleatorias."
+      ],
+      "decisiones": [
+        {
+          "decision": "Quitar del entrenamiento las piezas aleatorias construidas sobre el modelo de la familia de prueba (identificador ALE-<letra de la familia>-…).",
+          "justificacion": "Su geometría de partida es la de la familia de prueba. Si se dejan, el modelo ya ha visto esa familia y la prueba deja de medir la generalización a un tipo de pieza nuevo."
+        },
+        {
+          "decision": "Informar también del resultado con esas piezas dentro (columna «fuga»).",
+          "justificacion": "Muestra cuánto de la mejora aparente se debe a la fuga, y deja el error a la vista."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "La primera evaluación daba F1 macro de 0,96 a 1,00 en ejes, escuadras y placas, frente a 0,26–0,73 sin las aleatorias. La mejora era demasiado grande.",
+          "solucion": "La causa era la fuga descrita en las decisiones: las aleatorias sobre ejes son ejes con algún elemento más. Sin ellas, la mejora desaparece."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Una familia fuera, sin fuga (F1 macro; entre paréntesis, con las cuatro familias solas).",
+          "resultado": "Bridas 0,69 (0,89), casquillos 0,73 (1,00), ejes 0,35 (0,26), escuadras 0,48 (0,73) y placas 0,35 (0,47). Con la fuga: 0,96, 0,75, 1,00, 1,00 y 0,99."
+        },
+        {
+          "prueba": "La misma prueba con el F1 medio de las clases que la familia tiene de verdad (métrica añadida en E-055).",
+          "resultado": "Cuatro familias más aleatorias de otras bases: bridas 0,92, casquillos 0,98, ejes 0,49, escuadras 0,64 y placas 0,52. Con las cuatro familias solas: 0,89, 1,00, 0,36, 0,73 y 0,58. La conclusión no cambia: sin la fuga, la mejora es pequeña en ejes y bridas, y hay pérdidas en escuadras y placas."
+        },
+        {
+          "prueba": "Confusiones sin fuga.",
+          "resultado": "En los ejes, la mitad de las caras base y los redondeos (toros) se predicen como taladro. En las placas, la cajera se predice como chavetero y los redondeos de esquina como chaflán. Añadir elementos de otras familias sobre los mismos modelos no enseña a reconocer una geometría de partida nueva: el límite es la variedad de la forma base."
+        },
+        {
+          "prueba": "Piezas reales de Precious Plastic.",
+          "resultado": "Las varillas y el cilindro se predicen con confianza media de 0,89 a 0,94. El resto queda entre 0,56 y 0,80, con caras dudosas señaladas."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Nueva prueba de que las aleatorias de la misma base quedan fuera del entrenamiento (tests/test_reconocimiento.py)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/PiezasAleatorias.cs",
+        "src/drawing_ai/ml/reconocimiento.py (validacion_con_aleatorias), scripts/ml/reconocimiento_aleatorias.py",
+        "experiments/ml_v9/aleatorias.md, experiments/ml_v9/aleatorias.json",
+        "Tobin, J. et al. (2017). Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World. IROS 2017. [verificar la cita en referencias.bib]"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-055",
+      "fecha": "2026-10-08",
+      "titulo": "Piezas genéricas para el reconocimiento de elementos (V9): la variedad de la forma base sí generaliza",
+      "fase": "Aprendizaje automático — reconocimiento de elementos",
+      "contexto": "E-054 mostró que añadir elementos de otras familias sobre los modelos de las familias no enseña a reconocer elementos en un tipo de pieza nuevo: el límite era la variedad de la forma base. El siguiente paso fue generar piezas cuya geometría de partida no fuera ninguna familia.",
+      "pasos": [
+        "Generador de piezas genéricas (cad/tools/SyntheticGen/PiezasGenericas.cs, SyntheticGen --piezas-genericas <n> <carpeta> [semilla]). Formas de partida con medidas al azar:",
+        "- prisma, con escalón o resalte opcionales;",
+        "- perfil en L, U o T extruido;",
+        "- cuerpo de revolución de 1 a 4 escalones, macizo o hueco.",
+        "Sobre la forma se mecanizan de 1 a 4 elementos en caras elegidas al azar: taladros pasantes, ciegos o cajeados, patrones de taladros en fila o en círculo, colisos, cajeras con o sin radios, ranuras rectas, planos y rebajes, y en las piezas de revolución chaveteros, ranuras circulares exteriores e interiores, chaveteros interiores y taladros radiales. Al final se añaden chaflanes y redondeos en aristas al azar.",
+        "Antes de cortar se comprueba que el contorno del elemento cabe en la cara: cada punto del contorno debe coincidir con el punto más cercano de la cara (Face.GetClosestPointTo).",
+        "Un elemento que falla o deja funciones con errores se borra y se cuenta como fallido.",
+        "SyntheticGen --imagenes-piezas: vista isométrica con las caras coloreadas según su etiqueta, para revisar a ojo lo generado.",
+        "Lote de 400 piezas (semilla 20261009): 1.323 elementos añadidos y 159 intentos fallidos descartados.",
+        "Descriptores de 8.625 caras: base 3.385, chaflán 1.255, redondeo 963, taladro 940, cajera 884, chavetero 731 y ranura 467.",
+        "Evaluación (scripts/ml/reconocimiento_genericas.py → experiments/ml_v9/genericas.{md,json}), dejando fuera cada familia y entrenando con:",
+        "- solo las genéricas;",
+        "- las genéricas más las otras cuatro familias;",
+        "- lo anterior más las piezas aleatorias de E-054 construidas sobre otras familias.",
+        "Nueva métrica en src/drawing_ai/ml/reconocimiento.py: el F1 medio de las clases que la familia de prueba tiene de verdad, además del F1 macro sobre todas las clases (también las ajenas predichas)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Formas de partida sin relación con las familias.",
+          "justificacion": "No hay fuga: ninguna pieza de entrenamiento comparte la forma base con la familia de prueba, y se puede probar con las cinco familias."
+        },
+        {
+          "decision": "Comprobar que el contorno cabe en la cara antes de cortar, en vez de aceptar cualquier corte que quite material.",
+          "justificacion": "Un taladro medio fuera de la cara es una muesca: con la etiqueta «taladro», enseñaría una forma que no lo es."
+        },
+        {
+          "decision": "Informar del F1 medio de las clases que la familia tiene de verdad.",
+          "justificacion": "El F1 macro sobre todas las clases cuenta cada clase ajena predicha como una clase más con F1 0, y mezcla cuántas clases distintas se confunden con cuántas caras se confunden. Los errores en sí ya bajan la exhaustividad de la clase verdadera."
+        },
+        {
+          "decision": "Mantener la convención de etiquetas: un agujero hecho en la propia forma de revolución es «base», como en la familia casquillo.",
+          "justificacion": "Cambiarla rompería la comparación con E-053 y E-054. Es una ambigüedad del etiquetado, que se informa como fuente de error."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El corte de los generadores de E-054 y E-055 fallaba siempre en la segunda dirección.",
+          "solucion": "Al borrar el intento que no quitaba material, Inventor borraba también su boceto, y además un intento fallido deja la función con errores en el árbol. Ahora se conserva el boceto, se rehace el perfil en cada intento y se quitan las funciones con errores. Explica gran parte de los intentos fallidos de E-054."
+        },
+        {
+          "problema": "Algunos cortes fallan en Inventor aunque el sitio sea válido: el mismo corte funciona al volver a abrir la pieza guardada.",
+          "solucion": "No se ha encontrado la causa. Se reintenta con otra profundidad y pasante; si sigue fallando, el elemento se descarta y se cuenta (el 11 % de los intentos)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Revisión visual de las piezas con las caras coloreadas por etiqueta.",
+          "resultado": "Formas y elementos coherentes, con las etiquetas en las caras que corresponden (Figura 4 de la memoria)."
+        },
+        {
+          "prueba": "Validación cruzada por piezas dentro de las genéricas.",
+          "resultado": "F1 macro 0,80, frente a 0,33 de la heurística y 0,08 de la clase mayoritaria. Es una tarea más difícil que la de las familias (F1 1,00 en E-053), como cabe esperar de piezas más variadas."
+        },
+        {
+          "prueba": "Una familia fuera del entrenamiento, con el F1 medio de las clases de la familia.",
+          "resultado": "Solo con genéricas, sin ninguna pieza de las familias: bridas 0,94, casquillos 0,93, ejes 0,78, escuadras 0,69 y placas 0,97, con una media de 0,86. Con las otras cuatro familias (E-053) la media era 0,71: 0,89, 1,00, 0,36, 0,73 y 0,58. La heurística también da 0,71 de media. Añadir las familias o las aleatorias a las genéricas apenas cambia el resultado (media 0,87)."
+        },
+        {
+          "prueba": "Errores que quedan (solo genéricas).",
+          "resultado": "En bridas, el agujero central (etiqueta «base») sale como taladro en 48 de 244 caras base, por la convención de etiquetas. En ejes, caras base salen como taladro (114) o ranura (50), 39 caras de chavetero salen como cajera, y la ranura DIN 471 se reconoce mal (F1 0,28). En escuadras, el radio interior sale como chavetero (26 de 29 caras). En placas, 25 de 126 caras de cajera se confunden."
+        },
+        {
+          "prueba": "Piezas reales de Precious Plastic (sin etiqueta).",
+          "resultado": "Confianza media de 0,51 a 0,92, parecida a la de E-054. Sin etiquetas no se puede medir el acierto."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Nueva prueba de las tres variantes de entrenamiento con genéricas. Python 46/46 y C# 24/24."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/PiezasGenericas.cs, cad/tools/SyntheticGen/PiezasAleatorias.cs (Cortar)",
+        "src/drawing_ai/ml/reconocimiento.py (validacion_con_genericas, f1_macro_clases_reales), scripts/ml/reconocimiento_genericas.py",
+        "experiments/ml_v9/genericas.md, experiments/ml_v9/genericas.json",
+        "Tobin, J. et al. (2017). Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World. IROS 2017. [verificar la cita en referencias.bib]"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-08_piezas_genericas.png",
+          "pie": "Doce piezas genéricas del lote de E-055 (prismas, perfiles y cuerpos de revolución) con las caras coloreadas según su etiqueta: base en gris, chaflán en naranja, redondeo en azul claro, taladro en verde, chavetero en rojo, ranura en rosa y cajera en azul."
+        }
+      ]
+    },
+    {
+      "id": "E-056",
+      "fecha": "2026-10-08",
+      "titulo": "Lectura de placas (V4): exacta en las sintéticas; ninguna placa real encaja en la familia",
+      "fase": "Lectura de piezas de cliente",
+      "contexto": "Después de los ejes y los casquillos (E-051, E-052), el plan comercial pide poder dar de alta las familias de un cliente (V4). La placa con taladros es la familia con más planos sintéticos (80) y la más común en un taller.",
+      "pasos": [
+        "Lector de placas (cad/tools/SyntheticGen/LectorPlaca.cs), sobre la B-rep de un IPT o un STEP:",
+        "- espesor: la dirección normal a la cara plana mayor;",
+        "- rejilla de taladros pasantes de 2 filas × N columnas, simétrica, con márgenes iguales a los dos lados y paso constante;",
+        "- agujero central pasante, en el centro de la placa;",
+        "- cajera rectangular centrada, con su profundidad, medida desde la cara por la que se abre, y el radio de sus rincones;",
+        "- radio de las cuatro esquinas;",
+        "- rosca de los taladros, si el modelo trae la función de taladro roscado o una rosca cosmética.",
+        "Lo que no encaja en la familia (caras inclinadas, taladros fuera de la rejilla, cilindros no perpendiculares) se informa como «no reconocido».",
+        "Orientación de la copia de una pieza de terceros (PlanoPieza.AlinearPlaca): espesor en Z, cajera hacia +Z, filas a lo largo de X y esquina mínima en el origen, que es como trabaja el constructor de la placa.",
+        "Órdenes nuevas: SyntheticGen --leer-placa y --plano-placa. comparar_lectura.py y resumen_externos.py admiten placas."
+      ],
+      "decisiones": [
+        {
+          "decision": "Leer solo la familia tal como la dibuja el generador (rejilla 2 × N simétrica) y rechazar lo demás con su motivo.",
+          "justificacion": "El constructor del plano sabe acotar esa familia. Forzar una placa distinta en sus parámetros daría un plano con cotas que no corresponden a la pieza."
+        },
+        {
+          "decision": "En los taladros roscados, tomar la broca de la información de rosca (TapDrillDiameter) y no de la geometría.",
+          "justificacion": "Inventor modela el taladro roscado con el diámetro menor de la rosca (4,92 mm en M6), no con la broca, que es el parámetro de la familia."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Las brocas de M8 y M12 leídas son 6,75 y 10,25 mm; el generador usa 6,8 y 10,2 (ISO 2306).",
+          "solucion": "Es la tabla de roscas de Inventor, no un error de lectura. Se deja tal cual: el plano designa la rosca (M8, M12) y no acota la broca."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Lectura de las 80 placas sintéticas comparada con su pieza.json (±0,01 mm).",
+          "resultado": "66 exactas. Las 14 restantes solo difieren en la broca de los taladros roscados, por la tabla de Inventor."
+        },
+        {
+          "prueba": "A/B: plano original frente a plano hecho desde la lectura, con el mismo QA.",
+          "resultado": "80 de 80 iguales (puntuación media 99,5 en los dos), todos en estado «ok»."
+        },
+        {
+          "prueba": "25 placas reales de Precious Plastic (Shredder Pro).",
+          "resultado": "Ninguna encaja en la familia. En 14 los taladros no forman una rejilla de 2 filas, 9 no tienen rejilla y en 2 está descentrada. Además, 23 tienen caras inclinadas (pestañas, entallas, chaflanes) y 12 tienen taladros fuera de cualquier rejilla. Son placas de chapa cortadas por láser, con contornos y taladros a medida."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Nuevas pruebas de la comparación de placas (tests/test_comparar_lectura.py). Python 46/46."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/LectorPlaca.cs, cad/tools/SyntheticGen/PlanoPieza.cs",
+        "scripts/lectura/comparar_lectura.py, scripts/lectura/resumen_externos.py",
+        "experiments/lectura/lectura_placas_sinteticas.md, experiments/lectura/AB_original_leido.md, experiments/lectura/externos_placas_precious_plastic.md",
+        "ISO 2306:1972, Drills for use prior to tapping screw threads. [verificar en AENORmás]"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-057",
+      "fecha": "2026-10-08",
+      "titulo": "Detección automática de la familia y complemento mínimo de Inventor (V7)",
+      "fase": "Lectura de piezas de cliente — demostración",
+      "contexto": "Para una demostración, y para quien use la herramienta, no debería hacer falta decir de qué familia es la pieza. El plan comercial pide además un complemento mínimo de Inventor (V7) con un botón «generar plano».",
+      "pasos": [
+        "Detección de la familia (PlanoPieza.Detectar). Se prueban los lectores de casquillo, placa y eje, y para cada lectura con parámetros se compara el volumen que describen esos parámetros con el de la pieza:",
+        "- la lectura es plausible si los dos volúmenes difieren menos de un 25 %;",
+        "- entre las plausibles gana la que deja menos elementos sin reconocer; en caso de empate, la más específica (casquillo, placa, eje);",
+        "- si ninguna es plausible, la pieza queda sin familia y se informa del motivo de cada lector.",
+        "Órdenes nuevas: SyntheticGen --detectar <pieza|carpeta> <salida.json> y --plano-auto <pieza|carpeta> <carpeta>. PlanoPieza.Plano devuelve la carpeta y el estado de cada plano.",
+        "Complemento de Inventor (cad/tools/SyntheticGen.AddIn). Pone un botón «Generar plano» en la pestaña Herramientas de las piezas, que:",
+        "- guarda una copia de la pieza activa, sin tocar la original;",
+        "- detecta la familia y hace el plano con el pipeline de siempre;",
+        "- genera el informe de justificación si hay Python configurado;",
+        "- abre el plano y el informe.",
+        "La configuración va en un JSON junto a la DLL. El manifiesto .addin y las instrucciones de instalación están en LEEME.md."
+      ],
+      "decisiones": [
+        {
+          "decision": "Comprobar el volumen antes de aceptar una lectura.",
+          "justificacion": "Un lector puede «leer» una pieza de otra familia: tomando un taladro de una escuadra como eje de revolución sale un «eje». El número de elementos sin reconocer no basta para detectarlo, porque los ejes reales también tienen varios. El volumen delata esas lecturas sin depender de la familia."
+        },
+        {
+          "decision": "Dejar la pieza sin familia antes que forzar una.",
+          "justificacion": "Un plano de la familia equivocada es peor que ningún plano: parecería correcto y no lo sería."
+        },
+        {
+          "decision": "El complemento se compila, pero no se instala.",
+          "justificacion": "Instalarlo cambia la configuración de Inventor del autor. Lo hace él, siguiendo LEEME.md (tarea A13)."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Sin la comprobación del volumen, las 40 escuadras sintéticas se detectaban como ejes y 4 bridas como placas.",
+          "solucion": "Con ella, las escuadras quedan sin familia (cociente de volúmenes entre 0,01 y 0,21) y las bridas se leen como casquillos con valona. Geométricamente lo son; sus taladros quedan como no reconocidos y el plano se marca «incompleto»."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Detección en las 240 piezas sintéticas.",
+          "resultado": "Ejes 50/50, casquillos 20/20 y placas 80/80 en su familia, con un cociente de volúmenes entre 1,00 y 1,03. Las 50 bridas, como casquillo con taladros sin reconocer. Las 40 escuadras, sin familia."
+        },
+        {
+          "prueba": "Detección en 119 piezas de Precious Plastic (sin conjuntos).",
+          "resultado": "10 reconocidas por completo: 7 casquillos y separadores, 2 varillas y 1 placa. Otras 16 con elementos sin reconocer, algunas con una familia dudosa (una escuadra leída como eje, una tapa perforada como placa). Hay 90 sin familia y 3 que no se pudieron abrir."
+        },
+        {
+          "prueba": "Planos automáticos (--plano-auto) de las 10 piezas reconocidas por completo.",
+          "resultado": "Los 10 en estado «ok», con puntuación de QA de 96 a 100 y todas sus cotas comprobadas en el modelo. Incluye la primera placa real, «Elec box front»: 300 × 300 × 2 mm con 4 taladros de Ø6,5. Antes, solo 4 de las 12 piezas de revolución elegidas a mano salían sin elementos sin reconocer (E-051, E-052)."
+        },
+        {
+          "prueba": "Complemento.",
+          "resultado": "Compila. [PENDIENTE: probarlo instalado en Inventor (tarea A13 del autor).]"
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 24/24 y Python 46/46."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/PlanoPieza.cs (Detectar, DetectarTodas, PlanoAuto)",
+        "cad/tools/SyntheticGen.AddIn/ (Complemento.cs, Autodesk.SyntheticGen.AddIn.addin, LEEME.md)",
+        "Autodesk. Inventor API: ApplicationAddInServer y ControlDefinitions (ayuda de la API de Inventor 2027). [verificar la referencia]"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-058",
+      "fecha": "2026-10-08",
+      "titulo": "Confianza del reconocimiento de elementos (V11): calibración y revisión de lo dudoso",
+      "fase": "Aprendizaje automático — reconocimiento de elementos",
+      "contexto": "El plan comercial pone la confianza por decisión (V11) en todas las líneas de producto: lo dudoso se manda a revisar en lugar de decidirlo. Con el clasificador de E-055 hay que comprobar si su confianza sirve para eso en piezas de un tipo que no ha visto.",
+      "pasos": [
+        "Funciones nuevas en src/drawing_ai/ml/reconocimiento.py:",
+        "- ece: error de calibración esperado (10 tramos de confianza);",
+        "- revision: para cada umbral, qué parte de las caras se manda a revisar, qué exactitud queda en el resto y qué parte de los errores va a revisión;",
+        "- confianza_por_familias: modelo entrenado solo con las piezas genéricas y probado con cada familia, con la probabilidad del bosque tal cual y calibrada.",
+        "Calibración por regresión isotónica (CalibratedClassifierCV) con validación cruzada agrupada por piezas de las genéricas: no se usa ninguna pieza de las familias.",
+        "Script scripts/ml/confianza_caras.py → experiments/ml_v9/confianza.{md,json}."
+      ],
+      "decisiones": [
+        {
+          "decision": "Calibrar solo con piezas genéricas.",
+          "justificacion": "Es la situación real: las piezas del cliente no están en el entrenamiento ni en la calibración. Calibrar con las familias de prueba haría trampa."
+        },
+        {
+          "decision": "Medir la curva de revisión, además del ECE.",
+          "justificacion": "Al usuario le importa cuánto tendrá que revisar y cuántos errores se le escapan, no solo si la confianza está bien calibrada."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "CalibratedClassifierCV fallaba al indexar las etiquetas.",
+          "solucion": "pandas las guarda como cadenas de Arrow; se convierten a un vector de objetos antes de entrenar."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Calibración en las cinco familias, que el modelo no ha visto.",
+          "resultado": "Exactitud global 0,90. ECE de 0,054 sin calibrar y de 0,032 calibrado. Mejora en bridas (0,081 → 0,032), ejes, escuadras y placas (0,123 → 0,065); en casquillos queda igual (0,065 → 0,070)."
+        },
+        {
+          "prueba": "Revisión de las caras dudosas (todas las familias).",
+          "resultado": "Con la confianza sin calibrar y umbral 0,7 se revisa el 24 % de las caras, el resto acierta el 99,5 % y van a revisión el 97 % de los errores. Calibrada y con umbral 0,8: se revisa el 21 %, el resto acierta el 99,5 % y van a revisión el 95 % de los errores."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Nueva prueba de ece y revision. Python 47/47."
+        }
+      ],
+      "referencias": [
+        "src/drawing_ai/ml/reconocimiento.py (ece, revision, confianza_por_familias), scripts/ml/confianza_caras.py",
+        "experiments/ml_v9/confianza.md, experiments/ml_v9/confianza.json",
+        "Guo, C. et al. (2017). On Calibration of Modern Neural Networks. ICML 2017. [verificar la cita en referencias.bib]",
+        "Zadrozny, B. y Elkan, C. (2002). Transforming classifier scores into accurate multiclass probability estimates. KDD 2002. [verificar la cita en referencias.bib]"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-059",
+      "fecha": "2026-10-08",
+      "titulo": "Lectura de bridas (V4): exacta en las sintéticas y en bridas reales sencillas",
+      "fase": "Lectura de piezas de cliente",
+      "contexto": "En E-057 las bridas se detectaban como casquillos con valona, con sus taladros sin reconocer, porque no había lector de bridas. Es la cuarta familia del generador que pasa a poder leerse.",
+      "pasos": [
+        "Lector de bridas (cad/tools/SyntheticGen/LectorBrida.cs), sobre la B-rep de un IPT o un STEP:",
+        "- eje del cilindro de mayor radio (el exterior del disco);",
+        "- disco D × E y, si existe, cubo Dc × Hc en un extremo;",
+        "- un único agujero central;",
+        "- N taladros iguales y equidistantes en una circunferencia primitiva, con su ángulo, y el cajeado si todos lo tienen desde la cara plana;",
+        "- chaflán exterior: el cono que llega al radio del disco.",
+        "Orientación de la copia de una pieza de terceros (PlanoPieza.AlinearBrida): eje en Z, cara plana en z = 0 y cubo hacia +Z. Con cajeado y N par, además, se gira la pieza para dejar un taladro a 90°, y así el corte A-A pasa por dos taladros.",
+        "Órdenes SyntheticGen --leer-brida y --plano-brida. La brida entra en la detección automática (con su volumen) y en comparar_lectura.py, donde el ángulo del primer taladro se compara módulo el paso.",
+        "En las intenciones de la brida, la nota del chaflán (C1) solo se crea si hay chaflán. No cambia nada en las bridas sintéticas, que tienen todas 1 mm."
+      ],
+      "decisiones": [
+        {
+          "decision": "Comparar el ángulo del primer taladro módulo el paso (360°/N).",
+          "justificacion": "Un mismo juego de taladros admite varios «primeros» (por ejemplo, 90° y 30° con 6 taladros): describen la misma pieza."
+        },
+        {
+          "decision": "Un cono que no llega al radio exterior se informa como no reconocido.",
+          "justificacion": "La familia solo tiene el chaflán exterior. Un chaflán en el agujero o en el cubo no se acota, y el plano tiene que decirlo."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "En la primera lectura no se reconocía ningún chaflán.",
+          "solucion": "El radio máximo del cono se tomaba de las esquinas de su caja, que en un anillo completo están a R·√2. Se toma ahora el mayor alejamiento del eje a lo largo de cada eje del plano, como en el lector de ejes."
+        },
+        {
+          "problema": "Inventor dejó de responder durante una lectura, y el autor tuvo que reiniciarlo.",
+          "solucion": "Esa ejecución se descartó (todas las piezas con «servidor RPC no disponible») y se repitió."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Lectura de las 50 bridas sintéticas comparada con su pieza.json (±0,01 mm).",
+          "resultado": "50 de 50 exactas."
+        },
+        {
+          "prueba": "A/B: plano original frente a plano hecho desde la lectura.",
+          "resultado": "50 de 50 iguales (puntuación media 99,9), todos en estado «ok»."
+        },
+        {
+          "prueba": "Detección de la familia en las 240 piezas sintéticas.",
+          "resultado": "Las 200 piezas de las cuatro familias con lector se detectan en la suya (las bridas, ahora, como bridas). Las 40 escuadras quedan sin familia."
+        },
+        {
+          "prueba": "12 piezas de Leister (conectores de brida y adaptadores de boquilla).",
+          "resultado": "La brida de salida se reconoce por completo y su plano sale «ok» (QA 95). Tres conectores sin taladros se leen como casquillos. Los adaptadores tienen agujeros escalonados (2 o 3 diámetros interiores) y quedan sin familia."
+        },
+        {
+          "prueba": "119 piezas de Precious Plastic.",
+          "resultado": "La brida del lado del motor se reconoce por completo, y su plano sale «ok» con QA 100. Las tres bridas del cilindro se leen con un elemento sin reconocer cada una: un cono en el agujero o en el cubo. Sus planos salen «incompletos», con QA 94–100 y todas sus cotas comprobadas en el modelo. En total, 11 piezas reales se reconocen por completo, frente a las 10 de E-057."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 24/24. Python 48/48 (nueva prueba del ángulo módulo el paso)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/LectorBrida.cs, cad/tools/SyntheticGen/PlanoPieza.cs (AlinearBrida, Volumen, Detectar)",
+        "scripts/lectura/comparar_lectura.py, tests/test_comparar_lectura.py",
+        "experiments/lectura/lectura_bridas_sinteticas.md, experiments/lectura/AB_original_leido.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

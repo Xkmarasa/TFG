@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Manifiesto del complemento (V7). Para instalarlo, el autor copia este archivo a
+     %APPDATA%\Autodesk\Inventor 2027\Addins\ y ajusta <Assembly> a la ruta de la DLL compilada. -->
+<Addin Type="Standard">
+  <ClassId>{85648047-DD2A-4ADB-9740-7F9E90D1C9E8}</ClassId>
+  <ClientId>{85648047-DD2A-4ADB-9740-7F9E90D1C9E8}</ClientId>
+  <DisplayName>Planos TFG</DisplayName>
+  <Description>Genera el plano acotado de la pieza activa (ejes, casquillos y placas) con su informe de justificación.</Description>
+  <Assembly>C:\Users\Xavi\Documents\TUS\Project\cad\tools\SyntheticGen.AddIn\bin\Release\net8.0-windows\SyntheticGen.AddIn.dll</Assembly>
+  <LoadOnStartUp>1</LoadOnStartUp>
+  <UserUnloadable>1</UserUnloadable>
+  <Hidden>0</Hidden>
+  <SupportedSoftwareVersionGreaterThan>30..</SupportedSoftwareVersionGreaterThan>
+  <DataVersion>1</DataVersion>
+  <UserInterfaceVersion>1</UserInterfaceVersion>
+</Addin>

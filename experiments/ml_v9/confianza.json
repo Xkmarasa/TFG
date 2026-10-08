@@ -1,0 +1,458 @@
+{
+ "bridas": {
+  "crudo": {
+   "exactitud": 0.925,
+   "confianza_media": 0.92,
+   "ece": 0.0808,
+   "revision": [
+    {
+     "umbral": 0.5,
+     "revisadas": 0.008,
+     "exactitud_automaticas": 0.927,
+     "errores_detectados": 0.04
+    },
+    {
+     "umbral": 0.6,
+     "revisadas": 0.041,
+     "exactitud_automaticas": 0.951,
+     "errores_detectados": 0.38
+    },
+    {
+     "umbral": 0.7,
+     "revisadas": 0.087,
+     "exactitud_automaticas": 0.997,
+     "errores_detectados": 0.96
+    },
+    {
+     "umbral": 0.8,
+     "revisadas": 0.143,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    },
+    {
+     "umbral": 0.9,
+     "revisadas": 0.186,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    }
+   ]
+  },
+  "calibrado": {
+   "exactitud": 0.949,
+   "confianza_media": 0.951,
+   "ece": 0.0318,
+   "revision": [
+    {
+     "umbral": 0.5,
+     "revisadas": 0.012,
+     "exactitud_automaticas": 0.954,
+     "errores_detectados": 0.118
+    },
+    {
+     "umbral": 0.6,
+     "revisadas": 0.05,
+     "exactitud_automaticas": 0.979,
+     "errores_detectados": 0.618
+    },
+    {
+     "umbral": 0.7,
+     "revisadas": 0.081,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    },
+    {
+     "umbral": 0.8,
+     "revisadas": 0.084,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    },
+    {
+     "umbral": 0.9,
+     "revisadas": 0.11,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    }
+   ]
+  }
+ },
+ "casquillos": {
+  "crudo": {
+   "exactitud": 0.842,
+   "confianza_media": 0.788,
+   "ece": 0.0651,
+   "revision": [
+    {
+     "umbral": 0.5,
+     "revisadas": 0.119,
+     "exactitud_automaticas": 0.891,
+     "errores_detectados": 0.393
+    },
+    {
+     "umbral": 0.6,
+     "revisadas": 0.249,
+     "exactitud_automaticas": 0.94,
+     "errores_detectados": 0.714
+    },
+    {
+     "umbral": 0.7,
+     "revisadas": 0.356,
+     "exactitud_automaticas": 0.965,
+     "errores_detectados": 0.857
+    },
+    {
+     "umbral": 0.8,
+     "revisadas": 0.446,
+     "exactitud_automaticas": 0.99,
+     "errores_detectados": 0.964
+    },
+    {
+     "umbral": 0.9,
+     "revisadas": 0.52,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    }
+   ]
+  },
+  "calibrado": {
+   "exactitud": 0.944,
+   "confianza_media": 0.873,
+   "ece": 0.0702,
+   "revision": [
+    {
+     "umbral": 0.5,
+     "revisadas": 0.006,
+     "exactitud_automaticas": 0.943,
+     "errores_detectados": 0.0
+    },
+    {
+     "umbral": 0.6,
+     "revisadas": 0.085,
+     "exactitud_automaticas": 0.969,
+     "errores_detectados": 0.5
+    },
+    {
+     "umbral": 0.7,
+     "revisadas": 0.181,
+     "exactitud_automaticas": 0.986,
+     "errores_detectados": 0.8
+    },
+    {
+     "umbral": 0.8,
+     "revisadas": 0.282,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    },
+    {
+     "umbral": 0.9,
+     "revisadas": 0.418,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    }
+   ]
+  }
+ },
+ "ejes": {
+  "crudo": {
+   "exactitud": 0.734,
+   "confianza_media": 0.728,
+   "ece": 0.0989,
+   "revision": [
+    {
+     "umbral": 0.5,
+     "revisadas": 0.244,
+     "exactitud_automaticas": 0.826,
+     "errores_detectados": 0.504
+    },
+    {
+     "umbral": 0.6,
+     "revisadas": 0.388,
+     "exactitud_automaticas": 0.941,
+     "errores_detectados": 0.863
+    },
+    {
+     "umbral": 0.7,
+     "revisadas": 0.445,
+     "exactitud_automaticas": 0.998,
+     "errores_detectados": 0.996
+    },
+    {
+     "umbral": 0.8,
+     "revisadas": 0.481,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    },
+    {
+     "umbral": 0.9,
+     "revisadas": 0.674,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    }
+   ]
+  },
+  "calibrado": {
+   "exactitud": 0.841,
+   "confianza_media": 0.815,
+   "ece": 0.0682,
+   "revision": [
+    {
+     "umbral": 0.5,
+     "revisadas": 0.068,
+     "exactitud_automaticas": 0.867,
+     "errores_detectados": 0.221
+    },
+    {
+     "umbral": 0.6,
+     "revisadas": 0.232,
+     "exactitud_automaticas": 0.962,
+     "errores_detectados": 0.814
+    },
+    {
+     "umbral": 0.7,
+     "revisadas": 0.311,
+     "exactitud_automaticas": 0.975,
+     "errores_detectados": 0.893
+    },
+    {
+     "umbral": 0.8,
+     "revisadas": 0.422,
+     "exactitud_automaticas": 0.994,
+     "errores_detectados": 0.979
+    },
+    {
+     "umbral": 0.9,
+     "revisadas": 0.447,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    }
+   ]
+  }
+ },
+ "escuadras": {
+  "crudo": {
+   "exactitud": 0.95,
+   "confianza_media": 0.916,
+   "ece": 0.0684,
+   "revision": [
+    {
+     "umbral": 0.5,
+     "revisadas": 0.023,
+     "exactitud_automaticas": 0.973,
+     "errores_detectados": 0.464
+    },
+    {
+     "umbral": 0.6,
+     "revisadas": 0.047,
+     "exactitud_automaticas": 0.991,
+     "errores_detectados": 0.821
+    },
+    {
+     "umbral": 0.7,
+     "revisadas": 0.102,
+     "exactitud_automaticas": 0.998,
+     "errores_detectados": 0.964
+    },
+    {
+     "umbral": 0.8,
+     "revisadas": 0.17,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    },
+    {
+     "umbral": 0.9,
+     "revisadas": 0.256,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    }
+   ]
+  },
+  "calibrado": {
+   "exactitud": 0.95,
+   "confianza_media": 0.968,
+   "ece": 0.0312,
+   "revision": [
+    {
+     "umbral": 0.5,
+     "revisadas": 0.005,
+     "exactitud_automaticas": 0.955,
+     "errores_detectados": 0.107
+    },
+    {
+     "umbral": 0.6,
+     "revisadas": 0.013,
+     "exactitud_automaticas": 0.962,
+     "errores_detectados": 0.25
+    },
+    {
+     "umbral": 0.7,
+     "revisadas": 0.034,
+     "exactitud_automaticas": 0.981,
+     "errores_detectados": 0.643
+    },
+    {
+     "umbral": 0.8,
+     "revisadas": 0.047,
+     "exactitud_automaticas": 0.991,
+     "errores_detectados": 0.821
+    },
+    {
+     "umbral": 0.9,
+     "revisadas": 0.095,
+     "exactitud_automaticas": 0.998,
+     "errores_detectados": 0.964
+    }
+   ]
+  }
+ },
+ "placas": {
+  "crudo": {
+   "exactitud": 0.977,
+   "confianza_media": 0.854,
+   "ece": 0.1229,
+   "revision": [
+    {
+     "umbral": 0.5,
+     "revisadas": 0.092,
+     "exactitud_automaticas": 0.995,
+     "errores_detectados": 0.821
+    },
+    {
+     "umbral": 0.6,
+     "revisadas": 0.16,
+     "exactitud_automaticas": 0.995,
+     "errores_detectados": 0.821
+    },
+    {
+     "umbral": 0.7,
+     "revisadas": 0.226,
+     "exactitud_automaticas": 0.996,
+     "errores_detectados": 0.857
+    },
+    {
+     "umbral": 0.8,
+     "revisadas": 0.291,
+     "exactitud_automaticas": 0.999,
+     "errores_detectados": 0.964
+    },
+    {
+     "umbral": 0.9,
+     "revisadas": 0.345,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    }
+   ]
+  },
+  "calibrado": {
+   "exactitud": 0.977,
+   "confianza_media": 0.914,
+   "ece": 0.0646,
+   "revision": [
+    {
+     "umbral": 0.5,
+     "revisadas": 0.015,
+     "exactitud_automaticas": 0.986,
+     "errores_detectados": 0.393
+    },
+    {
+     "umbral": 0.6,
+     "revisadas": 0.064,
+     "exactitud_automaticas": 0.99,
+     "errores_detectados": 0.607
+    },
+    {
+     "umbral": 0.7,
+     "revisadas": 0.142,
+     "exactitud_automaticas": 0.992,
+     "errores_detectados": 0.714
+    },
+    {
+     "umbral": 0.8,
+     "revisadas": 0.196,
+     "exactitud_automaticas": 0.995,
+     "errores_detectados": 0.821
+    },
+    {
+     "umbral": 0.9,
+     "revisadas": 0.255,
+     "exactitud_automaticas": 0.996,
+     "errores_detectados": 0.857
+    }
+   ]
+  }
+ },
+ "todas": {
+  "crudo": {
+   "exactitud": 0.895,
+   "confianza_media": 0.841,
+   "ece": 0.0536,
+   "revision": [
+    {
+     "umbral": 0.5,
+     "revisadas": 0.104,
+     "exactitud_automaticas": 0.936,
+     "errores_detectados": 0.454
+    },
+    {
+     "umbral": 0.6,
+     "revisadas": 0.181,
+     "exactitud_automaticas": 0.972,
+     "errores_detectados": 0.78
+    },
+    {
+     "umbral": 0.7,
+     "revisadas": 0.242,
+     "exactitud_automaticas": 0.995,
+     "errores_detectados": 0.967
+    },
+    {
+     "umbral": 0.8,
+     "revisadas": 0.299,
+     "exactitud_automaticas": 0.999,
+     "errores_detectados": 0.995
+    },
+    {
+     "umbral": 0.9,
+     "revisadas": 0.392,
+     "exactitud_automaticas": 1.0,
+     "errores_detectados": 1.0
+    }
+   ]
+  },
+  "calibrado": {
+   "exactitud": 0.931,
+   "confianza_media": 0.903,
+   "ece": 0.0316,
+   "revision": [
+    {
+     "umbral": 0.5,
+     "revisadas": 0.026,
+     "exactitud_automaticas": 0.944,
+     "errores_detectados": 0.204
+    },
+    {
+     "umbral": 0.6,
+     "revisadas": 0.096,
+     "exactitud_automaticas": 0.976,
+     "errores_detectados": 0.683
+    },
+    {
+     "umbral": 0.7,
+     "revisadas": 0.158,
+     "exactitud_automaticas": 0.988,
+     "errores_detectados": 0.854
+    },
+    {
+     "umbral": 0.8,
+     "revisadas": 0.212,
+     "exactitud_automaticas": 0.995,
+     "errores_detectados": 0.946
+    },
+    {
+     "umbral": 0.9,
+     "revisadas": 0.258,
+     "exactitud_automaticas": 0.998,
+     "errores_detectados": 0.979
+    }
+   ]
+  }
+ }
+}

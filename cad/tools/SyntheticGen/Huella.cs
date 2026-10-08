@@ -54,9 +54,10 @@ public static class Huella
                 // Planos de varias hojas (TFG, E-038): la hoja 1 sigue arriba, como siempre, y las demás van en
                 // hojas_adicionales. Con una sola hoja (todos los sintéticos) el JSON no cambia.
                 var colocacion = Colocacion(snap);
+                var estilo = Estilo(doc, doc.Sheets[1], snap);
                 object h = doc.Sheets.Count == 1
-                    ? new { plano, extractor, fecha, documento, acotacion, metricas, colocacion }
-                    : new { plano, extractor, fecha, documento, acotacion, metricas, colocacion, hojas_adicionales = HojasAdicionales(doc) };
+                    ? new { plano, extractor, fecha, documento, acotacion, metricas, colocacion, estilo }
+                    : new { plano, extractor, fecha, documento, acotacion, metricas, colocacion, estilo, hojas_adicionales = HojasAdicionales(doc) };
                 var destino = outDir == null
                     ? Path.Combine(Path.GetDirectoryName(idw)!, "huella.json")
                     : Path.Combine(outDir, plano + ".huella.json");
@@ -67,6 +68,85 @@ public static class Huella
             finally { try { doc?.Close(true); } catch { } }
         }
         log($"Huella: {n}/{idws.Count} planos");
+    }
+
+    /// <summary>Evidencias para aprender el perfil de estilo de quien hizo el plano (V6, E-050):
+    ///  · de cada cota lineal, la orientación de su línea de cota, su vista (por los anclajes), el lado y la distancia de la
+    ///    LÍNEA de cota al rectángulo de la vista (cm), y qué lados de esa vista tienen otra vista al lado;
+    ///  · la orientación del texto de Ø y radios del estilo del documento;
+    ///  · el texto de las notas generales y las rugosidades (con la general marcada).</summary>
+    static object Estilo(DrawingDocument doc, Sheet sheet, SheetSnapshot snap)
+    {
+        const double holgura = 0.1;
+        var vistas = snap.Views;
+        bool Dentro(ViewInfo v, Point2D p) => p.X >= v.Bounds.MinX - holgura && p.X <= v.Bounds.MaxX + holgura &&
+                                              p.Y >= v.Bounds.MinY - holgura && p.Y <= v.Bounds.MaxY + holgura;
+        // Lados de cada vista con otra vista al lado (la que solapa en la otra dirección y está más cerca que 1/2 hoja).
+        IEnumerable<string> Vecinas(ViewInfo v)
+        {
+            foreach (var o in vistas.Where(o => o.Index != v.Index && o.Kind != ViewKind.Iso))
+            {
+                var solX = Math.Min(v.Bounds.MaxX, o.Bounds.MaxX) - Math.Max(v.Bounds.MinX, o.Bounds.MinX) > 0;
+                var solY = Math.Min(v.Bounds.MaxY, o.Bounds.MaxY) - Math.Max(v.Bounds.MinY, o.Bounds.MinY) > 0;
+                if (solX && o.Bounds.MaxY <= v.Bounds.MinY) yield return "abajo";
+                if (solX && o.Bounds.MinY >= v.Bounds.MaxY) yield return "arriba";
+                if (solY && o.Bounds.MaxX <= v.Bounds.MinX) yield return "izquierda";
+                if (solY && o.Bounds.MinX >= v.Bounds.MaxX) yield return "derecha";
+            }
+        }
+        var lineales = new List<object>();
+        foreach (GeneralDimension g in sheet.DrawingDimensions.GeneralDimensions)
+        {
+            if (g is not LinearGeneralDimension lin || vistas.Count == 0) continue;
+            try
+            {
+                dynamic dl = lin.DimensionLine;
+                double x1 = dl.StartPoint.X, y1 = dl.StartPoint.Y, x2 = dl.EndPoint.X, y2 = dl.EndPoint.Y;
+                var hor = Math.Abs(y2 - y1) <= Math.Abs(x2 - x1) * 0.27;
+                var ver = Math.Abs(x2 - x1) <= Math.Abs(y2 - y1) * 0.27;
+                if (!hor && !ver) continue;
+                var pts = new List<Point2D>();
+                foreach (var gi in new[] { lin.IntentOne, lin.IntentTwo })
+                    try { var q = gi.PointOnSheet; pts.Add(new Point2D(q.X, q.Y)); } catch { }
+                if (pts.Count == 0) continue;
+                var cx = pts.Average(p => p.X); var cy = pts.Average(p => p.Y);
+                double Dist(ViewInfo v) => Math.Max(Math.Max(v.Bounds.MinX - cx, cx - v.Bounds.MaxX), 0) +
+                                           Math.Max(Math.Max(v.Bounds.MinY - cy, cy - v.Bounds.MaxY), 0);
+                var vista = vistas.OrderByDescending(v => pts.Count(p => Dentro(v, p))).ThenBy(Dist).First();
+                var b = vista.Bounds;
+                string lado; double off;
+                if (hor)
+                {
+                    var y = (y1 + y2) / 2;
+                    (lado, off) = y > b.MaxY ? ("arriba", y - b.MaxY) : y < b.MinY ? ("abajo", b.MinY - y) : ("dentro", 0);
+                }
+                else
+                {
+                    var x = (x1 + x2) / 2;
+                    (lado, off) = x > b.MaxX ? ("derecha", x - b.MaxX) : x < b.MinX ? ("izquierda", b.MinX - x) : ("dentro", 0);
+                }
+                lineales.Add(new
+                {
+                    orientacion = hor ? "H" : "V",
+                    vista = vista.Index,
+                    tipo_vista = vista.Kind.ToString(),
+                    lado,
+                    distancia_cm = Math.Round(off, 3),
+                    valor_mm = Math.Round(lin.ModelValue * 10, 3),
+                    vecinas = Vecinas(vista).Distinct().ToArray(),
+                });
+            }
+            catch { }
+        }
+        string? radial = null;
+        try { radial = doc.StylesManager.ActiveStandardStyle.ActiveObjectDefaults.DiameterDimensionStyle.DiameterExternalTextOrientation.ToString(); } catch { }
+        var notas = new List<string>();
+        foreach (GeneralNote nt in sheet.DrawingNotes.GeneralNotes)
+            try { notas.Add(nt.Text); } catch { }
+        var rugosidades = new List<object>();
+        foreach (SurfaceTextureSymbol st in sheet.SurfaceTextureSymbols)
+            try { rugosidades.Add(new { general = st.Majority, ra = st.MaximumRoughness }); } catch { }
+        return new { lineales, texto_radial = radial, notas, rugosidades };
     }
 
     /// <summary>Vista y lado de cada cota de la hoja. Vista: la que contiene más anclajes (con 1 mm de holgura); si

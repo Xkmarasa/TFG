@@ -1,0 +1,383 @@
+{
+ "une_tfg": {
+  "planos": 240,
+  "curva": [
+   {
+    "n": 1,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.5333333333333333,
+    "PasoFilaCm": 0.26666666666666666,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 0.9666666666666667,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 3,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.9666666666666667,
+    "PasoFilaCm": 0.5333333333333333,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 0.7,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 5,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 1.2,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 0.7666666666666667,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 10,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.13333333333333333,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 0.7666666666666667,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 20,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 0.9,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 240,
+    "repeticiones": 1,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   }
+  ],
+  "aprendido": {
+   "perfil": {
+    "Nombre": "Aprendido de «UNE-EN ISO (TFG, SyntheticGen 1.0)»",
+    "Descripcion": "Aprendido de 240 planos (drawing_ai.estilo.aprender).",
+    "Norma": {
+     "PrimeraFilaCm": 1.2,
+     "PasoFilaCm": 0.8,
+     "LadoHorizontales": "Abajo",
+     "LadoVerticales": "Derecha",
+     "SeparacionMinTextoCm": 0.2,
+     "MargenRadialCm": 1.3
+    },
+    "TextoRadialHorizontal": true,
+    "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-m)",
+    "RugosidadGeneralRa": 3.2,
+    "Plantilla": null
+   },
+   "confianza": {
+    "PrimeraFilaCm": {
+     "evidencias": 273,
+     "acuerdo": 0.71,
+     "nivel": "media"
+    },
+    "PasoFilaCm": {
+     "evidencias": 412,
+     "acuerdo": 0.93,
+     "nivel": "alta"
+    },
+    "LadoHorizontales": {
+     "evidencias": 38,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "LadoVerticales": {
+     "evidencias": 79,
+     "acuerdo": 0.76,
+     "nivel": "media"
+    },
+    "TextoRadialHorizontal": {
+     "evidencias": 240,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "ToleranciaGeneral": {
+     "evidencias": 240,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "RugosidadGeneralRa": {
+     "evidencias": 240,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    }
+   },
+   "planos": 240
+  }
+ },
+ "ejemplo_empresa": {
+  "planos": 60,
+  "curva": [
+   {
+    "n": 1,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 1.2,
+    "PasoFilaCm": 0.4666666666666667,
+    "LadoHorizontales": 0.13333333333333333,
+    "LadoVerticales": 0.9333333333333333,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 3,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.1,
+    "PasoFilaCm": 0.4666666666666667,
+    "LadoHorizontales": 0.26666666666666666,
+    "LadoVerticales": 0.9,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 5,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.5666666666666667,
+    "PasoFilaCm": 0.45,
+    "LadoHorizontales": 0.26666666666666666,
+    "LadoVerticales": 0.8,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 10,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 0.4666666666666667,
+    "LadoVerticales": 0.8333333333333334,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 20,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 0.6,
+    "LadoVerticales": 0.9666666666666667,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 60,
+    "repeticiones": 1,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   }
+  ],
+  "aprendido": {
+   "perfil": {
+    "Nombre": "Aprendido de «Empresa de ejemplo (demostración)»",
+    "Descripcion": "Aprendido de 60 planos (drawing_ai.estilo.aprender).",
+    "Norma": {
+     "PrimeraFilaCm": 1,
+     "PasoFilaCm": 0.7,
+     "LadoHorizontales": "Arriba",
+     "LadoVerticales": "Derecha",
+     "SeparacionMinTextoCm": 0.2,
+     "MargenRadialCm": 1.3
+    },
+    "TextoRadialHorizontal": false,
+    "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-f)",
+    "RugosidadGeneralRa": 6.3,
+    "Plantilla": null
+   },
+   "confianza": {
+    "PrimeraFilaCm": {
+     "evidencias": 63,
+     "acuerdo": 0.9,
+     "nivel": "alta"
+    },
+    "PasoFilaCm": {
+     "evidencias": 102,
+     "acuerdo": 0.88,
+     "nivel": "alta"
+    },
+    "LadoHorizontales": {
+     "evidencias": 10,
+     "acuerdo": 0.6,
+     "nivel": "media"
+    },
+    "LadoVerticales": {
+     "evidencias": 18,
+     "acuerdo": 0.78,
+     "nivel": "media"
+    },
+    "TextoRadialHorizontal": {
+     "evidencias": 60,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "ToleranciaGeneral": {
+     "evidencias": 60,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "RugosidadGeneralRa": {
+     "evidencias": 60,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    }
+   },
+   "planos": 60
+  }
+ },
+ "prueba_holgado": {
+  "planos": 50,
+  "curva": [
+   {
+    "n": 1,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 1.2333333333333334,
+    "PasoFilaCm": 1.1333333333333333,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 0.3,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 3,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.36666666666666664,
+    "PasoFilaCm": 0.1,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 0.6333333333333333,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 5,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.4666666666666667,
+    "PasoFilaCm": 0.3,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 0.6666666666666666,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 10,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.16666666666666666,
+    "PasoFilaCm": 0.06666666666666667,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 0.9666666666666667,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 20,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 50,
+    "repeticiones": 1,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   }
+  ],
+  "aprendido": {
+   "perfil": {
+    "Nombre": "Aprendido de «Perfil de prueba holgado (validación V6)»",
+    "Descripcion": "Aprendido de 50 planos (drawing_ai.estilo.aprender).",
+    "Norma": {
+     "PrimeraFilaCm": 1.4,
+     "PasoFilaCm": 1.0,
+     "LadoHorizontales": "Abajo",
+     "LadoVerticales": "Izquierda",
+     "SeparacionMinTextoCm": 0.2,
+     "MargenRadialCm": 1.3
+    },
+    "TextoRadialHorizontal": true,
+    "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-c)",
+    "RugosidadGeneralRa": 1.6,
+    "Plantilla": null
+   },
+   "confianza": {
+    "PrimeraFilaCm": {
+     "evidencias": 43,
+     "acuerdo": 0.67,
+     "nivel": "media"
+    },
+    "PasoFilaCm": {
+     "evidencias": 68,
+     "acuerdo": 0.91,
+     "nivel": "alta"
+    },
+    "LadoHorizontales": {
+     "evidencias": 5,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "LadoVerticales": {
+     "evidencias": 13,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "TextoRadialHorizontal": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "ToleranciaGeneral": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "RugosidadGeneralRa": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    }
+   },
+   "planos": 50
+  }
+ }
+}

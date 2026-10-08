@@ -39,6 +39,16 @@ Lo que falta en las reglas es concreto y abordable: entrecaras, chaveteros inter
 
     Hubo que validar a mano cada extractor y corregir dos fallos de medida del validador antes de dar ninguna cifra. En la PMI del NIST, además, la unidad de cada cota puede no ser la del modelo: tres piezas en mm tienen cotas en pulgadas (E-042).
 
+11. **El estilo de dibujo se puede expresar como un perfil de pocos parámetros y aprender de unos pocos planos.**
+    - El perfil de estilo separa lo que una empresa elige de lo que exigen la pieza y la norma.
+    - Cambiarlo no empeora la calidad medida: la regla de legibilidad se mantiene, gracias a la reparación en dos fases.
+    - Con perfiles conocidos, unos 10 planos de una familia que sigue el perfil bastan para recuperarlo exactamente (E-046 a E-050).
+
+12. **Para reconocer elementos en piezas nuevas, los datos sintéticos tienen que variar la forma, no solo los elementos.**
+    - Un clasificador de caras entrenado con las cinco familias reaprende el generador: es casi perfecto por piezas y generaliza poco a una familia que no ha visto.
+    - Añadir a las familias elementos de otras no lo arregla.
+    - Las piezas genéricas sí: sin ver ninguna familia, el modelo reconoce los elementos de las cinco con un F1 medio de 0,86, frente a 0,71 (E-053 a E-055).
+
 ## Relación con los estudios cursados
 
 [PENDIENTE (autor): asignaturas del Grado en Ingeniería Informática aplicadas en el trabajo (por ejemplo, ingeniería del software, algoritmia, bases de datos, aprendizaje automático o sistemas inteligentes) y competencias transversales de la UPV que se han trabajado.]
@@ -47,5 +57,6 @@ Lo que falta en las reglas es concreto y abordable: entrecaras, chaveteros inter
 
 - Medir antes de cambiar. Cada mejora se adoptó tras una comparación A/B con las mismas semillas.
 - Registrar cada paso en la bitácora desde el primer día. Esta memoria se ha podido redactar a partir de ella.
+- Desconfiar de una mejora demasiado buena. La de las piezas aleatorias (E-054) era una fuga entre el entrenamiento y la prueba.
 - En la automatización de CAD, muchos errores son de estado: documentos que no han terminado de cargar, bocetos sobreacotados o documentos huérfanos tras un fallo. Conviene comprobar el estado antes de actuar y cerrar siempre lo que se abre.
 - Con datos de terceros hay que leer dos cosas antes de descargar nada: la licencia del archivo y las condiciones de la web. Las de Autodesk prohíben la descarga automática, y la copia obtenida así se sustituyó por una descarga manual.

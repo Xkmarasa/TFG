@@ -17,16 +17,19 @@ public static class EscuadraDrawing
     public static DrawingKit Build(Application app, PartDocument part, EscuadraParams p, string id, Action<string> log)
     {
         var k = new DrawingKit(app, log);
+        // D1 (E-047): filas desde el perfil de estilo; el lado de cada serie lo fija la composición de las tres vistas
+        // (planta debajo del perfil, lateral a su derecha: §10, «salvo vista vecina»).
+        var n = Opciones.Perfil.Norma;
         k.Preparar(IntencionesFamilias.Escuadra(p), "perfil");
         var sheet = k.Sheet; var tg = app.TransientGeometry;
         var zs = p.Zs.Distinct().OrderBy(z => z).ToList();
 
-        double s = 1, left = 1.2 + 0.8 * (zs.Count + 1);
+        double s = 1, left = n.PrimeraFilaCm + n.PasoFilaCm * (zs.Count + 1);
         foreach (var cand in new[] { 2.0, 1.0, 0.5, 0.2 })
         {
             s = cand;
-            var w = left + Cm(p.Lh) * s + 2.8 + Cm(p.B) * s + 1.2 + 0.8 * p.YsVertical.Length;
-            var h = 1.8 + Cm(p.Lv) * s + 3.0 + Cm(p.B) * s + 1.2 + 0.8 * p.XsHorizontal.Length;
+            var w = left + Cm(p.Lh) * s + 2.8 + Cm(p.B) * s + n.PrimeraFilaCm + n.PasoFilaCm * p.YsVertical.Length;
+            var h = 1.8 + Cm(p.Lv) * s + 3.0 + Cm(p.B) * s + n.PrimeraFilaCm + n.PasoFilaCm * p.XsHorizontal.Length;
             if (w <= 36 && h <= 22.5) break;
         }
         var fx = 3 + left + Cm(p.Lh) * s / 2; var fy = 27.5 - 1.8 - Cm(p.Lv) * s / 2;
@@ -61,16 +64,16 @@ public static class EscuadraDrawing
         var xLegIn = Line(cf, M(front, p.T, p.Lv, zf), M(front, p.T, p.T + p.Ri + 1, zf));
         var o = M(front, 0, 0, zf); var fr = M(front, p.Lh, p.Lv, zf);
         if (xOut != null && xEnd != null)
-            k.Linear("F1", "perfil", k.P((o.X + fr.X) / 2, o.Y - 1.0), k.Intent(xOut), k.Intent(xEnd), DimensionTypeEnum.kHorizontalDimensionType,
+            k.Linear("F1", "perfil", k.P((o.X + fr.X) / 2, o.Y - n.PrimeraFilaCortaCm), k.Intent(xOut), k.Intent(xEnd), DimensionTypeEnum.kHorizontalDimensionType,
                 p.Lh, "longitud del ala horizontal", "R-L2 ala horizontal desde la cara exterior del ala vertical", N129);
         if (yBot != null && yTop != null)
-            k.Linear("F2", "perfil", k.P(o.X - 1.0, (o.Y + fr.Y) / 2), k.Intent(yBot), k.Intent(yTop), DimensionTypeEnum.kVerticalDimensionType,
+            k.Linear("F2", "perfil", k.P(o.X - n.PrimeraFilaCortaCm, (o.Y + fr.Y) / 2), k.Intent(yBot), k.Intent(yTop), DimensionTypeEnum.kVerticalDimensionType,
                 p.Lv, "altura del ala vertical", "R-L2 ala vertical desde la cara inferior", N129);
         if (yBot != null && yLegTop != null)
-            k.Linear("F3", "perfil", k.P(fr.X + 1.0, o.Y + Cm(p.T) * s / 2), k.Intent(yBot), k.Intent(yLegTop), DimensionTypeEnum.kVerticalDimensionType,
+            k.Linear("F3", "perfil", k.P(fr.X + n.PrimeraFilaCortaCm, o.Y + Cm(p.T) * s / 2), k.Intent(yBot), k.Intent(yLegTop), DimensionTypeEnum.kVerticalDimensionType,
                 p.T, "espesor del ala horizontal", "R-L2 espesor", N129);
         if (xOut != null && xLegIn != null)
-            k.Linear("F4", "perfil", k.P(o.X + Cm(p.T) * s / 2, fr.Y + 1.0), k.Intent(xOut), k.Intent(xLegIn), DimensionTypeEnum.kHorizontalDimensionType,
+            k.Linear("F4", "perfil", k.P(o.X + Cm(p.T) * s / 2, fr.Y + n.PrimeraFilaCortaCm), k.Intent(xOut), k.Intent(xLegIn), DimensionTypeEnum.kHorizontalDimensionType,
                 p.T, "espesor del ala vertical", "R-L2 espesor", N129);
         if (p.Ri > 0)
         {
@@ -89,7 +92,7 @@ public static class EscuadraDrawing
         var tO = M(top, 0, p.T, 0); var tFar = M(top, p.Lh, p.T, p.B);
         // ¿Hacia dónde crece Z en la vista superior? (para colocar filas fuera de la vista)
         var zUp = M(top, 0, p.T, p.B).Y > tO.Y;
-        double outY(double i) => (zUp ? Math.Min(tO.Y, tFar.Y) - 1.0 - 0.8 * i : Math.Min(tO.Y, tFar.Y) - 1.0 - 0.8 * i);
+        double outY(double i) => Math.Min(tO.Y, tFar.Y) - n.PrimeraFilaCortaCm - n.PasoFilaCm * i;
         var xsH = p.XsHorizontal.Distinct().OrderBy(x => x).ToList();
         if (tEdgeX0 != null)
             for (var i = 0; i < xsH.Count; i++)
@@ -108,11 +111,11 @@ public static class EscuadraDrawing
             {
                 var c = CircleAt(ct, M(top, xsH[0], p.T, zs[j]), p.DTaladro);
                 if (c == null) continue;
-                k.Linear($"Z{j + 1}", "planta", k.P(xLeft - 1.2 - 0.8 * j, (M(top, 0, p.T, 0).Y + c.Cy) / 2), k.Intent(zRef), k.Intent(c, PointIntentEnum.kCenterPointIntent),
+                k.Linear($"Z{j + 1}", "planta", k.P(xLeft - n.PrimeraFilaCm - n.PasoFilaCm * j, (M(top, 0, p.T, 0).Y + c.Cy) / 2), k.Intent(zRef), k.Intent(c, PointIntentEnum.kCenterPointIntent),
                     DimensionTypeEnum.kVerticalDimensionType, zs[j], "taladros (situación Z)", "R-L3 situación desde el canto de referencia", N129);
             }
             if (tEdgeZB != null)
-                k.Linear("B1", "planta", k.P(xLeft - 1.2 - 0.8 * zs.Count, (tO.Y + tFar.Y) / 2), k.Intent(zRef), k.Intent(tEdgeZB),
+                k.Linear("B1", "planta", k.P(xLeft - n.PrimeraFilaCm - n.PasoFilaCm * zs.Count, (tO.Y + tFar.Y) / 2), k.Intent(zRef), k.Intent(tEdgeZB),
                     DimensionTypeEnum.kVerticalDimensionType, p.B, "anchura de la escuadra", "R-L4 anchura una sola vez", N129);
         }
         else log("    ✗ planta: canto z=0 no encontrado");
@@ -131,7 +134,7 @@ public static class EscuadraDrawing
             {
                 var c = CircleAt(cl, M(side, 0, ysV[i], zs[0]), p.DTaladro);
                 if (c == null) { log($"    ✗ V{i + 1}: taladro no encontrado"); continue; }
-                k.Linear($"V{i + 1}", "lateral", k.P(Math.Max(sO.X, sFar.X) + 1.2 + 0.8 * i, (sO.Y + c.Cy) / 2), k.Intent(sBot), k.Intent(c, PointIntentEnum.kCenterPointIntent),
+                k.Linear($"V{i + 1}", "lateral", k.P(Math.Max(sO.X, sFar.X) + n.PrimeraFilaCm + n.PasoFilaCm * i, (sO.Y + c.Cy) / 2), k.Intent(sBot), k.Intent(c, PointIntentEnum.kCenterPointIntent),
                     DimensionTypeEnum.kVerticalDimensionType, ysV[i], "taladro ala vertical (situación Y)", "R-L3 situación desde la cara inferior", N129);
             }
         else log("    ✗ lateral: base no encontrada");
@@ -141,7 +144,7 @@ public static class EscuadraDrawing
             {
                 var c = CircleAt(cl, M(side, 0, ysV[0], zs[j]), p.DTaladro);
                 if (c == null) continue;
-                k.Linear($"W{j + 1}", "lateral", k.P((sO.X + c.Cx) / 2, Math.Min(sO.Y, sFar.Y) - 1.0 - 0.8 * j), k.Intent(sZ0), k.Intent(c, PointIntentEnum.kCenterPointIntent),
+                k.Linear($"W{j + 1}", "lateral", k.P((sO.X + c.Cx) / 2, Math.Min(sO.Y, sFar.Y) - n.PrimeraFilaCortaCm - n.PasoFilaCm * j), k.Intent(sZ0), k.Intent(c, PointIntentEnum.kCenterPointIntent),
                     DimensionTypeEnum.kHorizontalDimensionType, zs[j], "taladros ala vertical (situación Z)", "R-L3 situación desde el canto de referencia", N129);
             }
         var v0 = CircleAt(cl, M(side, 0, ysV[^1], zs[^1]), p.DTaladro);
@@ -149,9 +152,8 @@ public static class EscuadraDrawing
             k.Leader("T2", "lateral", v0, v0.Cx + 1.2, Math.Max(sO.Y, sFar.Y) + 0.6, $"{DrawingKit.Veces(p.YsVertical.Length * zs.Count)}Ø{p.DTaladro:0.#} pasante", p.DTaladro,
                 "taladros del ala vertical", "R-L4 nota de taladros iguales", N129);
 
-        k.Note(2.5, 4.2, $"Cotas en mm. Escala {DrawingKit.EscalaTexto(s)}. Tolerancias generales UNE-EN 22768-1 (ISO 2768-m).\n" +
-                         $"Plano SINTÉTICO generado automáticamente ({id}) — pendiente de verificación.");
-        k.RugosidadGeneral(21.5, 5.6, 3.2);
+        k.NotaGeneral(s, id);
+        k.RugosidadGeneral(21.5, 5.6, Opciones.Perfil.RugosidadGeneralRa);
         return k;
     }
 }

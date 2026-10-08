@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.0 · **Bitácora:** hasta E-044 · **Última sesión:** 2026-10-07 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-059 · **Última sesión:** 2026-10-08 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -68,7 +68,7 @@ Por orden de impacto en el TFG:
 | A1 | **Reunión con el tutor** | Desbloquea las referencias GOLD, el alcance, el calendario y las decisiones de acotación abiertas | Llevar **`docs/DUDAS_TUTOR.docx`** (18 dudas por prioridad, con contexto y propuesta) y anotar las respuestas |
 | A2 | **Pedir ejercicios de Expresión Gráfica u Oficina Técnica** (20–50, con IPT + IDW corregidos por el profesor) | Son las referencias **GOLD** del validador B | Con autorización escrita de los autores. Preguntar al profesor: «¿Cumple las convenciones que enseñáis como correctas?» |
 | A3 | **Acotar a mano eje_001.idw** | Experimento R6 y primer caso de referencia (`EJE-R-001`, SILVER; GOLD si lo revisa un profesor) | `dataset/raw/propias/eje_001/eje_001.idw`. Crear `benchmark/references/ejes/EJE-R-001/metadata.json` |
-| A4 | **Contrastar las reglas con las normas UNE** en AENORmás | Pasar las reglas R-* de «heurística» a «norma contrastada» | PoliBuscador → «Aenormás» (VPN fuera del campus). Anotar el apartado en `benchmark/standards/referencias.md` |
+| A4 | **Contrastar las reglas con las normas UNE** en AENORmás | Pasar las reglas R-* de «heurística» a «norma contrastada» | PoliBuscador → «Aenormás» (VPN fuera del campus). Anotar el apartado de cada regla en `docs/normativa/catalogo_reglas.json` (campos `apartado`, `contrastada` y `nota_contraste`) y regenerar los informes de justificación (E-045) |
 | A5 | **Revisar una muestra de planos** con `dataset/synthetic/verificacion_planos.xlsx` (p. ej. 5 ejes, 5 bridas y 10 placas) | Primera *Human Correction Rate* | Marcar en la hoja lo que corregiría |
 | A6 | ~~Descargar los Inventor Sample Files y leer su licencia~~ ✅ Leída el 2026-10-07: uso personal no comercial, sin modificar ni redistribuir (`autodesk/fichas.json`). ✅ Zip descargado a mano por el autor el 2026-10-07 (mismo MD5) y extraído encima; sus 37 `.idw` revisados en Inventor (E-037) | 10 planos de pieza útiles (placas, soportes de chapa, carcasas, placas de molde) | — |
 | A6b | ~~Borrar de Descargas los 7 zips del NIST~~ ✅ Hecho por el autor el 2026-10-07 | — | — |
@@ -77,6 +77,8 @@ Por orden de impacto en el TFG:
 | A9 | ~~Restaurar «Suspender» al cerrar la tapa~~ ✅ **Hecho y verificado el 2026-09-30** (0x00000001 enchufado y con batería) | — | Para volver a trabajar desatendido: README, «Trabajo desatendido», punto 1 |
 | A10 | **Entrevistar a 10 oficinas técnicas o talleres** (orientación a la venta, E-044) | Comprobar si hay demanda antes de invertir más; da contexto real para el TFG | Preguntas en `docs/PLAN_COMERCIAL.md`, fase 0 |
 | A11 | **Buscar una empresa para un piloto** (Inventor, familias repetitivas) | Validación con un caso real y primer cliente | Tras acordarlo con el tutor (duda 18); acuerdo de confidencialidad |
+| A13 | **Instalar y probar el complemento de Inventor (V7, E-057)** | Primera demostración «botón → plano + informe» | `cad/tools/SyntheticGen.AddIn/LEEME.md`: compilar en Release y copiar el `.addin` a `%APPDATA%\Autodesk\Inventor 2027\Addins\`. Para demostraciones comerciales, usar piezas propias, nunca de `dataset/externo` |
+| A12 | **Medir tiempos (V1, E-048):** delinear a mano y revisar planos generados, al menos 5 piezas por familia y modo, en dos grupos cruzados | Primer dato de tiempo ahorrado para el TFG y para la venta | `docs/PROTOCOLO_MEDIDA_TIEMPO.md`; registros en `benchmark/tiempos/registros/`; resumen con `python scripts/validacion/tiempos.py` |
 
 **Referencias externas (E-032):** piloto con 3 piezas de TraceParts, descargadas a mano por el autor (`dataset/externo/`). Leister 125.316: GOLD-A. HepcoMotion: SILVER-catálogo. ANR: solo 3D. **Leister (E-033):** 13 piezas en `dataset/externo/leister/`, 11 GOLD-A validadas. El fabricante no publica el STEP de 107.254 ni el PDF 2D de 179.537 (comprobado por el autor): 107.254 queda como solo plano y 179.537 se compara desde su DXF. **Comparación con las reglas (E-034/E-035):** 13 planos; las reglas reproducen el 70 % de lo que acota el delineante (87 % con formas equivalentes) y el delineante pone el 48 % de lo que acotarían las reglas. Colocación revisada (`experiments/referencias_externas/colocacion.md`): difieren la posición de los Ø, la orientación del texto, las cotas dentro de la vista y la isométrica. Faltan en las reglas: Ø de conos, entrecaras (SW), patrón cuadrado, rosca por designación; sobra en planos de cliente: espesor del ala y escalones pequeños. Informe en `experiments/referencias_externas/resultados.md`. Siguiente: decidir con el tutor qué se adopta (`docs/DUDAS_TUTOR.md`).
 
@@ -160,14 +162,31 @@ Pendiente:
 
 **Orden desde el 2026-10-07 (E-044).** La prioridad es la venta y el TFG tiene que seguir siendo defendible. Detalle y criterios en `docs/PLAN_COMERCIAL.md`.
 
-1. **V2 + D3:** informe de justificación por plano (regla, apartado UNE, nivel A/B/C y nota de calidad).
+1. **V2 + D3:** informe de justificación por plano (regla, apartado UNE, nivel A/B/C y nota de calidad). ✅ E-045: el informe (`scripts/informes/informe_justificacion.py`, HTML y JSON) y el catálogo de 38 reglas con su norma (`docs/normativa/catalogo_reglas.json`). **Falta** el apartado de cada regla, que llega con la tarea A4 del autor, y un informe por categorías para cada versión.
 2. **V3 + D1:** perfil de estilo como configuración; el lado, las filas y las anclas del `Colocador` salen de él.
-3. **V1:** medida del tiempo ahorrado y de las correcciones por plano.
+   - ✅ E-046: `PerfilEstilo` (`--perfil`, `cad/perfiles/`). A/B con el perfil por defecto: 240 de 240 iguales.
+   - ✅ E-047: las filas de las cinco familias salen del perfil; los ejes, también con el lado y la fila del `Colocador`. A/B: 160 de 160 iguales.
+   - **Falta:** el lado en bridas, casquillos y escuadras, que hoy fija su composición; la isométrica y las tablas, que todavía no forman parte del perfil.
+3. **V1:** medida del tiempo ahorrado y de las correcciones por plano. ✅ E-048: protocolo, plantilla y cálculo (`docs/PROTOCOLO_MEDIDA_TIEMPO.md`). **Falta** medir (A12 y A7).
 4. **V5:** reglas para piezas reales (Ø de conos, entrecaras, rosca por designación, chavetero interior); cierra las referencias externas.
-5. **V6:** aprender el perfil de estilo desde planos de referencia (el aprendizaje automático del TFG), con confianza por decisión (V11).
+5. **V6:** aprender el perfil de estilo desde planos de referencia (el aprendizaje automático del TFG), con confianza por decisión (V11). ✅ E-050: `src/drawing_ai/estilo/aprender.py`. Con perfiles conocidos, los recupera exactamente; con 10 placas basta. **Falta:** planos humanos de varios autores y la calibración de la confianza.
 6. **V9:** reconocer elementos en piezas no generadas, entrenando con datos sintéticos propios.
+   - ◐ E-053: clasificador de caras con F1 de 1,00 por piezas, que generaliza poco a familias no vistas.
+   - E-054: piezas aleatorias (familia + elementos de otras). La mejora aparente era una fuga.
+   - ✅ E-055: piezas genéricas (`--piezas-genericas`). Entrenado solo con ellas, el modelo reconoce los elementos de las cinco familias con un F1 medio de 0,86, frente a 0,71 (F1 sobre las clases de cada familia).
+   - ✅ E-058 (V11): confianza calibrada con piezas genéricas (ECE 0,054 → 0,032). Con umbral 0,8 se revisa el 21 % de las caras, el resto acierta el 99,5 % y el 95 % de los errores va a revisión.
+   - **Falta:** medir el acierto en piezas reales etiquetadas a mano, y añadir los casos que fallan (ranuras estrechas, radios interiores a lo largo de una arista).
 7. **V4:** plantilla de familia y lectura de las piezas del cliente.
-8. **V7:** complemento mínimo de Inventor para las demostraciones.
+   - ◐ E-051 y E-052: lectura geométrica de ejes y casquillos y plano desde un .ipt o un STEP.
+   - ✅ E-056: placas (`--plano-placa`). Exacta en las sintéticas (A/B 80 de 80 iguales), pero ninguna de las 25 placas reales encaja en la familia: tienen contornos y taladros a medida.
+   - ✅ E-057: detección de la familia (`--detectar`, `--plano-auto`) con la comprobación del volumen.
+   - ✅ E-059: bridas (`--plano-brida`), exactas en las 50 sintéticas; 2 bridas reales salen «ok».
+   - **Falta:**
+     - una familia «placa general»: contorno y taladros por coordenadas o en tabla, que es lo que muestran las placas reales;
+     - escuadras, y chaflanes interiores y agujeros escalonados en bridas y casquillos;
+     - agujeros interiores en los ejes y entrecaras (V5);
+     - las roscas de un STEP.
+8. **V7:** complemento mínimo de Inventor para las demostraciones. ◐ E-057: compilado (`cad/tools/SyntheticGen.AddIn`). **Falta** instalarlo y probarlo (A13).
 
 **Aplazados:**
 - casos sueltos de colocación (D2 y D6) y la corrección de `SnapshotReader` (E-043), salvo que sirvan a V2/D3 o V5;
@@ -225,6 +244,57 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-08 (E-059):**
+
+- **V4, bridas (E-059):** `--leer-brida`, `--plano-brida` y la brida en `--detectar`.
+  - 50 de 50 bridas sintéticas leídas exactamente, y A/B del plano 50 de 50 iguales.
+  - Detección correcta en las 240 sintéticas: las bridas, como bridas; las escuadras, sin familia.
+  - Reales: la brida del motor (Precious Plastic) y la de salida (Leister) salen «ok». Las 3 del cilindro tienen un chaflán interior que la familia no cubre y salen «incompletas».
+  - 11 de las 119 piezas reales de Precious Plastic se reconocen ya por completo.
+
+**Actualización del 2026-10-08 (E-054 a E-057):**
+
+- **V9:**
+  - Las piezas aleatorias de E-054 no generalizan: su mejora era una fuga.
+  - Las piezas genéricas de E-055 (400 piezas, 8.625 caras; `--piezas-genericas`, `--imagenes-piezas`) sí: un modelo que no ha visto ninguna familia da un F1 medio de 0,86 en las cinco, frente a 0,71.
+  - Resultados en `experiments/ml_v9/`.
+- **Corte de los generadores aleatorios:** un intento fallido borraba el boceto y bloqueaba la otra dirección. Corregido en E-055.
+- **V4, placas (E-056):**
+  - 66 de 80 placas sintéticas leídas exactamente; las otras 14 solo difieren en la broca de la rosca, según la tabla de Inventor;
+  - A/B del plano: 80 de 80 iguales;
+  - ninguna de las 25 placas reales de Precious Plastic encaja en la familia.
+- **V4/V7, detección y complemento (E-057):**
+  - detección correcta en 240 de 240 piezas sintéticas: las escuadras quedan sin familia y las bridas se leen como casquillos con valona;
+  - en 119 piezas reales, 10 se reconocen por completo, y sus 10 planos automáticos salen «ok» (QA 96–100);
+  - el complemento compila; instalarlo es la tarea A13.
+- **V11 (E-058):** confianza del reconocimiento calibrada; con umbral 0,8 se revisa el 21 % de las caras y el 95 % de los errores va a revisión.
+- **Siguiente:** la «placa general» (V4) y V5.
+
+**Actualización del 2026-10-08 (E-046 a E-048):**
+
+- **V3:** el perfil de estilo (`--perfil <archivo.json>`, perfiles en `cad/perfiles/`) reproduce exactamente la v1.0 por defecto (A/B: 240 de 240 iguales).
+- **D1:** las filas de todas las familias salen del perfil (A/B: 160 de 160 iguales).
+- **Perfil de ejemplo:** el de prueba mantiene la calidad. El eje EJE-S-0004 quedaba con un texto sobre una línea; la reparación en dos fases (E-049) lo arregla.
+- **Reparación en dos fases (E-049):** A/B con el perfil por defecto de 1 mejor, 239 iguales y 0 peores. Quedan 4 planos con textos sobre líneas, todos de notas cruzadas por auxiliares ancladas (D2).
+- **V1:** el protocolo de medida del tiempo está listo; medir es la tarea A12.
+- **V4/V9, lectura de piezas (E-051, E-052):** `SyntheticGen --plano-eje|--plano-casquillo <pieza.ipt|stp> <carpeta>` lee un eje o un casquillo ajeno y hace su plano. Resultados:
+  - leídos exactamente 50 de 50 ejes y 20 de 20 casquillos sintéticos;
+  - de 12 piezas reales de Precious Plastic: 4 planos sin elementos sin reconocer, 7 «incompletos» y 1 error;
+  - el informe marca las cotas previstas que faltan.
+- **V6 (E-050):** aprendizaje del perfil de estilo desde las huellas. Recupera exactamente los tres perfiles conocidos; con placas, 10 planos bastan. Informes en `experiments/estilo/`.
+
+**Actualización del 2026-10-07 (E-044 y E-045, orientación a la venta):**
+
+- **E-044:** el orden de trabajo de §3 sale de `docs/PLAN_COMERCIAL.md`.
+- **E-045 (V2 + D3):** hecho el informe de justificación por plano, con el catálogo de reglas.
+  - `python scripts/informes/informe_justificacion.py` escribe los 240 informes en `output/informes` (con un índice): 235 planos sin incidencias graves y 5 a revisar (los de R-G3).
+  - Ejemplos en `experiments/informe_justificacion/`.
+  - Pruebas: Python 31/31.
+- **Siguiente:** V3 + D1, el perfil de estilo como configuración. Las decisiones de nivel C que cuenta el informe son las que debe fijar ese perfil.
+- **Autor:**
+  - A4: anotar los apartados en el catálogo;
+  - A10: entrevistas.
 
 **Actualización del 2026-10-07 (E-036 a E-043, referencias externas):**
 

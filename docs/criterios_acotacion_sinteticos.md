@@ -181,12 +181,34 @@ Hasta la v0.9, cada builder decidía **en la misma línea de código** qué acot
 
 El optimizador reutilizado **no** usa su configuración original, calibrada para el estilo de la empresa del proyecto previo con 13 mm entre textos: con ella deshacía las series ISO (§5 de `VALIDACION_TRES_NIVELES.md`).
 
+**Perfil de estilo de empresa (V3, E-046).** La `NormaDibujo` forma parte de un perfil de estilo (`PerfilEstilo`, en `SyntheticGen.Intenciones/Perfil.cs`). Reúne las decisiones de nivel C:
+
+- filas y lados;
+- texto de Ø y radios horizontal o alineado con la directriz;
+- clase de tolerancia general de la nota;
+- rugosidad general;
+- plantilla con el cajetín.
+
+Se carga con `SyntheticGen --lote … --perfil <archivo.json>`. Hay dos perfiles en `cad/perfiles/`:
+
+- `une_tfg.json`, que reproduce exactamente la v1.0 (es el perfil por defecto);
+- `ejemplo_empresa.json`, para demostraciones.
+
+Al cargar un perfil se rechaza si:
+
+- pone la primera fila a menos de 10 mm o el paso a menos de 7 mm (§12);
+- da un lado incoherente con la orientación;
+- usa una rugosidad fuera de la serie preferente.
+
+Un perfil no quita cotas ni relaja R-G3. Cada `pieza.json` registra el nombre del perfil con el que se generó.
+
 **Estado de la migración:**
 
 | Familia | Capas 1–3 (intención, vistas, asignación) | Capa 4 (colocación en el Colocador) | Capas 6–7 |
 |---|---|---|---|
 | Placas | ✅ | ✅ | ✅ |
-| Ejes, bridas, casquillos, escuadras | ✅ (**etapa 1**: el builder solo crea cotas aceptadas y las liga a su intención) | ⏳ **etapa 2**: su colocación sigue calculada en el builder | ✅ |
+| Ejes | ✅ | ✅ **etapa 2** (E-047): la serie de longitudes toma lado, fila y distancia del `Colocador`. El alzado reserva el lado de abajo para la ranura, el chavetero y el corte A-A | ✅ |
+| Bridas, casquillos, escuadras | ✅ (**etapa 1**: el builder solo crea cotas aceptadas y las liga a su intención) | ◐ las **filas** salen del perfil (E-047); el **lado** lo fija todavía la composición de cada builder, que sigue §10 («salvo vista vecina») | ✅ |
 
 **Garantía de no regresión:** `SyntheticGen.Tests` comprueba que las intenciones de las **240 piezas v0.9** coinciden una a una con las cotas que generó v0.9 (identificador, valor y, salvo en placas, feature), además de los casos de cada capa. Se ejecuta con:
 

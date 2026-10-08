@@ -177,6 +177,36 @@ Caso("Composición con la vista lateral a la derecha: series X abajo (§10), Y a
     var conCorte = IntencionesPlaca.PlanVistas(IntencionesPlaca.Derivar(conCajera, true), true);
     Check(conCorte.Any(v => v.EsCorte), "con cajera el corte se mantiene debajo (la composición a la derecha no aplica)");
 });
+Console.WriteLine("Perfil de estilo de empresa (V3)");
+Caso("Perfil por defecto = SyntheticGen 1.0; un JSON parcial conserva los valores que no fija", () =>
+{
+    var d = PerfilEstilo.Defecto;
+    Check(d.Norma == NormaDibujo.Defecto && d.TextoRadialHorizontal && d.RugosidadGeneralRa == 3.2 && d.Plantilla == null, "el perfil por defecto debe reproducir la v1.0");
+    Check(d.ToleranciaGeneral == "UNE-EN 22768-1 (ISO 2768-m)", "tolerancia general por defecto");
+    var p = PerfilEstilo.Leer("""{ "Nombre": "Empresa X", "Norma": { "PasoFilaCm": 1.0, "LadoHorizontales": "Arriba" }, "TextoRadialHorizontal": false }""");
+    Check(p.Nombre == "Empresa X" && !p.TextoRadialHorizontal, "campos fijados");
+    Check(p.Norma.PasoFilaCm == 1.0 && p.Norma.LadoHorizontales == Lado.Arriba, "norma fijada");
+    Check(p.Norma.PrimeraFilaCm == 1.2 && p.Norma.LadoVerticales == Lado.Derecha && p.RugosidadGeneralRa == 3.2, "los valores no fijados deben quedar por defecto");
+    Check(PerfilEstilo.Leer(p.Escribir()) == p, "escribir y leer debe devolver el mismo perfil");
+});
+Caso("El perfil no puede bajar de los mínimos de la norma ni usar valores fuera de serie", () =>
+{
+    var malo = PerfilEstilo.Defecto with { Norma = NormaDibujo.Defecto with { PasoFilaCm = 0.5, LadoHorizontales = Lado.Derecha }, RugosidadGeneralRa = 3.0 };
+    var e = malo.Errores();
+    Check(e.Count == 3, $"esperados 3 errores (paso < 7 mm, lado de horizontales, Ra fuera de serie): {string.Join(" | ", e)}");
+    var lanzado = false;
+    try { PerfilEstilo.Leer("""{ "Norma": { "PrimeraFilaCm": 0.8 } }"""); } catch (ArgumentException) { lanzado = true; }
+    Check(lanzado, "cargar un perfil con la primera fila a 8 mm debe fallar");
+});
+Caso("El Colocador aplica el lado preferente del perfil (series X arriba si el perfil lo pide y está libre)", () =>
+{
+    var perfil = PerfilEstilo.Defecto with { Norma = NormaDibujo.Defecto with { LadoHorizontales = Lado.Arriba, PrimeraFilaCm = 1.0, PasoFilaCm = 0.7 } };
+    var it = IntencionesPlaca.Derivar(simple, alzadoDerecha: true); var pv = IntencionesPlaca.PlanVistas(it, alzadoDerecha: true);
+    AsignadorVistas.Asignar(it, pv); Colocador.Colocar(it, pv, perfil.Norma);
+    var x = it.Where(i => i.Grupo == "serie-x").OrderBy(i => i.Fila).ToList();
+    Check(x.All(i => i.Lado == Lado.Arriba), "la serie X debía ir arriba");
+    Check(Math.Abs(x[0].DistanciaCm - 1.0) < 1e-9 && Math.Abs(x[1].DistanciaCm - 1.7) < 1e-9, "filas a 10 y 17 mm según el perfil");
+});
 Caso("DrawingIntent: importancia semántica y prioridad de colocación son independientes", () =>
 {
     var it = IntencionesPlaca.Derivar(conCentral);

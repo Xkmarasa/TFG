@@ -24,7 +24,7 @@ public interface IFamilia
 /// </summary>
 public static class Batch
 {
-    public static string Version => Opciones.V09 ? "SyntheticGen 0.9 (2026-09-29)" : "SyntheticGen 1.0 (2026-09-30)";
+    public static string Version => Opciones.V09 ? "SyntheticGen 0.9 (2026-09-29)" : "SyntheticGen 1.1 (2026-10-08)";
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     public static void Run(IFamilia fam, int desde, int hasta, string outRoot, Action<string> log, bool rehacer = false)
@@ -50,42 +50,14 @@ public static class Batch
             {
                 ["id"] = id, ["familia"] = fam.Nombre, ["semilla"] = seed, ["generador"] = Version,
                 ["fecha"] = DateTime.Now.ToString("s"), ["sintetico"] = true,
-                ["verificado_por_humano"] = false, ["parametros"] = p,
+                ["verificado_por_humano"] = false, ["perfil"] = Opciones.Perfil.Nombre, ["parametros"] = p,
             };
             for (var intento = 1; intento <= 2; intento++)
             {
                 try
                 {
                     (part, kit) = fam.Build(app, p, Path.Combine(dir, $"{id}.ipt"), id, log);
-                    // v1.0: colocación global (optimizador de 3DDescomposer) y QA antes de guardar.
-                    if (!Opciones.V09) kit.Colocacion = Pipeline.Optimizar(kit, log);
-                    try { kit.Calidad = Pipeline.Validar(kit, id, log); } catch (Exception ex) { log($"    ✗ QA: {ex.Message}"); }
-                    Pipeline.CerrarIntenciones(kit);
-                    kit.SaveAndPdf(Path.Combine(dir, $"{id}.idw"), Path.Combine(dir, $"{id}.pdf"), id, fam.Nombre);
-                    Anotaciones.Completar(kit);
-                    info["hoja"] = new { formato = "A3", ancho_cm = kit.Sheet.Width, alto_cm = kit.Sheet.Height };
-                    info["vistas"] = Anotaciones.Vistas(kit);
-                    var cotas = kit.Records;
-                    info["cotas"] = cotas;
-                    info["n_cotas"] = cotas.Count;
-                    if (kit.Intenciones != null)
-                    {
-                        info["plan_vistas"] = kit.PlanVistas;
-                        info["intenciones"] = kit.Intenciones.Select(it => new
-                        {
-                            it.Id, Tipo = it.Tipo.ToString(), TipoFinal = it.TipoFinal.ToString(), it.Feature, it.ValorMm, it.Prioridad, it.Regla, it.Norma,
-                            it.FuenteRegla, Orientacion = it.Orientacion.ToString(), Anclas = it.Anclas.Select(a => a.ToString()), it.Grupo, it.Referencia,
-                            it.VistasPermitidas, it.Vista, Lado = it.Lado?.ToString(), it.Fila, it.DistanciaCm, Estado = it.Estado.ToString(), it.Motivo, it.Historial,
-                            // DrawingIntent formal (docs/DRAWING_INTENT.md): QUÉ · DÓNDE · CÓMO y nivel de cada decisión.
-                            it.Representacion, Importancia = it.Importancia.ToString(), it.PrioridadColocacion, it.CosteMovimiento,
-                            it.VistasCandidatas, it.EstrategiaColocacion,
-                            NivelesDecision = it.NivelesDecision.ToDictionary(kv => kv.Key, kv => kv.Value.ToString()),
-                        });
-                    }
-                    if (kit.Colocacion != null) info["colocacion_global"] = kit.Colocacion;
-                    if (kit.Calidad != null) info["qa_3ddescomposer"] = kit.Calidad;
-                    info["n_cotas_autovalidadas"] = cotas.Count(c => c.Ok);
-                    info["estado"] = cotas.All(c => c.Ok) ? "ok" : "ok_con_avisos";
+                    Finalizar(kit, dir, id, fam.Nombre, info, log);
                     info["segundos"] = Math.Round((DateTime.Now - t0).TotalSeconds, 1);
                     ok++;
                     break;
@@ -118,6 +90,41 @@ public static class Batch
             if (i % 10 == 0) GC.Collect();
         }
         log($"Lote {fam.Nombre}: {ok} ok, {fail} fallidas, {skip} ya hechas");
+    }
+
+    /// <summary>Lo que sigue a crear las cotas, común a los lotes y a los planos de piezas leídas (E-051): colocación global,
+    /// QA, cierre de las intenciones, guardado del plano y del PDF, y los campos de pieza.json salvo estado y tiempo.</summary>
+    public static void Finalizar(DrawingKit kit, string dir, string id, string nombreFamilia, Dictionary<string, object?> info, Action<string> log)
+    {
+        // v1.0: colocación global (optimizador de 3DDescomposer) y QA antes de guardar.
+        if (!Opciones.V09) kit.Colocacion = Pipeline.Optimizar(kit, log);
+        try { kit.Calidad = Pipeline.Validar(kit, id, log); } catch (Exception ex) { log($"    ✗ QA: {ex.Message}"); }
+        Pipeline.CerrarIntenciones(kit);
+        kit.SaveAndPdf(Path.Combine(dir, $"{id}.idw"), Path.Combine(dir, $"{id}.pdf"), id, nombreFamilia);
+        Anotaciones.Completar(kit);
+        info["hoja"] = new { formato = "A3", ancho_cm = kit.Sheet.Width, alto_cm = kit.Sheet.Height };
+        info["vistas"] = Anotaciones.Vistas(kit);
+        var cotas = kit.Records;
+        info["cotas"] = cotas;
+        info["n_cotas"] = cotas.Count;
+        if (kit.Intenciones != null)
+        {
+            info["plan_vistas"] = kit.PlanVistas;
+            info["intenciones"] = kit.Intenciones.Select(it => new
+            {
+                it.Id, Tipo = it.Tipo.ToString(), TipoFinal = it.TipoFinal.ToString(), it.Feature, it.ValorMm, it.Prioridad, it.Regla, it.Norma,
+                it.FuenteRegla, Orientacion = it.Orientacion.ToString(), Anclas = it.Anclas.Select(a => a.ToString()), it.Grupo, it.Referencia,
+                it.VistasPermitidas, it.Vista, Lado = it.Lado?.ToString(), it.Fila, it.DistanciaCm, Estado = it.Estado.ToString(), it.Motivo, it.Historial,
+                // DrawingIntent formal (docs/DRAWING_INTENT.md): QUÉ · DÓNDE · CÓMO y nivel de cada decisión.
+                it.Representacion, Importancia = it.Importancia.ToString(), it.PrioridadColocacion, it.CosteMovimiento,
+                it.VistasCandidatas, it.EstrategiaColocacion,
+                NivelesDecision = it.NivelesDecision.ToDictionary(kv => kv.Key, kv => kv.Value.ToString()),
+            });
+        }
+        if (kit.Colocacion != null) info["colocacion_global"] = kit.Colocacion;
+        if (kit.Calidad != null) info["qa_3ddescomposer"] = kit.Calidad;
+        info["n_cotas_autovalidadas"] = cotas.Count(c => c.Ok);
+        info["estado"] = cotas.All(c => c.Ok) ? "ok" : "ok_con_avisos";
     }
 
     /// <summary>Semilla reproducible por familia e índice (misma pieza siempre para el mismo id).</summary>

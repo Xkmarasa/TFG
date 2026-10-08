@@ -156,6 +156,8 @@ La comparación con los planos de taller de Precious Plastic (E-039) confirma la
 
 En ambos casos, cada decisión llevaría una confianza calibrada.
 
+**Avance (E-050).** El primer punto ya tiene una versión. Aprende un perfil de siete parámetros con su confianza. Con perfiles conocidos, lo recupera exactamente a partir de unos 10 planos de una familia que sigue el perfil. Falta validarlo con planos humanos de varios autores. El segundo punto también avanza (E-053 a E-055). El clasificador de caras entrenado con las familias generalizaba poco a una familia nueva. Entrenado con piezas genéricas (prismas, perfiles y cuerpos de revolución al azar, con elementos de mecanizado), reconoce los elementos de las cinco familias sin haber visto ninguna: F1 medio de 0,86, frente a 0,71. ¿Es suficiente como resultado de IA del TFG, o conviene medirlo además con piezas reales etiquetadas a mano?
+
 **Preguntas.**
 - ¿Es una aportación de aprendizaje automático suficiente para el TFG?
 - ¿Qué protocolo de evaluación espera, por ejemplo, separar los planos por autor o por fuente?

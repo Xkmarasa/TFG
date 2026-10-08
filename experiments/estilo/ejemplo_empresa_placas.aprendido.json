@@ -1,0 +1,16 @@
+{
+  "Nombre": "Aprendido de «Empresa de ejemplo (demostración)»",
+  "Descripcion": "Aprendido de 20 planos (drawing_ai.estilo.aprender).",
+  "Norma": {
+    "PrimeraFilaCm": 1.0,
+    "PasoFilaCm": 0.7,
+    "LadoHorizontales": "Arriba",
+    "LadoVerticales": "Derecha",
+    "SeparacionMinTextoCm": 0.2,
+    "MargenRadialCm": 1.3
+  },
+  "TextoRadialHorizontal": false,
+  "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-f)",
+  "RugosidadGeneralRa": 6.3,
+  "Plantilla": null
+}

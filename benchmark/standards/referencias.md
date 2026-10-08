@@ -15,4 +15,9 @@
 | DIN 471 | Ranuras para anillos elásticos | R-E9 | pendiente |
 | UNE-EN ISO 1101 | GD&T | fuera del MVP | — |
 
-Al contrastar una regla, anotar el apartado exacto, cambiar su `FuenteRegla` a «norma contrastada (apartado …)» y registrarlo en la bitácora.
+Al contrastar una regla:
+
+1. Anotar el apartado exacto en `docs/normativa/catalogo_reglas.json`, en los campos `apartado`, `contrastada: true` y `nota_contraste`. El script `scripts/informes/catalogo_reglas.py` los conserva al regenerar el catálogo.
+2. Cambiar su `FuenteRegla` en el generador a «norma contrastada (apartado …)».
+3. Regenerar los informes de justificación (`scripts/informes/informe_justificacion.py`).
+4. Registrarlo en la bitácora.

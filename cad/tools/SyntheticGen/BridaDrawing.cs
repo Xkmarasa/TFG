@@ -19,6 +19,8 @@ public static class BridaDrawing
     public static DrawingKit Build(Application app, PartDocument part, BridaParams p, string id, Action<string> log)
     {
         var k = new DrawingKit(app, log);
+        // D1 (E-047): filas desde el perfil de estilo; el lado de cada cota lo fija la composición de la familia.
+        var n = Opciones.Perfil.Norma;
         k.Preparar(IntencionesFamilias.Brida(p), "frontal");
         var sheet = k.Sheet; var tg = app.TransientGeometry;
 
@@ -114,7 +116,7 @@ public static class BridaDrawing
             var f0 = faceD.OrderBy(f => Math.Abs(f.X - xZ0)).First();
             var fE = faceD.Where(f => f != f0).OrderByDescending(f => Math.Abs(f.X - f0.X)).First(); // cara z=e (no la línea del chaflán)
             var top = groups.Max(g => g.Line.MaxY);
-            k.Linear("E1", "corte A-A", k.P((f0.X + fE.X) / 2, top + 1.0), k.Intent(f0.Line), k.Intent(fE.Line), DimensionTypeEnum.kHorizontalDimensionType,
+            k.Linear("E1", "corte A-A", k.P((f0.X + fE.X) / 2, top + n.PrimeraFilaCortaCm), k.Intent(f0.Line), k.Intent(fE.Line), DimensionTypeEnum.kHorizontalDimensionType,
                 p.E, "espesor del disco", "R-B5 espesor en vista lateral", N129);
             if (hubEnd != null)
                 k.Linear("E2", "corte A-A", k.P((f0.X + hubEnd.X) / 2, top + 1.8), k.Intent(f0.Line), k.Intent(hubEnd.Line), DimensionTypeEnum.kHorizontalDimensionType,
@@ -130,7 +132,7 @@ public static class BridaDrawing
                 if (wUp != null && wDn != null)
                 {
                     var xOut = hubEnd != null ? hubEnd.X : fE.X;
-                    var dimB = k.Linear("D2", "corte A-A", k.P(xOut > f0.X ? xOut + 1.2 : sc.Min(c => Math.Min(c.X1, c.X2)) - 1.2, cyS), k.Intent(wUp), k.Intent(wDn), DimensionTypeEnum.kVerticalDimensionType,
+                    var dimB = k.Linear("D2", "corte A-A", k.P(xOut > f0.X ? xOut + n.PrimeraFilaCm : sc.Min(c => Math.Min(c.X1, c.X2)) - n.PrimeraFilaCm, cyS), k.Intent(wUp), k.Intent(wDn), DimensionTypeEnum.kVerticalDimensionType,
                         p.DAgujero, "agujero central (ajuste)", "R-B3 agujero central con Ø y ajuste H7 en el corte", "UNE-EN ISO 286-1", "Ø");
                     if (dimB != null) { try { dimB.Tolerance.SetToFits(ToleranceTypeEnum.kLimitsFitsShowTolerance, "H7", ""); dimB.TolerancePrecision = 3; } catch (Exception ex) { log($"    ✗ H7: {ex.Message}"); } }
                     k.Rugosidad("S1", "corte A-A", wUp, (wUp.X1 + wUp.X2) / 2 + (xOut > f0.X ? -1.4 : 1.4), wUp.Y1 + 1.2, 1.6, "agujero central H7", "R-G2 Ra 1,6 en agujeros con ajuste");
@@ -148,7 +150,7 @@ public static class BridaDrawing
                     if (dmm <= 0) continue;
                     var gUp = Gen(dmm, true); var gDn = Gen(dmm, false);
                     if (gUp == null || gDn == null) { log($"    ✗ {idD}: generatrices de Ø{dmm} no encontradas en el corte"); continue; }
-                    k.Linear(idD, "corte A-A", k.P(xMin - 1.2 - 0.8 * fila++, cyS), k.Intent(gUp), k.Intent(gDn), DimensionTypeEnum.kVerticalDimensionType,
+                    k.Linear(idD, "corte A-A", k.P(xMin - n.PrimeraFilaCm - n.PasoFilaCm * fila++, cyS), k.Intent(gUp), k.Intent(gDn), DimensionTypeEnum.kVerticalDimensionType,
                         dmm, feat, "R-B2b Ø concéntrico en el corte (en la vista circular se cruzarían)", N129, "Ø");
                 }
             }
@@ -163,9 +165,8 @@ public static class BridaDrawing
         }
         else log($"    ✗ vista lateral: caras del disco no encontradas ({faceD.Count})");
 
-        k.Note(2.5, 4.2, $"Cotas en mm. Escala {DrawingKit.EscalaTexto(s)}. Tolerancias generales UNE-EN 22768-1 (ISO 2768-m).\n" +
-                         $"Plano SINTÉTICO generado automáticamente ({id}) — pendiente de verificación.");
-        k.RugosidadGeneral(21.5, 5.6, 3.2);
+        k.NotaGeneral(s, id);
+        k.RugosidadGeneral(21.5, 5.6, Opciones.Perfil.RugosidadGeneralRa);
         return k;
     }
 }

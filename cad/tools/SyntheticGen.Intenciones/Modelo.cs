@@ -199,6 +199,11 @@ public sealed record NormaDibujo(
 {
     public static readonly NormaDibujo Defecto = new();
 
+    /// <summary>Primera fila de las cotas sueltas junto a una vista (espesores, alturas, una cota de cajera): 2 mm más cerca
+    /// que la primera fila de las series (10 mm en v1.0), y nunca por debajo del mínimo de 10 mm de §12.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public double PrimeraFilaCortaCm => Math.Max(1.0, PrimeraFilaCm - 0.2);
+
     public static Lado Opuesto(Lado l) => l switch
     {
         Lado.Abajo => Lado.Arriba, Lado.Arriba => Lado.Abajo,

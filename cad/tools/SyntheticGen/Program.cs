@@ -8,6 +8,13 @@ void Log(string m) => Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] {m}");
 
 var mode = args.Length > 0 ? args[0] : "--help";
 Opciones.V09 = args.Contains("--v09");
+var iPerfil = Array.IndexOf(args, "--perfil");
+if (iPerfil >= 0)
+{
+    Opciones.Perfil = PerfilEstilo.Cargar(Path.GetFullPath(args[iPerfil + 1]));
+    Log($"Perfil de estilo: {Opciones.Perfil.Nombre}");
+    args = args.Where((_, j) => j != iPerfil && j != iPerfil + 1).ToArray();
+}
 if (mode == "--muestras")
 {
     // --muestras <eje|brida|placa> <n>: solo parámetros, sin Inventor (para revisar la distribución)
@@ -33,6 +40,30 @@ switch (mode)
         break;
     case "--huella":
         Huella.Run(app, Path.GetFullPath(args[1]), Log, args.Length > 2 ? Path.GetFullPath(args[2]) : null);
+        break;
+    case "--piezas-aleatorias":
+        PiezasAleatorias.Run(app, int.Parse(args[1]), Path.GetFullPath(args[2]), args.Length > 3 ? int.Parse(args[3]) : 20261008, Log);
+        break;
+    case "--piezas-genericas":
+        PiezasGenericas.Run(app, int.Parse(args[1]), Path.GetFullPath(args[2]), args.Length > 3 ? int.Parse(args[3]) : 20261009, Log);
+        break;
+    case "--imagenes-piezas":
+        PiezasGenericas.Imagenes(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
+        break;
+    case "--caras":
+        Caras.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
+        break;
+    case "--detectar":
+        PlanoPieza.DetectarTodas(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
+        break;
+    case "--plano-auto":
+        PlanoPieza.PlanoAuto(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
+        break;
+    case "--leer-eje" or "--leer-casquillo" or "--leer-placa" or "--leer-brida":
+        PlanoPieza.Leer(app, mode[7..], Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
+        break;
+    case "--plano-eje" or "--plano-casquillo" or "--plano-placa" or "--plano-brida":
+        PlanoPieza.Plano(app, mode[8..], Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;
     case "--probe-hole":
         ProbeHole.Run(app, Log);
