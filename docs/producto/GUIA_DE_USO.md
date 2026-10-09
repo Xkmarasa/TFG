@@ -1,0 +1,77 @@
+# Planos TFG para Inventor: guía de uso
+
+Prototipo para un piloto. Hace tres cosas dentro de Autodesk Inventor 2027:
+
+- **Generar plano:** hace el plano acotado de una pieza de las familias que reconoce (ejes, casquillos, bridas y discos, placas con taladros y escuadras en L) y un informe que justifica cada cota.
+- **Revisar plano / Revisar carpeta:** revisa planos que ya existen y da una lista de lo que conviene mirar. No cambia ningún plano.
+- **Aprender estilo:** aprende el estilo de acotación de la empresa a partir de 5–20 de sus planos, para generar y revisar con ese estilo.
+
+Todo se ejecuta en el equipo: no se envía ningún plano, modelo ni dato a ningún servidor.
+
+## Requisitos
+
+- Windows y Autodesk Inventor 2027.
+- Para los informes HTML, Python 3.10 o posterior. El informe y el aprendizaje del estilo solo usan la biblioteca estándar; el reconocimiento de elementos necesita además los paquetes de `python\requisitos.txt`. Sin Python, los planos y las revisiones se hacen igual, pero sin informes.
+
+## Instalación
+
+1. Copia la carpeta del producto donde quieras dejarla (por ejemplo, `C:\Planos TFG`).
+2. Cierra Inventor.
+3. En esa carpeta, ejecuta:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File Instalar-Producto.ps1
+   ```
+
+   El instalador escribe las rutas de esa carpeta y busca Python. Si Python está en otro sitio, añade `-Python "C:\ruta\python.exe"`.
+4. Abre Inventor. Los botones están en **Herramientas → Planos TFG**: «Generar plano» en las piezas; «Revisar plano», «Revisar carpeta» y «Aprender estilo» en los dibujos.
+
+Para desinstalarlo: `Instalar-Producto.ps1 -Desinstalar`, con Inventor cerrado.
+
+## Configuración
+
+`SyntheticGen.AddIn.json`, en la carpeta del producto:
+
+| Campo | Qué es |
+|---|---|
+| `Salida` | Carpeta donde se guardan los planos generados, las revisiones y los informes. Por defecto, `Documentos\Planos TFG`. |
+| `Perfil` | Perfil de estilo de la empresa (lo escribe «Aprender estilo» si se acepta). Vacío: estilo por defecto (UNE-EN ISO). |
+| `Carpeta` | Carpeta de planos que se propone en «Revisar carpeta» y «Aprender estilo». |
+| `Repositorio`, `Python` | Los escribe el instalador. |
+
+## Uso
+
+### Generar plano
+
+Con una pieza abierta y guardada, pulsa **Generar plano**. Se trabaja sobre una copia: la pieza original no se toca. El complemento reconoce la familia, hace el plano y abre el plano y su informe. Si algo de la pieza no encaja en la familia, el plano sale como «incompleto» y el informe dice qué falta.
+
+### Revisar plano y Revisar carpeta
+
+Con un dibujo abierto, **Revisar plano** lo revisa; **Revisar carpeta** revisa todos los `.idw` de una carpeta y abre un índice con la nota de cada uno. El informe de cada plano señala:
+
+- **errores de legibilidad:** textos fuera del borde útil, sobre una vista, una nota, una tabla o el cajetín, solapados o sobre líneas;
+- **posibles cotas que faltan:** circunferencias y cilindros del modelo que ninguna cota, nota o tabla de taladros define;
+- **cotas repetidas** sobre el mismo elemento;
+- **escala:** la que indica el plano y no tiene ninguna vista;
+- con un perfil de la empresa, **desviaciones de su estilo** y **campos del cajetín** que la empresa siempre rellena y están vacíos.
+
+Cada problema aparece numerado sobre un esquema de la hoja. La nota del plano es «Revisar» si hay errores o posibles cotas que faltan, «Revisar el estilo», «Completar el cajetín», «Con avisos» o «Sin incidencias».
+
+**Cómo leerlo:** es una lista de lo que conviene mirar, no un veredicto. La decisión es de quien firma el plano. En las pruebas con planos propios con defectos conocidos detectó el 97 % sin falsas alarmas en los planos limpios; con planos de la empresa hay que comprobarlo en el piloto.
+
+### Aprender estilo
+
+Pulsa **Aprender estilo** y elige una carpeta con 5–20 planos representativos de la empresa. Al terminar enseña lo aprendido y la confianza de cada parámetro (alta, media o baja). Los parámetros de confianza baja conviene revisarlos: el perfil es un archivo JSON legible (`perfil.json`) que se puede corregir a mano. Si se acepta, «Generar plano» y «Revisar plano» lo usan desde ese momento.
+
+## Limitaciones conocidas
+
+- Genera planos solo de las familias que reconoce; las demás piezas se informan como no reconocidas.
+- El revisor busca cotas que faltan en vistas de piezas, no de conjuntos; una hoja sin ninguna cota se trata como ilustración.
+- Las tablas de punzonado de chapa (herramientas, sin Ø) no definen el Ø de sus agujeros, así que esos agujeros pueden salir como posibles cotas que faltan.
+- Trabaja en el hilo de Inventor: mientras genera o revisa, Inventor no responde.
+
+## Qué pasa con los datos
+
+- Los planos y modelos se leen en el equipo; nada sale de él.
+- Las revisiones, informes y perfiles se guardan en la carpeta `Salida`.
+- El complemento no cambia los planos que revisa ni las piezas de las que hace el plano (usa copias).

@@ -40,6 +40,10 @@ $m = [System.IO.File]::ReadAllText($addin)
 $m = [regex]::Replace($m, "<Assembly>[^<]*</Assembly>", "<Assembly>$(Join-Path $Salida 'SyntheticGen.AddIn.dll')</Assembly>")
 [System.IO.File]::WriteAllText($addin, $m, (New-Object System.Text.UTF8Encoding($false)))
 
+# Instalador y guía de uso dentro del paquete (E-083): se puede copiar la carpeta e instalar desde ella.
+Copy-Item (Join-Path $PSScriptRoot "Instalar-Producto.ps1") $Salida -Force
+Copy-Item (Join-Path $raiz "docs\producto\GUIA_DE_USO.md") $Salida -Force
+
 Write-Host "Producto compilado en $Salida, sin bibliotecas de 3DDescomposer:"
 Get-ChildItem $Salida -Filter "*.dll" | ForEach-Object { Write-Host "  $($_.Name)" }
 Write-Host "  python\ (paquete Python del producto)"

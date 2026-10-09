@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-082 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-083 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -79,7 +79,7 @@ Por orden de impacto en el TFG:
 | A11 | **Buscar una empresa para un piloto** (Inventor, familias repetitivas) | Validación con un caso real y primer cliente | Tras acordarlo con el tutor (duda 18); acuerdo de confidencialidad |
 | A14 | **Confirmar por escrito la titularidad de 3DDescomposer** (que no se hizo por encargo ni dentro de un contrato con la empresa de sus planos) y revisar con un asesor `docs/AUDITORIA_PROPIEDAD.md` | Para vender, el producto tiene que ser 100 % del autor | Ver el plan de la auditoría (§6). Para demostraciones comerciales: licencia comercial de Inventor y piezas propias |
 | A13 | ~~**Instalar y probar el complemento de Inventor (V7, E-057)**~~ ✅ instalado por el autor el 2026-10-08 y probado (E-066) | Primera demostración «botón → plano + informe» | `cad/tools/SyntheticGen.AddIn/LEEME.md`: compilar en Release y copiar el `.addin` a `%APPDATA%\Autodesk\Inventor 2027\Addins\`. Para demostraciones comerciales, usar piezas propias, nunca de `dataset/externo` |
-| A15 | **Instalar el complemento del PRODUCTO** (E-069, E-076) y probar «Generar plano», «Revisar plano», «Revisar carpeta» y «Aprender estilo» (E-079) con piezas y planos propios | Es la versión que se vende: sin código de 3DDescomposer | Con Inventor cerrado: `powershell -ExecutionPolicy Bypass -File cad\tools\Construir-Producto.ps1` y después `powershell -ExecutionPolicy Bypass -File cad\tools\Instalar-Producto.ps1`. Comprobar si carga sin `Autodesk.Inventor.Interop.dll` en la carpeta. Para volver al de investigación: `Instalar-Producto.ps1 -Desinstalar` |
+| A15 | **Instalar el complemento del PRODUCTO** (E-069, E-076) y probar «Generar plano», «Revisar plano», «Revisar carpeta» y «Aprender estilo» (E-079) con piezas y planos propios | Es la versión que se vende: sin código de 3DDescomposer | Con Inventor cerrado: `powershell -ExecutionPolicy Bypass -File cad\tools\Construir-Producto.ps1` y después `powershell -ExecutionPolicy Bypass -File dist\producto\Instalar-Producto.ps1` (antes, si se quiere, con `-Simular`; E-083). Guía para el cliente: `dist\producto\GUIA_DE_USO.md`. Comprobar si carga sin `Autodesk.Inventor.Interop.dll` en la carpeta. Para volver al de investigación: `Instalar-Producto.ps1 -Desinstalar` |
 | A12 | **Medir tiempos (V1, E-048):** delinear a mano y revisar planos generados, al menos 5 piezas por familia y modo, en dos grupos cruzados | Primer dato de tiempo ahorrado para el TFG y para la venta | `docs/PROTOCOLO_MEDIDA_TIEMPO.md`; registros en `benchmark/tiempos/registros/`; resumen con `python scripts/validacion/tiempos.py` |
 
 **Referencias externas (E-032):** piloto con 3 piezas de TraceParts, descargadas a mano por el autor (`dataset/externo/`). Leister 125.316: GOLD-A. HepcoMotion: SILVER-catálogo. ANR: solo 3D. **Leister (E-033):** 13 piezas en `dataset/externo/leister/`, 11 GOLD-A validadas. El fabricante no publica el STEP de 107.254 ni el PDF 2D de 179.537 (comprobado por el autor): 107.254 queda como solo plano y 179.537 se compara desde su DXF. **Comparación con las reglas (E-034/E-035):** 13 planos; las reglas reproducen el 70 % de lo que acota el delineante (87 % con formas equivalentes) y el delineante pone el 48 % de lo que acotarían las reglas. Colocación revisada (`experiments/referencias_externas/colocacion.md`): difieren la posición de los Ø, la orientación del texto, las cotas dentro de la vista y la isométrica. Faltan en las reglas: Ø de conos, entrecaras (SW), patrón cuadrado, rosca por designación; sobra en planos de cliente: espesor del ala y escalones pequeños. Informe en `experiments/referencias_externas/resultados.md`. Siguiente: decidir con el tutor qué se adopta (`docs/DUDAS_TUTOR.md`).
@@ -250,6 +250,10 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-09 (E-083):**
+
+- **Paquete del producto trasladable**, con el instalador (`-Simular` para comprobar sin cambiar nada) y una **guía de uso para el cliente** (`docs/producto/GUIA_DE_USO.md`, copiada en `dist/producto`). El instalador encuentra Python 3.10+ (también el de la Microsoft Store); comprobado en simulación y con el informe del paquete ejecutado con ese Python.
 
 **Actualización del 2026-10-09 (E-082):**
 

@@ -33,13 +33,13 @@ powershell -ExecutionPolicy Bypass -File cad\tools\Construir-Producto.ps1
 
 Deja en `dist\producto` el complemento, la parte Python del producto (`python\`: informe de justificación y aprendizaje del estilo) y la configuración y el manifiesto `.addin` ya apuntando a ellos. Falla si alguna biblioteca de 3DDescomposer entra en el complemento o si el paquete Python lleva algo de la investigación. En ese modo el complemento coloca las cotas sin el optimizador reutilizado y las comprueba con el control propio.
 
-Para instalar el producto, con Inventor cerrado:
+El paquete es trasladable (E-083): la carpeta `dist\producto` lleva el instalador y la guía de uso para el cliente (`GUIA_DE_USO.md`) y se puede copiar a cualquier sitio. Para instalarlo, con Inventor cerrado, desde esa carpeta:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File cad\tools\Instalar-Producto.ps1
+powershell -ExecutionPolicy Bypass -File Instalar-Producto.ps1
 ```
 
-Copia el manifiesto de `dist\producto` a `%APPDATA%\Autodesk\Inventor 2027\Addins\` y guarda el que hubiera como `.anterior`. Con `-Desinstalar` lo quita y restaura el anterior.
+Escribe la ruta real de la DLL en el manifiesto que copia a `%APPDATA%\Autodesk\Inventor 2027\Addins\` (guarda el que hubiera como `.anterior`) y, en `SyntheticGen.AddIn.json`, la carpeta `python\` y el primer Python 3.10+ que encuentre (o el de `-Python`). Con `-Simular` solo dice qué escribiría; con `-Desinstalar` quita el complemento y restaura el anterior.
 
 ## Instalación (la hace el autor: cambia la configuración de Inventor)
 

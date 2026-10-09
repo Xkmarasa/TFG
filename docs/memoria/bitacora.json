@@ -4893,6 +4893,55 @@
         "docs/referencias.bib"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-083",
+      "fecha": "2026-10-09",
+      "titulo": "Paquete del producto trasladable, instalador con simulación y guía de uso para el cliente",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Para un piloto, el producto se instala en el equipo de otra empresa. El paquete (dist/producto) tenía fijadas las rutas de este equipo: la DLL en el manifiesto, el Python del entorno de desarrollo y la carpeta python en la configuración. No había instrucciones para quien lo usa.",
+      "pasos": [
+        "Instalar-Producto.ps1 va dentro del paquete y escribe al instalar las rutas reales: la DLL de la carpeta en el manifiesto que copia a la configuración de Inventor, y la carpeta python y el intérprete en SyntheticGen.AddIn.json, conservando la carpeta de salida y el perfil.",
+        "Busca Python probando cada candidato (lanzador py, python del PATH, incluido el de la Microsoft Store, y carpetas de instalación habituales) y acepta el primero que responde con la versión 3.10 o posterior. Sin Python, avisa: los planos y las revisiones se hacen igual, sin los informes HTML.",
+        "-Simular dice qué rutas escribiría sin cambiar nada y sin necesidad de cerrar Inventor.",
+        "docs/producto/GUIA_DE_USO.md: qué hace, requisitos, instalación, configuración, uso de los cuatro botones, cómo leer el informe, limitaciones y qué pasa con los datos. Construir-Producto.ps1 copia la guía y el instalador al paquete."
+      ],
+      "decisiones": [
+        {
+          "decision": "Las rutas se fijan al instalar, no al compilar.",
+          "justificacion": "La carpeta del producto puede estar en cualquier sitio del equipo del cliente; solo al instalar se sabe dónde."
+        },
+        {
+          "decision": "Probar el intérprete en lugar de buscar el archivo.",
+          "justificacion": "El Python de la Microsoft Store es un alias en WindowsApps que no se distingue por su ruta; ejecutarlo dice si funciona y qué versión es."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "La primera versión del instalador no encontraba Python en este equipo: excluía WindowsApps, y el Python instalado es el de la Microsoft Store.",
+          "solucion": "Detección por ejecución del intérprete (véase la decisión)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Instalador en simulación.",
+          "resultado": "Escribiría la DLL de dist/producto en el manifiesto y el Python de la Microsoft Store (3.11) en la configuración. Sintaxis comprobada con el analizador de PowerShell."
+        },
+        {
+          "prueba": "Informe de revisión del paquete del producto con ese Python, fuera del entorno de desarrollo.",
+          "resultado": "40 informes generados."
+        },
+        {
+          "prueba": "Instalación real.",
+          "resultado": "[PENDIENTE: la hace el autor (A15), con Inventor cerrado.]"
+        }
+      ],
+      "referencias": [
+        "cad/tools/Instalar-Producto.ps1",
+        "cad/tools/Construir-Producto.ps1",
+        "docs/producto/GUIA_DE_USO.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
