@@ -6,8 +6,9 @@ namespace SyntheticGen;
 /// Control de calidad propio del producto (E-069). Comprueba lo que decide si un plano sirve, con el <see cref="Medidor"/>,
 /// los registros de las cotas y el estado de las intenciones; no usa el analizador reutilizado de 3DDescomposer, que queda
 /// como instrumento de medida del TFG.
-///  · Errores: texto fuera del borde útil, texto sobre una vista, textos solapados, texto sobre líneas (o líneas sobre el
-///    texto de una nota o símbolo, R-G3), cota cuyo valor en el modelo no es el esperado e intención sin colocar.
+///  · Errores: texto fuera del borde útil, texto sobre una vista o una tabla, textos solapados, texto sobre líneas (o
+///    líneas sobre el texto de una nota, un símbolo o una tabla, R-G3), cota cuyo valor en el modelo no es el esperado e
+///    intención sin colocar.
 ///  · Avisos: cruces de líneas entre cotas.
 /// Puntuación: 100 − 10 por cada error − 2 por cada aviso, con mínimo 0. Un error deja el plano mal o ilegible, y un plano
 /// con uno solo ya no se puede entregar sin revisar; un cruce empeora la lectura, pero no la impide.
@@ -30,7 +31,7 @@ public static class Control
         void Error(string cat, string msg) => errores.Add($"Error/{cat}: {msg}");
 
         foreach (var d in dims.Where(med.FueraDeHoja)) Error("fuera-de-hoja", $"El texto de '{Etiqueta(d)}' queda fuera del borde útil de la hoja.");
-        foreach (var d in dims.Where(med.InvadeObstaculo)) Error("texto-sobre-vista", $"El texto de '{Etiqueta(d)}' pisa una vista, una nota, un símbolo o el cajetín.");
+        foreach (var d in dims.Where(med.InvadeObstaculo)) Error("texto-sobre-vista", $"El texto de '{Etiqueta(d)}' pisa una vista, una nota, un símbolo, una tabla o el cajetín.");
         foreach (var (a, b) in med.Solapes()) Error("solape", $"El texto de '{Etiqueta(a)}' se solapa con el de '{Etiqueta(b)}'.");
         foreach (var (texto, linea) in med.TextosSobreLineas())
             Error("texto-sobre-linea", $"El texto de '{Etiqueta(texto)}' queda sobre " + (linea == null ? "una línea de centros, de corte o la directriz de una nota o símbolo." : $"una línea de la cota '{Etiqueta(linea)}'."));

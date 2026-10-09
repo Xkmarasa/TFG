@@ -35,7 +35,18 @@ public static class Pipeline
             try { var q = s.Position; obs.Add(Obstaculo.Macizo(new Caja(q.X - 0.6, q.X + 0.6, q.Y - 0.2, q.Y + 0.8))); } catch { }
         Caja(() => sheet.TitleBlock.RangeBox);
         foreach (var e in EtiquetasDeCorte(sheet)) obs.Add(Obstaculo.Macizo(e));
+        foreach (var t in Tablas(sheet)) obs.Add(Obstaculo.Macizo(t));
         return obs;
+    }
+
+    /// <summary>Cajas de las tablas de la hoja: las genéricas (la tabla de taladros del generador, E-061) y las tablas de
+    /// taladros de Inventor (E-081). Ningún texto ni línea de cota debe ir encima.</summary>
+    internal static List<Caja> Tablas(Sheet sheet)
+    {
+        var l = new List<Caja>();
+        try { foreach (CustomTable t in sheet.CustomTables) try { l.Add(LectorHoja.Caja(t.RangeBox)); } catch { } } catch { }
+        try { foreach (dynamic t in sheet.HoleTables) try { l.Add(LectorHoja.Caja((Box2d)t.RangeBox)); } catch { } } catch { }
+        return l;
     }
 
     /// <summary>
@@ -65,10 +76,11 @@ public static class Pipeline
         return l;
     }
 
-    /// <summary>Cajas de TEXTO de notas y símbolos de rugosidad (aproximada en estos últimos: la API no da su caja).</summary>
+    /// <summary>Cajas de TEXTO de notas, símbolos de rugosidad (aproximada en estos: la API no da su caja) y tablas.</summary>
     static List<Caja> CajasAnotacion(Sheet sheet)
     {
         var l = EtiquetasDeCorte(sheet);
+        l.AddRange(Tablas(sheet));   // una línea de cota tampoco debe cruzar una tabla (E-081)
         foreach (LeaderNote n in sheet.DrawingNotes.LeaderNotes) try { l.Add(LectorHoja.Caja(n.RangeBox)); } catch { }
         foreach (SurfaceTextureSymbol s in sheet.SurfaceTextureSymbols)
             try { var q = s.Position; l.Add(new Caja(q.X - 0.1, q.X + 1.6, q.Y - 0.1, q.Y + 0.7)); } catch { }

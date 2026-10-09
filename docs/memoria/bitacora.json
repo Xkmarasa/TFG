@@ -4812,6 +4812,44 @@
         "cad/tools/SyntheticGen.Intenciones/TextoCota.cs"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-081",
+      "fecha": "2026-10-09",
+      "titulo": "Las tablas, obstáculo para la colocación, el control y el revisor",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Los obstáculos de la hoja eran las vistas, las notas, los símbolos, las etiquetas de corte y el cajetín, pero no las tablas. Ni la colocación evitaba la tabla de taladros del generador (E-061) ni el control o el revisor veían un texto de cota encima de una tabla, también en los planos de otras empresas con tablas de taladros de Inventor (E-080).",
+      "pasos": [
+        "Pipeline.Tablas: cajas de las tablas genéricas (CustomTables) y de las tablas de taladros de Inventor (HoleTables).",
+        "Se añaden a los obstáculos macizos (Pipeline.Obstaculos: colocación, control y revisor) y a las zonas de texto que no pueden cruzar las líneas de cota (R-G3).",
+        "El mensaje del control nombra la tabla: «pisa una vista, una nota, un símbolo, una tabla o el cajetín»."
+      ],
+      "decisiones": [
+        {
+          "decision": "La tabla es un obstáculo macizo, como el cajetín.",
+          "justificacion": "Una tabla no tiene huecos útiles para un texto de cota, y cualquier texto o línea encima la hace ilegible."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "A/B con las mismas semillas: 40 placas generales (32 con tabla de taladros) en modo producto, medidas con el mismo control.",
+          "resultado": "40 iguales (control medio 99,3 en los dos). La tabla del generador ya quedaba libre; el cambio es una red de seguridad para el generador."
+        },
+        {
+          "prueba": "Texto de una cota movido al centro de la tabla de una placa (PLG-S-0001).",
+          "resultado": "El control nuevo da 90 con el error «pisa … una tabla»; el anterior daba 100 sin ver nada."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "C# 36/36; Python 65."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Pipeline.cs (Tablas, Obstaculos, CajasAnotacion)",
+        "cad/tools/SyntheticGen/Control.cs"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
