@@ -88,6 +88,40 @@ V10 queda para después del TFG. V8 se adelantó (E-073) porque se montaba con p
 - **Estilo:** aprendido de las correcciones, aislado por empresa.
 - **Distribución:** la tienda de Autodesk. Otros CAD, solo si lo piden los clientes.
 
+## Vender un complemento de Inventor: condiciones y tareas (2026-10-09)
+
+**Se puede vender.** Un complemento de pago para Inventor es un modelo habitual, y Autodesk tiene una tienda para ellos (Design and Make Marketplace; [guía para publicar complementos de Inventor](https://aps.autodesk.com/marketplace/publisher-center/inventor-publisher-guidelines)). Lo que se vende es el código propio (en el producto ya lo es todo, E-069, `docs/AUDITORIA_PROPIEDAD.md`). Cada cliente usa su propia licencia de Inventor; el producto no incluye nada de Inventor.
+
+**Condiciones:**
+
+- **Licencia de Inventor para desarrollar y hacer demostraciones.** La educativa no admite fines comerciales: hace falta una licencia comercial, y con ella se regenera el material de demostración. Queda fuera del coste cero del TFG.
+- **No se distribuye ningún archivo de Autodesk.** Hoy `dist/producto` lleva `Autodesk.Inventor.Interop.dll` porque la referencia del proyecto la copia al compilar (tarea P2).
+- **Marca.** Autodesk e Inventor no pueden ser el nombre del producto ni sugerir que es de Autodesk; describirlo como «para Autodesk Inventor» sí, según sus normas de uso de la marca. El manifiesto se llama `Autodesk.SyntheticGen.AddIn.addin` y los botones, «Planos TFG» (tarea P3).
+- **Dependencia de Inventor.** Cada versión anual obliga a recompilar y probar, y Autodesk podría incluir una función parecida. Lo atenúa que la capa de intención y la parte Python no dependen de Inventor.
+- **Datos del cliente.** Todo se hace en su equipo y no se envía nada a ningún servidor. Es un argumento de venta y simplifica la protección de datos: los cajetines llevan nombres de personas, que solo se leen en local.
+- **Revisión legal.** El asesor de la tarea A14 revisa también el acuerdo de publicación de la tienda ([Publisher Agreement](https://apps.autodesk.com/Content/pdf/Publisher.pdf)), las condiciones de uso de la API de Inventor y el uso de la marca.
+
+**Canales:**
+
+| Canal | Qué exige | Para qué |
+|---|---|---|
+| Venta directa (contrato con la empresa) | Licencia de uso propia; la instalación puede hacerla el autor | Piloto y primeras ventas (fases 1 y 2) |
+| Distribuidores de Autodesk en España | Acuerdo con cada distribuidor | Llegar a sus clientes de Inventor (fase 2) |
+| Tienda de Autodesk | Complemento sin registro (el `.addin` ya lo es); instalación sin pasos manuales, con su instalador empaquetado; licencias por activación en línea o periodo de prueba; que no bloquee ni dañe el trabajo en Inventor. La comisión la fija el acuerdo de publicación y Autodesk puede cambiarla | Producto (fase 3) |
+
+**Tareas antes de vender** (además de A14 y la licencia comercial):
+
+| # | Tarea | Quién | Cuándo |
+|---|---|---|---|
+| P1 | Licencia comercial de Inventor | Autor | Antes de la primera demostración comercial |
+| P2 | Quitar `Autodesk.Inventor.Interop.dll` del paquete: comprobar al instalar (A15) que el complemento carga sin ella; para la consola, cargarla de la instalación de Inventor del cliente | Desarrollo | Antes del piloto |
+| P3 | Nombre comercial: manifiesto, botones, textos e informes sin «TFG» ni «Autodesk» como marca; comprobar que el nombre está libre (OEPM, EUIPO) | Autor y desarrollo | Antes del piloto |
+| P4 | Instalación sin pasos manuales: instalador empaquetado (MSI o el formato de la tienda) que incluya Python (la distribución embebible de python.org se puede redistribuir) o los informes hechos en C# | Desarrollo | Antes de vender sin el autor delante |
+| P5 | Licencia de uso del software (qué puede hacer el cliente, sin ceder la propiedad) y activación o periodo de prueba | Autor (con el asesor) y desarrollo | Antes de la primera venta |
+| P6 | Compatibilidad con más de una versión de Inventor (p. ej., 2026 y 2028) y plan de actualización anual | Desarrollo | Antes de la tienda |
+| P7 | Firma del código con un certificado, para que Windows no lo trate como software desconocido | Autor | Antes de la tienda (tiene coste) |
+| P8 | Protección del código: el .NET se puede descompilar; valorar ofuscarlo antes de distribuirlo fuera de un contrato | Desarrollo | Antes de la tienda |
+
 ## Cómo encaja el plan de desarrollo de antes (ESTADO §3 y §6, a 2026-10-07)
 
 | Tarea | Valor para la venta | Decisión |

@@ -82,7 +82,7 @@ El aprendizaje del estilo del producto solo lee el bloque `estilo` de la huella,
 | openpyxl | 3.1.5 | MIT | Solo validación del TFG |
 | jsonschema, pytest | — | MIT | Solo pruebas |
 | **PyMuPDF** | 1.28.2 | **AGPL-3.0 o licencia comercial de Artifex** | **No:** solo scripts de validación de referencias externas. No incluirlo nunca en el producto |
-| Autodesk.Inventor.Interop | Inventor 2027 | Kit de Autodesk; no se redistribuye | Lo aporta la instalación de Inventor del cliente |
+| Autodesk.Inventor.Interop | Inventor 2027 | Kit de Autodesk; no se redistribuye | Lo aporta la instalación de Inventor del cliente. **Ojo:** hoy la referencia del proyecto la copia a `dist/producto`; hay que quitarla del paquete (tarea P2 de `docs/PLAN_COMERCIAL.md`) |
 | docx (Node) | — | MIT | Solo para generar la documentación |
 
 ## 4. Autodesk
@@ -111,3 +111,4 @@ El aprendizaje del estilo del producto solo lee el bloque `estilo` de la huella,
    - entra: `SyntheticGen` (sin herramientas de investigación), `SyntheticGen.Intenciones`, el complemento, `src/drawing_ai/{informes,estilo,ml}` y los modelos entrenados con datos propios;
    - no entra: `dataset/externo`, los experimentos con datos de terceros, los scripts de validación (PyMuPDF) ni el resto de 3DDescomposer.
 7. **Licencia comercial de Inventor** antes de la primera demostración comercial, y regenerar con ella el material de demostración.
+8. **Vender el complemento** (2026-10-09): condiciones y tareas P1 a P8 en `docs/PLAN_COMERCIAL.md`, «Vender un complemento de Inventor». Para la revisión legal: el acuerdo de publicación de la tienda de Autodesk, las condiciones de uso de su API y el uso de la marca.
