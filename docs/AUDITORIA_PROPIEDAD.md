@@ -58,7 +58,7 @@ El aprendizaje del estilo del producto solo lee el bloque `estilo` de la huella,
 
 ### 1.3 Reutilizado y no usado
 
-✅ **Eliminado del repositorio (E-070).** `cad/src/App`, `cad/src/Infrastructure` (con ClosedXML, MIT, y una compilación propia de PdfPig, Apache-2.0), `cad/src/Core.Tests`, la solución `InventorDrawingAutomation.sln`, 154 archivos de `Core` e `Inventor` (calibración, minería de decisiones, `VirtualDrafter`…), sus herramientas de `cad/tools` (calibración contra el delineante, corridas, partición de su corpus) y su documentación (`docs/legacy_3ddescomposer`). En `cad/src` quedan solo los 90 archivos de `Core` e `Inventor` que usan las herramientas de investigación del TFG (`Investigacion.cs`, `Huella.cs`, `Qa.cs`); el producto no los compila.
+✅ **Eliminado del repositorio (E-070).** `cad/src/App`, `cad/src/Infrastructure` (con ClosedXML, MIT, y una compilación propia de PdfPig, Apache-2.0), `cad/src/Core.Tests`, la solución `InventorDrawingAutomation.sln`, 154 archivos de `Core` e `Inventor` (calibración, minería de decisiones, `VirtualDrafter`…), sus herramientas de `cad/tools` (calibración contra el delineante, corridas, partición de su corpus) y su documentación (`docs/legacy_3ddescomposer`). En `cad/src` quedan solo los 90 archivos de `Core` e `Inventor` que usan las herramientas de investigación del TFG (`Investigacion.cs`, `Huella.cs`, `Qa.cs`); el producto no los compila. Tras la depuración, el QA reutilizado y la huella miden igual que antes (20 y 10 planos comprobados).
 
 ## 2. Datos y modelos
 

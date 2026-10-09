@@ -257,7 +257,7 @@ Pendiente:
 **Actualización del 2026-10-09 (E-070):**
 
 - **Depuración del repositorio:** eliminado todo lo de 3DDescomposer que no se usaba (`cad/src/App`, `Infrastructure`, `Core.Tests`, la solución antigua, 154 archivos de `Core`/`Inventor`, sus herramientas de `cad/tools` y `docs/legacy_3ddescomposer`; 361 archivos, unas 70.000 líneas). Quedan 90 archivos, solo para la investigación. Salidas temporales borradas de `output/` (pruebas de humo, comprobaciones y tandas intermedias, 146 MB).
-- Compila (investigación y producto) y pasan las pruebas (C# 33/33, Python 51). **Pendiente:** comprobar en Inventor que el QA reutilizado y la huella miden igual que antes (`--reqa` sobre una copia de 20 planos de v1.0 y `--huella` de 10 placas). No se pudo: Inventor no respondía tras arrancar.
+- Compila (investigación y producto) y pasan las pruebas (C# 33/33, Python 51). Comprobado en Inventor: el QA reutilizado mide igual en 20 planos de v1.0 y la huella sale idéntica en 10 placas.
 
 **Actualización del 2026-10-09 (E-069):**
 

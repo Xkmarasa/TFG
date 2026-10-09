@@ -4255,7 +4255,7 @@
       "problemas": [
         {
           "problema": "Un cierre por nombres no ve los tipos que se cargan por reflexión: borrar una regla del QA podría cambiar la medida sin error de compilación.",
-          "solucion": "Se comprobó que el código restante no usa reflexión. La comprobación en Inventor de que la medida es la misma queda pendiente: Inventor no respondía tras arrancar."
+          "solucion": "Se comprobó que el código restante no usa reflexión y, en Inventor, que la medida no cambia (pruebas)."
         }
       ],
       "pruebas": [
@@ -4266,6 +4266,10 @@
         {
           "prueba": "Pruebas.",
           "resultado": "C# 33/33; Python 51."
+        },
+        {
+          "prueba": "Medida tras la depuración: --reqa sobre una copia de 20 planos de v1.0 (ejes, placas, bridas y escuadras) y --huella de 10 placas.",
+          "resultado": "QA idéntico en los 20 (puntuación, incidencias y estadísticas; solo cambia el tiempo de análisis) y huellas idénticas en las 10."
         }
       ],
       "referencias": [
