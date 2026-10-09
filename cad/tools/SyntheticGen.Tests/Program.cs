@@ -274,5 +274,63 @@ Caso("DrawingIntent: nivel de cada decisión (restricción / heurística / estil
     Check(it.Single(i => i.Id == "RG").NivelesDecision["existencia"] == NivelRegla.Heuristica, "la rugosidad general es práctica habitual, no restricción");
 });
 
+Console.WriteLine("Geometría de la hoja (Planos.Geometria, E-069)");
+Caso("Cruce de segmentos: cruzarse sí; tocarse en un extremo o ir solapados no", () =>
+{
+    var h = new Planos.Geometria.Segmento(0, 0, 4, 0);
+    Check(Planos.Geometria.Geometria.Cruzan(h, new(2, -1, 2, 1)), "una vertical que atraviesa la horizontal la cruza");
+    Check(!Planos.Geometria.Geometria.Cruzan(h, new(0, 0, 0, 3)), "dos líneas que salen del mismo punto (esquina teórica) no se cruzan");
+    Check(!Planos.Geometria.Geometria.Cruzan(h, new(2, 0, 2, 3)), "una línea que acaba sobre otra no la cruza");
+    Check(!Planos.Geometria.Geometria.Cruzan(h, new(1, 0, 3, 0)), "dos tramos solapados en la misma recta no se cruzan");
+    Check(!Planos.Geometria.Geometria.Cruzan(h, new(5, -1, 5, 1)), "una vertical fuera del tramo no lo cruza");
+});
+Caso("Segmento frente a caja: atravesarla, entrar o tocar el borde cuenta; pasar fuera no", () =>
+{
+    var c = new Planos.Geometria.Caja(1, 2, 1, 2);
+    Check(Planos.Geometria.Geometria.Toca(new Planos.Geometria.Segmento(0, 1.5, 3, 1.5), c), "la atraviesa");
+    Check(Planos.Geometria.Geometria.Toca(new Planos.Geometria.Segmento(1.5, 1.5, 5, 5), c), "un extremo dentro");
+    Check(Planos.Geometria.Geometria.Toca(new Planos.Geometria.Segmento(0, 2, 3, 2), c), "sobre el borde superior");
+    Check(!Planos.Geometria.Geometria.Toca(new Planos.Geometria.Segmento(0, 0, 3, 0.5), c), "pasa por debajo");
+    Check(!Planos.Geometria.Geometria.Toca(new Planos.Geometria.Segmento(0, 0, 0.9, 3), c), "pasa por la izquierda");
+});
+Caso("Cajas: compartir un borde no es solaparse; la holgura sí cuenta", () =>
+{
+    var a = new Planos.Geometria.Caja(0, 1, 0, 1);
+    Check(!a.Toca(new Planos.Geometria.Caja(1, 2, 0, 1)), "dos textos uno junto a otro no chocan");
+    Check(a.Toca(new Planos.Geometria.Caja(1.1, 2, 0, 1), 0.2), "a 1 mm, con 2 mm de holgura, chocan");
+    Check(a.Dentro(new Planos.Geometria.Caja(0, 1, 0, 1)) && !a.Dentro(new Planos.Geometria.Caja(0.1, 1, 0, 1)), "dentro con los bordes incluidos");
+});
+Caso("Arcos: la circunferencia en 18 tramos de 20°; el barrido sigue el sentido que pasa por el punto medio", () =>
+{
+    var l = new List<Planos.Geometria.Segmento>();
+    Planos.Geometria.Geometria.Arco(0, 0, 1, 0, 2 * Math.PI, l);
+    Check(l.Count == 18, $"circunferencia en {l.Count} tramos");
+    Check(Math.Abs(l[^1].X2 - 1) < 1e-9 && Math.Abs(l[^1].Y2) < 1e-9, "la polilínea se cierra");
+    var antihorario = Planos.Geometria.Geometria.Barrido(0, 0, (1, 0), (0, 1), (0.7, 0.7));
+    var horario = Planos.Geometria.Geometria.Barrido(0, 0, (1, 0), (0, 1), (-0.7, -0.7));
+    Check(Math.Abs(antihorario - Math.PI / 2) < 1e-9, "de 0° a 90° pasando por 45°: +90°");
+    Check(Math.Abs(horario + 3 * Math.PI / 2) < 1e-9, "de 0° a 90° pasando por 225°: −270°");
+});
+Caso("Forma de una cota lineal: auxiliares desde la geometría hasta la línea de cota y línea entre sus pies", () =>
+{
+    // Cota horizontal de 10 a 30 con la línea de cota en y = 5; auxiliares dibujadas de y = 0 a y = 5,3 (con exceso).
+    var linea = new Planos.Geometria.Segmento(10, 5, 30, 5);
+    var a1 = Planos.Geometria.FormaCota.AnclajeDeAuxiliar(new(10, 0, 10, 5.3), linea);
+    var a2 = Planos.Geometria.FormaCota.AnclajeDeAuxiliar(new(30, 5.3, 30, 0), linea);
+    Check(a1 == (10, 0) && a2 == (30, 0), "el anclaje es el extremo del lado de la geometría, en cualquier sentido");
+    var f = Planos.Geometria.FormaCota.Lineal(a1!.Value, a2!.Value, linea);
+    Check(f.Length == 3 && f[0] == new Planos.Geometria.Segmento(10, 0, 10, 5) && f[2] == new Planos.Geometria.Segmento(10, 5, 30, 5), "dos auxiliares y la línea de cota");
+    Check(Planos.Geometria.FormaCota.AnclajeDeAuxiliar(new(12, 5, 20, 5), linea) == null, "una «auxiliar» sobre la propia línea no da anclaje");
+});
+Caso("Obstáculo: un texto en un hueco interior de la vista no la pisa; uno sobre una línea, sí", () =>
+{
+    var curvas = new List<Planos.Geometria.Segmento>();
+    new Planos.Geometria.CurvaVista(Planos.Geometria.TipoCurva.Circunferencia, null, null, (5, 0), (0, 0)).Tramos(curvas);
+    var vista = new Planos.Geometria.Obstaculo(new(-5, 5, -5, 5), curvas);
+    Check(!vista.Pisa(new Planos.Geometria.Caja(-1, 1, -0.3, 0.3)), "texto en el centro del agujero");
+    Check(vista.Pisa(new Planos.Geometria.Caja(4, 6, -0.3, 0.3)), "texto sobre la circunferencia");
+    Check(Planos.Geometria.Obstaculo.Macizo(new(0, 1, 0, 1)).Pisa(new Planos.Geometria.Caja(0.4, 0.6, 0.4, 0.6)), "una nota es maciza");
+});
+
 Console.WriteLine($"{total - fallos}/{total} casos correctos");
 return fallos == 0 ? 0 : 1;

@@ -248,7 +248,7 @@ public static class PlacaDrawing
                             return (c.Cx + (c.R + dist) * Math.Cos(ra) - (Math.Cos(ra) < 0 ? 1.5 : 0), c.Cy + (c.R + dist) * Math.Sin(ra) - (Math.Sin(ra) < 0 ? 0.4 : 0));
                         }
                         var cands = new[] { 1.6, 2.6, 3.6, 4.6 }.SelectMany(dist => new[] { a2, 225.0, 135, 315, 45, 180, 0, 270, 90 }.Distinct().Select(ang => Pos(ang, dist))).ToList();
-                        var (sx, sy) = cands.FirstOrDefault(q => med.Libre(new InventorDrawingAutomation.Core.Layout.LayoutBox(q.X - 0.5, q.X + 1.7, q.Y - 0.2, q.Y + 0.8)), cands[0]);
+                        var (sx, sy) = cands.FirstOrDefault(q => med.Libre(new Planos.Geometria.Caja(q.X - 0.5, q.X + 1.7, q.Y - 0.2, q.Y + 0.8)), cands[0]);
                         k.Rugosidad(it.Id, nombreVista, c, sx, sy, it.Ra!.Value, it.Feature, it.Regla);
                         creada = k.Records.Any(r => r.Id == it.Id && r.Ok);
                         break;
@@ -367,6 +367,9 @@ public static class Opciones
     /// <summary>--sin-optimizador (E-067): sin el optimizador de colocación reutilizado de 3DDescomposer; solo la colocación
     /// del Colocador y la reparación propias (Medidor). Para medir si el producto puede prescindir de él.</summary>
     public static bool SinOptimizador;
+    /// <summary>--producto (E-069): el camino del producto, solo con código propio. Implica <see cref="SinOptimizador"/> y
+    /// sustituye el QA reutilizado por el control propio (<see cref="Control"/>).</summary>
+    public static bool Producto;
     /// <summary>--perfil &lt;archivo.json&gt;: perfil de estilo de la empresa (V3). Por defecto, el de SyntheticGen 1.0.</summary>
     public static PerfilEstilo Perfil = PerfilEstilo.Defecto;
 }

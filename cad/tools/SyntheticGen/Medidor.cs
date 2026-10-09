@@ -1,6 +1,5 @@
 using Inventor;
-using InventorDrawingAutomation.Core.Layout;
-using InventorDrawingAutomation.Inventor;
+using Planos.Geometria;
 
 namespace SyntheticGen;
 
@@ -18,19 +17,19 @@ namespace SyntheticGen;
 public sealed class Medidor
 {
     readonly List<GeneralDimension> _dims;
-    readonly IReadOnlyList<ViewObstacles> _obs;
-    readonly LayoutBox _util;
-    readonly Dictionary<GeneralDimension, LayoutBox?> _caja = new();
-    readonly Dictionary<GeneralDimension, LayoutSegment[]> _lineas = new();
-    public readonly List<LayoutSegment> LineasFijas = new();
+    readonly IReadOnlyList<Obstaculo> _obs;
+    readonly Caja _util;
+    readonly Dictionary<GeneralDimension, Caja?> _caja = new();
+    readonly Dictionary<GeneralDimension, Segmento[]> _lineas = new();
+    public readonly List<Segmento> LineasFijas = new();
     const double Holgura = 0.03;   // 0,3 mm: evita contar como «encima» un simple contacto de borde
 
-    readonly IReadOnlyList<LayoutBox> _anotaciones;
+    readonly IReadOnlyList<Caja> _anotaciones;
 
     /// <param name="anotaciones">Cajas de texto de notas y símbolos (rugosidad): ninguna línea de cota debe pasar sobre ellas.</param>
-    public Medidor(Sheet sheet, List<GeneralDimension> dims, IReadOnlyList<ViewObstacles> obs, LayoutBox util, IReadOnlyList<LayoutBox>? anotaciones = null)
+    public Medidor(Sheet sheet, List<GeneralDimension> dims, IReadOnlyList<Obstaculo> obs, Caja util, IReadOnlyList<Caja>? anotaciones = null)
     {
-        _dims = dims; _obs = obs; _util = util; _anotaciones = anotaciones ?? Array.Empty<LayoutBox>();
+        _dims = dims; _obs = obs; _util = util; _anotaciones = anotaciones ?? Array.Empty<Caja>();
         foreach (var d in dims) Refrescar(d);
         // Líneas de centros y marcas de centro: también son líneas sobre las que no debe caer un número.
         // Líneas sobre las que no puede caer un número aunque no sean de cotas (R-G3):
@@ -45,12 +44,12 @@ public sealed class Medidor
                 for (var i = 0; i < 48; i++)
                 {
                     double a0 = 2 * Math.PI * i / 48, a1 = 2 * Math.PI * (i + 1) / 48;
-                    LineasFijas.Add(new LayoutSegment(cx + r * Math.Cos(a0), cy + r * Math.Sin(a0), cx + r * Math.Cos(a1), cy + r * Math.Sin(a1)));
+                    LineasFijas.Add(new Segmento(cx + r * Math.Cos(a0), cy + r * Math.Sin(a0), cx + r * Math.Cos(a1), cy + r * Math.Sin(a1)));
                 }
                 continue;
             }
             catch { }
-            try { dynamic g = c; LineasFijas.Add(new LayoutSegment((double)g.StartPoint.X, (double)g.StartPoint.Y, (double)g.EndPoint.X, (double)g.EndPoint.Y)); } catch { }
+            try { dynamic g = c; LineasFijas.Add(new Segmento((double)g.StartPoint.X, (double)g.StartPoint.Y, (double)g.EndPoint.X, (double)g.EndPoint.Y)); } catch { }
         }
         void Directriz(dynamic leader)
         {
@@ -58,7 +57,7 @@ public sealed class Medidor
             {
                 var pts = new List<(double X, double Y)>();
                 foreach (dynamic nd in leader.AllNodes) pts.Add(((double)nd.Position.X, (double)nd.Position.Y));
-                for (var i = 0; i + 1 < pts.Count; i++) LineasFijas.Add(new LayoutSegment(pts[i].X, pts[i].Y, pts[i + 1].X, pts[i + 1].Y));
+                for (var i = 0; i + 1 < pts.Count; i++) LineasFijas.Add(new Segmento(pts[i].X, pts[i].Y, pts[i + 1].X, pts[i + 1].Y));
             }
             catch { }
         }
@@ -70,7 +69,7 @@ public sealed class Medidor
                     foreach (SketchLine ln in sk.SketchLines)
                     {
                         var a = sk.SketchToSheetSpace(ln.StartSketchPoint.Geometry); var b = sk.SketchToSheetSpace(ln.EndSketchPoint.Geometry);
-                        LineasFijas.Add(new LayoutSegment(a.X, a.Y, b.X, b.Y));
+                        LineasFijas.Add(new Segmento(a.X, a.Y, b.X, b.Y));
                     }
             }
             catch { }
@@ -86,53 +85,53 @@ public sealed class Medidor
 
     public void Refrescar(GeneralDimension d)
     {
-        try { _caja[d] = InventorSheet.Box(d.Text.RangeBox); } catch { _caja[d] = null; }
-        try { _lineas[d] = DrawingLayoutHelpers.TryGetDimensionShape(d)?.SegmentsAt(0, 0) ?? Array.Empty<LayoutSegment>(); } catch { _lineas[d] = Array.Empty<LayoutSegment>(); }
-        if (_caja[d] is not LayoutBox b) { _orientada.Remove(d); return; }
-        double ang = 0, w = b.Width, h = b.Height;
+        _caja[d] = LectorHoja.Texto(d);
+        _lineas[d] = LectorHoja.Lineas(d);
+        if (_caja[d] is not Caja b) { _orientada.Remove(d); return; }
+        double ang = 0, w = b.Ancho, h = b.Alto;
         if (d is DiameterGeneralDimension or RadiusGeneralDimension && _lineas[d].Length > 0)
         {
             // Altura real del texto: una línea (≈0,4 cm) o con tolerancia apilada (≈0,85 cm).
             var h0 = 0.4;
             try { if (d.Tolerance.ToleranceType != ToleranceTypeEnum.kDefaultTolerance) h0 = 0.85; } catch { }
-            if (Math.Min(b.Width, b.Height) > h0 + 0.1)
+            if (Math.Min(b.Ancho, b.Alto) > h0 + 0.1)
             {
                 // La caja alineada con los ejes de un rectángulo w×h0 girado θ mide W = w·c + h0·s, H = w·s + h0·c.
                 // Se busca θ ∈ (0°, 90°) que lo cumple (primer cambio de signo de f).
-                double F(double t) { double c = Math.Cos(t), sn = Math.Sin(t); return b.Width * sn - b.Height * c - h0 * (sn * sn - c * c); }
+                double F(double t) { double c = Math.Cos(t), sn = Math.Sin(t); return b.Ancho * sn - b.Alto * c - h0 * (sn * sn - c * c); }
                 double? theta = null;
                 for (var g = 1; g <= 89; g++)
                     if (F((g - 1) * Math.PI / 180) * F(g * Math.PI / 180) <= 0) { theta = (g - 0.5) * Math.PI / 180; break; }
                 if (theta is double t0 && Math.Cos(t0) > 0.02)
                 {
-                    var ww = (b.Width - h0 * Math.Sin(t0)) / Math.Cos(t0);
+                    var ww = (b.Ancho - h0 * Math.Sin(t0)) / Math.Cos(t0);
                     if (ww > h0)
                     {
                         // Sentido de la inclinación: el de la directriz (el segmento cuya recta pasa más cerca del centro del texto).
-                        double cx = (b.MinX + b.MaxX) / 2, cy = (b.MinY + b.MaxY) / 2;
-                        double Dist(LayoutSegment g2) { double dx = g2.Bx - g2.Ax, dy = g2.By - g2.Ay, n = Math.Sqrt(dx * dx + dy * dy); return n < 1e-6 ? 1e9 : Math.Abs((cx - g2.Ax) * dy - (cy - g2.Ay) * dx) / n; }
-                        var dir = _lineas[d].Where(g2 => Math.Abs(g2.Bx - g2.Ax) > 0.05 && Math.Abs(g2.By - g2.Ay) > 0.05).OrderBy(Dist).Cast<LayoutSegment?>().FirstOrDefault();
-                        var sube = dir is LayoutSegment q ? (q.Bx - q.Ax) * (q.By - q.Ay) > 0 : true;
+                        double cx = (b.X0 + b.X1) / 2, cy = (b.Y0 + b.Y1) / 2;
+                        double Dist(Segmento g2) { double dx = g2.X2 - g2.X1, dy = g2.Y2 - g2.Y1, n = Math.Sqrt(dx * dx + dy * dy); return n < 1e-6 ? 1e9 : Math.Abs((cx - g2.X1) * dy - (cy - g2.Y1) * dx) / n; }
+                        var dir = _lineas[d].Where(g2 => Math.Abs(g2.X2 - g2.X1) > 0.05 && Math.Abs(g2.Y2 - g2.Y1) > 0.05).OrderBy(Dist).Cast<Segmento?>().FirstOrDefault();
+                        var sube = dir is Segmento q ? (q.X2 - q.X1) * (q.Y2 - q.Y1) > 0 : true;
                         ang = sube ? t0 : -t0; w = ww; h = h0;
                     }
                 }
             }
         }
-        _orientada[d] = new CajaOrientada((b.MinX + b.MaxX) / 2, (b.MinY + b.MaxY) / 2, w, h, ang);
+        _orientada[d] = new CajaOrientada((b.X0 + b.X1) / 2, (b.Y0 + b.Y1) / 2, w, h, ang);
     }
 
     /// <summary>¿Algún segmento toca la caja orientada del texto de la cota?</summary>
-    bool TocaTexto(GeneralDimension d, IEnumerable<LayoutSegment> segs)
+    bool TocaTexto(GeneralDimension d, IEnumerable<Segmento> segs)
     {
         if (!_orientada.TryGetValue(d, out var o)) return false;
-        var local = new LayoutBox(-o.W / 2 + Holgura, o.W / 2 - Holgura, -o.H / 2 + Holgura, o.H / 2 - Holgura);
-        if (local.Width <= 0 || local.Height <= 0) return false;
+        var local = new Caja(-o.W / 2 + Holgura, o.W / 2 - Holgura, -o.H / 2 + Holgura, o.H / 2 - Holgura);
+        if (local.Ancho <= 0 || local.Alto <= 0) return false;
         double c = Math.Cos(-o.Ang), s = Math.Sin(-o.Ang);
         foreach (var g in segs)
         {
-            double ax = g.Ax - o.Cx, ay = g.Ay - o.Cy, bx = g.Bx - o.Cx, by = g.By - o.Cy;
-            var r = new LayoutSegment(ax * c - ay * s, ax * s + ay * c, bx * c - by * s, bx * s + by * c);
-            if (SheetGeometry.SegmentIntersectsBox(r, local)) return true;
+            double ax = g.X1 - o.Cx, ay = g.Y1 - o.Cy, bx = g.X2 - o.Cx, by = g.Y2 - o.Cy;
+            var r = new Segmento(ax * c - ay * s, ax * s + ay * c, bx * c - by * s, bx * s + by * c);
+            if (Geometria.Toca(r, local)) return true;
         }
         return false;
     }
@@ -140,47 +139,60 @@ public sealed class Medidor
     /// <summary>¿El texto de la cota pisa de verdad la geometría de una vista u otro obstáculo? (caja orientada)</summary>
     public bool InvadeObstaculo(GeneralDimension d)
     {
-        if (_caja.GetValueOrDefault(d) is not LayoutBox b) return false;
+        if (_caja.GetValueOrDefault(d) is not Caja b) return false;
         foreach (var o in _obs)
         {
-            if (!b.IntersectsInflated(o.Bounds, 0)) continue;
-            if (o.Segments.Count == 0) { if (o.Invades(b, 0)) return true; }
-            else if (TocaTexto(d, o.Segments)) return true;
+            if (!b.Toca(o.Limites, 0)) continue;
+            if (o.Tramos.Count == 0) { if (o.Pisa(b, 0)) return true; }
+            else if (TocaTexto(d, o.Tramos)) return true;
         }
         return false;
     }
 
-    public LayoutBox? Caja(GeneralDimension d) => _caja.GetValueOrDefault(d);
+    public Caja? Caja(GeneralDimension d) => _caja.GetValueOrDefault(d);
 
-    static bool Toca(LayoutSegment[] segs, in LayoutBox caja)
+    static bool Toca(Segmento[] segs, in Caja caja)
     {
-        var c = caja.Inflate(-Holgura);
-        if (c.Width <= 0 || c.Height <= 0) return false;
-        foreach (var s in segs) if (SheetGeometry.SegmentIntersectsBox(s, c)) return true;
+        var c = caja.Ampliar(-Holgura);
+        if (c.Ancho <= 0 || c.Alto <= 0) return false;
+        foreach (var s in segs) if (Geometria.Toca(s, c)) return true;
         return false;
     }
 
     /// <summary>Violaciones de la cota con su caja real (o con una caja hipotética, para predecir un candidato).</summary>
-    public int Violaciones(GeneralDimension d, LayoutBox? hipotetica = null, bool conLineasPropias = true)
+    public int Violaciones(GeneralDimension d, Caja? hipotetica = null, bool conLineasPropias = true)
     {
-        if ((hipotetica ?? _caja.GetValueOrDefault(d)) is not LayoutBox b) return 0;
+        if ((hipotetica ?? _caja.GetValueOrDefault(d)) is not Caja b) return 0;
         var real = hipotetica == null;   // posición real → caja orientada; candidata prevista → caja trasladada
-        var v = b.ContainedIn(_util) ? 0 : 3;
-        v += real ? (InvadeObstaculo(d) ? 2 : 0) : 2 * _obs.Count(o => o.Invades(b, 0));
+        var v = b.Dentro(_util) ? 0 : 3;
+        v += real ? (InvadeObstaculo(d) ? 2 : 0) : 2 * _obs.Count(o => o.Pisa(b, 0));
         if (LineasFijas.Count > 0 && (real ? TocaTexto(d, LineasFijas) : Toca(LineasFijas.ToArray(), b))) v += 2;
         if (conLineasPropias)
             foreach (var a in _anotaciones) if (Toca(_lineas[d], a)) v += 2;                 // mis líneas sobre el texto de una nota o símbolo
         foreach (var otra in _dims)
         {
             if (ReferenceEquals(otra, d)) continue;
-            if (_caja.GetValueOrDefault(otra) is LayoutBox bo)
+            if (_caja.GetValueOrDefault(otra) is Caja bo)
             {
-                if (b.IntersectsInflated(bo, 0)) v += 2;                                    // texto sobre texto
+                if (b.Toca(bo, 0)) v += 2;                                    // texto sobre texto
                 if (conLineasPropias && Toca(_lineas[d], bo)) v += 2;                       // mis líneas sobre su texto
             }
             if (real ? TocaTexto(d, _lineas[otra]) : Toca(_lineas[otra], b)) v += 2;        // mi texto sobre sus líneas
         }
         return v;
+    }
+
+    /// <summary>¿Queda el texto de la cota fuera del borde útil de la hoja?</summary>
+    public bool FueraDeHoja(GeneralDimension d) => _caja.GetValueOrDefault(d) is Caja b && !b.Dentro(_util);
+
+    /// <summary>Parejas de cotas cuyos textos se solapan.</summary>
+    public List<(GeneralDimension A, GeneralDimension B)> Solapes()
+    {
+        var l = new List<(GeneralDimension, GeneralDimension)>();
+        for (var i = 0; i < _dims.Count; i++)
+            for (var j = i + 1; j < _dims.Count; j++)
+                if (_caja.GetValueOrDefault(_dims[i]) is Caja a && _caja.GetValueOrDefault(_dims[j]) is Caja b && a.Toca(b)) l.Add((_dims[i], _dims[j]));
+        return l;
     }
 
     /// <summary>Parejas (cota cuyo texto queda encima, cota o «línea de centros» dueña de la línea).</summary>
@@ -189,7 +201,7 @@ public sealed class Medidor
         var l = new List<(GeneralDimension, GeneralDimension?)>();
         foreach (var d in _dims)
         {
-            if (_caja.GetValueOrDefault(d) is not LayoutBox b) continue;
+            if (_caja.GetValueOrDefault(d) is not Caja b) continue;
             if (LineasFijas.Count > 0 && TocaTexto(d, LineasFijas)) l.Add((d, null));
             foreach (var otra in _dims)
                 if (!ReferenceEquals(otra, d) && TocaTexto(d, _lineas[otra])) l.Add((d, otra));
@@ -199,17 +211,17 @@ public sealed class Medidor
 
     /// <summary>¿Está libre esta caja? No toca geometría de vistas ni obstáculos, ni textos de cota, ni líneas de cota,
     /// ni líneas de centros, y cabe en la hoja. La usan las anotaciones que no son cotas (símbolos) para elegir sitio.</summary>
-    public bool Libre(LayoutBox caja) =>
-        caja.ContainedIn(_util)
-        && !_obs.Any(o => o.Invades(caja, 0))
+    public bool Libre(Caja caja) =>
+        caja.Dentro(_util)
+        && !_obs.Any(o => o.Pisa(caja, 0))
         && !(LineasFijas.Count > 0 && Toca(LineasFijas.ToArray(), caja))
-        && !_dims.Any(d => (_caja.GetValueOrDefault(d) is LayoutBox b && caja.IntersectsInflated(b, 0)) || Toca(_lineas[d], caja));
+        && !_dims.Any(d => (_caja.GetValueOrDefault(d) is Caja b && caja.Toca(b, 0)) || Toca(_lineas[d], caja));
 
-    static bool Cruzan(LayoutSegment[] a, LayoutSegment[] b)
+    static bool Cruzan(Segmento[] a, Segmento[] b)
     {
         foreach (var sa in a)
             foreach (var sb in b)
-                if (SheetGeometry.SegmentsCross(sa, sb)) return true;
+                if (Geometria.Cruzan(sa, sb)) return true;
         return false;
     }
 
@@ -254,7 +266,7 @@ public sealed class Medidor
     {
         Point2d o0;
         try { o0 = d.Text.Origin; } catch { return false; }
-        if (_caja.GetValueOrDefault(d) is not LayoutBox b0) return false;
+        if (_caja.GetValueOrDefault(d) is not Caja b0) return false;
         var c0 = Cruces(d); var v0 = Violaciones(d);
         var cands = new List<(double Dx, double Dy)>();
         var radial = d is DiameterGeneralDimension or RadiusGeneralDimension;
@@ -270,7 +282,7 @@ public sealed class Medidor
         else
         {
             // La línea de cota se desplaza en perpendicular (más cerca o más lejos de la pieza); el texto, a lo largo.
-            var horizontal = b0.Width >= b0.Height;
+            var horizontal = b0.Ancho >= b0.Alto;
             for (var i = 1; i <= 16; i++)
                 foreach (var sg in new[] { 1, -1 })
                     cands.Add(horizontal ? (0, sg * 0.4 * i) : (sg * 0.4 * i, 0));
@@ -279,7 +291,7 @@ public sealed class Medidor
         var neutras = new List<(double Dx, double Dy)> { (0, 0) };   // medidas sin más cruces ni violaciones que al empezar
         foreach (var (dx, dy) in cands.OrderBy(c => c.Dx * c.Dx + c.Dy * c.Dy))
         {
-            if (!radial && Violaciones(d, b0.Translate(dx, dy), conLineasPropias: false) > v0) continue;
+            if (!radial && Violaciones(d, b0.Mover(dx, dy), conLineasPropias: false) > v0) continue;
             if (++medidas > (radial ? 60 : 24)) break;
             try
             {
@@ -341,13 +353,13 @@ public sealed class Medidor
         foreach (var d in _dims.Where(x => Violaciones(x) > 0).ToList())
         {
             var v0 = Violaciones(d);
-            if (v0 == 0 || _caja.GetValueOrDefault(d) is not LayoutBox b0) continue;   // otra reparación ya la resolvió
+            if (v0 == 0 || _caja.GetValueOrDefault(d) is not Caja b0) continue;   // otra reparación ya la resolvió
             Point2d o0;
             try { o0 = d.Text.Origin; } catch { continue; }
             var cands = new List<(double Dx, double Dy)>();
             var radial = d is DiameterGeneralDimension or RadiusGeneralDimension;
             (double X, double Y)? centro = null;
-            var horizontal = b0.Width >= b0.Height;
+            var horizontal = b0.Ancho >= b0.Alto;
             if (radial)
             {
                 // Anillos alrededor del CENTRO del círculo o arco acotado (no del texto actual): así se exploran todas las
@@ -381,7 +393,7 @@ public sealed class Medidor
                 {
                     // Predicción barata con la caja trasladada (sin mis líneas, que aún no se conocen). En Ø y radios no vale:
                     // Inventor reorienta el texto al moverlo y la caja real cambia, así que se mide cada candidata.
-                    if (!radial && Violaciones(d, b0.Translate(dx, dy), conLineasPropias: false) > 0) continue;
+                    if (!radial && Violaciones(d, b0.Mover(dx, dy), conLineasPropias: false) > 0) continue;
                     if (++medidas > maximo) break;
                     pruebas++;
                     try
@@ -393,7 +405,7 @@ public sealed class Medidor
                         Refrescar(d);
                         var v = Violaciones(d);
                         if (System.Environment.GetEnvironmentVariable("SG_DEBUG") == "1")
-                            log($"      [debug] {nombre(d)} ({dx:0.0},{dy:0.0}) → {v} · caja {(_caja[d] is LayoutBox q ? $"({q.MinX:0.0},{q.MinY:0.0})–({q.MaxX:0.0},{q.MaxY:0.0})" : "?")} · {_orientada[d]}");
+                            log($"      [debug] {nombre(d)} ({dx:0.0},{dy:0.0}) → {v} · caja {(_caja[d] is Caja q ? $"({q.X0:0.0},{q.Y0:0.0})–({q.X1:0.0},{q.Y1:0.0})" : "?")} · {_orientada[d]}");
                         medidasV.Add((dx, dy, v));
                         if (v < mejor.V) mejor = (v, dx, dy);
                         if (v == 0) break;
@@ -413,8 +425,8 @@ public sealed class Medidor
                 foreach (var r in new[] { 1.5, 2.2, 3.0, 3.8, 4.6, 5.5, 6.5, 8.0, 9.5, 11.0, 13.0 })
                     for (var a = 0; a < 360; a += 15)
                         amplia.Add((cx2 + r * Math.Cos(a * Math.PI / 180) - o0.X, cy2 + r * Math.Sin(a * Math.PI / 180) - o0.Y));
-                Probar(amplia.Where(x => !primera.Contains(x) && b0.Translate(x.Dx, x.Dy).ContainedIn(_util)
-                                         && !_obs.Any(o => o.Invades(b0.Translate(x.Dx, x.Dy), 0))), 40);
+                Probar(amplia.Where(x => !primera.Contains(x) && b0.Mover(x.Dx, x.Dy).Dentro(_util)
+                                         && !_obs.Any(o => o.Pisa(b0.Mover(x.Dx, x.Dy), 0))), 40);
             }
             // Segunda fase (E-049), solo si la primera no ha dejado la cota limpia: búsqueda más amplia para las cotas lineales
             // (hasta 9,6 cm a lo largo de su línea y, fuera de las series, hasta 4,8 cm de lado y en diagonal). Con filas más

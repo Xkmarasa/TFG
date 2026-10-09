@@ -252,7 +252,7 @@ Antes de cortar, el generador comprueba que el contorno del elemento cabe en la 
 
 ![Doce piezas genéricas (prismas, perfiles y cuerpos de revolución) con las caras coloreadas según su etiqueta: base en gris, chaflán en naranja, redondeo en azul claro, taladro en verde, chavetero en rojo, ranura en rosa y cajera en azul.](img/2026-10-08_piezas_genericas.png)
 
-## Colocación solo con código propio (E-067, E-068)
+## El producto solo con código propio (E-067 a E-069)
 
 El producto tiene que ser del autor, y el optimizador global de colocación viene de 3DDescomposer. Un A/B sin él (E-067) mostró que bridas, casquillos y escuadras salían iguales, pero ejes y placas perdían calidad por cruces de líneas. Para prescindir de él se añadieron tres piezas propias:
 
@@ -266,3 +266,12 @@ El producto tiene que ser del autor, y el optimizador global de colocación vien
 - en las cotas a una arista sin punto no devuelve nada, y el lector las trataba sin auxiliares, así que no detectaba los cruces ni los textos sobre ellas.
 
 El lector toma ahora los anclajes de las auxiliares que Inventor dibuja de verdad. El optimizador antiguo «resolvía» el cruce inexistente metiendo la cota dentro del rayado; con el lector corregido la cota queda fuera del corte (Figura 10). El complemento de Inventor usa ya solo la colocación propia. Los resultados, medidos con el lector corregido en las dos versiones, están en el capítulo 6.
+
+**Sustitución del resto (E-069).** El producto seguía enlazando las bibliotecas de 3DDescomposer para leer la hoja, puntuar el plano y extraer el estilo. Se sustituyeron por código nuevo:
+
+- `Planos.Geometria`, una biblioteca sin Inventor y con pruebas: cajas, segmentos, cruces, obstáculos de las vistas y forma de las cotas;
+- `LectorHoja`, que lee la hoja de Inventor a esa geometría;
+- un control de calidad propio para el producto (`Control`), con errores (texto fuera del borde útil, sobre una vista, solapado o sobre líneas; cota que no mide lo esperado; intención sin colocar) y avisos (cruces);
+- un extractor de estilo propio (`EstiloPlano`) para aprender el perfil de una empresa.
+
+El código reutilizado sigue en el repositorio, solo para la investigación: es el instrumento de medida de los A/B del TFG y reproduce el dataset v1.0. El producto se compila sin él (`Construir-Producto.ps1`), y esa compilación falla si algo del producto vuelve a necesitarlo.

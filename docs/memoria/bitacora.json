@@ -4150,6 +4150,85 @@
           "pie": "Corte A-A del eje EJE-S-0003. Izquierda: v1.0, el optimizador reutilizado metió la profundidad del chavetero (35) dentro del rayado para evitar un cruce que no existía. Derecha: colocación propia, la cota queda fuera del corte."
         }
       ]
+    },
+    {
+      "id": "E-069",
+      "fecha": "2026-10-09",
+      "titulo": "El producto solo con código propio: geometría de la hoja, control de calidad y estilo",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Tras E-068 el producto ya no usaba el optimizador reutilizado, pero seguía enlazando las bibliotecas de 3DDescomposer para leer la hoja, puntuar el plano y extraer el estilo. El autor pidió sustituir todo lo de 3DDescomposer por código propio, para que el producto sea enteramente suyo. El TFG sigue declarando lo que se reutilizó durante la investigación y cómo se sustituyó.",
+      "pasos": [
+        "Biblioteca propia Planos.Geometria, sin Inventor y con pruebas: cajas, segmentos, cruce de segmentos, segmento frente a caja, arcos como polilíneas, obstáculos de las vistas y forma de las cotas.",
+        "LectorHoja: lectura de la hoja de Inventor a esa geometría (cajas de texto, borde útil, curvas de las vistas y líneas de cada cota, con los anclajes de las auxiliares dibujadas).",
+        "El Medidor y la colocación pasan a la geometría propia. El optimizador y el QA reutilizados se trasladan a Investigacion.cs, que solo existe en la compilación de investigación.",
+        "Control de calidad propio (Control.cs): errores (texto fuera del borde útil, sobre una vista, solapado o sobre líneas; cota que no mide lo esperado en el modelo; intención sin colocar) y avisos (cruces). Puntuación: 100 − 10 por error − 2 por aviso. Se guarda en «control» y el informe de justificación lo usa si existe. Comando --control para volver a medir planos ya hechos.",
+        "Extractor de estilo propio (EstiloPlano.cs, comando --estilo): el bloque «estilo» que necesita el aprendizaje del perfil (V6), sin el lector reutilizado.",
+        "Compilación del producto: con Producto=true, SyntheticGen se compila sin la referencia a cad/src ni las herramientas de investigación que la usan. cad/tools/Construir-Producto.ps1 compila el complemento así y comprueba que no lleva ninguna biblioteca de 3DDescomposer. El complemento activa el modo producto (sin optimizador y con el control propio)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Reescribir con un diseño propio, pero con el mismo comportamiento medible que lo sustituido.",
+          "justificacion": "Así se puede comprobar con un A/B que el producto no pierde nada: mismas posiciones, mismo QA y mismo estado. La geometría es estándar (cruce de segmentos, recorte de un segmento con una caja); el código, los tipos y la organización son nuevos."
+        },
+        {
+          "decision": "Mantener el código reutilizado en el repositorio, solo para la investigación del TFG.",
+          "justificacion": "Es el instrumento de medida de todos los A/B anteriores y permite reproducir el dataset v1.0. Queda fuera del producto por compilación, no por omisión: si algo del producto vuelve a necesitarlo, la compilación del producto falla."
+        },
+        {
+          "decision": "Pesos del control propio: 10 por error y 2 por aviso.",
+          "justificacion": "Un error deja el plano mal o ilegible y obliga a revisarlo antes de entregarlo; un cruce empeora la lectura, pero no la impide."
+        },
+        {
+          "decision": "Para el estilo, una vista cuenta como «en perspectiva» si ningún eje domina la dirección de visión.",
+          "justificacion": "El criterio sustituido solo reconocía las isométricas exactas; el propio excluye también las dimétricas y trimétricas, que tampoco son vecinas de una vista ortogonal."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Choque de nombres: SyntheticGen ya tenía un tipo Tramo (los tramos de un eje).",
+          "solucion": "El segmento de la geometría propia se llama Segmento."
+        },
+        {
+          "problema": "En planos humanos, el extractor de estilo propio perdía todas las cotas lineales de algunos planos: convertía la línea de cota a LineSegment2d y, en esas cotas, Inventor no la devuelve con ese tipo de la interop.",
+          "solucion": "Lectura dinámica de la línea de cota, como hacía el extractor sustituido."
+        },
+        {
+          "problema": "La primera compilación del producto fallaba con atributos duplicados: su carpeta intermedia estaba dentro del proyecto y se compilaban también los archivos generados de la otra.",
+          "solucion": "cad/tools/Directory.Build.props: carpeta intermedia propia para el producto y ninguna carpeta obj dentro de la compilación."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B de la geometría propia: los 280 planos regenerados con las mismas semillas, frente a los de E-068.",
+          "resultado": "280 de 280 idénticos: mismas posiciones de texto, mismo QA y mismo estado."
+        },
+        {
+          "prueba": "Control propio frente al QA reutilizado, en los 280 planos del producto.",
+          "resultado": "Coinciden: los 16 planos con incidencias duras del QA reutilizado son los 16 con errores del control propio; los otros 264, ninguna en los dos. Cruces en los mismos 25 planos."
+        },
+        {
+          "prueba": "A/B medido con el control propio: v1.0 (optimizador reutilizado) frente al producto.",
+          "resultado": "96,0 → 99,0; 109 mejor y 0 peor. Planos con algún error, de 42 a 16."
+        },
+        {
+          "prueba": "Estilo propio frente a la huella reutilizada: 80 placas.",
+          "resultado": "Bloque de estilo idéntico en las 80 (salvo el nombre del tipo de vista) y el mismo perfil aprendido, con la misma confianza. En 37 planos humanos de las muestras de Autodesk (uso de investigación), 36 dan el mismo bloque de estilo; en el otro solo cambian las vistas vecinas de una cota, por el criterio de vista en perspectiva, y el perfil aprendido es el mismo."
+        },
+        {
+          "prueba": "Compilación del producto (Construir-Producto.ps1).",
+          "resultado": "Correcta. Bibliotecas: Planos.Geometria, SyntheticGen.Intenciones, SyntheticGen y el complemento, más la interop de la API de Inventor (de Autodesk). Ninguna de 3DDescomposer."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "C# 33/33 (6 nuevas de geometría); Python 51 (1 nueva: el informe prefiere el control propio)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/Planos.Geometria/, cad/tools/SyntheticGen/LectorHoja.cs, Control.cs, EstiloPlano.cs, Investigacion.cs",
+        "cad/tools/Construir-Producto.ps1, cad/tools/Directory.Build.props",
+        "docs/AUDITORIA_PROPIEDAD.md (pasos 3 a 6)"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

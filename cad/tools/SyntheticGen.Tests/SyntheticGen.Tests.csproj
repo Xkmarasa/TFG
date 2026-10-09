@@ -8,5 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\SyntheticGen.Intenciones\SyntheticGen.Intenciones.csproj" />
+    <ProjectReference Include="..\Planos.Geometria\Planos.Geometria.csproj" />
   </ItemGroup>
 </Project>

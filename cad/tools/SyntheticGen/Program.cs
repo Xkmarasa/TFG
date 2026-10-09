@@ -8,7 +8,8 @@ void Log(string m) => Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] {m}");
 
 var mode = args.Length > 0 ? args[0] : "--help";
 Opciones.V09 = args.Contains("--v09");
-Opciones.SinOptimizador = args.Contains("--sin-optimizador");
+Opciones.Producto = args.Contains("--producto");
+Opciones.SinOptimizador = args.Contains("--sin-optimizador") || Opciones.Producto;
 var iPerfil = Array.IndexOf(args, "--perfil");
 if (iPerfil >= 0)
 {
@@ -33,15 +34,28 @@ if (mode == "--intenciones")
 var app = Inv.Connect(Log);
 switch (mode)
 {
+#if !PRODUCTO
+    // Herramientas de investigación del TFG con código reutilizado de 3DDescomposer (no están en el producto, E-069).
     case "--qa":
         Qa.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;
     case "--reqa":
         ReQa.Run(app, Path.GetFullPath(args[1]), Log);
         break;
+#endif
+    case "--control":
+        // --control <carpeta>: vuelve a medir los planos con el control propio del producto (E-069) y lo guarda en «control».
+        ReQa.Run(app, Path.GetFullPath(args[1]), Log, control: true);
+        break;
+    case "--estilo":
+        // --estilo <carpeta> [<salida>]: evidencias de estilo para aprender el perfil (V6), con código propio (E-069).
+        EstiloPlano.Run(app, Path.GetFullPath(args[1]), Log, args.Length > 2 ? Path.GetFullPath(args[2]) : null);
+        break;
+#if !PRODUCTO
     case "--huella":
         Huella.Run(app, Path.GetFullPath(args[1]), Log, args.Length > 2 ? Path.GetFullPath(args[2]) : null);
         break;
+#endif
     case "--piezas-aleatorias":
         PiezasAleatorias.Run(app, int.Parse(args[1]), Path.GetFullPath(args[2]), args.Length > 3 ? int.Parse(args[3]) : 20261008, Log);
         break;

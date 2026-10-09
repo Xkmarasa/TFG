@@ -9,6 +9,16 @@ Añade a la pestaña **Herramientas** de las piezas un botón **Generar plano**.
 
 Es una herramienta de **demostración**. Trabaja en el hilo de Inventor y bloquea la interfaz mientras genera, y solo reconoce las tres familias que tienen lector. Las piezas de demostración comercial tienen que ser propias o de clientes con contrato, nunca de `dataset/externo` ni de las muestras de Autodesk.
 
+## Compilación del producto (E-069)
+
+El complemento que se entrega se compila solo con código propio:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File cad\tools\Construir-Producto.ps1
+```
+
+Deja el complemento en `dist\producto` y falla si alguna biblioteca de 3DDescomposer entra en él. En ese modo el complemento coloca las cotas sin el optimizador reutilizado y las comprueba con el control propio.
+
 ## Instalación (la hace el autor: cambia la configuración de Inventor)
 
 1. Cierra Inventor y compila en Release:

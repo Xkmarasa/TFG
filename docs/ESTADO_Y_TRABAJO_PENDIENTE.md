@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-068 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-069 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -247,6 +247,13 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-09 (E-069):**
+
+- **El producto ya no usa código de 3DDescomposer.** Geometría de la hoja propia (`Planos.Geometria`, `LectorHoja`), control de calidad propio (`Control`, comando `--control`) y extractor de estilo propio (`EstiloPlano`, comando `--estilo`). El optimizador y el QA reutilizados quedan en `Investigacion.cs`, solo para la investigación.
+- **Compilación del producto:** `powershell -ExecutionPolicy Bypass -File cad\tools\Construir-Producto.ps1` → `dist\producto`, sin ninguna biblioteca de 3DDescomposer. El complemento activa el modo producto (`--producto` en la consola).
+- **Comprobado:** 280/280 planos idénticos con la geometría propia; el control propio coincide con el QA reutilizado (16/16 con errores, 264/264 sin ellos); estilo y perfil aprendido idénticos. Con el control propio: v1.0 96,0 → producto 99,0, 0 peor.
+- **Pendiente (autor):** instalar el complemento desde `dist\producto` (con Inventor cerrado) y comprobar si carga sin `Autodesk.Inventor.Interop.dll` en la carpeta (es de Autodesk; Inventor tiene la suya). Paquete Python del producto aparte (paso 6 de la auditoría).
 
 **Actualización del 2026-10-09 (E-068):**
 

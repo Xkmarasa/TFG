@@ -99,8 +99,13 @@ public static class Batch
     {
         // v1.0: colocación global (optimizador de 3DDescomposer) y QA antes de guardar.
         if (!Opciones.V09) kit.Colocacion = Pipeline.Optimizar(kit, log);
-        try { kit.Calidad = Pipeline.Validar(kit, id, log); } catch (Exception ex) { log($"    ✗ QA: {ex.Message}"); }
+        // QA reutilizado de 3DDescomposer: instrumento de medida del TFG; el producto no lo usa (E-069).
+#if !PRODUCTO
+        if (!Opciones.Producto)
+            try { kit.Calidad = Investigacion.Validar(kit, id, log); } catch (Exception ex) { log($"    ✗ QA: {ex.Message}"); }
+#endif
         Pipeline.CerrarIntenciones(kit);
+        try { kit.Control = Control.Analizar(kit, id, log); } catch (Exception ex) { log($"    ✗ control: {ex.Message}"); }
         kit.SaveAndPdf(Path.Combine(dir, $"{id}.idw"), Path.Combine(dir, $"{id}.pdf"), id, nombreFamilia);
         Anotaciones.Completar(kit);
         info["hoja"] = new { formato = "A3", ancho_cm = kit.Sheet.Width, alto_cm = kit.Sheet.Height };
@@ -124,6 +129,7 @@ public static class Batch
         }
         if (kit.Colocacion != null) info["colocacion_global"] = kit.Colocacion;
         if (kit.Calidad != null) info["qa_3ddescomposer"] = kit.Calidad;
+        if (kit.Control != null) info["control"] = kit.Control;
         info["n_cotas_autovalidadas"] = cotas.Count(c => c.Ok);
         info["estado"] = cotas.All(c => c.Ok) ? "ok" : "ok_con_avisos";
     }

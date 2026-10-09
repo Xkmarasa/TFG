@@ -54,3 +54,6 @@ experiments/referencias_externas/inventor/png/
 experiments/referencias_externas/inventor/inspeccion.jsonl
 # Autodesk: información derivada de sus muestras (planos, huellas, imágenes) solo en local (condiciones de uso, A6)
 experiments/referencias_externas/inventor/autodesk/
+
+# Paquete del producto compilado (cad/tools/Construir-Producto.ps1)
+dist/

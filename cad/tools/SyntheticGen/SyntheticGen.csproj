@@ -12,10 +12,23 @@
       <EmbedInteropTypes>false</EmbedInteropTypes>
     </Reference>
   </ItemGroup>
-  <ItemGroup>
-    <!-- Métricas de QA reutilizadas de 3DDescomposer (SnapshotReader + FeatureExtractor) -->
+  <!-- Compilación del PRODUCTO (E-069): dotnet build -p:Producto=true. Solo código propio: sin ninguna referencia a cad/src
+       (3DDescomposer) ni las herramientas de investigación del TFG que lo usan. Si algo del producto vuelve a necesitar
+       código reutilizado, esta compilación falla. -->
+  <PropertyGroup Condition="'$(Producto)' == 'true'">
+    <DefineConstants>$(DefineConstants);PRODUCTO</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Producto)' == 'true'">
+    <Compile Remove="Investigacion.cs;Huella.cs;Qa.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Producto)' != 'true'">
+    <!-- Investigación del TFG: optimizador, QA y extractor de métricas reutilizados de 3DDescomposer -->
     <ProjectReference Include="..\..\src\Inventor\Inventor.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Capa de intención (acción 5): intenciones, plan de vistas, asignación y colocación inicial -->
     <ProjectReference Include="..\SyntheticGen.Intenciones\SyntheticGen.Intenciones.csproj" />
+    <!-- Geometría de la hoja propia del producto (E-069): cajas, tramos, obstáculos y forma de las cotas -->
+    <ProjectReference Include="..\Planos.Geometria\Planos.Geometria.csproj" />
   </ItemGroup>
 </Project>

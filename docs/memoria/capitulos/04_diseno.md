@@ -77,12 +77,12 @@ El `Colocador` aplica los criterios de presentación:
 
 Los parámetros (primera fila, paso entre filas, lados preferentes, separación mínima entre textos) están en una `NormaDibujo` configurable y no dispersos como constantes.
 
-La colocación global reutiliza el **optimizador de 3DDescomposer**, con dos adaptaciones:
+En la versión 1.0, la colocación global reutilizaba el **optimizador de 3DDescomposer**, con dos adaptaciones:
 
 1. sus parámetros se construyen desde la `NormaDibujo` y no desde la calibración original, ajustada al estilo de otra empresa;
 2. la fila de una serie es un **contrato**: la cota puede deslizarse a lo largo de su fila, pero cambiar de fila tiene un coste superior al de un cruce.
 
-El peso de desplazamiento de cada cota sale de su coste de movimiento.
+El peso de desplazamiento de cada cota sale de su coste de movimiento. El producto ya no usa ese optimizador (E-068): coloca con el `Colocador` y resuelve los cruces en el `Medidor`. El optimizador queda solo para reproducir v1.0.
 
 Tras el optimizador actúan dos pasos que **miden la posición real en Inventor** con un único `Medidor`, el mismo que usa el control de calidad:
 
@@ -125,6 +125,7 @@ El resultado se informa **por dimensiones**, sin una nota única de «profesiona
 |---|---|
 | Adaptador CAD y generador | C# (.NET 8) con la API COM de Inventor 2027 |
 | Capa de intención y pruebas | C# (.NET 8), biblioteca sin dependencias de Inventor |
-| Código reutilizado | 3DDescomposer: lector de hojas, extractor de métricas, optimizador de colocación, analizador de calidad |
+| Geometría de la hoja (producto) | C# (.NET 8), biblioteca propia `Planos.Geometria` sin dependencias de Inventor, y `LectorHoja` (E-069) |
+| Código reutilizado (solo investigación del TFG) | 3DDescomposer: lector de hojas, extractor de métricas, optimizador de colocación y analizador de calidad. El producto se compila sin él (E-069) |
 | Métricas, verificación y aprendizaje automático | Python 3.11: pandas, scikit-learn, xgboost, jsonschema, PyMuPDF (`src/drawing_ai`: modelos de la Fase 6 y evaluación ciega) |
 | Documentación | Markdown; bitácora y memoria en Word generadas con docx (Node.js) |

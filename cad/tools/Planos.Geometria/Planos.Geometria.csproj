@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Geometría de la hoja del producto: cajas, tramos, cruces, obstáculos de las vistas y forma de las cotas (E-069).
+       Código propio, sin dependencia de Inventor ni de 3DDescomposer: se prueba con SyntheticGen.Tests. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Planos.Geometria</RootNamespace>
+  </PropertyGroup>
+</Project>

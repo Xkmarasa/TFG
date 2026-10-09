@@ -53,6 +53,7 @@ public sealed class DrawingKit
     public List<VistaPlan>? PlanVistas;
     public Pipeline.ResumenColocacion? Colocacion;
     public Pipeline.ResumenCalidad? Calidad;
+    public Pipeline.ResumenCalidad? Control;   // control propio del producto (E-069)
     readonly Action<string> _log;
 
     public DrawingKit(Application app, Action<string> log)

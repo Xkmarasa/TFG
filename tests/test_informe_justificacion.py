@@ -108,3 +108,15 @@ def test_filas_de_tabla_heredan_la_intencion_de_la_tabla():
                        {"Id": "TT-A1", "Tipo": "tabla", "Ok": True, "Regla": "R-P8 tabla", "Texto": "A1: X 20 · Y 20"}]}
     r = informe(pieza)
     assert r["resumen"]["medidas_en_modelo"] == 2 and r["resumen"]["nota"] == "Sin incidencias graves"
+
+
+def test_control_propio_tiene_preferencia_sobre_el_qa_reutilizado():
+    """E-069: el informe del producto usa el control propio; el QA de 3DDescomposer solo si el plano no tiene control."""
+    inf = informe(PIEZA, CATALOGO)
+    assert inf["resumen"]["qa_instrumento"] == "QA de 3DDescomposer" and inf["resumen"]["qa_puntuacion"] == 98
+    control = {"Puntuacion": 90, "Errores": 1, "Avisos": 0,
+               "Incidencias": ["Error/texto-sobre-linea: El texto de 'n20' queda sobre una línea de la cota '55'."]}
+    inf = informe(dict(PIEZA, control=control), CATALOGO)
+    r = inf["resumen"]
+    assert r["qa_instrumento"] == "control propio" and r["qa_puntuacion"] == 90 and r["nota"] == "Revisar"
+    assert "queda sobre" in inf["cotas"][1]["avisos"][0]

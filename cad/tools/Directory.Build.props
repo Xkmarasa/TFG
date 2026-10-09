@@ -1,0 +1,11 @@
+<Project>
+  <!-- Compilación del producto (E-069, cad/tools/Construir-Producto.ps1): con Producto=true, cada proyecto usa su propia
+       carpeta intermedia (obj\producto) para no mezclarse con la compilación de investigación. Ninguna carpeta obj entra
+       en la compilación: si no, los archivos generados de la otra carpeta se compilarían dos veces. -->
+  <PropertyGroup Condition="'$(Producto)' == 'true'">
+    <BaseIntermediateOutputPath>obj\producto\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj\**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

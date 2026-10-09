@@ -519,6 +519,24 @@ Sin el optimizador reutilizado, el producto coloca las cotas con el `Colocador`,
 
 Con el lector corregido, v1.0 baja de las cifras publicadas antes (99,5 de media en las 240 piezas) a 97,2 en estos 280 planos. No es que los planos hayan cambiado: el lector antiguo no veía las auxiliares de muchas cotas, y con ellas los cruces y los textos que caían encima. La colocación propia queda por encima de v1.0 en todas las familias, salvo en las escuadras, donde las dos son iguales, y ningún plano empeora. Hay un efecto a revisar: en las bridas, los avisos de estilo de «jerarquía invertida» pasan de 1 a 11 planos y aparecen 2 solapes de texto, sin que baje ninguna puntuación. [PENDIENTE: revisión visual de una muestra de planos por el autor.]
 
+**Sustitución del resto del código reutilizado (E-069).** Se comprobó en tres pasos:
+
+1. Con la geometría de la hoja propia, los 280 planos salen **idénticos** a los de E-068: mismas posiciones de texto, mismo QA y mismo estado.
+2. El control de calidad propio **coincide** con el QA reutilizado en esos 280 planos: los 16 planos con incidencias duras del QA reutilizado son los 16 con errores del control propio, y los cruces aparecen en los mismos 25 planos.
+3. El extractor de estilo propio da el mismo bloque de estilo en 80 placas y el mismo perfil aprendido. En 37 planos humanos de las muestras de Autodesk (uso de investigación), 36 dan el mismo bloque de estilo; en el otro solo cambian las vistas vecinas de una cota, por el criterio de vista en perspectiva, y el perfil aprendido es el mismo.
+
+Medido solo con el control propio, el producto también queda por encima de v1.0:
+
+| Familia | Planos | Control v1.0 | Control producto | Mejor / igual / peor | Planos con algún error |
+|---|---|---|---|---|---|
+| Brida o disco | 50 | 96,1 | 98,2 | 20 / 30 / 0 | 13 → 5 |
+| Casquillo | 20 | 99,0 | 99,9 | 1 / 19 / 0 | 1 → 0 |
+| Eje escalonado | 50 | 87,5 | 97,8 | 39 / 11 / 0 | 22 → 7 |
+| Escuadra en L | 40 | 99,7 | 99,7 | 0 / 40 / 0 | 0 → 0 |
+| Placa con taladros | 80 | 97,8 | 99,5 | 29 / 51 / 0 | 5 → 3 |
+| Placa general | 40 | 97,6 | 99,3 | 20 / 20 / 0 | 1 → 1 |
+| **Total** | **280** | **96,0** | **99,0** | **109 / 171 / 0** | **42 → 16** |
+
 ![Corte A-A del eje EJE-S-0003. Izquierda: v1.0, el optimizador reutilizado metió la profundidad del chavetero (35) dentro del rayado para evitar un cruce que no existía. Derecha: colocación propia, la cota queda fuera del corte.](img/2026-10-08_corte_chavetero_sin_optimizador.png)
 
 ## Incidencias de los validadores
