@@ -41,11 +41,57 @@ public static class LectorHoja
             foreach (DrawingCurve c in v.DrawingCurves)
             {
                 if (leidas++ >= MaxCurvasVista) break;
-                try { Curva(c).Tramos(tramos); } catch { }
+                // Por sus segmentos visibles (E-072): en una circunferencia, el punto medio y el de inicio de la curva no
+                // están definidos y la lectura por puntos la perdía entera, así que un texto sobre un taladro no se veía.
+                var antes = tramos.Count;
+                try { foreach (DrawingCurveSegment sg in c.Segments) try { SegmentoDeCurva(sg, tramos); } catch { } } catch { }
+                if (tramos.Count == antes)
+                    try { Curva(c).Tramos(tramos); } catch { }   // sin segmentos legibles: por los puntos de la curva
             }
         }
         catch { }
         return new Obstaculo(limites, tramos);
+    }
+
+    /// <summary>Tramos de un segmento visible de una curva: la recta tal cual; circunferencias y arcos como polilíneas con su
+    /// centro, radio y ángulos; el resto (elipses, splines), muestreado en 8 tramos o, si no se puede, de extremo a extremo.</summary>
+    static void SegmentoDeCurva(DrawingCurveSegment sg, List<Segmento> destino)
+    {
+        dynamic g = sg.Geometry;
+        switch (sg.GeometryType)
+        {
+            case Curve2dTypeEnum.kLineSegmentCurve2d:
+                destino.Add(new Segmento((double)g.StartPoint.X, (double)g.StartPoint.Y, (double)g.EndPoint.X, (double)g.EndPoint.Y));
+                break;
+            case Curve2dTypeEnum.kCircleCurve2d:
+                Geometria.Arco((double)g.Center.X, (double)g.Center.Y, (double)g.Radius, 0, 2 * Math.PI, destino);
+                break;
+            case Curve2dTypeEnum.kCircularArcCurve2d:
+                Geometria.Arco((double)g.Center.X, (double)g.Center.Y, (double)g.Radius, (double)g.StartAngle, (double)g.SweepAngle, destino);
+                break;
+            default:
+                var n0 = destino.Count;
+                try
+                {
+                    var ev = g.Evaluator; double p0 = 0, p1 = 0;
+                    ev.GetParamExtents(ref p0, ref p1);
+                    (double X, double Y)? previo = null;
+                    for (var i = 0; i <= 8; i++)
+                    {
+                        double[] prm = { p0 + (p1 - p0) * i / 8 }; double[] pt = new double[2];
+                        ev.GetPointAtParam(ref prm, ref pt);
+                        if (previo is var (px, py)) destino.Add(new Segmento(px, py, pt[0], pt[1]));
+                        previo = (pt[0], pt[1]);
+                    }
+                }
+                catch { destino.RemoveRange(n0, destino.Count - n0); }
+                if (destino.Count == n0)
+                {
+                    var a = sg.StartPoint; var b = sg.EndPoint;
+                    destino.Add(new Segmento(a.X, a.Y, b.X, b.Y));
+                }
+                break;
+        }
     }
 
     static CurvaVista Curva(DrawingCurve c)

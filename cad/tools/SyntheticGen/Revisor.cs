@@ -1,0 +1,270 @@
+using System.Globalization;
+using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Inventor;
+using File = System.IO.File;
+using Path = System.IO.Path;
+
+namespace SyntheticGen;
+
+/// <summary>
+/// Revisor automático de planos (V8, E-073): revisa IDW que ya existen, hechos por una persona o por el generador, con
+/// código propio. Por cada hoja:
+///  · legibilidad: el control propio (<see cref="Control"/>): textos fuera del borde, sobre una vista, solapados o sobre
+///    líneas, y cruces de líneas;
+///  · circunferencias sin cota: cada circunferencia de una vista tiene que quedar definida por alguna cota o nota del plano
+///    (UNE-EN ISO 129-1: la pieza queda definida por completo);
+///  · evidencias de estilo (<see cref="EstiloPlano"/>), que drawing_ai.revision compara con el perfil de la empresa.
+/// Escribe &lt;plano&gt;.revision.json; el informe lo hace scripts/revision/informe_revision.py.
+/// Uso: SyntheticGen --revisar &lt;carpeta|plano.idw&gt; &lt;salida&gt;
+/// </summary>
+public static class Revisor
+{
+    static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+
+    /// <summary>Tolerancia al comparar un Ø de la vista con los valores acotados: 0,1 mm o el 0,5 %.</summary>
+    static double Tol(double d) => Math.Max(0.1, 0.005 * d);
+    /// <summary>Circunferencias menores no se revisan (marcas, puntos, extremos de roscas cosméticas).</summary>
+    const double MinimoMm = 0.5;
+
+    public static void Run(Application app, string ruta, string salida, Action<string> log)
+    {
+        Directory.CreateDirectory(salida);
+        var idws = File.Exists(ruta) ? new List<string> { ruta }
+            : Directory.GetFiles(ruta, "*.idw", SearchOption.AllDirectories).Where(f => !f.Contains("OldVersions")).OrderBy(f => f).ToList();
+        var n = 0;
+        foreach (var idw in idws)
+        {
+            DrawingDocument? doc = null;
+            try
+            {
+                doc = (DrawingDocument)app.Documents.Open(idw, false);
+                Guardar(RevisarDocumento(doc, idw), salida, Path.GetFileNameWithoutExtension(idw));
+                n++;
+            }
+            catch (Exception ex) { log($"  ✗ {Path.GetFileName(idw)}: {ex.Message}"); }
+            finally { try { doc?.Close(true); } catch { } }
+            Inv.Liberar(app);
+        }
+        log($"Revisión: {n}/{idws.Count} planos");
+    }
+
+    /// <summary>Revisión de un dibujo abierto (todas sus hojas). La usan --revisar y el botón «Revisar plano» del complemento.</summary>
+    public static object RevisarDocumento(DrawingDocument doc, string archivo)
+    {
+        var hojas = new List<object>();
+        foreach (Sheet hoja in doc.Sheets) hojas.Add(RevisarHoja(doc, hoja));
+        return new { plano = Path.GetFileNameWithoutExtension(archivo), archivo, revisor = "SyntheticGen --revisar (propio)", fecha = DateTime.Now.ToString("s"), hojas };
+    }
+
+    /// <summary>Escribe &lt;plano&gt;.revision.json en <paramref name="salida"/> y devuelve su ruta.</summary>
+    public static string Guardar(object revision, string salida, string plano)
+    {
+        Directory.CreateDirectory(salida);
+        var ruta = Path.Combine(salida, plano + ".revision.json");
+        File.WriteAllText(ruta, JsonSerializer.Serialize(revision, Json), new UTF8Encoding(false));
+        return ruta;
+    }
+
+    static object RevisarHoja(DrawingDocument doc, Sheet hoja)
+    {
+        string nombre; try { nombre = hoja.Name; } catch { nombre = "?"; }
+        var dims = hoja.DrawingDimensions.GeneralDimensions.Cast<GeneralDimension>().ToList();
+        var legibilidad = Control.Analizar(hoja, dims, Array.Empty<DimRecord>(), Array.Empty<(string, string)>(), nombre, _ => { });
+        var valores = Valores(hoja, dims);
+        var sinAcotar = new List<object>();
+        var circunferencias = 0;
+        var vistasConjunto = 0;
+        // Una hoja sin ninguna cota no es un plano de fabricación acotado (una ilustración, una vista de presentación): no se
+        // buscan sus cotas que faltan, porque faltarían todas; el informe lo dice una sola vez.
+        var sinCotas = dims.Count == 0;
+        foreach (DrawingView v in sinCotas ? Array.Empty<DrawingView>() : hoja.DrawingViews.Cast<DrawingView>())
+        {
+            string vista; try { vista = v.Name; } catch { vista = "?"; }
+            // Las cotas que faltan solo se buscan en las vistas de una pieza: un plano de conjunto no acota cada
+            // circunferencia de sus componentes.
+            bool dePieza; try { dePieza = v.ReferencedDocumentDescriptor.ReferencedDocument is PartDocument; } catch { dePieza = false; }
+            if (!dePieza) { vistasConjunto++; continue; }
+            double escala; try { escala = v.Scale; } catch { continue; }
+            if (escala <= 0) continue;
+            var ds = Diametros(v, escala).ToList();
+            circunferencias += ds.Count;
+            foreach (var g in ds.GroupBy(d => Math.Round(d, 2)))
+                if (!Cubierto(g.Key, valores))
+                    sinAcotar.Add(new { vista, diametro_mm = g.Key, circunferencias = g.Count() });
+        }
+        // Circunferencias de centros (la de los taladros de una brida): no son geometría de la pieza, pero su Ø también hay
+        // que acotarlo. Se pasa a mm del modelo con la escala de la vista que contiene su centro.
+        foreach (Centerline cl in sinCotas ? Array.Empty<Centerline>() : hoja.Centerlines.Cast<Centerline>())
+        {
+            try
+            {
+                dynamic g = cl.Geometry;
+                double r = g.Radius, cx = g.Center.X, cy = g.Center.Y;
+                var v = hoja.DrawingViews.Cast<DrawingView>().FirstOrDefault(x => LectorHoja.CajaVista(x) is var c && cx >= c.X0 && cx <= c.X1 && cy >= c.Y0 && cy <= c.Y1);
+                if (v == null || v.Scale <= 0) continue;
+                var d = Math.Round(2 * r / v.Scale * 10, 2);
+                if (d >= MinimoMm && !Cubierto(d, valores))
+                    sinAcotar.Add(new { vista = v.Name, diametro_mm = d, circunferencias = 1, centros = true });
+            }
+            catch { }   // línea de centros recta
+        }
+        // Cilindros de la pieza sin cota (E-073): lo que el plano no deja ver como circunferencia (el Ø de un tramo de eje en
+        // el alzado). Solo se informan los que no salen ya como circunferencia sin acotar.
+        var vistos = sinAcotar.Select(x => (double)((dynamic)x).diametro_mm).ToList();
+        var cilindros = (sinCotas ? new List<(double D, bool Completo)>() : Cilindros(hoja)).Where(c => !Cubierto(c.D, valores) && !(!c.Completo && valores.Lineales.Any(x => Math.Abs(x - c.D) <= Tol(c.D))))
+            .Where(c => !vistos.Any(d => Math.Abs(d - c.D) <= Tol(c.D)))
+            .Select(c => new { diametro_mm = c.D, completo = c.Completo }).ToList();
+        return new
+        {
+            hoja = nombre,
+            cotas = dims.Count,
+            circunferencias,
+            vistas_sin_revisar_cotas = vistasConjunto,
+            sin_cotas = sinCotas,
+            legibilidad,
+            sin_acotar = sinAcotar,
+            cilindros_sin_cota = cilindros,
+            valores = new { diametros = valores.Diametros.Select(x => Math.Round(x, 3)).Distinct().OrderBy(x => x), roscas = valores.Roscas.Select(x => Math.Round(x, 3)).Distinct(), chaflanes = valores.Chaflanes.Distinct() },
+            estilo = EstiloPlano.Estilo(doc, hoja),
+        };
+    }
+
+    /// <summary>Ø (mm, en el modelo) de las circunferencias completas de una vista.</summary>
+    static IEnumerable<double> Diametros(DrawingView v, double escala)
+    {
+        var l = new List<double>();
+        var leidas = 0;
+        try
+        {
+            foreach (DrawingCurve c in v.DrawingCurves)
+            {
+                if (leidas++ >= LectorHoja.MaxCurvasVista) break;
+                try
+                {
+                    if (c.ProjectedCurveType != Curve2dTypeEnum.kCircleCurve2d) continue;
+                    // El radio sale de la geometría del primer segmento (circunferencia, o arco si una arista tapa una parte):
+                    // los puntos de la curva (inicio, medio) no siempre están definidos en una curva cerrada.
+                    double? rHoja = null;
+                    foreach (DrawingCurveSegment sg in c.Segments) { try { rHoja = (double)((dynamic)sg.Geometry).Radius; } catch { } break; }
+                    if (rHoja is not double r) continue;
+                    var d = 2 * r / escala * 10;   // cm de hoja → cm de modelo → mm
+                    if (d >= MinimoMm) l.Add(d);
+                }
+                catch { }
+            }
+        }
+        catch { }
+        return l;
+    }
+
+    /// <summary>Valores que definen diámetros en la hoja (y los de las cotas lineales, para los cilindros parciales).</summary>
+    sealed record ValoresHoja(List<double> Diametros, List<double> Roscas, List<double> Chaflanes, List<double> Lineales);
+
+    /// <summary>
+    /// Ø (mm) de las caras cilíndricas de las piezas que representan las vistas de la hoja, y si el cilindro es completo
+    /// (alguna de sus aristas es una circunferencia entera: un taladro, un tramo de eje) o parcial (el extremo de un coliso,
+    /// un redondeo de arista recta). Un cilindro parcial queda también definido por una cota lineal de su anchura o por su
+    /// radio. Los conjuntos no se revisan así.
+    /// </summary>
+    static List<(double D, bool Completo)> Cilindros(Sheet hoja)
+    {
+        var l = new List<(double D, bool Completo)>();
+        var piezas = new HashSet<string>();
+        foreach (DrawingView v in hoja.DrawingViews)
+        {
+            PartDocument? p = null;
+            try { p = v.ReferencedDocumentDescriptor.ReferencedDocument as PartDocument; } catch { }
+            if (p == null || !piezas.Add(p.FullFileName)) continue;
+            try
+            {
+                foreach (SurfaceBody b in p.ComponentDefinition.SurfaceBodies)
+                    foreach (Face f in b.Faces)
+                        try
+                        {
+                            if (f.SurfaceType != SurfaceTypeEnum.kCylinderSurface) continue;
+                            var d = Math.Round(2 * ((Cylinder)f.Geometry).Radius * 10, 2);
+                            if (d < MinimoMm) continue;
+                            var completo = f.Edges.Cast<Edge>().Any(e => { try { return e.GeometryType == CurveTypeEnum.kCircleCurve; } catch { return false; } });
+                            l.Add((d, completo));
+                        }
+                        catch { }
+            }
+            catch { }
+        }
+        return l.GroupBy(c => c.D).Select(g => (g.Key, g.Any(c => c.Completo))).ToList();
+    }
+
+    static readonly Regex ReDiametro = new(@"(?<![A-Za-z])[nØø⌀]\s?(\d+(?:[.,]\d+)?)", RegexOptions.Compiled);
+    static readonly Regex ReRosca = new(@"(?<![A-Za-z])M\s?(\d+(?:[.,]\d+)?)", RegexOptions.Compiled);
+    static readonly Regex ReRadio = new(@"(?<![A-Za-z])R\s?(\d+(?:[.,]\d+)?)", RegexOptions.Compiled);
+    static readonly Regex ReChaflan = new(@"(\d+(?:[.,]\d+)?)\s*[x×]\s*45", RegexOptions.Compiled);
+    static double Num(string s) => double.Parse(s.Replace(',', '.'), CultureInfo.InvariantCulture);
+
+    /// <summary>
+    /// Diámetros, roscas y chaflanes que el plano define: cotas de Ø y de radio (Ø = 2R), cotas lineales con símbolo Ø o
+    /// M (vista longitudinal de una pieza de revolución), notas («8× Ø6,6 pasante», «M8», «1×45°», «4× R3») y tablas de
+    /// taladros.
+    /// </summary>
+    static ValoresHoja Valores(Sheet hoja, List<GeneralDimension> dims)
+    {
+        var v = new ValoresHoja(new(), new(), new(), new());
+        void Texto(string? t)
+        {
+            if (string.IsNullOrEmpty(t)) return;
+            foreach (Match m in ReDiametro.Matches(t)) v.Diametros.Add(Num(m.Groups[1].Value));
+            foreach (Match m in ReRosca.Matches(t)) v.Roscas.Add(Num(m.Groups[1].Value));
+            foreach (Match m in ReRadio.Matches(t)) v.Diametros.Add(2 * Num(m.Groups[1].Value));
+            foreach (Match m in ReChaflan.Matches(t)) v.Chaflanes.Add(Num(m.Groups[1].Value));
+        }
+        foreach (var d in dims)
+        {
+            try
+            {
+                var mm = d.ModelValue * 10;
+                switch (d)
+                {
+                    case DiameterGeneralDimension: v.Diametros.Add(mm); break;
+                    case RadiusGeneralDimension: v.Diametros.Add(2 * mm); break;
+                    case LinearGeneralDimension:
+                        v.Lineales.Add(mm);
+                        var t = d.Text.Text ?? "";
+                        if (Regex.IsMatch(t, @"^\s*[nØø⌀]")) v.Diametros.Add(mm);
+                        else if (Regex.IsMatch(t, @"^\s*M\d")) v.Roscas.Add(mm);
+                        break;
+                }
+            }
+            catch { }
+            try { Texto(d.Text.Text); } catch { }
+        }
+        foreach (LeaderNote nt in hoja.DrawingNotes.LeaderNotes) try { Texto(nt.Text); } catch { }
+        foreach (GeneralNote nt in hoja.DrawingNotes.GeneralNotes) try { Texto(nt.Text); } catch { }
+        try { foreach (dynamic nt in hoja.DrawingNotes.HoleThreadNotes) try { Texto((string)nt.Text); } catch { } } catch { }
+        try { foreach (dynamic nt in hoja.DrawingNotes.ChamferNotes) try { Texto((string)nt.Text); } catch { } } catch { }
+        try
+        {
+            foreach (dynamic tabla in hoja.CustomTables)
+                try
+                {
+                    foreach (dynamic fila in tabla.Rows)
+                        for (var j = 1; j <= (int)tabla.Columns.Count; j++)
+                            try { Texto((string)fila[j].Value); } catch { }
+                }
+                catch { }
+        }
+        catch { }
+        return v;
+    }
+
+    /// <summary>
+    /// ¿Define el plano una circunferencia de Ø <paramref name="d"/>? Por su valor; por una rosca (el taladro de una rosca
+    /// M se modela con el Ø del núcleo, entre el 70 % y el 100 % de M); o por un chaflán c×45° sobre un Ø acotado (su arista
+    /// se ve como una circunferencia de Ø ± 2c).
+    /// </summary>
+    static bool Cubierto(double d, ValoresHoja v) =>
+        v.Diametros.Any(x => Math.Abs(x - d) <= Tol(d))
+        || v.Roscas.Any(m => d >= 0.7 * m - 0.05 && d <= m + Tol(m))
+        || v.Chaflanes.Any(c => v.Diametros.Any(x => Math.Abs(Math.Abs(x - d) - 2 * c) <= Tol(d)));
+}

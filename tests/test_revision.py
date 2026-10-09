@@ -1,0 +1,60 @@
+"""Pruebas del revisor de planos (V8, E-073): juicio de estilo frente al perfil e informe."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from drawing_ai.revision.revisar import a_html, desviaciones_estilo, informe  # noqa: E402
+
+PERFIL = {"Nombre": "Empresa", "Norma": {"PrimeraFilaCm": 1.2, "PasoFilaCm": 0.8, "LadoHorizontales": "Abajo", "LadoVerticales": "Derecha"},
+          "TextoRadialHorizontal": True, "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-m)", "RugosidadGeneralRa": 3.2}
+
+
+def serie(lado, distancias, orientacion="H"):
+    return [{"orientacion": orientacion, "vista": 0, "lado": lado, "distancia_cm": d, "vecinas": []} for d in distancias]
+
+
+def estilo(lineales, notas=("Tolerancias generales UNE-EN 22768-1 (ISO 2768-m). Plano",), ra="Ra 3,2"):
+    return {"lineales": lineales, "texto_radial": "kInlineHorizontalDimensionText", "notas": list(notas),
+            "rugosidades": [{"general": True, "ra": ra}]}
+
+
+def test_un_plano_con_el_estilo_de_la_empresa_no_tiene_desviaciones():
+    assert desviaciones_estilo(estilo(serie("abajo", [1.2, 2.0, 2.8])), PERFIL) == []
+
+
+def test_primera_fila_paso_y_lado_distintos_se_senalan():
+    d = desviaciones_estilo(estilo(serie("arriba", [0.7, 1.1, 1.5])), PERFIL)
+    assert any(x.startswith("Primera fila") and "7,0 mm" in x for x in d)
+    assert any("paso" in x for x in d)
+    assert any("por arriba" in x for x in d)
+
+
+def test_tolerancia_y_rugosidad_generales():
+    d = desviaciones_estilo(estilo(serie("abajo", [1.2, 2.0]), notas=[], ra="Ra 6,3"), PERFIL)
+    assert any("no indica la tolerancia general" in x for x in d)
+    assert any("Ra 6,3" in x for x in d)
+
+
+def test_informe_nota_y_html():
+    rev = {"plano": "P1", "archivo": "P1.idw", "fecha": "hoy", "hojas": [{
+        "hoja": "Hoja:1", "cotas": 5,
+        "legibilidad": {"Incidencias": ["Error/solape: El texto de '40' se solapa con el de '25'.",
+                                        "Aviso/cruce-linea: La línea de la cota '40' cruza la de '25'."]},
+        "sin_acotar": [{"vista": "VIEW1", "diametro_mm": 6.6, "circunferencias": 4}],
+        "estilo": estilo(serie("abajo", [1.2, 2.0]))}]}
+    inf = informe(rev, PERFIL)
+    h = inf["hojas"][0]
+    assert inf["resumen"]["nota"] == "Revisar" and inf["resumen"]["graves"] == 2 and inf["resumen"]["avisos"] == 1
+    assert h["sin_acotar"][0].startswith("Circunferencia de Ø 6,6 mm") and "(4 iguales)" in h["sin_acotar"][0]
+    limpio = informe({"plano": "P2", "hojas": [{"hoja": "1", "legibilidad": {"Incidencias": []}, "sin_acotar": [],
+                                                 "estilo": estilo(serie("arriba", [0.7, 1.5]))}]}, PERFIL)
+    assert limpio["resumen"]["nota"] == "Revisar el estilo"
+    html = a_html(inf)
+    assert "Posibles cotas que faltan" in html and "&#x27;40&#x27;" in html
+
+
+def test_hoja_sin_cotas_un_solo_aviso():
+    rev = {"plano": "P3", "hojas": [{"hoja": "1", "cotas": 0, "sin_cotas": True, "legibilidad": {"Incidencias": []},
+                                     "sin_acotar": [], "cilindros_sin_cota": [], "estilo": estilo([])}]}
+    inf = informe(rev, None)
+    assert inf["resumen"]["nota"] == "Con avisos" and inf["hojas"][0]["avisos"][0].startswith("La hoja no tiene ninguna cota")

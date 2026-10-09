@@ -47,6 +47,14 @@ switch (mode)
         // --control <carpeta>: vuelve a medir los planos con el control propio del producto (E-069) y lo guarda en «control».
         ReQa.Run(app, Path.GetFullPath(args[1]), Log, control: true);
         break;
+    case "--revisar":
+        // --revisar <carpeta|plano.idw> <salida>: revisor automático de planos existentes (V8, E-073), con código propio.
+        Revisor.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
+        break;
+    case "--inyectar-defectos":
+        // --inyectar-defectos <carpeta> <salida> [semilla]: copias de planos propios con un defecto conocido cada una (E-073).
+        Defectos.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), args.Length > 3 && int.TryParse(args[3], out var sd) ? sd : 1, Log);
+        break;
     case "--estilo":
         // --estilo <carpeta> [<salida>]: evidencias de estilo para aprender el perfil (V6), con código propio (E-069).
         EstiloPlano.Run(app, Path.GetFullPath(args[1]), Log, args.Length > 2 ? Path.GetFullPath(args[2]) : null);

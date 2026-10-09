@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-071 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-073 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -65,7 +65,7 @@ Por orden de impacto en el TFG:
 
 | # | Tarea | Por qué es importante | Cómo |
 |---|---|---|---|
-| A1 | **Reunión con el tutor** | Desbloquea las referencias GOLD, el alcance, el calendario y las decisiones de acotación abiertas | Llevar **`docs/DUDAS_TUTOR.docx`** (18 dudas por prioridad, con contexto y propuesta) y anotar las respuestas |
+| A1 | **Reunión con el tutor** | Desbloquea las referencias GOLD, el alcance, el calendario y las decisiones de acotación abiertas | Llevar **`docs/DUDAS_TUTOR.docx`** (19 dudas por prioridad, con contexto y propuesta) y anotar las respuestas |
 | A2 | **Pedir ejercicios de Expresión Gráfica u Oficina Técnica** (20–50, con IPT + IDW corregidos por el profesor) | Son las referencias **GOLD** del validador B | Con autorización escrita de los autores. Preguntar al profesor: «¿Cumple las convenciones que enseñáis como correctas?» |
 | A3 | **Acotar a mano eje_001.idw** | Experimento R6 y primer caso de referencia (`EJE-R-001`, SILVER; GOLD si lo revisa un profesor) | `dataset/raw/propias/eje_001/eje_001.idw`. Crear `benchmark/references/ejes/EJE-R-001/metadata.json` |
 | A4 | **Contrastar las reglas con las normas UNE** en AENORmás | Pasar las reglas R-* de «heurística» a «norma contrastada» | PoliBuscador → «Aenormás» (VPN fuera del campus). Anotar el apartado de cada regla en `docs/normativa/catalogo_reglas.json` (campos `apartado`, `contrastada` y `nota_contraste`) y regenerar los informes de justificación (E-045) |
@@ -73,7 +73,7 @@ Por orden de impacto en el TFG:
 | A6 | ~~Descargar los Inventor Sample Files y leer su licencia~~ ✅ Leída el 2026-10-07: uso personal no comercial, sin modificar ni redistribuir (`autodesk/fichas.json`). ✅ Zip descargado a mano por el autor el 2026-10-07 (mismo MD5) y extraído encima; sus 37 `.idw` revisados en Inventor (E-037) | 10 planos de pieza útiles (placas, soportes de chapa, carcasas, placas de molde) | — |
 | A6b | ~~Borrar de Descargas los 7 zips del NIST~~ ✅ Hecho por el autor el 2026-10-07 | — | — |
 | A7 | **Buscar evaluadores** para la prueba ciega (2–3 profesores o compañeros) | Validador C | Cuando haya 10–15 pares de planos |
-| A8 | Limpiar las carpetas `OldVersions` de `dataset/synthetic` | Ocupan cientos de MB | Borrarlas desde el Explorador (el generador no las necesita) |
+| A8 | ~~Limpiar las carpetas `OldVersions` de `dataset/synthetic`~~ ✅ hecho el 2026-10-09 (E-073) | Ocupan cientos de MB | Borrarlas desde el Explorador (el generador no las necesita) |
 | A9 | ~~Restaurar «Suspender» al cerrar la tapa~~ ✅ **Hecho y verificado el 2026-09-30** (0x00000001 enchufado y con batería) | — | Para volver a trabajar desatendido: README, «Trabajo desatendido», punto 1 |
 | A10 | **Entrevistar a 10 oficinas técnicas o talleres** (orientación a la venta, E-044) | Comprobar si hay demanda antes de invertir más; da contexto real para el TFG | Preguntas en `docs/PLAN_COMERCIAL.md`, fase 0 |
 | A11 | **Buscar una empresa para un piloto** (Inventor, familias repetitivas) | Validación con un caso real y primer cliente | Tras acordarlo con el tutor (duda 18); acuerdo de confidencialidad |
@@ -247,6 +247,13 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-09 (E-072, E-073):**
+
+- **Revisor automático de planos (V8):** `SyntheticGen --revisar <planos> <salida>` y `python scripts/revision/informe_revision.py <salida> [--perfil <perfil.json>]`; botón «Revisar plano» en el complemento. Detecta 160 de 185 defectos inyectados (86 %), con 0 falsas alarmas en 60 planos limpios (`experiments/revision/evaluacion_v8.md`).
+- **Circunferencias en los obstáculos (E-072):** el lector de vistas las perdía (también el reutilizado). Corregido: control medio de los 280 planos 97,2 → 98,9; planos con textos sobre una vista 47 → 1.
+- **A8 hecha:** borradas las 711 carpetas `OldVersions` de `dataset/synthetic`, `output` y `benchmark` (1,1 GB).
+- **Duda 19 para el tutor:** si el revisor entra en el TFG.
 
 **Actualización del 2026-10-09 (E-071):**
 

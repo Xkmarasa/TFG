@@ -539,6 +539,41 @@ Medido solo con el control propio, el producto también queda por encima de v1.0
 
 ![Corte A-A del eje EJE-S-0003. Izquierda: v1.0, el optimizador reutilizado metió la profundidad del chavetero (35) dentro del rayado para evitar un cruce que no existía. Derecha: colocación propia, la cota queda fuera del corte.](img/2026-10-08_corte_chavetero_sin_optimizador.png)
 
+## Circunferencias en los obstáculos de las vistas (E-072)
+
+Con el control corregido, los 280 planos de E-069 tienen 49 textos sobre la vista que antes no se veían (planos con algún error, de 16 a 57); vistos uno a uno, son reales. Regenerados con la reparación esquivando las circunferencias:
+
+| Medida | Antes | Después |
+|---|---|---|
+| Control propio medio | 97,2 | 98,9 |
+| Planos con algún error | 57 | 16 |
+| Planos con textos sobre una vista | 47 | 1 |
+| Planos con cruces | 26 | 29 |
+
+Hay 46 planos mejor y 1 peor. Los cruces nuevos salen en el corte de algunos ejes: el texto de la anchura del chavetero estaba sobre la circunferencia (un error) y, al sacarlo, su línea cruza la del Ø (un aviso). El QA reutilizado, que sigue sin ver las circunferencias, no aprecia la mejora y sí esos cruces: 99,26 → 99,20.
+
+## Revisor de planos (E-073)
+
+Se evaluó con **defectos inyectados** en planos propios, lo que da una verdad exacta: 60 planos limpios (10 por familia) y una copia por plano y tipo de defecto, con un único defecto. Solo se cuentan las copias en las que el defecto llegó a producirse (al mover un texto, Inventor puede recolocarlo; se descartaron 66). Un defecto cuenta como detectado si el informe de la copia trae algo nuevo, respecto al del plano limpio, que señale lo inyectado. El estilo se juzga con el perfil de cada familia aprendido de sus planos limpios.
+
+| Defecto inyectado | Copias | Detectados | Tasa |
+|---|---|---|---|
+| Texto fuera del borde útil | 56 | 56 | 100 % |
+| Textos solapados | 29 | 28 | 97 % |
+| Texto sobre una línea de otra cota | 29 | 29 | 100 % |
+| Cota o nota de un Ø quitada | 50 | 35 | 70 % |
+| Primera fila de una serie acercada 5 mm (estilo) | 21 | 12 | 57 % |
+| **Total** | **185** | **160** | **86 %** |
+
+En los 60 planos limpios hubo 0 falsas alarmas de cotas que faltan y 0 desviaciones de estilo.
+
+Los fallos tienen dos causas conocidas:
+
+- **Ø repetidos.** Casi todos los Ø quitados que no se detectan siguen en el plano con el mismo valor: dos tramos de eje iguales, o una nota de taladros en cada ala de una escuadra. La comprobación por valores no sabe a qué cara se refiere cada cota; para eso habría que asociar cada cota a la cara del modelo que mide. [PENDIENTE: mejora.]
+- **Primera fila en casquillos y escuadras.** El inyector acerca las cotas que quedan debajo de la primera vista de la hoja, pero en esas familias, por sus anclajes, son de otra vista o no forman una serie, así que el perfil no ve cambiar su primera fila. Es más un límite del inyector que del revisor.
+
+En 37 planos hechos por personas (muestras de Autodesk, solo para el TFG), el revisor no encuentra nada en 20; en el resto señala sobre todo posibles cotas que faltan, cruces, textos sobre líneas. Sin una verdad de referencia, esas cifras indican dónde mirar, no aciertos. [PENDIENTE: revisar una muestra a mano.] Parte de lo que señala en esos planos se debe a que algunos están en pulgadas, y sus notas en pulgadas aún no se interpretan.
+
 ## Incidencias de los validadores
 
 La comparación A/B reveló que el analizador reutilizado produce **falsos positivos**. Se verificaron por separado antes de descartarlos:

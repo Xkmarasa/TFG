@@ -7,6 +7,12 @@ Añade a la pestaña **Herramientas** de las piezas un botón **Generar plano**.
 3. Si `Python` y `Repositorio` están configurados, se genera el informe de justificación (HTML).
 4. Se abren el plano (IDW) y el informe.
 
+En la pestaña **Herramientas** de los dibujos añade **Revisar plano** (V8, E-073), que revisa el dibujo activo sin cambiarlo y abre un informe con:
+
+- los errores de legibilidad (textos fuera del borde, sobre una vista, solapados o sobre líneas) y los cruces;
+- las circunferencias que ninguna cota o nota define (posibles cotas que faltan);
+- si `Perfil` apunta al perfil de estilo de la empresa (`scripts/estilo/aprender_perfil.py`), lo que se aparta de su forma de acotar.
+
 Es una herramienta de **demostración**. Trabaja en el hilo de Inventor y bloquea la interfaz mientras genera, y solo reconoce las tres familias que tienen lector. Las piezas de demostración comercial tienen que ser propias o de clientes con contrato, nunca de `dataset/externo` ni de las muestras de Autodesk.
 
 ## Compilación del producto (E-069)

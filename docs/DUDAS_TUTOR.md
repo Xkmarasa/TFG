@@ -233,6 +233,18 @@ En ambos casos, cada decisión llevaría una confianza calibrada.
 
 **Depende de la respuesta:** el orden del desarrollo, los capítulos de validación y resultados, y los objetivos.
 
+### 19. El revisor de planos dentro del TFG (prioridad media)
+
+**Contexto.** El plan dejaba para después del TFG el revisor automático de planos (V8): revisa planos ya hechos y señala textos ilegibles, circunferencias sin acotar y desviaciones del estilo de la empresa. Se ha adelantado porque se montaba con piezas que ya existían. Se evalúa con defectos inyectados en planos propios, lo que da tasas de detección y de falsas alarmas medibles. Además aplica el validador y el perfil de estilo a planos hechos por personas.
+
+**Propuesta.** Incluirlo en el TFG como aplicación de lo desarrollado (capítulos 5 y 6), sin ampliar los objetivos.
+
+**Preguntas.**
+- ¿Le parece bien incluirlo, o prefiere que la memoria se centre en la generación y deje el revisor como trabajo futuro?
+- ¿Es válida como evaluación la inyección de defectos conocidos en planos propios, o hace falta además una revisión con planos de personas?
+
+**Depende de la respuesta:** los capítulos 5, 6 y 8.
+
 ## Lo que el autor hará después de la reunión
 
 1. Anotar las respuestas en este documento y en `docs/ESTADO_Y_TRABAJO_PENDIENTE.md`.

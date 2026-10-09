@@ -44,6 +44,14 @@ Esas herramientas automatizan la **ejecución**, pero no la **decisión**: qué 
 
 Generar el plano ya no es lo que diferencia a una herramienta: los CAD lo incorporan de serie, y aprender el estilo de la empresa ya se ofrece comercialmente. Ninguna de estas herramientas publica cómo justifica cada cota ni métricas independientes de la calidad del plano. Ese es el hueco que aborda este trabajo. El análisis completo, con todas las fuentes, está en `docs/HERRAMIENTAS_COMERCIALES_2026.md`.
 
+**Revisión automática de planos (revisión del 2026-10-09).** También hay herramientas que revisan planos ya hechos. De nuevo, son afirmaciones de los fabricantes y ninguno publica tasas de detección ni de falsas alarmas:
+
+- NexCAD AI Checker (octubre de 2025), para Inventor y SOLIDWORKS, busca cotas que faltan, tolerancias incoherentes e incumplimientos de normas, y aprende de las correcciones de cada empresa;
+- CoLab AutoReview (julio de 2025) revisa planos y modelos desde el PLM, con las guías que sube la empresa;
+- SOLIDWORKS Design Checker comprueba reglas fijas de formato (plantilla, capas, cajetín, fuentes, unidades), pero no documenta ninguna comprobación de cotas que falten.
+
+El revisor de este trabajo (capítulo 5) se evalúa con defectos inyectados en planos propios, de modo que su detección y sus falsas alarmas se pueden medir y reproducir.
+
 ## Trabajo previo del autor: 3DDescomposer
 
 3DDescomposer es un proyecto previo y privado del autor: un motor de generación automática de planos para Inventor escrito en C# (.NET 8, unas 61.000 líneas). Incluye:

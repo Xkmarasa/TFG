@@ -14,6 +14,7 @@ namespace SyntheticGen.AddIn;
 ///  2. detecta su familia con los lectores (<see cref="PlanoPieza.Detectar"/>) y hace el plano con el pipeline de siempre;
 ///  3. si hay Python configurado, genera el informe de justificación;
 ///  4. abre el plano y el informe.
+/// Añade también a la cinta de los dibujos «Revisar plano» (V8, E-073), que revisa el dibujo activo.
 /// La configuración (carpeta de salida, repositorio y Python) está en SyntheticGen.AddIn.json, junto a la DLL. Es una
 /// herramienta de demostración: trabaja en el hilo de Inventor y bloquea la interfaz mientras genera.
 /// </summary>
@@ -22,7 +23,7 @@ public class Complemento : ApplicationAddInServer
 {
     const string IdCliente = "{85648047-DD2A-4ADB-9740-7F9E90D1C9E8}";
     Inventor.Application? app;
-    ButtonDefinition? boton;
+    ButtonDefinition? boton, botonRevisar;
 
     sealed record Config(string Salida, string? Repositorio, string? Python, string? Perfil);
 
@@ -43,12 +44,27 @@ public class Complemento : ApplicationAddInServer
             panel.CommandControls.AddButton(boton, true);
         }
         catch (Exception ex) { Debug.WriteLine($"Planos TFG: no se pudo añadir el botón a la cinta: {ex.Message}"); }
+        // V8 (E-073): «Revisar plano» en la cinta de los dibujos.
+        botonRevisar = app.CommandManager.ControlDefinitions.AddButtonDefinition(
+            "Revisar plano", "TFG.RevisarPlano", CommandTypesEnum.kQueryOnlyCmdType, IdCliente,
+            "Revisión del dibujo activo: legibilidad, cotas que faltan y desviaciones del estilo de la empresa", "Revisar plano");
+        botonRevisar.OnExecute += Revisar;
+        try
+        {
+            var pestañaDibujo = app.UserInterfaceManager.Ribbons["Drawing"].RibbonTabs["id_TabTools"];
+            RibbonPanel? panelDibujo = null;
+            foreach (RibbonPanel p in pestañaDibujo.RibbonPanels) if (p.InternalName == "TFG.PanelDibujo") panelDibujo = p;
+            panelDibujo ??= pestañaDibujo.RibbonPanels.Add("Planos TFG", "TFG.PanelDibujo", IdCliente);
+            panelDibujo.CommandControls.AddButton(botonRevisar, true);
+        }
+        catch (Exception ex) { Debug.WriteLine($"Planos TFG: no se pudo añadir «Revisar plano» a la cinta: {ex.Message}"); }
     }
 
     public void Deactivate()
     {
         if (boton != null) boton.OnExecute -= Ejecutar;
-        boton = null; app = null;
+        if (botonRevisar != null) botonRevisar.OnExecute -= Revisar;
+        boton = null; botonRevisar = null; app = null;
         GC.Collect();
     }
 
@@ -64,6 +80,54 @@ public class Complemento : ApplicationAddInServer
         if (!File.Exists(ruta)) return porDefecto;
         var c = JsonSerializer.Deserialize<Config>(File.ReadAllText(ruta), new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? porDefecto;
         return c with { Salida = System.Environment.ExpandEnvironmentVariables(string.IsNullOrWhiteSpace(c.Salida) ? porDefecto.Salida : c.Salida) };
+    }
+
+    /// <summary>
+    /// «Revisar plano» (V8, E-073): revisa el dibujo activo con el revisor propio (<see cref="Revisor"/>) y, si hay Python
+    /// configurado, genera el informe (con el perfil de estilo de la configuración, si lo hay) y lo abre. No cambia el
+    /// dibujo. El resultado queda también en &lt;Salida&gt;\_ultimo_resultado.json.
+    /// </summary>
+    void Revisar(NameValueMap contexto)
+    {
+        if (app == null) return;
+        var interactivo = !app.SilentOperation;
+        var cfg = Cargar();
+        var resultado = new Dictionary<string, object?> { ["fecha"] = DateTime.Now.ToString("s"), ["interactivo"] = interactivo, ["accion"] = "revisar" };
+        void Avisar(string msg) { resultado["mensaje"] = msg; if (interactivo) MessageBox.Show(msg, "Planos TFG"); }
+        try
+        {
+            if (app.ActiveDocument is not DrawingDocument dibujo) { resultado["estado"] = "sin_dibujo"; Avisar("Abre un dibujo (.idw) antes de revisarlo."); return; }
+            var archivo = string.IsNullOrEmpty(dibujo.FullFileName) ? dibujo.DisplayName : dibujo.FullFileName;
+            var plano = Path.GetFileNameWithoutExtension(archivo);
+            var carpeta = Path.Combine(cfg.Salida, "_revisiones", plano);
+            var json = Revisor.Guardar(Revisor.RevisarDocumento(dibujo, archivo), carpeta, plano);
+            resultado["estado"] = "revisado"; resultado["revision"] = json;
+            string? html = null;
+            if (cfg.Python is { } py && cfg.Repositorio is { } repo && File.Exists(py))
+            {
+                var guion = Path.Combine(repo, "scripts", "revision", "informe_revision.py");
+                var perfil = !string.IsNullOrEmpty(cfg.Perfil) && File.Exists(cfg.Perfil) ? $" --perfil \"{cfg.Perfil}\"" : "";
+                var pr = Process.Start(new ProcessStartInfo(py, $"\"{guion}\" \"{carpeta}\"{perfil} --salida \"{carpeta}\"")
+                    { CreateNoWindow = true, UseShellExecute = false, WorkingDirectory = repo });
+                pr?.WaitForExit(120_000);
+                var cand = Path.Combine(carpeta, plano + ".html");
+                if (File.Exists(cand)) html = cand;
+            }
+            resultado["informe"] = html;
+            if (html != null && interactivo) Process.Start(new ProcessStartInfo(html) { UseShellExecute = true });
+            else if (html == null) Avisar($"Revisión guardada en {json}. Configura «Python» y «Repositorio» para ver el informe.");
+        }
+        catch (Exception ex) { resultado["estado"] = "error"; resultado["error"] = ex.ToString(); Avisar($"No se pudo revisar el plano: {ex.Message}"); }
+        finally
+        {
+            try
+            {
+                Directory.CreateDirectory(cfg.Salida);
+                File.WriteAllText(Path.Combine(cfg.Salida, "_ultimo_resultado.json"),
+                    JsonSerializer.Serialize(resultado, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+            }
+            catch { }
+        }
     }
 
     void Ejecutar(NameValueMap contexto)

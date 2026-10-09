@@ -276,3 +276,15 @@ El lector toma ahora los anclajes de las auxiliares que Inventor dibuja de verda
 - un extractor de estilo propio (`EstiloPlano`) para aprender el perfil de una empresa.
 
 El código reutilizado sigue en el repositorio, solo para la investigación: es el instrumento de medida de los A/B del TFG y reproduce el dataset v1.0. El producto se compila sin él (`Construir-Producto.ps1`), y esa compilación falla si algo del producto vuelve a necesitarlo. El mismo script monta la parte Python que se entrega (E-071): el informe de justificación, el aprendizaje del estilo y el reconocimiento de elementos, sin la validación del TFG, sin datos de terceros y sin modelos entrenados con ellos.
+
+## Revisor automático de planos (E-072, E-073)
+
+El revisor trabaja con planos que ya existen, hechos por una persona o por el generador, y no los cambia: da una lista de lo que conviene mirar. Por cada hoja revisa:
+
+- **Legibilidad**, con el control propio: textos fuera del borde útil, sobre una vista, solapados o sobre líneas, y cruces.
+- **Cotas que faltan.** Cada circunferencia de una vista tiene que quedar definida por una cota, una nota o una tabla: por su valor, por la rosca M que la explica o por un chaflán sobre un Ø acotado. Lo que el plano no deja ver como circunferencia (el Ø de un tramo de eje en el alzado) se comprueba contra los cilindros del modelo 3D.
+- **Estilo de la empresa**, si hay un perfil aprendido de sus planos: primera fila y paso de las series, lado de las series, texto de los Ø, tolerancia y rugosidad generales.
+
+Funciona desde la consola y desde el complemento («Revisar plano»).
+
+**Un hallazgo al construirlo (E-072).** El revisor no encontraba ninguna circunferencia: en una curva cerrada, Inventor no define su punto medio, y la lectura por puntos de la curva la perdía entera. El lector de obstáculos de las vistas tenía el mismo fallo, y también el lector reutilizado de 3DDescomposer. Así, ni la colocación ni ningún control veían un texto encima de un taladro o de un contorno circular. Ahora las curvas se leen por sus segmentos visibles. Los resultados de los dos cambios están en el capítulo 6.

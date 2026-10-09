@@ -50,3 +50,22 @@ Pendiente: integrar un resumen en el capítulo 2 de la memoria y en la bitácora
 
    Puede tener valor en sectores con auditoría (aeronáutica, sanitario, defensa, ISO 9001) y en empresas que no suben su geometría a la nube. **Falta comprobar que haya demanda.**
 4. **Para el TFG es una ventaja.** Los productos comerciales no publican su metodología ni métricas independientes. El TFG puede aportar el método de evaluación y la representación explicable, y comparar con herramientas de acceso gratuito: Solid Edge tiene una edición gratuita (Community Edition) y Fusion licencias personales y educativas. Antes hay que comprobar si incluyen la función y si sus licencias permiten publicar comparativas.
+
+## Revisores de planos (revisión del 2026-10-09)
+
+Antes de presentar el revisor de planos (V8) se revisó qué hay en el mercado. Todo lo que sigue son afirmaciones de los propios fabricantes; ninguno publica tasas de detección ni de falsas alarmas.
+
+| Herramienta | Qué revisa | CAD y despliegue | Aprende de la empresa |
+|---|---|---|---|
+| **NexCAD AI Checker** (lanzado en octubre de 2025) | Cotas que faltan, tolerancias incoherentes e incumplimientos de normas; puede aplicar la corrección aceptada | **Inventor** y SOLIDWORKS; no se indica si es en la nube o en local | Sí: guarda correcciones y aprobaciones en una base de conocimiento por empresa |
+| **CoLab AutoReview** (desde julio de 2025) | Planos 2D y modelos 3D: información que falta, incoherencias entre hojas, material y acabado, lista de materiales, tolerancias y GD&T | Integraciones con PLM (Windchill, Teamcenter, 3DEXPERIENCE) y CAD (Creo, NX, SOLIDWORKS); plataforma en su nube | Usa las normas y guías que sube la empresa |
+| **Leo AI** | Primera revisión del modelo y el plano juntos, frente a ASME Y14.5, con la regla de cada aviso | No se indica | Normas y guías de la empresa |
+| **SOLIDWORKS Design Checker** | Reglas fijas de formato: plantilla, capas, cajetín, fuentes, unidades y cotas modificadas a mano. No se documenta ninguna comprobación de cotas que falten | Solo SOLIDWORKS Professional y Premium; en local | Extrae las reglas de un documento de ejemplo («Learn Checks») |
+
+**Lectura para V8:**
+
+1. **Revisar planos con IA también está ocupado**, y NexCAD lo hace precisamente en Inventor. V8 no puede venderse como «el primero».
+2. **Lo que no ofrece ninguno públicamente** es lo que V8 ya tiene: funciona en local, sin subir planos ni geometría; cita la regla y la norma UNE-EN ISO de cada aviso; se evalúa con defectos inyectados, con tasas de detección y de falsas alarmas medidas (E-073); y compara con el estilo aprendido de 5–20 planos de la empresa, con la confianza de cada parámetro.
+3. **Para el TFG**, la evaluación reproducible con defectos conocidos es una aportación propia frente a herramientas que no publican métricas.
+
+Fuentes: [DEVELOP3D, NexCAD AI Checker](https://develop3d.com/cad/nexcad-launches-ai-checker-to-eliminate-drawing-errors/) · [CoLab, AutoReview](https://www.colabsoftware.com/post/autoreview-demo-first-pass-ai-checks-for-engineering-drawings) · [Leo AI](https://www.getleo.ai/blog/ai-engineering-drawing-review) · [SOLIDWORKS Design Checker](https://help.solidworks.com/2025/English/swconntutorial/Design_Checker_Overview.htm) · [Javelin, Design Checker](https://www.javelin-tech.com/blog/2019/10/solidworks-standards-compliance-design-checker/)

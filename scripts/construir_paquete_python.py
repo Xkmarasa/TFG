@@ -4,7 +4,8 @@ Entra solo lo que usa el producto, con la misma estructura de carpetas que el re
 encuentra igual («Repositorio» en SyntheticGen.AddIn.json apunta a esa carpeta):
   · informe de justificación (V2): drawing_ai.informes + scripts/informes/informe_justificacion.py + catálogo de reglas;
   · aprendizaje del estilo (V6): drawing_ai.estilo + scripts/estilo/aprender_perfil.py;
-  · reconocimiento de elementos (V9), para entrenarlo y evaluarlo con datos propios: drawing_ai.ml.reconocimiento.
+  · reconocimiento de elementos (V9), para entrenarlo y evaluarlo con datos propios: drawing_ai.ml.reconocimiento;
+  · revisor de planos (V8): drawing_ai.revision + scripts/revision/informe_revision.py.
 No entran la validación del TFG (drawing_ai.validation, scripts de validación y verificación, PyMuPDF), los modelos de la
 fase 6, los datos de terceros (dataset/externo) ni ningún resultado.
 
@@ -28,6 +29,9 @@ ARCHIVOS = [
     "src/drawing_ai/ml/reconocimiento.py",
     "scripts/informes/informe_justificacion.py",
     "scripts/estilo/aprender_perfil.py",
+    "src/drawing_ai/revision/__init__.py",
+    "src/drawing_ai/revision/revisar.py",
+    "scripts/revision/informe_revision.py",
     "docs/normativa/catalogo_reglas.json",
 ]
 # Dependencias de terceros del producto: todas con licencia permisiva (BSD-3: numpy, pandas, scikit-learn). El informe y el

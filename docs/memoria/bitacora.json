@@ -4330,6 +4330,122 @@
         "docs/AUDITORIA_PROPIEDAD.md (paso 6)"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-072",
+      "fecha": "2026-10-09",
+      "titulo": "Las circunferencias de las vistas entran como obstáculo: textos sobre taladros que nadie veía",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Al construir el revisor de planos (E-073) se vio que no encontraba ninguna circunferencia en las vistas. La causa estaba en la lectura de las curvas, que también usa el lector de obstáculos de las vistas: el Medidor, el control propio y, antes, el QA reutilizado.",
+      "pasos": [
+        "Diagnóstico: en una circunferencia, el punto medio (MidPoint) de la curva no está definido y la lectura por puntos la perdía entera. En la vista circular de una brida, con 9 circunferencias, el obstáculo tenía 1 solo tramo. El lector reutilizado hace lo mismo (en E-069 dieron 280 de 280 idénticos), así que ni el optimizador ni el QA de 3DDescomposer veían un texto encima de un taladro o de un contorno circular.",
+        "LectorHoja lee ahora cada curva por sus segmentos visibles: rectas tal cual, circunferencias y arcos con su centro, radio y ángulos, y el resto muestreado con su evaluador. La lectura por puntos queda como reserva.",
+        "A/B con las mismas semillas: A son los planos de E-069 medidos con el control corregido; B, los mismos planos regenerados, con la reparación esquivando ya las circunferencias. Se mide también con el QA reutilizado, que no ha cambiado."
+      ],
+      "decisiones": [
+        {
+          "decision": "Corregir el lector propio y no el reutilizado.",
+          "justificacion": "El reutilizado es el instrumento de medida histórico del TFG; cambiarlo alteraría todas las comparaciones anteriores. El producto y el control propio usan el corregido."
+        },
+        {
+          "decision": "Aceptar que unos pocos cortes de eje pasen de un error a un aviso.",
+          "justificacion": "En el corte A-A, el texto de la anchura del chavetero estaba sobre la circunferencia (error); la reparación lo saca y su línea cruza la del Ø (aviso). Un cruce estorba menos que un número sobre una línea del dibujo."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El QA reutilizado no ve la mejora, porque sigue sin ver las circunferencias, pero sí los cruces nuevos.",
+          "solucion": "Se documentan las dos medidas: con el control corregido la mejora es clara; con el QA reutilizado, la media no cambia (99,3 → 99,2) y 8 ejes bajan 2 o 5 puntos."
+        },
+        {
+          "problema": "En 2 ejes, la cota recolocada acaba con una línea sobre el texto de una nota.",
+          "solucion": "La reparación no encontró un sitio del todo limpio. Queda anotado como caso a mejorar."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Control corregido sobre los 280 planos de E-069 (sin regenerar).",
+          "resultado": "Aparecen 49 textos sobre la vista que antes no se veían: planos con algún error de 16 a 57. Revisados a simple vista, son reales (p. ej., el paréntesis de la tolerancia de un Ø30 H7 tocando su circunferencia, o el Ø110 de una brida sobre su contorno)."
+        },
+        {
+          "prueba": "A/B regenerando los 280 planos, medido con el control corregido.",
+          "resultado": "Control medio de 97,2 a 98,9; 46 planos mejor, 233 igual y 1 peor. Planos con algún error, de 57 a 16; con textos sobre una vista, de 47 a 1; con cruces, de 26 a 29."
+        },
+        {
+          "prueba": "El mismo A/B medido con el QA reutilizado.",
+          "resultado": "99,26 → 99,20: 2 placas mejor y 8 ejes peor (6 por un cruce nuevo en el corte y 2 por una línea sobre una nota)."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "C# 33/33."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/LectorHoja.cs (Vista, SegmentoDeCurva)"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-073",
+      "fecha": "2026-10-09",
+      "titulo": "Revisor automático de planos (V8)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "El plan comercial señala el revisor de planos como lo primero que se puede vender: trabaja con los planos que la empresa ya tiene. Se había dejado para después del TFG, pero todas sus piezas ya existían en código propio (control, lector de la hoja, estilo aprendido).",
+      "pasos": [
+        "SyntheticGen --revisar: por cada hoja de un IDW (de una persona o del generador), la legibilidad con el control propio; las circunferencias de las vistas que ninguna cota, nota o tabla define (por su valor, por la rosca M que las explica o por un chaflán sobre un Ø acotado); los cilindros de la pieza sin cota, para lo que el plano no deja ver como circunferencia (el Ø de un tramo de eje); y las evidencias de estilo.",
+        "drawing_ai.revision: compara las evidencias con el perfil de estilo de la empresa (primera fila y paso de las series, lado, texto de Ø, tolerancia y rugosidad generales) y genera el informe (HTML y JSON) con una nota: «Revisar», «Revisar el estilo», «Con avisos» o «Sin incidencias». Comando del producto: scripts/revision/informe_revision.py.",
+        "Botón «Revisar plano» en el complemento, en la cinta de los dibujos: revisa el dibujo activo sin cambiarlo y abre el informe.",
+        "Evaluación con defectos conocidos: SyntheticGen --inyectar-defectos copia planos propios con un único defecto cada una y anota la verdad, comprobando que el defecto se produjo de verdad (Inventor puede recolocar un texto movido). scripts/revision/evaluar_revisor.py mide qué parte detecta y cuántas falsas alarmas da en los planos limpios, con el perfil de cada familia aprendido de sus planos limpios.",
+        "Revisión de los planos de las herramientas comerciales que ya hacen esto (docs/HERRAMIENTAS_COMERCIALES_2026.md) y duda 19 para el tutor."
+      ],
+      "decisiones": [
+        {
+          "decision": "Evaluar con defectos inyectados en planos propios.",
+          "justificacion": "Da una verdad exacta y reproducible sin datos de terceros. Las herramientas comerciales no publican tasas de detección ni de falsas alarmas."
+        },
+        {
+          "decision": "Contar como detectado solo lo nuevo que nombra lo inyectado.",
+          "justificacion": "Así no cuentan como aciertos las incidencias que el plano ya tenía."
+        },
+        {
+          "decision": "No buscar cotas que faltan en hojas sin ninguna cota ni en vistas de conjunto.",
+          "justificacion": "Una ilustración o un plano de conjunto no acota cada circunferencia: señalarlas todas sería ruido. El informe lo dice una vez."
+        },
+        {
+          "decision": "Comprobar las cotas que faltan también contra el modelo 3D.",
+          "justificacion": "En una pieza de revolución, el Ø de un tramo no se ve como circunferencia en el alzado; desde el plano solo, su falta no se puede detectar."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El revisor no encontraba ninguna circunferencia: el punto medio de una curva cerrada no está definido.",
+          "solucion": "Lectura por los segmentos de la curva. Llevó a la corrección de E-072."
+        },
+        {
+          "problema": "Al mover un texto, Inventor puede recolocarlo y el defecto inyectado no llega a producirse.",
+          "solucion": "El inyector mide si el defecto es efectivo; los no efectivos (66) no se cuentan."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Evaluación con 60 planos propios limpios (10 por familia) y 185 copias con un defecto efectivo.",
+          "resultado": "Detectados 160 de 185 (86 %). texto fuera del borde útil: 56/56; textos solapados: 28/29; texto sobre una línea de otra cota: 29/29; cota o nota de un ø quitada: 35/50; primera fila de una serie acercada 5 mm (estilo): 12/21. En los 60 planos limpios: 0 falsas alarmas de cotas que faltan y 0 desviaciones de estilo."
+        },
+        {
+          "prueba": "Revisión de 37 planos humanos de las muestras de Autodesk (uso de investigación; solo agregados).",
+          "resultado": "37 planos (46 hojas, 288 cotas, 316 circunferencias en vistas de pieza; 39 vistas de conjunto sin revisar las cotas que faltan; 16 hojas sin ninguna cota, de ilustración). Sin ninguna incidencia: 20. Planos con posibles cotas que faltan en 15; cruces en 9; textos sobre líneas en 6; textos sobre una vista en 4; textos fuera del borde en 4; solapes en 1. Circunferencias sin acotar: 70; cilindros del modelo sin cota: 120. Sin verdad de referencia, estas cifras no miden aciertos: señalan dónde mirar."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "Python con 5 pruebas nuevas del revisor (57 en total); C# 33/33."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Revisor.cs, Defectos.cs; src/drawing_ai/revision/revisar.py; scripts/revision/",
+        "experiments/revision/evaluacion_v8.md",
+        "docs/HERRAMIENTAS_COMERCIALES_2026.md (revisores de planos)"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

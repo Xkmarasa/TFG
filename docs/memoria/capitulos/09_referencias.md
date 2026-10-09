@@ -53,6 +53,12 @@
 - DraftAid. *FAQ*. https://draftaid.io/faq/ ; entrevista en Xometry Pro: https://xometry.pro/en/articles/ai-draftaid-interview/
 - Hanomi (2026, 26 de septiembre). *AI that learns your drafting standards*. https://www.hanomi.ai/blog/ai-that-learns-your-drafting-standards
 
+**Herramientas comerciales de revisión de planos** (consultadas el 2026-10-09; las cifras son afirmaciones de los fabricantes):
+
+- DEVELOP3D (2025, 22 de octubre). *NexCAD launches AI Checker to eliminate drawing errors*. https://develop3d.com/cad/nexcad-launches-ai-checker-to-eliminate-drawing-errors/
+- CoLab Software. *AutoReview demo: first-pass AI checks for engineering drawings* (actualizado el 2026-07-02). https://www.colabsoftware.com/post/autoreview-demo-first-pass-ai-checks-for-engineering-drawings
+- Dassault Systèmes. *SOLIDWORKS Design Checker Overview* (ayuda de SOLIDWORKS 2025). https://help.solidworks.com/2025/English/swconntutorial/Design_Checker_Overview.htm
+
 **Recursos de la UPV:**
 
 - Biblioteca UPV. *AENORmás — Acceso*. https://upv-es.libguides.com/aenormas/acceso
