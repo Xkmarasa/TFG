@@ -97,7 +97,8 @@ public static class Batch
     /// QA, cierre de las intenciones, guardado del plano y del PDF, y los campos de pieza.json salvo estado y tiempo.</summary>
     public static void Finalizar(DrawingKit kit, string dir, string id, string nombreFamilia, Dictionary<string, object?> info, Action<string> log)
     {
-        // v1.0: colocación global (optimizador de 3DDescomposer) y QA antes de guardar.
+        // Colocación global (Colocador, reparación y resolución de cruces del Medidor; en investigación, también el optimizador
+        // reutilizado si no se pide --sin-optimizador) y control de calidad antes de guardar.
         if (!Opciones.V09) kit.Colocacion = Pipeline.Optimizar(kit, log);
         // QA reutilizado de 3DDescomposer: instrumento de medida del TFG; el producto no lo usa (E-069).
 #if !PRODUCTO

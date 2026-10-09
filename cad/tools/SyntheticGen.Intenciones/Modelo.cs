@@ -10,8 +10,10 @@ namespace SyntheticGen;
 //                          ──► AsignadorVistas     (EN QUÉ vista va cada intención; rechazo o alternativa con motivo)
 //                          ──► Colocador           (DÓNDE: lado, fila y distancia iniciales según la NormaDibujo)
 //                          ──► Inventor            (crea la cota, resuelve las anclas sobre la geometría real)
-//                          ──► optimizador global  (DimensionLayoutOptimizer de 3DDescomposer: resuelve conflictos, §46–47)
-//                          ──► QA                  (DrawingQualityAnalyzer de 3DDescomposer + métricas propias)
+//                          ──► Medidor             (reparación y resolución de cruces midiendo en Inventor, E-068)
+//                          ──► Control             (control de calidad propio del producto, E-069)
+// En la investigación del TFG se pueden usar además el optimizador y el QA reutilizados de 3DDescomposer (Investigacion.cs),
+// que el producto no incluye.
 //
 // Todo lo de este proyecto es PURO (sin Inventor): se prueba con SyntheticGen.Tests sin abrir el CAD.
 // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
