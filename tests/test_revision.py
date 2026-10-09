@@ -3,7 +3,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from drawing_ai.revision.revisar import a_html, campos_vacios, desviaciones_estilo, escala_incoherente, informe  # noqa: E402
+from drawing_ai.revision.revisar import a_html, campos_vacios, desviaciones_estilo, escala_incoherente, indice_html, informe, resumen_carpeta  # noqa: E402
 
 PERFIL = {"Nombre": "Empresa", "Norma": {"PrimeraFilaCm": 1.2, "PasoFilaCm": 0.8, "LadoHorizontales": "Abajo", "LadoVerticales": "Derecha"},
           "TextoRadialHorizontal": True, "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-m)", "RugosidadGeneralRa": 3.2}
@@ -115,3 +115,17 @@ def test_esquema_con_marcas_numeradas():
     svg = esquema_svg(dibujo, marcas)
     assert svg.startswith("<svg") and "viewBox='0 0 42 29.7'" in svg
     assert ">1</text>" in svg and ">2</text>" in svg and "#6a1b9a" in svg and ">40</text>" in svg
+
+
+def test_resumen_e_indice_de_una_carpeta():
+    limpio = informe({"plano": "A", "hojas": [{"hoja": "Hoja:1", "cotas": 3, "estilo": estilo(serie("abajo", [1.2, 2.0, 2.8]))}]}, PERFIL)
+    con_error = informe({"plano": "B", "hojas": [{"hoja": "Hoja:1", "cotas": 3, "estilo": estilo(serie("abajo", [1.2, 2.0, 2.8])),
+                                                   "legibilidad": {"Incidencias": ["Error/solape: El texto de '10' se solapa con el de '20'."]},
+                                                   "sin_acotar": [{"vista": "VIEW1", "diametro_mm": 8, "circunferencias": 4}]}]}, PERFIL)
+    r = resumen_carpeta([limpio, con_error])
+    assert r["planos"] == 2 and r["por_nota"]["Revisar"] == 1 and r["por_nota"]["Sin incidencias"] == 1
+    assert r["tipos"]["errores"] == {"problemas": 1, "planos": 1} and r["tipos"]["sin_acotar"] == {"problemas": 1, "planos": 1}
+    h = indice_html([limpio, con_error])
+    assert h.index("B.html") < h.index("A.html")          # el que hay que revisar, primero
+    assert "posibles cotas que faltan" in h
+

@@ -228,3 +228,45 @@ def a_html(inf: dict) -> str:
     h.append("<p class='sub'>Revisión automática: señala lo que conviene mirar; la decisión es de quien firma el plano.</p>")
     h.append("</main></body></html>")
     return "".join(h)
+
+
+NOTAS = ("Revisar", "Revisar el estilo", "Completar el cajetín", "Con avisos", "Sin incidencias")
+CLASE_NOTA = {"Sin incidencias": "ok", "Con avisos": "ok", "Revisar el estilo": "est", "Completar el cajetín": "est"}
+TIPOS = (("errores", "errores de legibilidad"), ("sin_acotar", "posibles cotas que faltan"), ("escala", "escalas que no son las de las vistas"),
+         ("estilo", "desviaciones del estilo"), ("cajetin", "campos del cajetín sin rellenar"), ("avisos", "avisos (cruces, cotas repetidas…)"))
+
+
+def resumen_carpeta(informes: list[dict]) -> dict:
+    """Resumen de la revisión de una carpeta (E-084): planos por nota, problemas de cada tipo y en cuántos planos aparecen."""
+    por_nota = {n: sum(1 for i in informes if i["resumen"]["nota"] == n) for n in NOTAS}
+    tipos = {}
+    for clave, _ in TIPOS:
+        cuenta = [sum(len(h.get(clave) or []) for h in i["hojas"]) for i in informes]
+        tipos[clave] = {"problemas": sum(cuenta), "planos": sum(1 for c in cuenta if c)}
+    return {"planos": len(informes), "por_nota": por_nota, "tipos": tipos}
+
+
+def indice_html(informes: list[dict]) -> str:
+    """Índice de la revisión de una carpeta: resumen y planos ordenados de más a menos grave, con enlace a su informe."""
+    e = lambda v: html.escape(str(v))
+    r = resumen_carpeta(informes)
+    orden = sorted(informes, key=lambda i: (NOTAS.index(i["resumen"]["nota"]) if i["resumen"]["nota"] in NOTAS else 0,
+                                            -i["resumen"]["graves"], -i["resumen"]["estilo"], i["plano"] or ""))
+    h = ["<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
+         f"<title>Revisión de planos</title><style>{CSS} table{{border-collapse:collapse;width:100%}}td,th{{padding:6px;border-bottom:1px solid #dde;text-align:left}}"
+         ".tarjetas{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.tarjeta{background:#fff;border:1px solid #dde;border-radius:10px;padding:10px 14px;min-width:150px}"
+         ".cifra{font-size:24px;font-weight:700}</style></head><body><main>",
+         f"<h1>Revisión de {r['planos']} planos</h1>",
+         "<div class='tarjetas'>" + "".join(
+             f"<div class='tarjeta'><div class='cifra'>{r['por_nota'][n]}</div><span class='nota {CLASE_NOTA.get(n, 'rev')}'>{e(n)}</span></div>"
+             for n in NOTAS if r["por_nota"][n]) + "</div>",
+         "<h2>Problemas encontrados</h2><table><tr><th>Tipo</th><th>Problemas</th><th>Planos</th></tr>" + "".join(
+             f"<tr><td>{e(t)}</td><td>{r['tipos'][k]['problemas']}</td><td>{r['tipos'][k]['planos']}</td></tr>" for k, t in TIPOS) + "</table>",
+         "<h2>Planos</h2><table><tr><th>Plano</th><th>Nota</th><th>Errores y cotas que faltan</th><th>Estilo</th><th>Cajetín</th><th>Avisos</th></tr>"]
+    for inf in orden:
+        s = inf["resumen"]
+        h.append(f"<tr><td><a href='{e(inf['plano'])}.html'>{e(inf['plano'])}</a></td>"
+                 f"<td><span class='nota {CLASE_NOTA.get(s['nota'], 'rev')}'>{e(s['nota'])}</span></td>"
+                 f"<td>{s['graves']}</td><td>{s['estilo']}</td><td>{s.get('cajetin', 0)}</td><td>{s['avisos']}</td></tr>")
+    h.append("</table><p class='sub'>Revisión automática: señala lo que conviene mirar; la decisión es de quien firma el plano.</p></main></body></html>")
+    return "".join(h)

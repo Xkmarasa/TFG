@@ -4942,6 +4942,39 @@
         "docs/producto/GUIA_DE_USO.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-084",
+      "fecha": "2026-10-09",
+      "titulo": "Índice de la revisión de una carpeta con resumen y planos ordenados por gravedad (V8)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Con «Revisar carpeta» (E-079) una empresa puede revisar cientos de planos de una vez. El índice era una lista de planos en el orden de los archivos, sin ninguna cifra de conjunto.",
+      "pasos": [
+        "drawing_ai.revision: resumen_carpeta (planos por nota; por tipo de problema, cuántos hay y en cuántos planos) e indice_html (resumen, tabla por tipo y planos ordenados por nota y por número de problemas graves).",
+        "informe_revision.py escribe el índice con ellos y además resumen.json."
+      ],
+      "decisiones": [
+        {
+          "decision": "Ordenar por gravedad y no por nombre.",
+          "justificacion": "Quien revisa una carpeta empieza por los planos que hay que revisar; los que están bien quedan al final."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Índice de las 120 copias con escala equivocada o campo del cajetín vacío (E-078).",
+          "resultado": "120 planos: 63 «Revisar», 3 con avisos y 54 sin incidencias (sin perfil, el campo vacío no se juzga); 60 escalas que no son las de las vistas, en 60 planos, y 8 errores de legibilidad en 6."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "Python 66 (1 nueva: resumen y orden del índice)."
+        }
+      ],
+      "referencias": [
+        "src/drawing_ai/revision/revisar.py (resumen_carpeta, indice_html)",
+        "scripts/revision/informe_revision.py"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

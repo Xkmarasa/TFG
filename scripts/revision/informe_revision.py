@@ -10,14 +10,13 @@ aparta de su estilo. Escribe un HTML y un JSON por plano y un índice.
 """
 import argparse
 import glob
-import html
 import json
 import os
 import sys
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(RAIZ, "src"))
-from drawing_ai.revision.revisar import CSS, a_html, informe  # noqa: E402
+from drawing_ai.revision.revisar import a_html, indice_html, informe, resumen_carpeta  # noqa: E402
 
 
 def main() -> int:
@@ -38,16 +37,9 @@ def main() -> int:
         with open(base + ".json", "w", encoding="utf-8", newline="\n") as fh:
             json.dump(inf, fh, ensure_ascii=False, indent=1)
         filas.append(inf)
-    e = lambda v: html.escape(str(v))
-    indice = ["<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
-              f"<title>Revisión de planos</title><style>{CSS} table{{border-collapse:collapse;width:100%}}td,th{{padding:6px;border-bottom:1px solid #dde}}</style></head><body><main>",
-              f"<h1>Revisión de {len(filas)} planos</h1><table><tr><th>Plano</th><th>Nota</th><th>Errores y cotas que faltan</th><th>Estilo</th><th>Cajetín</th><th>Avisos</th></tr>"]
-    for inf in filas:
-        r = inf["resumen"]
-        indice.append(f"<tr><td><a href='{e(inf['plano'])}.html'>{e(inf['plano'])}</a></td><td>{e(r['nota'])}</td>"
-                      f"<td>{r['graves']}</td><td>{r['estilo']}</td><td>{r.get('cajetin', 0)}</td><td>{r['avisos']}</td></tr>")
-    indice.append("</table></main></body></html>")
-    open(os.path.join(salida, "index.html"), "w", encoding="utf-8", newline="\n").write("".join(indice))
+    open(os.path.join(salida, "index.html"), "w", encoding="utf-8", newline="\n").write(indice_html(filas))
+    with open(os.path.join(salida, "resumen.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(resumen_carpeta(filas), fh, ensure_ascii=False, indent=1)
     revisar = sum(1 for x in filas if x["resumen"]["nota"].startswith("Revisar"))
     print(f"{len(filas)} informes de revisión en {salida}: {revisar} planos a revisar")
     return 0
