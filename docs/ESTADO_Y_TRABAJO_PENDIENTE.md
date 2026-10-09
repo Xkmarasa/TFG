@@ -249,7 +249,15 @@ Pendiente:
 
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
-## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-09, noche)
+
+**Cómo continuar en la próxima sesión** (todo lo anterior está subido; bitácora hasta E-084):
+
+1. **E-085, segunda pasada de la reparación** (`experiments/pendiente/LEEME.md`): aplicar el parche y hacer el A/B completo en modo producto, con las mismas semillas, de las 280 piezas. Corrige el solape del Ø20 H7 con el Ø180 en 2 de 8 bridas (88 → 98 en las dos). Se paró a mitad del A/B; no está en el código.
+2. **E-086, hoja de validación del revisor con planos reales** (mismo LEEME): terminar el script de consola y las pruebas del borrador. Es la herramienta para medir el revisor en el piloto (A10, A11).
+3. Después, por valor para la venta: el lado de las series en bridas, casquillos y escuadras (V3); los cruces que quedan en los ejes (Ø del corte frente a la serie de longitudes); V5 y el modo chapa, en cuanto el tutor responda a las dudas 4, 5 y 19.
+4. Antes de lanzar lotes largos, reiniciar Inventor: hoy, con el mismo Inventor abierto todo el día, la revisión de los 37 planos de Autodesk tardó unas 2 h (40 min en E-074).
+5. Al editar código desde la consola, cuidado con las barras invertidas: un `\b` acabó como byte de retroceso en una expresión regular (E-078). Usar las herramientas de edición y comprobar los bytes de control con Python.
 
 **Actualización del 2026-10-09 (E-084):**
 

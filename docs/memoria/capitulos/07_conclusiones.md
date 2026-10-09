@@ -1,6 +1,6 @@
 # Conclusiones
 
-[PENDIENTE: redactar las conclusiones finales cuando terminen los modelos de aprendizaje automático y la evaluación frente a planos de referencia. Estas son las **conclusiones parciales** a 2026-09-30.]
+[PENDIENTE: redactar las conclusiones finales cuando terminen los modelos de aprendizaje automático y la evaluación frente a planos de referencia. Estas son las **conclusiones parciales** a 2026-10-09.]
 
 ## Conclusiones parciales
 
@@ -48,6 +48,12 @@ Lo que falta en las reglas es concreto y abordable: entrecaras, chaveteros inter
     - Un clasificador de caras entrenado con las cinco familias reaprende el generador: es casi perfecto por piezas y generaliza poco a una familia que no ha visto.
     - Añadir a las familias elementos de otras no lo arregla.
     - Las piezas genéricas sí: sin ver ninguna familia, el modelo reconoce los elementos de las cinco con un F1 medio de 0,86, frente a 0,71 (E-053 a E-055).
+
+13. **Leer la pieza del cliente es tan necesario como acotarla.** El generador solo sirve fuera del laboratorio si obtiene los parámetros de la familia de la geometría de una pieza ajena. Con lectores por reglas para las cinco familias y la detección de la familia por el volumen, en las piezas sintéticas el plano hecho a partir de la lectura sale igual que el de la pieza generada, y en piezas reales de Precious Plastic se reconocen por completo 20 de 119 (E-051 a E-062). Lo que no encaja se informa, en lugar de inventarse.
+
+14. **Un revisor de planos se puede evaluar con una verdad exacta.** Inyectando defectos conocidos en planos propios, el revisor detecta 344 de 353 de ocho tipos (97 %), sin falsas alarmas en 60 planos limpios (E-073 a E-078). Lo decisivo fue unir cada cota al elemento del modelo que mide: la comprobación por valores no veía la falta de un Ø si otro elemento tenía el mismo valor. Con planos de otras empresas aparecen recursos que un generador propio no usa (tablas de taladros, cotas por coordenadas, pulgadas) y que hay que leer antes de juzgar (E-080). Falta medirlo con planos de una empresa.
+
+15. **Sustituir código reutilizado exige el mismo rigor que cualquier mejora.** La colocación, el control de calidad y la geometría de la hoja se reescribieron con código propio y se compararon con el reutilizado con las mismas semillas y el mismo instrumento: la colocación propia sube la media de 97,2 a 99,3 sin empeorar ningún plano (E-067 a E-069). Al hacerlo aparecieron dos fallos de medida que también tenía el código reutilizado: anclajes de las cotas mal leídos y circunferencias que no se veían como obstáculo (E-068, E-072).
 
 ## Relación con los estudios cursados
 
