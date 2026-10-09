@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-073 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-074 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -247,6 +247,11 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-09 (E-074):**
+
+- **Revisor (V8) con cada cota unida al cilindro que mide:** detecta los Ø que faltan aunque otro elemento tenga el mismo valor, y las cotas que sobran (dos cotas sobre el mismo cilindro o la misma circunferencia de centros). Detecta 224 de 233 defectos inyectados (96 %); en 60 planos limpios, 0 falsas alarmas de cotas que faltan, 0 de cotas repetidas y 0 desviaciones de estilo.
+- Sonda: `SyntheticGen --asociar <plano.idw>`.
 
 **Actualización del 2026-10-09 (E-072, E-073):**
 

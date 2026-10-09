@@ -114,9 +114,7 @@ public static class Revisor
         // Cilindros de la pieza sin cota (E-073): lo que el plano no deja ver como circunferencia (el Ø de un tramo de eje en
         // el alzado). Solo se informan los que no salen ya como circunferencia sin acotar.
         var vistos = sinAcotar.Select(x => (double)((dynamic)x).diametro_mm).ToList();
-        var cilindros = (sinCotas ? new List<(double D, bool Completo)>() : Cilindros(hoja)).Where(c => !Cubierto(c.D, valores) && !(!c.Completo && valores.Lineales.Any(x => Math.Abs(x - c.D) <= Tol(c.D))))
-            .Where(c => !vistos.Any(d => Math.Abs(d - c.D) <= Tol(c.D)))
-            .Select(c => new { diametro_mm = c.D, completo = c.Completo }).ToList();
+        var (cilindros, repetidas, asociadas) = sinCotas ? (new List<object>(), new List<object>(), 0) : PorAsociacion(hoja, dims, valores, vistos);
         return new
         {
             hoja = nombre,
@@ -127,6 +125,8 @@ public static class Revisor
             legibilidad,
             sin_acotar = sinAcotar,
             cilindros_sin_cota = cilindros,
+            cotas_repetidas = repetidas,
+            cotas_asociadas = asociadas,
             valores = new { diametros = valores.Diametros.Select(x => Math.Round(x, 3)).Distinct().OrderBy(x => x), roscas = valores.Roscas.Select(x => Math.Round(x, 3)).Distinct(), chaflanes = valores.Chaflanes.Distinct() },
             estilo = EstiloPlano.Estilo(doc, hoja),
         };
@@ -160,42 +160,100 @@ public static class Revisor
         return l;
     }
 
-    /// <summary>Valores que definen diámetros en la hoja (y los de las cotas lineales, para los cilindros parciales).</summary>
-    sealed record ValoresHoja(List<double> Diametros, List<double> Roscas, List<double> Chaflanes, List<double> Lineales);
+    static readonly Regex ReVeces = new(@"^\s*(\d+)\s*[x×]\s", RegexOptions.Compiled);
 
     /// <summary>
-    /// Ø (mm) de las caras cilíndricas de las piezas que representan las vistas de la hoja, y si el cilindro es completo
-    /// (alguna de sus aristas es una circunferencia entera: un taladro, un tramo de eje) o parcial (el extremo de un coliso,
-    /// un redondeo de arista recta). Un cilindro parcial queda también definido por una cota lineal de su anchura o por su
-    /// radio. Los conjuntos no se revisan así.
+    /// Cilindros completos de la pieza sin cota, por asociación (E-074). Cada cota o nota que define un Ø (cota de Ø o de
+    /// radio, lineal con Ø o M, nota de taladro) se une, por sus intenciones, al cilindro del modelo que mide; un «N×» cubre
+    /// además otros N − 1 cilindros de ese Ø. Así se ve la falta de un Ø aunque otro cilindro igual sí esté acotado. Lo que
+    /// no se puede asociar (una vista de corte, una tabla) cubre por su valor, como antes. Dos cotas o notas unidas al mismo
+    /// cilindro son una cota repetida (UNE-EN ISO 129-1: cada medida, una sola vez).
     /// </summary>
-    static List<(double D, bool Completo)> Cilindros(Sheet hoja)
+    static (List<object> SinCota, List<object> Repetidas, int Asociadas) PorAsociacion(Sheet hoja, List<GeneralDimension> dims, ValoresHoja valores, List<double> vistos)
     {
-        var l = new List<(double D, bool Completo)>();
-        var piezas = new HashSet<string>();
-        foreach (DrawingView v in hoja.DrawingViews)
+        var asoc = Asociacion.De(hoja);
+        var completos = asoc.Completos.Where(c => c.D >= MinimoMm).ToList();
+        if (completos.Count == 0) return (new(), new(), 0);   // sin modelo legible: queda la comprobación de las circunferencias
+        var medidos = new Dictionary<Asociacion.Cilindro, int>();
+        var bolsa = new Dictionary<double, int>();          // cilindros que cubre un «N×» además del señalado, por Ø
+        var porValor = new ValoresHoja(new(), new(), new(valores.Chaflanes), new());
+        var asociadas = 0;
+        bool Encaja(Asociacion.Cilindro c, double valor, bool rosca) =>
+            rosca ? c.D >= 0.7 * valor - 0.05 && c.D <= valor + Tol(valor) : Math.Abs(c.D - valor) <= Tol(valor);
+        void Contar(IEnumerable<Asociacion.Cilindro> cs, double valor, bool rosca, int veces)
         {
-            PartDocument? p = null;
-            try { p = v.ReferencedDocumentDescriptor.ReferencedDocument as PartDocument; } catch { }
-            if (p == null || !piezas.Add(p.FullFileName)) continue;
+            var mios = cs.Where(c => Encaja(c, valor, rosca)).Distinct().ToList();
+            if (mios.Count == 0)
+            {
+                (rosca ? porValor.Roscas : porValor.Diametros).Add(valor);   // no se pudo asociar: cubre por su valor
+                return;
+            }
+            asociadas++;
+            foreach (var c in mios) medidos[c] = medidos.GetValueOrDefault(c) + 1;
+            if (veces > 1) bolsa[mios[0].D] = bolsa.GetValueOrDefault(mios[0].D) + veces - 1;
+        }
+        int Veces(string t) => ReVeces.Match(t) is { Success: true } m ? int.Parse(m.Groups[1].Value) : 1;
+        void DeTexto(string t, HashSet<Asociacion.Cilindro> cs)
+        {
+            foreach (Match m in ReDiametro.Matches(t)) Contar(cs, Num(m.Groups[1].Value), false, Veces(t));
+            foreach (Match m in ReRosca.Matches(t)) Contar(cs, Num(m.Groups[1].Value), true, Veces(t));
+            foreach (Match m in ReRadio.Matches(t)) Contar(cs, 2 * Num(m.Groups[1].Value), false, Veces(t));
+        }
+        foreach (var d in dims)
+        {
             try
             {
-                foreach (SurfaceBody b in p.ComponentDefinition.SurfaceBodies)
-                    foreach (Face f in b.Faces)
-                        try
-                        {
-                            if (f.SurfaceType != SurfaceTypeEnum.kCylinderSurface) continue;
-                            var d = Math.Round(2 * ((Cylinder)f.Geometry).Radius * 10, 2);
-                            if (d < MinimoMm) continue;
-                            var completo = f.Edges.Cast<Edge>().Any(e => { try { return e.GeometryType == CurveTypeEnum.kCircleCurve; } catch { return false; } });
-                            l.Add((d, completo));
-                        }
-                        catch { }
+                var t = d.Text.Text ?? "";
+                var mm = d.ModelValue * 10;
+                switch (d)
+                {
+                    case DiameterGeneralDimension: Contar(asoc.DeCota(d), mm, false, Veces(t)); break;
+                    case RadiusGeneralDimension: Contar(asoc.DeCota(d), 2 * mm, false, Veces(t)); break;
+                    case LinearGeneralDimension when Regex.IsMatch(t, @"^\s*(\d+\s*[x×]\s*)?[nØø⌀]"): Contar(asoc.DeCota(d), mm, false, Veces(t)); break;
+                    case LinearGeneralDimension when Regex.IsMatch(t, @"^\s*(\d+\s*[x×]\s*)?M\d"): Contar(asoc.DeCota(d), mm, true, Veces(t)); break;
+                }
             }
             catch { }
         }
-        return l.GroupBy(c => c.D).Select(g => (g.Key, g.Any(c => c.Completo))).ToList();
+        foreach (LeaderNote n in hoja.DrawingNotes.LeaderNotes) try { DeTexto(n.Text, asoc.DeNota(n)); } catch { }
+        try { foreach (dynamic n in hoja.DrawingNotes.HoleThreadNotes) try { DeTexto((string)n.Text, asoc.DeNota(n)); } catch { } } catch { }
+        // Sin asociación posible: notas generales y tablas de taladros cubren por valor.
+        foreach (GeneralNote n in hoja.DrawingNotes.GeneralNotes)
+            try { foreach (Match m in ReDiametro.Matches(n.Text)) porValor.Diametros.Add(Num(m.Groups[1].Value)); foreach (Match m in ReRosca.Matches(n.Text)) porValor.Roscas.Add(Num(m.Groups[1].Value)); } catch { }
+        try
+        {
+            foreach (dynamic tabla in hoja.CustomTables)
+                foreach (dynamic fila in tabla.Rows)
+                    for (var j = 1; j <= (int)tabla.Columns.Count; j++)
+                        try
+                        {
+                            var t = (string)fila[j].Value;
+                            foreach (Match m in ReDiametro.Matches(t)) porValor.Diametros.Add(Num(m.Groups[1].Value));
+                            foreach (Match m in ReRosca.Matches(t)) porValor.Roscas.Add(Num(m.Groups[1].Value));
+                        }
+                        catch { }
+        }
+        catch { }
+        // Ningún elemento asociado (p. ej., intenciones que no llegan al modelo): no se puede saber nada más que por valor.
+        if (asociadas == 0) porValor = valores;
+        var sinCota = new List<object>();
+        foreach (var c in completos.OrderBy(c => c.D))
+        {
+            if (medidos.ContainsKey(c)) continue;
+            if (bolsa.TryGetValue(c.D, out var k) && k > 0) { bolsa[c.D] = k - 1; continue; }
+            if (Cubierto(c.D, porValor)) continue;
+            if (vistos.Any(d => Math.Abs(d - c.D) <= Tol(c.D))) continue;   // ya sale como circunferencia sin acotar
+            sinCota.Add(new { diametro_mm = c.D, completo = true });
+        }
+        var repetidas = medidos.Where(kv => kv.Value > 1).Select(kv => (object)new { diametro_mm = kv.Key.D, veces = kv.Value }).ToList();
+        // Cotas repetidas sobre una misma línea de centros circular (el Ø de la circunferencia de taladros de una brida).
+        foreach (var g in dims.Select(d => (d, k: Asociacion.LineaDeCentros(d))).Where(x => x.k != null).GroupBy(x => x.k).Where(g => g.Count() > 1))
+            try { repetidas.Add(new { diametro_mm = Math.Round(g.First().d.ModelValue * 10, 2), veces = g.Count() }); } catch { }
+        return (sinCota, repetidas, asociadas);
     }
+
+    /// <summary>Valores que definen diámetros en la hoja (y los de las cotas lineales, para los cilindros parciales).</summary>
+    sealed record ValoresHoja(List<double> Diametros, List<double> Roscas, List<double> Chaflanes, List<double> Lineales);
 
     static readonly Regex ReDiametro = new(@"(?<![A-Za-z])[nØø⌀]\s?(\d+(?:[.,]\d+)?)", RegexOptions.Compiled);
     static readonly Regex ReRosca = new(@"(?<![A-Za-z])M\s?(\d+(?:[.,]\d+)?)", RegexOptions.Compiled);

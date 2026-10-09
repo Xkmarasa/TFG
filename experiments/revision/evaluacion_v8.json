@@ -1,24 +1,27 @@
 {
  "tot": {
   "falta_diametro": 50,
-  "texto_sobre_linea": 29,
-  "fuera_de_hoja": 56,
-  "solape": 29,
+  "texto_sobre_linea": 35,
+  "fuera_de_hoja": 55,
+  "solape": 33,
+  "cota_repetida": 39,
   "primera_fila": 21
  },
  "det": {
-  "falta_diametro": 35,
-  "texto_sobre_linea": 29,
-  "fuera_de_hoja": 56,
-  "solape": 28,
+  "falta_diametro": 50,
+  "texto_sobre_linea": 35,
+  "fuera_de_hoja": 55,
+  "solape": 33,
+  "cota_repetida": 39,
   "primera_fila": 12
  },
  "no_efectivos": {
-  "solape": 31,
-  "texto_sobre_linea": 31,
-  "fuera_de_hoja": 4
+  "solape": 27,
+  "texto_sobre_linea": 25,
+  "fuera_de_hoja": 5
  },
  "fp_cobertura": 0,
+ "fp_repetidas": 0,
  "fp_estilo": 0,
  "errores_limpios": 3,
  "n": 60,
@@ -33,26 +36,6 @@
    "ESC-S-0006__primera_fila",
    "ESC-S-0008__primera_fila",
    "ESC-S-0009__primera_fila"
-  ],
-  "falta_diametro": [
-   "EJE-S-0002__falta_diametro",
-   "EJE-S-0004__falta_diametro",
-   "EJE-S-0005__falta_diametro",
-   "EJE-S-0008__falta_diametro",
-   "EJE-S-0009__falta_diametro",
-   "ESC-S-0001__falta_diametro",
-   "ESC-S-0002__falta_diametro",
-   "ESC-S-0003__falta_diametro",
-   "ESC-S-0004__falta_diametro",
-   "ESC-S-0005__falta_diametro",
-   "ESC-S-0006__falta_diametro",
-   "ESC-S-0007__falta_diametro",
-   "ESC-S-0008__falta_diametro",
-   "ESC-S-0009__falta_diametro",
-   "ESC-S-0010__falta_diametro"
-  ],
-  "solape": [
-   "ESC-S-0002__solape"
   ]
  }
 }

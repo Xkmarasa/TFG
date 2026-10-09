@@ -58,3 +58,12 @@ def test_hoja_sin_cotas_un_solo_aviso():
                                      "sin_acotar": [], "cilindros_sin_cota": [], "estilo": estilo([])}]}
     inf = informe(rev, None)
     assert inf["resumen"]["nota"] == "Con avisos" and inf["hojas"][0]["avisos"][0].startswith("La hoja no tiene ninguna cota")
+
+
+def test_cilindros_sin_cota_y_cotas_repetidas():
+    rev = {"plano": "P4", "hojas": [{"hoja": "1", "cotas": 6, "legibilidad": {"Incidencias": []}, "sin_acotar": [],
+                                     "cilindros_sin_cota": [{"diametro_mm": 12.0, "completo": True}],
+                                     "cotas_repetidas": [{"diametro_mm": 17.0, "veces": 2}], "estilo": estilo([])}]}
+    h = informe(rev, None)["hojas"][0]
+    assert h["sin_acotar"] == ["Cilindro de Ø 12 mm de la pieza sin cota ni nota que lo defina en el plano."]
+    assert h["avisos"][0].startswith("Cota repetida: el Ø 17 mm") and "2 veces" in h["avisos"][0]

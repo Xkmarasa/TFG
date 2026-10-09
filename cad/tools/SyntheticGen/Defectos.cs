@@ -15,13 +15,14 @@ namespace SyntheticGen;
 ///  · texto_sobre_linea: el texto de una cota se pone sobre una línea auxiliar de otra;
 ///  · fuera_de_hoja: el texto de una cota se saca del borde útil;
 ///  · solape: el texto de una cota se pone encima del de otra;
-///  · primera_fila: las cotas horizontales de debajo de la vista principal se acercan 5 mm a ella (desviación de estilo).
+///  · primera_fila: las cotas horizontales de debajo de la vista principal se acercan 5 mm a ella (desviación de estilo);
+///  · cota_repetida: una cota de Ø se duplica en otra posición, sobre el mismo elemento (una cota que sobra, E-074).
 /// Escribe defectos.json con la verdad de cada copia. Uso: SyntheticGen --inyectar-defectos &lt;carpeta&gt; &lt;salida&gt; [semilla]
 /// </summary>
 public static class Defectos
 {
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
-    static readonly string[] Tipos = { "falta_diametro", "texto_sobre_linea", "fuera_de_hoja", "solape", "primera_fila" };
+    static readonly string[] Tipos = { "falta_diametro", "texto_sobre_linea", "fuera_de_hoja", "solape", "primera_fila", "cota_repetida" };
     static readonly Regex ReDiametro = new(@"(?<![A-Za-z])[nØø⌀]\s?(\d+(?:[.,]\d+)?)");
 
     public static void Run(Application app, string root, string salida, int semilla, Action<string> log)
@@ -133,6 +134,22 @@ public static class Defectos
                 var o = b.Text.Origin;
                 a.Text.Origin = P(o.X + 0.15, o.Y + 0.05);
                 return new() { ["cota"] = Etiqueta(a), ["sobre"] = Etiqueta(b) };
+            }
+            case "cota_repetida":
+            {
+                var gd = hoja.DrawingDimensions.GeneralDimensions;
+                var cands = dims.Where(d => d is DiameterGeneralDimension || (d is LinearGeneralDimension && Regex.IsMatch(Etiqueta(d), @"^\s*[nØø⌀]"))).ToList();
+                if (cands.Count == 0) return null;
+                var d = Uno(cands);
+                var o = d.Text.Origin;
+                GeneralDimension? nueva = d switch
+                {
+                    DiameterGeneralDimension dia => (GeneralDimension)gd.AddDiameter(P(o.X + 1.5, o.Y + 1.5), dia.Intent),
+                    LinearGeneralDimension lin => (GeneralDimension)gd.AddLinear(P(o.X + 1.2, o.Y + 1.2), lin.IntentOne, lin.IntentTwo, lin.DimensionType),
+                    _ => null,
+                };
+                if (nueva == null) return null;
+                return new() { ["valor_mm"] = Math.Round(d.ModelValue * 10, 3), ["cota"] = Etiqueta(d) };
             }
             case "primera_fila":
             {

@@ -4446,6 +4446,59 @@
         "docs/HERRAMIENTAS_COMERCIALES_2026.md (revisores de planos)"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-074",
+      "fecha": "2026-10-09",
+      "titulo": "Revisor: cada cota asociada al cilindro del modelo que mide (cotas que faltan y cotas que sobran)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "En E-073, casi todos los Ø quitados que el revisor no detectaba seguían en el plano con el mismo valor (dos tramos de eje iguales, una nota de taladros por ala): una comprobación por valores no sabe a qué cara se refiere cada cota. El plan comercial pide además señalar las cotas que sobran.",
+      "pasos": [
+        "Asociacion.cs: cada cota o nota que define un Ø (cota de Ø o de radio, lineal con Ø o M, nota de taladro) se une, por sus intenciones (curva del dibujo → arista o cara del modelo), al cilindro que mide. Un cilindro se identifica por su eje, su radio y su tramo a lo largo del eje; las caras de un cilindro partido por un chavetero se funden, y también un tramo cortado por una ranura.",
+        "Un «N×» cubre además otros N − 1 cilindros de ese Ø. Lo que no se puede asociar (una vista de corte, una tabla, una nota general) cubre por su valor, como antes.",
+        "Cotas repetidas: dos cotas o notas unidas al mismo cilindro, o a la misma línea de centros circular (el Ø de la circunferencia de taladros de una brida).",
+        "El inyector añade un sexto defecto (una cota de Ø duplicada) y la evaluación copia las piezas junto a los planos: sin ellas Inventor no siempre encuentra el modelo y la comprobación contra él no se hace.",
+        "Sonda SyntheticGen --asociar <plano.idw>: qué cilindros mide cada cota y nota."
+      ],
+      "decisiones": [
+        {
+          "decision": "Contar solo las cotas que definen un Ø.",
+          "justificacion": "Una cota de longitud también llega al cilindro (por la arista entre el tramo y su cara frontal), pero no define su Ø."
+        },
+        {
+          "decision": "Fundir los tramos cortados por una ranura.",
+          "justificacion": "Un delineante acota el tramo una vez aunque la ranura lo parta en dos caras; sin fundirlos aparecían falsas alarmas en los ejes con garganta."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Dos tramos de un eje con el mismo Ø compartían la clave eje + radio y salían como una cota repetida.",
+          "solucion": "La identidad del cilindro incluye su tramo a lo largo del eje."
+        },
+        {
+          "problema": "Al abrir un dibujo en invisible, Inventor no carga el modelo hasta que se leen las curvas de sus vistas (ModelGeometry falla y ReferencedDocument es null).",
+          "solucion": "Se fuerza esa lectura antes de asociar."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Evaluación con 60 planos propios limpios y 233 copias con un defecto efectivo (seis tipos).",
+          "resultado": "Detectados 224 de 233 (96 %). cota o nota de un ø quitada: 50/50; cota de ø duplicada (cota que sobra): 39/39; texto sobre una línea de otra cota: 35/35; texto fuera del borde útil: 55/55; textos solapados: 33/33; primera fila de una serie acercada 5 mm (estilo): 12/21. En los limpios: 0 falsas alarmas de cotas que faltan, 0 de cotas repetidas y 0 desviaciones de estilo."
+        },
+        {
+          "prueba": "Revisión de 37 planos humanos de las muestras de Autodesk (investigación; solo agregados).",
+          "resultado": "37 planos (46 hojas, 288 cotas, 316 circunferencias en vistas de pieza; 39 vistas de conjunto sin revisar las cotas que faltan; 16 hojas sin ninguna cota, de ilustración). Sin ninguna incidencia: 20. Planos con posibles cotas que faltan en 15; cruces en 9; textos sobre líneas en 6; textos sobre una vista en 4; textos fuera del borde en 4; solapes en 1. Circunferencias sin acotar: 70; cilindros del modelo sin cota: 79. Sin verdad de referencia, estas cifras no miden aciertos: señalan dónde mirar."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "Python con 1 prueba nueva del revisor; C# 33/33."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Asociacion.cs, Revisor.cs (PorAsociacion), Defectos.cs (cota_repetida)",
+        "experiments/revision/evaluacion_v8.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

@@ -287,4 +287,6 @@ El revisor trabaja con planos que ya existen, hechos por una persona o por el ge
 
 Funciona desde la consola y desde el complemento («Revisar plano»).
 
+**Cada cota, unida a lo que mide (E-074).** Una comprobación por valores no ve la falta de un Ø si otro elemento tiene el mismo valor: dos tramos de eje iguales, o una nota de taladros en cada ala de una escuadra. Por eso cada cota o nota que define un Ø se une, a través de sus intenciones, al cilindro del modelo que mide. Un cilindro se identifica por su eje, su radio y su tramo a lo largo del eje; las caras de un tramo partido por un chavetero o cortado por una ranura cuentan como uno. Así el revisor señala también las **cotas que sobran**: dos cotas unidas al mismo cilindro, o a la misma circunferencia de centros.
+
 **Un hallazgo al construirlo (E-072).** El revisor no encontraba ninguna circunferencia: en una curva cerrada, Inventor no define su punto medio, y la lectura por puntos de la curva la perdía entera. El lector de obstáculos de las vistas tenía el mismo fallo, y también el lector reutilizado de 3DDescomposer. Así, ni la colocación ni ningún control veían un texto encima de un taladro o de un contorno circular. Ahora las curvas se leen por sus segmentos visibles. Los resultados de los dos cambios están en el capítulo 6.

@@ -574,6 +574,20 @@ Los fallos tienen dos causas conocidas:
 
 En 37 planos hechos por personas (muestras de Autodesk, solo para el TFG), el revisor no encuentra nada en 20; en el resto señala sobre todo posibles cotas que faltan, cruces, textos sobre líneas. Sin una verdad de referencia, esas cifras indican dónde mirar, no aciertos. [PENDIENTE: revisar una muestra a mano.] Parte de lo que señala en esos planos se debe a que algunos están en pulgadas, y sus notas en pulgadas aún no se interpretan.
 
+**Con cada cota unida a lo que mide (E-074)**, sobre las mismas familias y con un sexto defecto (una cota de Ø duplicada); se descartaron 57 copias en las que el defecto no llegó a producirse:
+
+| Defecto inyectado | Copias | Detectados | Tasa |
+|---|---|---|---|
+| Cota o nota de un Ø quitada | 50 | 50 | 100 % |
+| Cota de Ø duplicada (cota que sobra) | 39 | 39 | 100 % |
+| Texto sobre una línea de otra cota | 35 | 35 | 100 % |
+| Texto fuera del borde útil | 55 | 55 | 100 % |
+| Textos solapados | 33 | 33 | 100 % |
+| Primera fila de una serie acercada 5 mm (estilo) | 21 | 12 | 57 % |
+| **Total** | **233** | **224** | **96 %** |
+
+En los 60 planos limpios hubo 0 falsas alarmas de cotas que faltan, 0 de cotas repetidas y 0 desviaciones de estilo. Los Ø quitados que antes no se detectaban por tener otro igual en el plano se detectan ya casi todos. Siguen fallando las primeras filas de casquillos y escuadras, por el límite del inyector explicado antes.
+
 ## Incidencias de los validadores
 
 La comparación A/B reveló que el analizador reutilizado produce **falsos positivos**. Se verificaron por separado antes de descartarlos:

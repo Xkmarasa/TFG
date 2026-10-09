@@ -69,6 +69,8 @@ def informe(revision: dict, perfil: dict | None = None) -> dict:
                       + (f" ({s['circunferencias']} iguales)" if s.get("circunferencias", 1) > 1 else "") + "."
                       for s in h.get("sin_acotar") or []]
         sin_acotar += [f"Cilindro de Ø {_n(c['diametro_mm'], None)} mm de la pieza sin cota ni nota que lo defina en el plano." for c in h.get("cilindros_sin_cota") or []]
+        avisos += [f"Cota repetida: el Ø {_n(c['diametro_mm'], None)} mm del mismo cilindro está acotado {c['veces']} veces (UNE-EN ISO 129-1: cada medida, una sola vez)."
+                   for c in h.get("cotas_repetidas") or []]
         estilo = desviaciones_estilo(h.get("estilo") or {}, perfil) if perfil else []
         if h.get("sin_cotas"):
             avisos.insert(0, "La hoja no tiene ninguna cota: no es un plano de fabricación acotado y no se buscan las cotas que faltan.")
