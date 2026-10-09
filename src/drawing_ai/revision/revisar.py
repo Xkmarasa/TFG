@@ -75,7 +75,7 @@ def informe(revision: dict, perfil: dict | None = None) -> dict:
         if h.get("sin_cotas"):
             avisos.insert(0, "La hoja no tiene ninguna cota: no es un plano de fabricación acotado y no se buscan las cotas que faltan.")
         hojas.append({"hoja": h.get("hoja"), "cotas": h.get("cotas"), "errores": errores, "avisos": avisos,
-                      "sin_acotar": sin_acotar, "estilo": estilo})
+                      "sin_acotar": sin_acotar, "estilo": estilo, "marcas": h.get("marcas") or [], "dibujo": h.get("dibujo")})
     graves = sum(len(x["errores"]) + len(x["sin_acotar"]) for x in hojas)
     estilo = sum(len(x["estilo"]) for x in hojas)
     avisos = sum(len(x["avisos"]) for x in hojas)
@@ -89,7 +89,48 @@ CSS = """body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;backgroun
 main{max-width:980px;margin:0 auto;padding:24px 16px}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:24px 0 8px}
 .sub{color:#5b6475;font-size:13px}.nota{display:inline-block;padding:4px 10px;border-radius:12px;font-weight:600}
 .ok{background:#e3f4e8;color:#17663a}.rev{background:#fdecea;color:#a3271c}.est{background:#fff4e0;color:#8a5a00}
-ul{margin:4px 0 0 18px;padding:0}li{margin:3px 0}.vacio{color:#5b6475}"""
+ul{margin:4px 0 0 18px;padding:0}li{margin:3px 0}.vacio{color:#5b6475}
+ol.marcas{margin:8px 0 0 22px;padding:0}ol.marcas li{margin:3px 0}.m{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:6px}"""
+
+
+COLOR_MARCA = {"error": "#c62828", "falta": "#6a1b9a", "aviso": "#e07b00"}
+
+
+def esquema_svg(dibujo: dict, marcas: list[dict]) -> str:
+    """Esquema de la hoja (curvas de las vistas, líneas y textos de las cotas, notas) con las marcas numeradas encima."""
+    w, h = dibujo["ancho"], dibujo["alto"]
+    y = lambda v: round(h - v, 3)
+    e = lambda v: html.escape(str(v))
+    p = [f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w} {h}' style='width:100%;height:auto;background:#fff;border:1px solid #dde'>",
+         f"<rect x='0' y='0' width='{w}' height='{h}' fill='none' stroke='#c8ccd4' stroke-width='0.04'/>"]
+    u = dibujo.get("util")
+    if u:
+        p.append(f"<rect x='{u[0]}' y='{y(u[3])}' width='{round(u[1] - u[0], 3)}' height='{round(u[3] - u[2], 3)}' fill='none' stroke='#dfe3ea' stroke-width='0.03' stroke-dasharray='0.3 0.2'/>")
+    p.append("<g stroke='#8a939e' stroke-width='0.025' fill='none'>" + "".join(
+        f"<line x1='{t[0]}' y1='{y(t[1])}' x2='{t[2]}' y2='{y(t[3])}'/>" for t in dibujo.get("tramos") or []) + "</g>")
+    p.append("<g stroke='#7c9cc0' stroke-width='0.015' fill='none'>" + "".join(
+        f"<line x1='{t[0]}' y1='{y(t[1])}' x2='{t[2]}' y2='{y(t[3])}'/>" for c in dibujo.get("cotas") or [] for t in c.get("lineas") or []) + "</g>")
+    for c in (dibujo.get("cotas") or []) + (dibujo.get("notas") or []):
+        cj = c.get("caja")
+        if cj:
+            alto = max(0.18, min(0.45, (cj[3] - cj[2]) * 0.8))
+            p.append(f"<text x='{round((cj[0] + cj[1]) / 2, 3)}' y='{y((cj[2] + cj[3]) / 2 - alto * 0.35)}' font-size='{round(alto, 3)}' "
+                     f"text-anchor='middle' fill='#33475b' font-family='Arial'>{e((c.get('texto') or '')[:40])}</text>")
+    for i, m in enumerate(marcas, 1):
+        col = COLOR_MARCA.get(m.get("tipo"), "#c62828")
+        if m.get("circulo"):
+            cx, cy, r = m["circulo"]
+            p.append(f"<circle cx='{cx}' cy='{y(cy)}' r='{max(r, 0.25) + 0.12}' fill='none' stroke='{col}' stroke-width='0.07'/>")
+            lx, ly = cx + max(r, 0.25) + 0.2, y(cy) - max(r, 0.25) - 0.1
+        else:
+            x0, x1, y0, y1 = m["caja"]
+            p.append(f"<rect x='{round(x0 - 0.1, 3)}' y='{y(y1 + 0.1)}' width='{round(x1 - x0 + 0.2, 3)}' height='{round(y1 - y0 + 0.2, 3)}' "
+                     f"fill='none' stroke='{col}' stroke-width='0.07' rx='0.1'/>")
+            lx, ly = x1 + 0.25, y(y1 + 0.15)
+        p.append(f"<circle cx='{round(lx, 3)}' cy='{round(ly, 3)}' r='0.28' fill='{col}'/>"
+                 f"<text x='{round(lx, 3)}' y='{round(ly + 0.12, 3)}' font-size='0.34' text-anchor='middle' fill='#fff' font-family='Arial' font-weight='bold'>{i}</text>")
+    p.append("</svg>")
+    return "".join(p)
 
 
 def a_html(inf: dict) -> str:
@@ -106,6 +147,12 @@ def a_html(inf: dict) -> str:
     for hoja in inf["hojas"]:
         if len(inf["hojas"]) > 1:
             h.append(f"<h2>Hoja {e(hoja['hoja'])}</h2>")
+        if hoja.get("dibujo"):
+            marcas = hoja.get("marcas") or []
+            h.append("<h2>Dónde están</h2>" + esquema_svg(hoja["dibujo"], marcas))
+            if marcas:
+                h.append("<ol class='marcas'>" + "".join(
+                    f"<li><span class='m' style='background:{COLOR_MARCA.get(m.get('tipo'), '#c62828')}'></span>{e(m['mensaje'])}</li>" for m in marcas) + "</ol>")
         for clave, titulo in secciones:
             items = hoja[clave]
             h.append(f"<h2>{titulo}</h2>" + ("<ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>" if items

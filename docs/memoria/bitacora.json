@@ -4499,6 +4499,40 @@
         "experiments/revision/evaluacion_v8.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-075",
+      "fecha": "2026-10-09",
+      "titulo": "Informe del revisor con el esquema de la hoja y cada problema marcado",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "El informe del revisor (E-073, E-074) era una lista de textos. Para revisar un plano conviene ver dónde está cada problema, como las marcas en rojo de una revisión a mano.",
+      "pasos": [
+        "El revisor guarda la posición de cada problema en la hoja: la caja del texto afectado (fuera del borde, sobre la vista, solapes, texto sobre líneas, cotas repetidas), el punto donde se cruzan dos líneas y la circunferencia que falta acotar.",
+        "Guarda también un esquema de la hoja con geometría propia: curvas de las vistas, líneas y textos de las cotas, notas y borde útil.",
+        "drawing_ai.revision dibuja el esquema en SVG dentro del HTML, con las marcas numeradas y en color (rojo: errores; morado: cotas que faltan; naranja: avisos) y la lista con los mismos números."
+      ],
+      "decisiones": [
+        {
+          "decision": "Dibujar un esquema propio en SVG en lugar de una imagen del plano.",
+          "justificacion": "Inventor no guarda un dibujo como imagen cuando está abierto en invisible, y pasar por PDF exigiría PyMuPDF (AGPL), que no puede ir en el producto. El esquema sale de la misma geometría que mide el revisor, así que las marcas caen donde están los problemas."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Informes de tres copias con defectos conocidos (texto sobre una línea, Ø quitado y cota repetida).",
+          "resultado": "Cada defecto aparece marcado en su sitio del esquema (vistos en el navegador)."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "Python 59 (1 nueva: esquema con marcas numeradas); C# 33/33."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Revisor.cs (MarcasLegibilidad, Dibujo)",
+        "src/drawing_ai/revision/revisar.py (esquema_svg)"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

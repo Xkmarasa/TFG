@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-074 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-075 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -247,6 +247,11 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-09 (E-075):**
+
+- **Informe del revisor con el esquema de la hoja:** cada problema marcado y numerado sobre un esquema SVG del plano (rojo: errores; morado: cotas que faltan; naranja: avisos).
+- **Presentación comercial actualizada (versión 12):** diapositiva del revisor con sus cifras sobre planos propios.
 
 **Actualización del 2026-10-09 (E-074):**
 

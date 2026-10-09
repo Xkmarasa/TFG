@@ -75,6 +75,7 @@ public static class Revisor
         var legibilidad = Control.Analizar(hoja, dims, Array.Empty<DimRecord>(), Array.Empty<(string, string)>(), nombre, _ => { });
         var valores = Valores(hoja, dims);
         var sinAcotar = new List<object>();
+        var marcas = new List<Marca>();
         var circunferencias = 0;
         var vistasConjunto = 0;
         // Una hoja sin ninguna cota no es un plano de fabricación acotado (una ilustración, una vista de presentación): no se
@@ -91,9 +92,12 @@ public static class Revisor
             if (escala <= 0) continue;
             var ds = Diametros(v, escala).ToList();
             circunferencias += ds.Count;
-            foreach (var g in ds.GroupBy(d => Math.Round(d, 2)))
+            foreach (var g in ds.GroupBy(d => Math.Round(d.D, 2)))
                 if (!Cubierto(g.Key, valores))
+                {
                     sinAcotar.Add(new { vista, diametro_mm = g.Key, circunferencias = g.Count() });
+                    foreach (var c in g) marcas.Add(Marca.Circulo("falta", $"Circunferencia de Ø {g.Key:0.##} mm sin cota ni nota", c.Cx, c.Cy, c.R));
+                }
         }
         // Circunferencias de centros (la de los taladros de una brida): no son geometría de la pieza, pero su Ø también hay
         // que acotarlo. Se pasa a mm del modelo con la escala de la vista que contiene su centro.
@@ -107,14 +111,18 @@ public static class Revisor
                 if (v == null || v.Scale <= 0) continue;
                 var d = Math.Round(2 * r / v.Scale * 10, 2);
                 if (d >= MinimoMm && !Cubierto(d, valores))
+                {
                     sinAcotar.Add(new { vista = v.Name, diametro_mm = d, circunferencias = 1, centros = true });
+                    marcas.Add(Marca.Circulo("falta", $"Circunferencia de centros de Ø {d:0.##} mm sin cota", cx, cy, r));
+                }
             }
             catch { }   // línea de centros recta
         }
         // Cilindros de la pieza sin cota (E-073): lo que el plano no deja ver como circunferencia (el Ø de un tramo de eje en
         // el alzado). Solo se informan los que no salen ya como circunferencia sin acotar.
         var vistos = sinAcotar.Select(x => (double)((dynamic)x).diametro_mm).ToList();
-        var (cilindros, repetidas, asociadas) = sinCotas ? (new List<object>(), new List<object>(), 0) : PorAsociacion(hoja, dims, valores, vistos);
+        var (cilindros, repetidas, asociadas) = sinCotas ? (new List<object>(), new List<object>(), 0) : PorAsociacion(hoja, dims, valores, vistos, marcas);
+        marcas.InsertRange(0, MarcasLegibilidad(hoja, dims));
         return new
         {
             hoja = nombre,
@@ -129,13 +137,102 @@ public static class Revisor
             cotas_asociadas = asociadas,
             valores = new { diametros = valores.Diametros.Select(x => Math.Round(x, 3)).Distinct().OrderBy(x => x), roscas = valores.Roscas.Select(x => Math.Round(x, 3)).Distinct(), chaflanes = valores.Chaflanes.Distinct() },
             estilo = EstiloPlano.Estilo(doc, hoja),
+            marcas = marcas.Select(m => m.Json()).ToList(),
+            dibujo = Dibujo(hoja, dims),
         };
     }
 
-    /// <summary>Ø (mm, en el modelo) de las circunferencias completas de una vista.</summary>
-    static IEnumerable<double> Diametros(DrawingView v, double escala)
+    /// <summary>Un problema señalado sobre la hoja (cm de hoja): una caja, una circunferencia o un punto.</summary>
+    sealed record Marca(string Tipo, string Mensaje, double[] Caja, double[]? Circunferencia = null)
     {
-        var l = new List<double>();
+        public static Marca De(string tipo, string mensaje, Planos.Geometria.Caja c) => new(tipo, mensaje, new[] { c.X0, c.X1, c.Y0, c.Y1 });
+        public static Marca Circulo(string tipo, string mensaje, double cx, double cy, double r) =>
+            new(tipo, mensaje, new[] { cx - r, cx + r, cy - r, cy + r }, new[] { cx, cy, r });
+        public object Json() => new { tipo = Tipo, mensaje = Mensaje, caja = Caja.Select(x => Math.Round(x, 3)), circulo = Circunferencia?.Select(x => Math.Round(x, 3)) };
+    }
+
+    static string Etiqueta(GeneralDimension d) { try { return d.Text.Text; } catch { return "(cota)"; } }
+
+    /// <summary>Dónde están los problemas de legibilidad que cuenta el control propio: la caja del texto afectado y, en un
+    /// cruce, el punto donde se cruzan las líneas.</summary>
+    static List<Marca> MarcasLegibilidad(Sheet hoja, List<GeneralDimension> dims)
+    {
+        var l = new List<Marca>();
+        var med = Pipeline.MedidorDe(hoja, dims);
+        Planos.Geometria.Caja? C(GeneralDimension d) => LectorHoja.Texto(d);
+        foreach (var d in dims)
+        {
+            if (C(d) is not Planos.Geometria.Caja c) continue;
+            if (med.FueraDeHoja(d)) l.Add(Marca.De("error", $"El texto de '{Etiqueta(d)}' queda fuera del borde útil", c));
+            if (med.InvadeObstaculo(d)) l.Add(Marca.De("error", $"El texto de '{Etiqueta(d)}' pisa la vista o una anotación", c));
+        }
+        foreach (var (a, b) in med.Solapes())
+            if (C(a) is Planos.Geometria.Caja ca && C(b) is Planos.Geometria.Caja cb)
+                l.Add(Marca.De("error", $"Los textos de '{Etiqueta(a)}' y '{Etiqueta(b)}' se solapan", new(Math.Min(ca.X0, cb.X0), Math.Max(ca.X1, cb.X1), Math.Min(ca.Y0, cb.Y0), Math.Max(ca.Y1, cb.Y1))));
+        foreach (var (t, linea) in med.TextosSobreLineas())
+            if (C(t) is Planos.Geometria.Caja c) l.Add(Marca.De("error", $"El texto de '{Etiqueta(t)}' queda sobre una línea" + (linea != null ? $" de la cota '{Etiqueta(linea)}'" : ""), c));
+        foreach (var d in med.LineasSobreAnotaciones())
+            if (C(d) is Planos.Geometria.Caja c) l.Add(Marca.De("error", $"Una línea de la cota '{Etiqueta(d)}' pasa sobre el texto de una nota o símbolo", c));
+        foreach (var (a, b) in med.ParesQueSeCruzan())
+        {
+            var p = Cruce(LectorHoja.Lineas(a), LectorHoja.Lineas(b));
+            if (p is var (x, y)) l.Add(Marca.Circulo("aviso", $"La línea de la cota '{Etiqueta(a)}' cruza la de '{Etiqueta(b)}'", x, y, 0.25));
+        }
+        return l;
+    }
+
+    /// <summary>Primer punto en el que se cruzan dos grupos de segmentos.</summary>
+    static (double X, double Y)? Cruce(Planos.Geometria.Segmento[] a, Planos.Geometria.Segmento[] b)
+    {
+        foreach (var s in a)
+            foreach (var t in b)
+            {
+                if (!Planos.Geometria.Geometria.Cruzan(s, t)) continue;
+                double d1x = s.X2 - s.X1, d1y = s.Y2 - s.Y1, d2x = t.X2 - t.X1, d2y = t.Y2 - t.Y1;
+                var den = d1x * d2y - d1y * d2x;
+                if (Math.Abs(den) < 1e-12) continue;
+                var u = ((t.X1 - s.X1) * d2y - (t.Y1 - s.Y1) * d2x) / den;
+                return (s.X1 + u * d1x, s.Y1 + u * d1y);
+            }
+        return null;
+    }
+
+    /// <summary>
+    /// Esquema de la hoja para el informe (cm): tamaño, borde útil, curvas de las vistas, líneas y textos de las cotas y
+    /// cajas de las notas. Basta para situar cada marca; no es una copia del plano. Como mucho 30.000 tramos.
+    /// </summary>
+    static object Dibujo(Sheet hoja, List<GeneralDimension> dims)
+    {
+        const int MaxTramos = 30000;
+        var tramos = new List<double[]>();
+        double R3(double v) => Math.Round(v, 3);
+        foreach (DrawingView v in hoja.DrawingViews)
+        {
+            if (tramos.Count >= MaxTramos) break;
+            if (LectorHoja.Vista(v) is { } o)
+                foreach (var s in o.Tramos.Take(MaxTramos - tramos.Count)) tramos.Add(new[] { R3(s.X1), R3(s.Y1), R3(s.X2), R3(s.Y2) });
+        }
+        var cotas = dims.Select(d => new
+        {
+            texto = Etiqueta(d),
+            caja = LectorHoja.Texto(d) is Planos.Geometria.Caja c ? new[] { R3(c.X0), R3(c.X1), R3(c.Y0), R3(c.Y1) } : null,
+            lineas = LectorHoja.Lineas(d).Select(s => new[] { R3(s.X1), R3(s.Y1), R3(s.X2), R3(s.Y2) }),
+        }).ToList();
+        var notas = new List<object>();
+        void Nota(Func<string> texto, Func<Box2d> caja)
+        {
+            try { var c = LectorHoja.Caja(caja()); notas.Add(new { texto = texto(), caja = new[] { R3(c.X0), R3(c.X1), R3(c.Y0), R3(c.Y1) } }); } catch { }
+        }
+        foreach (LeaderNote n in hoja.DrawingNotes.LeaderNotes) Nota(() => n.Text, () => n.RangeBox);
+        foreach (GeneralNote n in hoja.DrawingNotes.GeneralNotes) Nota(() => n.Text, () => n.RangeBox);
+        var util = LectorHoja.BordeUtil(hoja);
+        return new { ancho = R3(hoja.Width), alto = R3(hoja.Height), util = new[] { R3(util.X0), R3(util.X1), R3(util.Y0), R3(util.Y1) }, tramos, cotas, notas };
+    }
+
+    /// <summary>Ø (mm, en el modelo) de las circunferencias completas de una vista, con su centro y su radio en la hoja (cm).</summary>
+    static List<(double D, double Cx, double Cy, double R)> Diametros(DrawingView v, double escala)
+    {
+        var l = new List<(double D, double Cx, double Cy, double R)>();
         var leidas = 0;
         try
         {
@@ -147,11 +244,15 @@ public static class Revisor
                     if (c.ProjectedCurveType != Curve2dTypeEnum.kCircleCurve2d) continue;
                     // El radio sale de la geometría del primer segmento (circunferencia, o arco si una arista tapa una parte):
                     // los puntos de la curva (inicio, medio) no siempre están definidos en una curva cerrada.
-                    double? rHoja = null;
-                    foreach (DrawingCurveSegment sg in c.Segments) { try { rHoja = (double)((dynamic)sg.Geometry).Radius; } catch { } break; }
+                    double? rHoja = null; double cx = 0, cy = 0;
+                    foreach (DrawingCurveSegment sg in c.Segments)
+                    {
+                        try { dynamic g = sg.Geometry; rHoja = (double)g.Radius; cx = (double)g.Center.X; cy = (double)g.Center.Y; } catch { }
+                        break;
+                    }
                     if (rHoja is not double r) continue;
                     var d = 2 * r / escala * 10;   // cm de hoja → cm de modelo → mm
-                    if (d >= MinimoMm) l.Add(d);
+                    if (d >= MinimoMm) l.Add((d, cx, cy, r));
                 }
                 catch { }
             }
@@ -169,12 +270,14 @@ public static class Revisor
     /// no se puede asociar (una vista de corte, una tabla) cubre por su valor, como antes. Dos cotas o notas unidas al mismo
     /// cilindro son una cota repetida (UNE-EN ISO 129-1: cada medida, una sola vez).
     /// </summary>
-    static (List<object> SinCota, List<object> Repetidas, int Asociadas) PorAsociacion(Sheet hoja, List<GeneralDimension> dims, ValoresHoja valores, List<double> vistos)
+    static (List<object> SinCota, List<object> Repetidas, int Asociadas) PorAsociacion(Sheet hoja, List<GeneralDimension> dims, ValoresHoja valores, List<double> vistos, List<Marca> marcas)
     {
         var asoc = Asociacion.De(hoja);
         var completos = asoc.Completos.Where(c => c.D >= MinimoMm).ToList();
         if (completos.Count == 0) return (new(), new(), 0);   // sin modelo legible: queda la comprobación de las circunferencias
         var medidos = new Dictionary<Asociacion.Cilindro, int>();
+        var cajasDe = new Dictionary<Asociacion.Cilindro, List<Planos.Geometria.Caja>>();
+        Planos.Geometria.Caja? cajaActual = null;   // caja del texto de la cota o nota que se está contando
         var bolsa = new Dictionary<double, int>();          // cilindros que cubre un «N×» además del señalado, por Ø
         var porValor = new ValoresHoja(new(), new(), new(valores.Chaflanes), new());
         var asociadas = 0;
@@ -189,7 +292,11 @@ public static class Revisor
                 return;
             }
             asociadas++;
-            foreach (var c in mios) medidos[c] = medidos.GetValueOrDefault(c) + 1;
+            foreach (var c in mios)
+            {
+                medidos[c] = medidos.GetValueOrDefault(c) + 1;
+                if (cajaActual is Planos.Geometria.Caja cj) { if (!cajasDe.TryGetValue(c, out var lc)) cajasDe[c] = lc = new(); lc.Add(cj); }
+            }
             if (veces > 1) bolsa[mios[0].D] = bolsa.GetValueOrDefault(mios[0].D) + veces - 1;
         }
         int Veces(string t) => ReVeces.Match(t) is { Success: true } m ? int.Parse(m.Groups[1].Value) : 1;
@@ -203,6 +310,7 @@ public static class Revisor
         {
             try
             {
+                cajaActual = LectorHoja.Texto(d);
                 var t = d.Text.Text ?? "";
                 var mm = d.ModelValue * 10;
                 switch (d)
@@ -215,7 +323,8 @@ public static class Revisor
             }
             catch { }
         }
-        foreach (LeaderNote n in hoja.DrawingNotes.LeaderNotes) try { DeTexto(n.Text, asoc.DeNota(n)); } catch { }
+        foreach (LeaderNote n in hoja.DrawingNotes.LeaderNotes) try { cajaActual = LectorHoja.Caja(n.RangeBox); DeTexto(n.Text, asoc.DeNota(n)); } catch { }
+        cajaActual = null;
         try { foreach (dynamic n in hoja.DrawingNotes.HoleThreadNotes) try { DeTexto((string)n.Text, asoc.DeNota(n)); } catch { } } catch { }
         // Sin asociación posible: notas generales y tablas de taladros cubren por valor.
         foreach (GeneralNote n in hoja.DrawingNotes.GeneralNotes)
@@ -246,6 +355,9 @@ public static class Revisor
             sinCota.Add(new { diametro_mm = c.D, completo = true });
         }
         var repetidas = medidos.Where(kv => kv.Value > 1).Select(kv => (object)new { diametro_mm = kv.Key.D, veces = kv.Value }).ToList();
+        foreach (var kv in medidos.Where(kv => kv.Value > 1))
+            foreach (var cj in cajasDe.GetValueOrDefault(kv.Key) ?? new())
+                marcas.Add(Marca.De("aviso", $"Cota repetida: Ø {kv.Key.D:0.##} mm acotado {kv.Value} veces", cj));
         // Cotas repetidas sobre una misma línea de centros circular (el Ø de la circunferencia de taladros de una brida).
         foreach (var g in dims.Select(d => (d, k: Asociacion.LineaDeCentros(d))).Where(x => x.k != null).GroupBy(x => x.k).Where(g => g.Count() > 1))
             try { repetidas.Add(new { diametro_mm = Math.Round(g.First().d.ModelValue * 10, 2), veces = g.Count() }); } catch { }

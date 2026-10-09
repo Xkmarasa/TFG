@@ -67,3 +67,14 @@ def test_cilindros_sin_cota_y_cotas_repetidas():
     h = informe(rev, None)["hojas"][0]
     assert h["sin_acotar"] == ["Cilindro de Ø 12 mm de la pieza sin cota ni nota que lo defina en el plano."]
     assert h["avisos"][0].startswith("Cota repetida: el Ø 17 mm") and "2 veces" in h["avisos"][0]
+
+
+def test_esquema_con_marcas_numeradas():
+    from drawing_ai.revision.revisar import esquema_svg
+    dibujo = {"ancho": 42, "alto": 29.7, "util": [1, 41, 1, 28.7], "tramos": [[5, 5, 15, 5], [5, 5, 5, 10]],
+              "cotas": [{"texto": "40", "caja": [8, 9, 11, 11.4], "lineas": [[5, 12, 15, 12]]}], "notas": []}
+    marcas = [{"tipo": "error", "mensaje": "texto sobre línea", "caja": [8, 9, 11, 11.4]},
+              {"tipo": "falta", "mensaje": "Ø20 sin cota", "caja": [19, 21, 9, 11], "circulo": [20, 10, 1]}]
+    svg = esquema_svg(dibujo, marcas)
+    assert svg.startswith("<svg") and "viewBox='0 0 42 29.7'" in svg
+    assert ">1</text>" in svg and ">2</text>" in svg and "#6a1b9a" in svg and ">40</text>" in svg
