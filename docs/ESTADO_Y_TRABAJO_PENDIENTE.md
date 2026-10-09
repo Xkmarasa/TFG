@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-081 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-082 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -251,13 +251,18 @@ Pendiente:
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
 
+**Actualización del 2026-10-09 (E-082):**
+
+- **Revisor: textos de las cotas por coordenadas** (fuera del borde útil, sobre una vista, nota, tabla o cajetín, o solapados con otro texto de cota). Comprobado con un solape provocado en una copia de un plano de Autodesk (solo investigación).
+- **Referencias:** autores de Drawing2CAD, Text2CAD y Ortho2CAD verificados en arXiv (capítulo 9 y `referencias.bib`).
+
 **Actualización del 2026-10-09 (E-081):**
 
 - **Tablas como obstáculo** (las del generador y las de taladros de Inventor), en la colocación, el control y el revisor. A/B con las mismas semillas en 40 placas generales (32 con tabla): 40 iguales (la tabla del generador ya quedaba libre). Con un texto movido encima de la tabla, el control nuevo da 90 con el error y el anterior daba 100.
 
 **Actualización del 2026-10-09 (E-080):**
 
-- **Revisor con planos de otras empresas:** lee las tablas de taladros de Inventor, las cotas por coordenadas y los planos en pulgadas (también fracciones, «1/8»). En los 11 planos de pieza de Autodesk: hojas tomadas como «sin cotas» 2 → 0, cilindros sin cota 71 → 51; en los 60 planos propios, nada cambia. **Falta:** la legibilidad de las cotas por coordenadas (las tablas, ✅ E-081).
+- **Revisor con planos de otras empresas:** lee las tablas de taladros de Inventor, las cotas por coordenadas y los planos en pulgadas (también fracciones, «1/8»). En los 11 planos de pieza de Autodesk: hojas tomadas como «sin cotas» 2 → 0, cilindros sin cota 71 → 51; en los 60 planos propios, nada cambia. Legibilidad de las tablas ✅ E-081 y de las cotas por coordenadas ✅ E-082.
 
 **Actualización del 2026-10-09 (E-079):**
 

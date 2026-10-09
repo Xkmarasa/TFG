@@ -4850,6 +4850,49 @@
         "cad/tools/SyntheticGen/Control.cs"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-082",
+      "fecha": "2026-10-09",
+      "titulo": "Revisor: legibilidad de las cotas por coordenadas; autores de tres referencias verificados",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Desde E-080 el revisor lee las cotas por coordenadas para saber si una hoja está acotada, pero el control propio solo mide la legibilidad de las cotas generales. En chapa y en placas con muchos taladros, las cotas por coordenadas son habituales.",
+      "pasos": [
+        "Revisor.LegibilidadCoordenadas: por cada texto de cota por coordenadas, error si queda fuera del borde útil, si pisa una vista, una nota, un símbolo, una tabla o el cajetín (los mismos obstáculos que el control), o si se solapa con otro texto de cota, por coordenadas o general. Los errores se suman a la legibilidad de la hoja con el mismo formato y peso que los del control, y cada uno lleva su marca en el esquema.",
+        "Capítulo 9 y referencias.bib: autores de Drawing2CAD (y su título exacto, «Vector Drawings»), Text2CAD y Ortho2CAD, comprobados en sus fichas de arXiv."
+      ],
+      "decisiones": [
+        {
+          "decision": "Comprobarlo en el revisor y no en el control del generador.",
+          "justificacion": "El generador no hace cotas por coordenadas; en sus planos no cambia nada."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "No se pudo provocar el defecto moviendo el texto de una cota por coordenadas: Inventor lo mantiene en su fila; y la API no dejó crear una nueva desde PowerShell.",
+          "solucion": "Se provocó al revés: el texto de una cota general llevado encima del de una cota por coordenadas."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Copia de un plano de Autodesk con cotas por coordenadas (solo investigación) con el texto de una cota general movido encima del de una cota por coordenadas.",
+          "resultado": "Señalado: «El texto de la cota por coordenadas '2' se solapa con el de la cota '41/4'». En los planos originales, 2 textos de cotas por coordenadas a menos de 10 mm del marco en uno de ellos y ninguno en los otros dos."
+        },
+        {
+          "prueba": "Observación.",
+          "resultado": "Inventor da el texto de una fracción apilada sin espacio («41/4» es 4 ¼). Las cotas toman su valor del modelo, así que no afecta a lo que se compara."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "C# 36/36; Python 65."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Revisor.cs (LegibilidadCoordenadas)",
+        "docs/memoria/capitulos/09_referencias.md",
+        "docs/referencias.bib"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

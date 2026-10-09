@@ -75,6 +75,19 @@ public static class Revisor
         string nombre; try { nombre = hoja.Name; } catch { nombre = "?"; }
         var dims = hoja.DrawingDimensions.GeneralDimensions.Cast<GeneralDimension>().ToList();
         var legibilidad = Control.Analizar(hoja, dims, Array.Empty<DimRecord>(), Array.Empty<(string, string)>(), nombre, _ => { });
+        // Las cotas por coordenadas no son cotas generales y el control no las mide: sus textos se comprueban aparte (E-082).
+        var (erroresCoord, marcasCoord) = LegibilidadCoordenadas(hoja, dims);
+        if (erroresCoord.Count > 0)
+        {
+            var incidencias = legibilidad.Incidencias.Concat(erroresCoord).ToList();
+            legibilidad = legibilidad with
+            {
+                Errores = legibilidad.Errores + erroresCoord.Count,
+                Puntuacion = Math.Max(0, legibilidad.Puntuacion - Control.PesoError * erroresCoord.Count),
+                Incidencias = incidencias,
+                Estadisticas = incidencias.GroupBy(x => x.Split(':')[0].Split('/')[1]).ToDictionary(g => g.Key, g => g.Count().ToString()),
+            };
+        }
         var valores = Valores(hoja, dims);
         var sinAcotar = new List<object>();
         var marcas = new List<Marca>();
@@ -127,7 +140,7 @@ public static class Revisor
         // el alzado). Solo se informan los que no salen ya como circunferencia sin acotar.
         var vistos = sinAcotar.Select(x => (double)((dynamic)x).diametro_mm).ToList();
         var (cilindros, repetidas, asociadas) = sinCotas ? (new List<object>(), new List<object>(), 0) : PorAsociacion(hoja, dims, valores, vistos, marcas);
-        marcas.InsertRange(0, MarcasLegibilidad(hoja, dims));
+        marcas.InsertRange(0, MarcasLegibilidad(hoja, dims).Concat(marcasCoord));
         return new
         {
             hoja = nombre,
@@ -186,6 +199,39 @@ public static class Revisor
             if (p is var (x, y)) l.Add(Marca.Circulo("aviso", $"La línea de la cota '{Etiqueta(a)}' cruza la de '{Etiqueta(b)}'", x, y, 0.25));
         }
         return l;
+    }
+
+    /// <summary>
+    /// Legibilidad de los textos de las cotas por coordenadas (E-082): fuera del borde útil; sobre una vista, una nota, un
+    /// símbolo, una tabla o el cajetín; o solapados con el texto de otra cota, por coordenadas o general. Errores con el mismo
+    /// formato que los del control y su marca en el esquema.
+    /// </summary>
+    static (List<string> Errores, List<Marca> Marcas) LegibilidadCoordenadas(Sheet hoja, List<GeneralDimension> dims)
+    {
+        var errores = new List<string>(); var marcas = new List<Marca>();
+        var textos = new List<(string T, Planos.Geometria.Caja C)>();
+        try
+        {
+            foreach (dynamic o in hoja.DrawingDimensions.OrdinateDimensions)
+                try { textos.Add(((string)o.Text.Text, LectorHoja.Caja((Box2d)o.Text.RangeBox))); } catch { }
+        }
+        catch { }
+        if (textos.Count == 0) return (errores, marcas);
+        var util = LectorHoja.BordeUtil(hoja);
+        var obs = Pipeline.Obstaculos(hoja);
+        var generales = dims.Select(d => (T: Etiqueta(d), C: LectorHoja.Texto(d))).Where(x => x.C != null).Select(x => (x.T, C: x.C!.Value)).ToList();
+        for (var i = 0; i < textos.Count; i++)
+        {
+            var (t, c) = textos[i];
+            void Error(string cat, string msg) { errores.Add($"Error/{cat}: {msg}"); marcas.Add(Marca.De("error", msg.TrimEnd('.'), c)); }
+            if (!c.Dentro(util)) Error("fuera-de-hoja", $"El texto de la cota por coordenadas '{t}' queda fuera del borde útil de la hoja.");
+            if (obs.Any(o => o.Pisa(c))) Error("texto-sobre-vista", $"El texto de la cota por coordenadas '{t}' pisa una vista, una nota, un símbolo, una tabla o el cajetín.");
+            for (var j = i + 1; j < textos.Count; j++)
+                if (c.Toca(textos[j].C)) Error("solape", $"El texto de la cota por coordenadas '{t}' se solapa con el de '{textos[j].T}'.");
+            foreach (var g in generales)
+                if (c.Toca(g.C)) Error("solape", $"El texto de la cota por coordenadas '{t}' se solapa con el de la cota '{g.T}'.");
+        }
+        return (errores, marcas);
     }
 
     /// <summary>Primer punto en el que se cruzan dos grupos de segmentos.</summary>

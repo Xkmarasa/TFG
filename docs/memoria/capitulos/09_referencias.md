@@ -16,9 +16,9 @@
 - Villena Toro, J., Wiberg, A. y Tarkian, M. (2023). Optical character recognition on engineering drawings to achieve automation in production quality control. *Frontiers in Manufacturing Technology*, 3. doi:10.3389/fmtec.2023.1154132.
 - Willis, K. D. D. et al. (2021). Fusion 360 Gallery: A Dataset and Environment for Programmatic CAD Construction from Human Design Sequences. *ACM Transactions on Graphics* (SIGGRAPH 2021).
 - Wu, R., Xiao, C. y Zheng, C. (2021). DeepCAD: A Deep Generative Network for Computer-Aided Design Models. *ICCV 2021*.
-- Drawing2CAD: Sequence-to-Sequence Learning for CAD Generation from Vectorized Drawings (2025). arXiv:2508.18733. [PENDIENTE: autores.]
-- Text2CAD: Text to 3D CAD Generation via Technical Drawings (2024). arXiv:2411.06206. [PENDIENTE: autores.]
-- Ortho2CAD: 3D CAD generation from orthographic drawings using vision language models (2026). arXiv:2607.08891. [PENDIENTE: autores.]
+- Qin, F., Lu, S., Hou, J., Wang, C., Fang, M. y Liu, L. (2025). Drawing2CAD: Sequence-to-Sequence Learning for CAD Generation from Vector Drawings. arXiv:2508.18733.
+- Yavartanoo, M., Hong, S., Neshatavar, R. y Lee, K. M. (2024). Text2CAD: Text to 3D CAD Generation via Technical Drawings. arXiv:2411.06206.
+- Joglekar, A., Regmi, A., Shimada, K. y Kara, L. B. (2026). Ortho2CAD: 3D CAD generation from orthographic drawings using vision language models. arXiv:2607.08891.
 
 **Normas técnicas** (consultables en AENORmás, Biblioteca UPV):
 
