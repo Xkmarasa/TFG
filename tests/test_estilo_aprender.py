@@ -77,3 +77,20 @@ def test_sin_isometrica_en_la_mayoria_no_la_pide_y_sin_evidencias_queda_la_base(
     base["Norma"] = {**VERDAD["Norma"], "SeparacionMinTextoCm": 0.2, "MargenRadialCm": 1.3}
     assert aprender([_huella()], base=base)["perfil"]["Isometrica"] == base["Isometrica"]   # huella sin vistas
 
+
+def test_campos_del_cajetin_que_la_empresa_rellena_siempre():
+    def caj(material, checked):
+        return [{"campo": "Part Number", "etiqueta": "PART NUMBER", "valor": "PZ"},
+                {"campo": "Material", "etiqueta": "MATERIAL", "valor": material},
+                {"campo": "Checked By", "etiqueta": "CHECKED BY", "valor": checked},
+                {"campo": "Company", "etiqueta": "COMPANY", "valor": ""},
+                {"campo": "Derivada:29704", "etiqueta": "Sheet number", "valor": "1"}]
+    hs = [_huella() for _ in range(10)]
+    for i, h in enumerate(hs):
+        h["estilo"]["cajetin"] = caj("S275" if i else "", "AB")
+    r = aprender(hs)
+    # Material relleno en 9 de 10 (90 %): obligatorio. Checked By es de aprobación y Company va vacío: no.
+    assert r["perfil"]["CamposCajetin"] == ["Material", "Part Number"]
+    assert r["confianza"]["CamposCajetin"]["nivel"] == "alta"
+    assert aprender([_huella()])["perfil"]["CamposCajetin"] is None      # sin cajetín en las evidencias
+

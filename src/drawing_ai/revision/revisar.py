@@ -3,11 +3,13 @@
 Entrada: el <plano>.revision.json que escribe `SyntheticGen --revisar` (código propio): por cada hoja, la legibilidad
 (control propio), las circunferencias que ninguna cota o nota define y las evidencias de estilo. Con un perfil de estilo
 (el que aprende drawing_ai.estilo.aprender de los planos de la empresa), señala además lo que se aparta de su forma de
-acotar. No cambia nada del plano: da una lista para revisar.
+acotar y los campos del cajetín que la empresa rellena siempre y están vacíos. Comprueba también que la escala que indica
+el plano (nota o cajetín) sea la de sus vistas (E-078). No cambia nada del plano: da una lista para revisar.
 """
 from __future__ import annotations
 
 import html
+import re
 
 from drawing_ai.estilo.aprender import NOMBRE_LADO, evidencias
 
@@ -18,6 +20,56 @@ TOL_PASO_CM = 0.15     # 1,5 mm entre filas
 def _n(x: float, decimales: int | None = 1) -> str:
     """Número con coma decimal (mm), como en el plano."""
     return (f"{x:.{decimales}f}" if decimales is not None else f"{x:g}").replace(".", ",")
+
+
+_ESCALA_NOTA = re.compile(r"(?:escala|scale)\s*:?\s*(\d+(?:[.,]\d+)?)\s*:\s*(\d+(?:[.,]\d+)?)", re.I)
+_ESCALA = re.compile(r"^\s*(\d+(?:[.,]\d+)?)\s*:\s*(\d+(?:[.,]\d+)?)\s*$")
+TOL_ESCALA = 0.005     # relativa: 1:2 frente a 0,5 con redondeos
+
+
+def _num(t: str) -> float:
+    return float(t.replace(",", "."))
+
+
+def _escala(s: float) -> str:
+    return f"{_n(s, None)}:1" if s >= 1 else f"1:{_n(round(1 / s, 3), None)}"
+
+
+def escalas_indicadas(estilo: dict) -> list[float]:
+    """Escalas que el plano dice tener: «Escala 1:2» en una nota, o un campo de escala del cajetín con un valor «1:2»."""
+    out = []
+    for n in estilo.get("notas") or []:
+        out += [_num(a) / _num(b) for a, b in _ESCALA_NOTA.findall(n) if _num(b) > 0]
+    for c in estilo.get("cajetin") or []:
+        if re.search(r"escala|scale", f"{c.get('campo', '')} {c.get('etiqueta', '')}", re.I) and (m := _ESCALA.match(c.get("valor") or "")):
+            if _num(m.group(2)) > 0:
+                out.append(_num(m.group(1)) / _num(m.group(2)))
+    return sorted(set(round(x, 6) for x in out))
+
+
+def escala_incoherente(estilo: dict) -> list[str]:
+    """Escalas indicadas que no tiene ninguna vista principal (ni isométrica ni de detalle, que llevan su propia escala)."""
+    vistas = [v["escala"] for v in estilo.get("vistas") or [] if v.get("tipo") in ("orto", "corte") and (v.get("escala") or 0) > 0]
+    if not vistas:
+        return []
+    reales = sorted(set(round(v, 6) for v in vistas))
+    return [f"El plano indica escala {_escala(s)} y ninguna vista está a esa escala (las vistas: {', '.join(_escala(v) for v in reales)})."
+            for s in escalas_indicadas(estilo) if not any(abs(v / s - 1) <= TOL_ESCALA for v in reales)]
+
+
+def campos_vacios(estilo: dict, perfil: dict) -> list[str]:
+    """Campos del cajetín que la empresa rellena siempre (perfil) y en este plano están vacíos o no existen."""
+    cajetin = {c["campo"]: c for c in estilo.get("cajetin") or []}
+    if not cajetin:
+        return []
+    out = []
+    for campo in perfil.get("CamposCajetin") or []:
+        c = cajetin.get(campo)
+        if c is None:
+            out.append(f"El cajetín no tiene el campo «{campo}», que la empresa rellena siempre (¿otra plantilla?).")
+        elif not (c.get("valor") or "").strip():
+            out.append(f"Campo «{c.get('etiqueta') or campo}» del cajetín sin rellenar; la empresa lo rellena siempre.")
+    return out
 
 
 def desviaciones_estilo(estilo: dict, perfil: dict) -> list[str]:
@@ -82,17 +134,23 @@ def informe(revision: dict, perfil: dict | None = None) -> dict:
         avisos += [f"Cota repetida: el Ø {_n(c['diametro_mm'], None)} mm del mismo cilindro está acotado {c['veces']} veces (UNE-EN ISO 129-1: cada medida, una sola vez)."
                    for c in h.get("cotas_repetidas") or []]
         estilo = desviaciones_estilo(h.get("estilo") or {}, perfil) if perfil else []
+        escala = escala_incoherente(h.get("estilo") or {})
+        cajetin = campos_vacios(h.get("estilo") or {}, perfil) if perfil else []
         if h.get("sin_cotas"):
             avisos.insert(0, "La hoja no tiene ninguna cota: no es un plano de fabricación acotado y no se buscan las cotas que faltan.")
         hojas.append({"hoja": h.get("hoja"), "cotas": h.get("cotas"), "errores": errores, "avisos": avisos,
-                      "sin_acotar": sin_acotar, "estilo": estilo, "marcas": h.get("marcas") or [], "dibujo": h.get("dibujo")})
-    graves = sum(len(x["errores"]) + len(x["sin_acotar"]) for x in hojas)
+                      "sin_acotar": sin_acotar, "estilo": estilo, "escala": escala, "cajetin": cajetin,
+                      "marcas": h.get("marcas") or [], "dibujo": h.get("dibujo")})
+    # La escala equivocada es grave (se mediría mal sobre el papel); un campo del cajetín vacío, no: se completa.
+    graves = sum(len(x["errores"]) + len(x["sin_acotar"]) + len(x["escala"]) for x in hojas)
     estilo = sum(len(x["estilo"]) for x in hojas)
+    cajetin = sum(len(x["cajetin"]) for x in hojas)
     avisos = sum(len(x["avisos"]) for x in hojas)
-    nota = "Revisar" if graves else ("Revisar el estilo" if estilo else ("Con avisos" if avisos else "Sin incidencias"))
+    nota = ("Revisar" if graves else "Revisar el estilo" if estilo else "Completar el cajetín" if cajetin
+            else "Con avisos" if avisos else "Sin incidencias")
     return {"plano": revision.get("plano"), "archivo": revision.get("archivo"), "fecha": revision.get("fecha"),
             "perfil": (perfil or {}).get("Nombre"), "hojas": hojas,
-            "resumen": {"nota": nota, "graves": graves, "estilo": estilo, "avisos": avisos}}
+            "resumen": {"nota": nota, "graves": graves, "estilo": estilo, "cajetin": cajetin, "avisos": avisos}}
 
 
 CSS = """body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f6f7f9;color:#1d2330}
@@ -146,14 +204,14 @@ def esquema_svg(dibujo: dict, marcas: list[dict]) -> str:
 def a_html(inf: dict) -> str:
     e = lambda v: html.escape(str(v))
     r = inf["resumen"]
-    cls = {"Sin incidencias": "ok", "Con avisos": "ok", "Revisar el estilo": "est"}.get(r["nota"], "rev")
+    cls = {"Sin incidencias": "ok", "Con avisos": "ok", "Revisar el estilo": "est", "Completar el cajetín": "est"}.get(r["nota"], "rev")
     h = ["<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
          f"<title>Revisión {e(inf['plano'])}</title><style>{CSS}</style></head><body><main>",
          f"<h1>Revisión del plano · {e(inf['plano'])}</h1>",
          f"<p class='sub'>{e(inf['archivo'])} · {e(inf['fecha'])} · perfil de estilo: {e(inf['perfil'] or 'sin perfil (solo norma y legibilidad)')}</p>",
          f"<p><span class='nota {cls}'>{e(r['nota'])}</span></p>"]
-    secciones = (("errores", "Legibilidad: errores"), ("sin_acotar", "Posibles cotas que faltan"),
-                 ("estilo", "Desviaciones del estilo de la empresa"), ("avisos", "Avisos"))
+    secciones = (("errores", "Legibilidad: errores"), ("sin_acotar", "Posibles cotas que faltan"), ("escala", "Escala"),
+                 ("estilo", "Desviaciones del estilo de la empresa"), ("cajetin", "Cajetín"), ("avisos", "Avisos"))
     for hoja in inf["hojas"]:
         if len(inf["hojas"]) > 1:
             h.append(f"<h2>Hoja {e(hoja['hoja'])}</h2>")
@@ -164,7 +222,7 @@ def a_html(inf: dict) -> str:
                 h.append("<ol class='marcas'>" + "".join(
                     f"<li><span class='m' style='background:{COLOR_MARCA.get(m.get('tipo'), '#c62828')}'></span>{e(m['mensaje'])}</li>" for m in marcas) + "</ol>")
         for clave, titulo in secciones:
-            items = hoja[clave]
+            items = hoja.get(clave) or []
             h.append(f"<h2>{titulo}</h2>" + ("<ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>" if items
                                              else "<p class='vacio'>Nada que señalar.</p>"))
     h.append("<p class='sub'>Revisión automática: señala lo que conviene mirar; la decisión es de quien firma el plano.</p>")

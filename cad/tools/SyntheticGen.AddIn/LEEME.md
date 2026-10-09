@@ -11,7 +11,15 @@ En la pestaña **Herramientas** de los dibujos añade **Revisar plano** (V8, E-0
 
 - los errores de legibilidad (textos fuera del borde, sobre una vista, solapados o sobre líneas) y los cruces;
 - las circunferencias que ninguna cota o nota define (posibles cotas que faltan);
-- si `Perfil` apunta al perfil de estilo de la empresa (`scripts/estilo/aprender_perfil.py`), lo que se aparta de su forma de acotar.
+- si `Perfil` apunta al perfil de estilo de la empresa (`scripts/estilo/aprender_perfil.py`), lo que se aparta de su forma de acotar;
+- la escala indicada que no tiene ninguna vista y, con perfil, los campos del cajetín que la empresa rellena siempre y están vacíos (E-078).
+
+En la misma pestaña (E-079):
+
+- **Revisar carpeta**: revisa todos los planos (.idw) de una carpeta, sin cambiarlos, y abre el índice con la nota de cada uno. Las revisiones quedan en `<Salida>\_revisiones\_<carpeta>`.
+- **Aprender estilo**: aprende el perfil de estilo de una carpeta con 5–20 planos de la empresa y enseña la confianza de cada parámetro. Si se acepta, guarda la ruta del perfil en `Perfil`, y desde entonces «Generar plano» y «Revisar plano» lo usan. El perfil queda en `<Salida>\_estilo\<carpeta>\perfil.json`, legible y editable.
+
+Sin diálogos (`SilentOperation`), las dos usan la carpeta del campo `Carpeta` de la configuración, y «Aprender estilo» no cambia la configuración.
 
 Es una herramienta de **demostración**. Trabaja en el hilo de Inventor y bloquea la interfaz mientras genera, y solo reconoce las tres familias que tienen lector. Las piezas de demostración comercial tienen que ser propias o de clientes con contrato, nunca de `dataset/externo` ni de las muestras de Autodesk.
 

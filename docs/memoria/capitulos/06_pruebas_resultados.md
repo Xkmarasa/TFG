@@ -597,6 +597,17 @@ En 37 planos hechos por personas (muestras de Autodesk, solo para el TFG), el re
 
 En los 60 planos limpios hubo 0 falsas alarmas de cotas que faltan, 0 de cotas repetidas y 0 desviaciones de estilo. Los Ø quitados que antes no se detectaban por tener otro igual en el plano se detectan ya casi todos. Siguen fallando las primeras filas de casquillos y escuadras, por el límite del inyector explicado antes.
 
+**Escala y cajetín (E-078).** Con dos defectos más, inyectados en los mismos 60 planos: la nota general indica otra escala (1:1, o 1:2 si era 1:1), o se vacía el título, un campo del cajetín que los planos propios llevan siempre relleno. El perfil de cada familia, aprendido de sus planos limpios, toma como obligatorios el título, el número de pieza, el autor y la fecha. Se revisaron de nuevo todas las copias con el código actual (`experiments/revision/evaluacion_v8_e078.md`):
+
+| Defecto inyectado | Copias | Detectados | Tasa |
+|---|---|---|---|
+| Escala indicada distinta de la de las vistas | 60 | 60 | 100 % |
+| Campo obligatorio del cajetín vacío | 60 | 60 | 100 % |
+| Los seis anteriores (E-074) | 233 | 224 | 96 % |
+| **Total** | **353** | **344** | **97 %** |
+
+En los 60 planos limpios, 0 escalas incoherentes y 0 campos obligatorios vacíos, además de las cifras anteriores, que no cambian. En los 37 planos de Autodesk (solo para el TFG), ninguno indica la escala de forma legible (en dos, el campo de escala del cajetín dice «Varies» o está vacío), así que no hay alarmas de escala; de los 11 planos de pieza se aprenden como obligatorios el autor, la fecha y el número de pieza.
+
 ## Incidencias de los validadores
 
 La comparación A/B reveló que el analizador reutilizado produce **falsos positivos**. Se verificaron por separado antes de descartarlos:

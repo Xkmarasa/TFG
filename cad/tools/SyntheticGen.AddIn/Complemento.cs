@@ -14,18 +14,22 @@ namespace SyntheticGen.AddIn;
 ///  2. detecta su familia con los lectores (<see cref="PlanoPieza.Detectar"/>) y hace el plano con el pipeline de siempre;
 ///  3. si hay Python configurado, genera el informe de justificación;
 ///  4. abre el plano y el informe.
-/// Añade también a la cinta de los dibujos «Revisar plano» (V8, E-073), que revisa el dibujo activo.
-/// La configuración (carpeta de salida, repositorio y Python) está en SyntheticGen.AddIn.json, junto a la DLL. Es una
-/// herramienta de demostración: trabaja en el hilo de Inventor y bloquea la interfaz mientras genera.
+/// Añade también a la cinta de los dibujos «Revisar plano» (V8, E-073), que revisa el dibujo activo, y (E-079) «Revisar
+/// carpeta», que revisa todos los planos de una carpeta y abre el índice, y «Aprender estilo», que aprende el perfil de
+/// estilo de una carpeta de planos de la empresa (V6) y, si se acepta, lo deja configurado para generar y revisar.
+/// La configuración (carpeta de salida, repositorio, Python y perfil) está en SyntheticGen.AddIn.json, junto a la DLL. Es
+/// una herramienta de demostración: trabaja en el hilo de Inventor y bloquea la interfaz mientras genera.
 /// </summary>
 [Guid("85648047-DD2A-4ADB-9740-7F9E90D1C9E8"), ComVisible(true)]
 public class Complemento : ApplicationAddInServer
 {
     const string IdCliente = "{85648047-DD2A-4ADB-9740-7F9E90D1C9E8}";
     Inventor.Application? app;
-    ButtonDefinition? boton, botonRevisar;
+    ButtonDefinition? boton, botonRevisar, botonCarpeta, botonEstilo;
 
-    sealed record Config(string Salida, string? Repositorio, string? Python, string? Perfil);
+    /// <summary>Configuración. <c>Carpeta</c>: carpeta de planos para «Revisar carpeta» y «Aprender estilo» cuando se
+    /// ejecutan sin diálogos (pruebas automáticas); con diálogos, es la carpeta que se propone.</summary>
+    sealed record Config(string Salida, string? Repositorio, string? Python, string? Perfil, string? Carpeta = null);
 
     public void Activate(ApplicationAddInSite site, bool primeraVez)
     {
@@ -56,6 +60,17 @@ public class Complemento : ApplicationAddInServer
             foreach (RibbonPanel p in pestañaDibujo.RibbonPanels) if (p.InternalName == "TFG.PanelDibujo") panelDibujo = p;
             panelDibujo ??= pestañaDibujo.RibbonPanels.Add("Planos TFG", "TFG.PanelDibujo", IdCliente);
             panelDibujo.CommandControls.AddButton(botonRevisar, true);
+            // E-079: revisión de una carpeta y aprendizaje del estilo de la empresa.
+            botonCarpeta = app.CommandManager.ControlDefinitions.AddButtonDefinition(
+                "Revisar carpeta", "TFG.RevisarCarpeta", CommandTypesEnum.kQueryOnlyCmdType, IdCliente,
+                "Revisa todos los planos (.idw) de una carpeta y abre el índice de la revisión", "Revisar carpeta");
+            botonCarpeta.OnExecute += RevisarCarpeta;
+            botonEstilo = app.CommandManager.ControlDefinitions.AddButtonDefinition(
+                "Aprender estilo", "TFG.AprenderEstilo", CommandTypesEnum.kQueryOnlyCmdType, IdCliente,
+                "Aprende el perfil de estilo de una carpeta de planos de la empresa (5–20 planos)", "Aprender estilo");
+            botonEstilo.OnExecute += AprenderEstilo;
+            panelDibujo.CommandControls.AddButton(botonCarpeta, true);
+            panelDibujo.CommandControls.AddButton(botonEstilo, true);
         }
         catch (Exception ex) { Debug.WriteLine($"Planos TFG: no se pudo añadir «Revisar plano» a la cinta: {ex.Message}"); }
     }
@@ -64,8 +79,124 @@ public class Complemento : ApplicationAddInServer
     {
         if (boton != null) boton.OnExecute -= Ejecutar;
         if (botonRevisar != null) botonRevisar.OnExecute -= Revisar;
-        boton = null; botonRevisar = null; app = null;
+        if (botonCarpeta != null) botonCarpeta.OnExecute -= RevisarCarpeta;
+        if (botonEstilo != null) botonEstilo.OnExecute -= AprenderEstilo;
+        boton = null; botonRevisar = null; botonCarpeta = null; botonEstilo = null; app = null;
         GC.Collect();
+    }
+
+    static string RutaConfig => Path.Combine(Path.GetDirectoryName(typeof(Complemento).Assembly.Location)!, "SyntheticGen.AddIn.json");
+
+    /// <summary>Carpeta de planos: con diálogos, la que elige la persona (propone la de la configuración); sin diálogos, la de
+    /// la configuración. Null si se cancela o no hay.</summary>
+    static string? ElegirCarpeta(bool interactivo, Config cfg, string titulo)
+    {
+        if (!interactivo) return cfg.Carpeta is { } c && Directory.Exists(c) ? c : null;
+        using var d = new FolderBrowserDialog { Description = titulo, UseDescriptionForTitle = true, ShowNewFolderButton = false };
+        if (cfg.Carpeta is { } inicial && Directory.Exists(inicial)) d.InitialDirectory = inicial;
+        return d.ShowDialog() == DialogResult.OK ? d.SelectedPath : null;
+    }
+
+    /// <summary>Ejecuta un guion de Python del repositorio y espera (como mucho 10 min). Devuelve false si no hay Python
+    /// configurado o el guion falla; la salida queda en <paramref name="log"/>.</summary>
+    static bool Python(Config cfg, string guion, string argumentos, StringBuilder log)
+    {
+        if (cfg.Python is not { } py || cfg.Repositorio is not { } repo || !File.Exists(py)) { log.AppendLine("Sin Python configurado."); return false; }
+        var pr = Process.Start(new ProcessStartInfo(py, $"\"{Path.Combine(repo, guion)}\" {argumentos}")
+            { CreateNoWindow = true, UseShellExecute = false, WorkingDirectory = repo, RedirectStandardOutput = true, RedirectStandardError = true,
+              StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8 });
+        if (pr == null) return false;
+        var salida = pr.StandardOutput.ReadToEndAsync(); var errores = pr.StandardError.ReadToEndAsync();
+        if (!pr.WaitForExit(600_000)) { log.AppendLine($"{guion}: no terminó en 10 min."); return false; }
+        log.AppendLine(salida.Result); log.AppendLine(errores.Result);
+        return pr.ExitCode == 0;
+    }
+
+    static void Guardar(Config cfg, Dictionary<string, object?> resultado)
+    {
+        try
+        {
+            Directory.CreateDirectory(cfg.Salida);
+            File.WriteAllText(Path.Combine(cfg.Salida, "_ultimo_resultado.json"),
+                JsonSerializer.Serialize(resultado, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+        }
+        catch { }
+    }
+
+    /// <summary>
+    /// «Revisar carpeta» (E-079): revisa todos los planos de una carpeta con el revisor propio y, con Python configurado, hace
+    /// los informes (con el perfil de la configuración, si lo hay) y abre el índice. No cambia ningún plano.
+    /// </summary>
+    void RevisarCarpeta(NameValueMap contexto)
+    {
+        if (app == null) return;
+        var interactivo = !app.SilentOperation;
+        var cfg = Cargar();
+        var log = new StringBuilder();
+        var resultado = new Dictionary<string, object?> { ["fecha"] = DateTime.Now.ToString("s"), ["interactivo"] = interactivo, ["accion"] = "revisar_carpeta" };
+        void Avisar(string msg) { resultado["mensaje"] = msg; if (interactivo) MessageBox.Show(msg, "Planos TFG"); }
+        try
+        {
+            if (ElegirCarpeta(interactivo, cfg, "Carpeta con los planos (.idw) que se van a revisar") is not { } carpeta) { resultado["estado"] = "sin_carpeta"; return; }
+            resultado["carpeta"] = carpeta;
+            var salida = Path.Combine(cfg.Salida, "_revisiones", "_" + Path.GetFileName(carpeta.TrimEnd('\\', '/')));
+            Revisor.Run(app, carpeta, salida, m => log.AppendLine(m));
+            resultado["estado"] = "revisado"; resultado["revisiones"] = salida;
+            var perfil = !string.IsNullOrEmpty(cfg.Perfil) && File.Exists(cfg.Perfil) ? $" --perfil \"{cfg.Perfil}\"" : "";
+            var indice = Path.Combine(salida, "informes", "index.html");
+            if (Python(cfg, Path.Combine("scripts", "revision", "informe_revision.py"), $"\"{salida}\"{perfil}", log) && File.Exists(indice))
+            {
+                resultado["indice"] = indice;
+                if (interactivo) Process.Start(new ProcessStartInfo(indice) { UseShellExecute = true });
+            }
+            else Avisar($"Revisiones guardadas en {salida}. Configura «Python» y «Repositorio» para ver los informes.\n\n{log}");
+        }
+        catch (Exception ex) { resultado["estado"] = "error"; resultado["error"] = ex.ToString(); Avisar($"No se pudo revisar la carpeta: {ex.Message}"); }
+        finally { resultado["log"] = log.ToString(); Guardar(cfg, resultado); }
+    }
+
+    /// <summary>
+    /// «Aprender estilo» (E-079): extrae las evidencias de estilo de los planos de una carpeta (<see cref="EstiloPlano"/>) y
+    /// aprende el perfil con drawing_ai.estilo.aprender. Enseña la confianza de cada parámetro y, si se acepta, guarda la
+    /// ruta del perfil en la configuración, de modo que «Generar plano» y «Revisar plano» lo usan. Sin diálogos, solo
+    /// aprende el perfil y no cambia la configuración.
+    /// </summary>
+    void AprenderEstilo(NameValueMap contexto)
+    {
+        if (app == null) return;
+        var interactivo = !app.SilentOperation;
+        var cfg = Cargar();
+        var log = new StringBuilder();
+        var resultado = new Dictionary<string, object?> { ["fecha"] = DateTime.Now.ToString("s"), ["interactivo"] = interactivo, ["accion"] = "aprender_estilo" };
+        void Avisar(string msg) { resultado["mensaje"] = msg; if (interactivo) MessageBox.Show(msg, "Planos TFG"); }
+        try
+        {
+            if (ElegirCarpeta(interactivo, cfg, "Carpeta con 5–20 planos (.idw) de la empresa") is not { } carpeta) { resultado["estado"] = "sin_carpeta"; return; }
+            var nombre = Path.GetFileName(carpeta.TrimEnd('\\', '/'));
+            var dir = Path.Combine(cfg.Salida, "_estilo", nombre);
+            var evidencias = Path.Combine(dir, "evidencias");
+            EstiloPlano.Run(app, carpeta, m => log.AppendLine(m), evidencias);
+            var perfil = Path.Combine(dir, "perfil.json");
+            resultado["carpeta"] = carpeta; resultado["evidencias"] = evidencias;
+            if (!Python(cfg, Path.Combine("scripts", "estilo", "aprender_perfil.py"), $"\"{evidencias}\" \"{perfil}\" --nombre \"{nombre}\"", log) || !File.Exists(perfil))
+            {
+                resultado["estado"] = "sin_perfil";
+                Avisar($"No se pudo aprender el perfil (¿Python configurado? ¿planos con cotas?).\n\n{log}");
+                return;
+            }
+            resultado["estado"] = "aprendido"; resultado["perfil"] = perfil;
+            if (!interactivo) return;
+            var resumen = string.Join("\n", log.ToString().Split('\n').Where(l => l.TrimStart().StartsWith("Perfil") || l.StartsWith("  ")).Take(20));
+            if (MessageBox.Show($"{resumen}\n\nPerfil guardado en {perfil}.\n¿Usarlo a partir de ahora para generar y revisar planos?",
+                    "Planos TFG", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            {
+                var nueva = cfg with { Perfil = perfil, Carpeta = carpeta };
+                File.WriteAllText(RutaConfig, JsonSerializer.Serialize(nueva, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+                resultado["configurado"] = true;
+            }
+        }
+        catch (Exception ex) { resultado["estado"] = "error"; resultado["error"] = ex.ToString(); Avisar($"No se pudo aprender el estilo: {ex.Message}"); }
+        finally { resultado["log"] = log.ToString(); Guardar(cfg, resultado); }
     }
 
     public void ExecuteCommand(int commandID) { }
@@ -74,8 +205,7 @@ public class Complemento : ApplicationAddInServer
 
     static Config Cargar()
     {
-        var dir = Path.GetDirectoryName(typeof(Complemento).Assembly.Location)!;
-        var ruta = Path.Combine(dir, "SyntheticGen.AddIn.json");
+        var ruta = RutaConfig;
         var porDefecto = new Config(Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments), "Planos TFG"), null, null, null);
         if (!File.Exists(ruta)) return porDefecto;
         var c = JsonSerializer.Deserialize<Config>(File.ReadAllText(ruta), new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? porDefecto;

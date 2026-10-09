@@ -297,10 +297,15 @@ El revisor trabaja con planos que ya existen, hechos por una persona o por el ge
 - **Cotas que faltan.** Cada circunferencia de una vista tiene que quedar definida por una cota, una nota o una tabla: por su valor, por la rosca M que la explica o por un chaflán sobre un Ø acotado. Lo que el plano no deja ver como circunferencia (el Ø de un tramo de eje en el alzado) se comprueba contra los cilindros del modelo 3D.
 - **Estilo de la empresa**, si hay un perfil aprendido de sus planos: primera fila y paso de las series, lado de las series, texto de los Ø, tolerancia y rugosidad generales.
 
-Funciona desde la consola y desde el complemento («Revisar plano»).
+Funciona desde la consola y desde el complemento: «Revisar plano» revisa el dibujo abierto y «Revisar carpeta» (E-079), todos los de una carpeta, con un índice. «Aprender estilo» aprende el perfil de una carpeta de planos de la empresa y, si se acepta, lo deja configurado para generar y revisar.
 
 **Cada cota, unida a lo que mide (E-074).** Una comprobación por valores no ve la falta de un Ø si otro elemento tiene el mismo valor: dos tramos de eje iguales, o una nota de taladros en cada ala de una escuadra. Por eso cada cota o nota que define un Ø se une, a través de sus intenciones, al cilindro del modelo que mide. Un cilindro se identifica por su eje, su radio y su tramo a lo largo del eje; las caras de un tramo partido por un chavetero o cortado por una ranura cuentan como uno. Así el revisor señala también las **cotas que sobran**: dos cotas unidas al mismo cilindro, o a la misma circunferencia de centros.
 
 **Dónde está cada problema (E-075).** El informe incluye un esquema de la hoja, dibujado con la misma geometría que mide el revisor, con cada problema marcado y numerado: rojo para los errores, morado para las cotas que faltan y naranja para los avisos.
+
+**Escala y cajetín (E-078).** Dos comprobaciones habituales en la revisión de un plano antes de entregarlo:
+
+- **La escala indicada** («Escala 1:2» en una nota, o el campo de escala del cajetín) tiene que ser la de alguna vista principal; las isométricas y las de detalle llevan su propia escala. Una escala equivocada es un error grave: quien mida sobre el papel obtiene otra medida.
+- **Los campos del cajetín que la empresa rellena siempre.** El extractor de estilo lee cada campo del cajetín (la propiedad del documento que muestra y su valor), y el aprendizaje del perfil toma como obligatorios los que van rellenos en al menos el 90 % de los planos de la empresa. Se excluyen los campos de aprobación («Checked By», «Engr Approved By»…), porque se rellenan después de revisar: un plano en revisión los tiene vacíos aunque la empresa los use siempre. Un campo obligatorio vacío no es un error del plano, así que la nota del informe pasa a «Completar el cajetín».
 
 **Un hallazgo al construirlo (E-072).** El revisor no encontraba ninguna circunferencia: en una curva cerrada, Inventor no define su punto medio, y la lectura por puntos de la curva la perdía entera. El lector de obstáculos de las vistas tenía el mismo fallo, y también el lector reutilizado de 3DDescomposer. Así, ni la colocación ni ningún control veían un texto encima de un taladro o de un contorno circular. Ahora las curvas se leen por sus segmentos visibles. Los resultados de los dos cambios están en el capítulo 6.

@@ -4661,6 +4661,109 @@
           "pie": "Isométrica añadida por el perfil sin mover ninguna cota. Izquierda: arriba a la derecha, a la mitad de la escala de las vistas y con aristas visibles (EJE-S-0003). Derecha: abajo a la derecha, sombreada y a la escala de las vistas (CAS-S-0001)."
         }
       ]
+    },
+    {
+      "id": "E-078",
+      "fecha": "2026-10-09",
+      "titulo": "Revisor: escala indicada frente a la de las vistas y campos del cajetín que la empresa rellena siempre (V8)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Dos comprobaciones habituales al revisar un plano antes de entregarlo que el revisor no hacía: que la escala que indica el plano sea la de sus vistas y que el cajetín esté completo. Las herramientas comerciales de revisión de planos las incluyen (docs/HERRAMIENTAS_COMERCIALES_2026.md).",
+      "pasos": [
+        "EstiloPlano (--estilo, y por tanto --revisar) lee los campos del cajetín: cada caja de texto de su definición con una propiedad del documento, una pregunta (<Prompt>) o una propiedad derivada, con su clave (p. ej., «Part Number»), su etiqueta y el valor que muestra (TitleBlock.GetResultText).",
+        "drawing_ai.revision: escalas indicadas en las notas («Escala 1:2») y en los campos de escala del cajetín; error si ninguna vista principal (ni isométrica ni de detalle) está a esa escala, con 0,5 % de tolerancia.",
+        "drawing_ai.estilo.aprender: CamposCajetin del perfil = campos rellenos en al menos el 90 % de los planos que los tienen (mínimo 3 planos), sin los de aprobación (Checked By, Engr Approved By, Mfg Approved By y sus fechas). PerfilEstilo.CamposCajetin lo guarda; no cambia el plano generado.",
+        "Informe: apartados «Escala» y «Cajetín». La escala equivocada cuenta como grave; un campo obligatorio vacío da la nota «Completar el cajetín», por debajo de «Revisar» y «Revisar el estilo». El índice añade la columna del cajetín.",
+        "Inyector de defectos: escala_equivocada (la nota general indica 1:1, o 1:2 si era 1:1) y campo_vacio (se vacía el título del plano); se puede pedir solo algunos tipos. evaluar_revisor.py acepta varias tandas de copias."
+      ],
+      "decisiones": [
+        {
+          "decision": "Los campos de aprobación no se aprenden como obligatorios.",
+          "justificacion": "Se rellenan al revisar y aprobar el plano: un plano en revisión los tiene vacíos aunque la empresa los use siempre, y señalarlos sería una falsa alarma en cada plano. Quien quiera revisar planos ya aprobados puede añadirlos al perfil a mano."
+        },
+        {
+          "decision": "Escala equivocada, grave; campo vacío, no.",
+          "justificacion": "Con una escala equivocada se mide mal sobre el papel. Un campo vacío no hace el plano incorrecto: hay que completarlo antes de entregarlo."
+        },
+        {
+          "decision": "Las vistas isométricas y de detalle no cuentan para la escala.",
+          "justificacion": "Llevan su propia escala (o ninguna indicada); la del plano es la de las vistas principales."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Un plano de las muestras de Autodesk (Arm_Rest) no se podía revisar: alguna curva de sus vistas da puntos no definidos (NaN), y desde E-075 esos tramos se guardan en el esquema de la hoja, que no admite valores no finitos en JSON.",
+          "solucion": "El lector de vistas descarta los tramos con coordenadas no finitas, y el extractor de estilo, las vistas con medidas no finitas. En los planos propios no había ninguno, así que no cambian."
+        },
+        {
+          "problema": "La lectura del cajetín salía vacía desde C#, aunque desde PowerShell funcionaba.",
+          "solucion": "Al escribir la expresión regular con un script, cada «\\b» se había convertido en el carácter de retroceso (0x08), y la expresión no coincidía nunca. Corregido; se buscaron bytes de control en todos los archivos del repositorio (ningún otro afectado) y se repitió la tanda de revisiones."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Defectos inyectados en los 60 planos propios limpios: escala equivocada (60 copias) y título vacío (60), con el perfil de cada familia aprendido de sus planos limpios (obligatorios: título, número de pieza, autor y fecha).",
+          "resultado": "120 de 120 detectados. En los planos limpios, 0 escalas incoherentes y 0 campos vacíos."
+        },
+        {
+          "prueba": "Las 290 copias de E-074 revisadas de nuevo con el código actual, junto con las 120 nuevas (experiments/revision/evaluacion_v8_e078.md).",
+          "resultado": "344 de 353 defectos efectivos detectados (97 %). Los seis tipos anteriores dan lo mismo que en E-074 (224 de 233) y en los planos limpios sigue habiendo 0 falsas alarmas."
+        },
+        {
+          "prueba": "Planos de las muestras de Autodesk (solo investigación, en local; cifras agregadas).",
+          "resultado": "37 planos (46 hojas): ninguno indica la escala de forma legible (en dos, el campo «Scale» del cajetín dice «Varies» o está vacío), así que no hay ninguna escala incoherente; en todas las hojas se leen los campos del cajetín. Del cajetín de los 11 planos de pieza se aprenden como obligatorios el autor, la fecha de creación y el número de pieza (confianza alta)."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "Python 65 (3 nuevas: escala, campos vacíos y aprendizaje de los campos); C# 35/35."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/EstiloPlano.cs (Cajetin)",
+        "cad/tools/SyntheticGen/LectorHoja.cs (Vista)",
+        "src/drawing_ai/revision/revisar.py (escala_incoherente, campos_vacios)",
+        "src/drawing_ai/estilo/aprender.py (CamposCajetin)",
+        "cad/tools/SyntheticGen/Defectos.cs",
+        "experiments/revision/evaluacion_v8_e078.md"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-079",
+      "fecha": "2026-10-09",
+      "titulo": "Complemento: «Revisar carpeta» y «Aprender estilo» (V7, V8, V6)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "El argumento de venta del revisor (V8) es que aprovecha los planos que la empresa ya tiene y su estilo, aprendido de 5–20 planos suyos (V6). Desde Inventor solo se podía revisar el dibujo abierto, y el perfil se aprendía desde la consola.",
+      "pasos": [
+        "«Revisar carpeta», en la cinta de los dibujos: elige una carpeta, revisa todos sus planos con el revisor propio (Revisor.Run), genera los informes con el perfil configurado y abre el índice.",
+        "«Aprender estilo»: elige una carpeta con planos de la empresa, extrae sus evidencias de estilo (EstiloPlano.Run), aprende el perfil (scripts/estilo/aprender_perfil.py), enseña la confianza de cada parámetro y, si se acepta, guarda la ruta del perfil en la configuración para «Generar plano» y «Revisar plano».",
+        "Sin diálogos (SilentOperation), los dos botones usan la carpeta del nuevo campo «Carpeta» de la configuración, y «Aprender estilo» no cambia la configuración. Todo queda en <Salida>/_ultimo_resultado.json, como en los otros botones."
+      ],
+      "decisiones": [
+        {
+          "decision": "Pedir confirmación antes de usar el perfil aprendido.",
+          "justificacion": "El perfil cambia cómo se generan y revisan los planos; quien lo usa tiene que ver antes su confianza (los parámetros de confianza baja conviene revisarlos con la empresa, E-065)."
+        },
+        {
+          "decision": "Botones finos sobre funciones ya probadas.",
+          "justificacion": "La revisión y el aprendizaje son los mismos que en la consola (--revisar, --estilo y aprender_perfil.py), con sus pruebas y evaluaciones; el complemento solo elige la carpeta y encadena los pasos."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Compilación del complemento.",
+          "resultado": "Sin errores. Las funciones que encadena están probadas desde la consola (E-073 a E-078)."
+        },
+        {
+          "prueba": "Prueba en Inventor.",
+          "resultado": "[PENDIENTE: la hace el autor al instalar el complemento del producto (A15); Inventor bloquea la DLL cargada y no se puede recargar sin cerrarlo.]"
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen.AddIn/Complemento.cs (RevisarCarpeta, AprenderEstilo)",
+        "cad/tools/SyntheticGen.AddIn/LEEME.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

@@ -1,0 +1,47 @@
+{
+ "tot": {
+  "falta_diametro": 50,
+  "texto_sobre_linea": 35,
+  "fuera_de_hoja": 55,
+  "solape": 33,
+  "cota_repetida": 39,
+  "primera_fila": 21,
+  "escala_equivocada": 60,
+  "campo_vacio": 60
+ },
+ "det": {
+  "falta_diametro": 50,
+  "texto_sobre_linea": 35,
+  "fuera_de_hoja": 55,
+  "solape": 33,
+  "cota_repetida": 39,
+  "primera_fila": 12,
+  "escala_equivocada": 60,
+  "campo_vacio": 60
+ },
+ "no_efectivos": {
+  "solape": 27,
+  "texto_sobre_linea": 25,
+  "fuera_de_hoja": 5
+ },
+ "fp_cobertura": 0,
+ "fp_repetidas": 0,
+ "fp_estilo": 0,
+ "errores_limpios": 3,
+ "n": 60,
+ "fp_escala": 0,
+ "fp_cajetin": 0,
+ "fallos": {
+  "primera_fila": [
+   "CAS-S-0003__primera_fila",
+   "CAS-S-0008__primera_fila",
+   "CAS-S-0010__primera_fila",
+   "ESC-S-0002__primera_fila",
+   "ESC-S-0003__primera_fila",
+   "ESC-S-0005__primera_fila",
+   "ESC-S-0006__primera_fila",
+   "ESC-S-0008__primera_fila",
+   "ESC-S-0009__primera_fila"
+  ]
+ }
+}

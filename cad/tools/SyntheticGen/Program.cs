@@ -52,8 +52,9 @@ switch (mode)
         Revisor.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;
     case "--inyectar-defectos":
-        // --inyectar-defectos <carpeta> <salida> [semilla]: copias de planos propios con un defecto conocido cada una (E-073).
-        Defectos.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), args.Length > 3 && int.TryParse(args[3], out var sd) ? sd : 1, Log);
+        // --inyectar-defectos <carpeta> <salida> [semilla] [tipo,tipo…]: copias de planos propios con un defecto conocido cada una (E-073).
+        Defectos.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), args.Length > 3 && int.TryParse(args[3], out var sd) ? sd : 1, Log,
+            args.Length > 4 ? args[4].Split(',') : null);
         break;
     case "--asociar":
         // --asociar <plano.idw>: sonda de la asociación de cotas y notas con los cilindros del modelo (E-074).

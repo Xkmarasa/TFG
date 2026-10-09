@@ -16,23 +16,28 @@ namespace SyntheticGen;
 ///  · fuera_de_hoja: el texto de una cota se saca del borde útil;
 ///  · solape: el texto de una cota se pone encima del de otra;
 ///  · primera_fila: las cotas horizontales de debajo de la vista principal se acercan 5 mm a ella (desviación de estilo);
-///  · cota_repetida: una cota de Ø se duplica en otra posición, sobre el mismo elemento (una cota que sobra, E-074).
-/// Escribe defectos.json con la verdad de cada copia. Uso: SyntheticGen --inyectar-defectos &lt;carpeta&gt; &lt;salida&gt; [semilla]
+///  · cota_repetida: una cota de Ø se duplica en otra posición, sobre el mismo elemento (una cota que sobra, E-074);
+///  · escala_equivocada: la nota general indica otra escala (1:1, o 1:2 si era 1:1) (E-078);
+///  · campo_vacio: se vacía el título del plano, un campo del cajetín que los planos propios rellenan siempre (E-078).
+/// Escribe defectos.json con la verdad de cada copia.
+/// Uso: SyntheticGen --inyectar-defectos &lt;carpeta&gt; &lt;salida&gt; [semilla] [tipo,tipo…]
 /// </summary>
 public static class Defectos
 {
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
-    static readonly string[] Tipos = { "falta_diametro", "texto_sobre_linea", "fuera_de_hoja", "solape", "primera_fila", "cota_repetida" };
+    static readonly string[] Tipos = { "falta_diametro", "texto_sobre_linea", "fuera_de_hoja", "solape", "primera_fila", "cota_repetida",
+        "escala_equivocada", "campo_vacio" };
+    static readonly Regex ReEscala = new(@"(?<=Escala\s*)(\d+(?:[.,]\d+)?\s*:\s*\d+(?:[.,]\d+)?)", RegexOptions.IgnoreCase);
     static readonly Regex ReDiametro = new(@"(?<![A-Za-z])[nØø⌀]\s?(\d+(?:[.,]\d+)?)");
 
-    public static void Run(Application app, string root, string salida, int semilla, Action<string> log)
+    public static void Run(Application app, string root, string salida, int semilla, Action<string> log, string[]? soloTipos = null)
     {
         Directory.CreateDirectory(salida);
         var idws = Directory.GetFiles(root, "*.idw", SearchOption.AllDirectories).Where(f => !f.Contains("OldVersions")).OrderBy(f => f).ToList();
         var verdad = new List<object>();
         var rnd = new Random(semilla);
         foreach (var idw in idws)
-            foreach (var tipo in Tipos)
+            foreach (var tipo in soloTipos ?? Tipos)
             {
                 DrawingDocument? doc = null;
                 try
@@ -150,6 +155,28 @@ public static class Defectos
                 };
                 if (nueva == null) return null;
                 return new() { ["valor_mm"] = Math.Round(d.ModelValue * 10, 3), ["cota"] = Etiqueta(d) };
+            }
+            case "escala_equivocada":
+            {
+                foreach (GeneralNote n in hoja.DrawingNotes.GeneralNotes)
+                {
+                    string t; try { t = n.FormattedText; } catch { continue; }
+                    var m = ReEscala.Match(t);
+                    if (!m.Success) continue;
+                    var real = Regex.Replace(m.Value, @"\s", "");
+                    var falsa = real == "1:1" ? "1:2" : "1:1";
+                    n.FormattedText = t[..m.Index] + falsa + t[(m.Index + m.Length)..];
+                    return new() { ["escala_indicada"] = falsa, ["escala_real"] = real };
+                }
+                return null;
+            }
+            case "campo_vacio":
+            {
+                var prop = ((DrawingDocument)hoja.Parent).PropertySets["Inventor Summary Information"]["Title"];
+                var antes = prop.Value as string;
+                if (string.IsNullOrWhiteSpace(antes)) return null;
+                prop.Value = "";
+                return new() { ["campo"] = "Title", ["valor"] = antes };
             }
             case "primera_fila":
             {

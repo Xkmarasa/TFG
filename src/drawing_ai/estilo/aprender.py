@@ -2,7 +2,8 @@
 
 Entrada: el bloque «estilo» de las huellas (SyntheticGen --huella): por cada cota lineal, orientación, vista, lado y
 distancia de su línea de cota a la vista, y qué lados de la vista tienen otra vista al lado; el estilo del texto de Ø y
-radios; las notas y las rugosidades; y las vistas con su escala y el borde útil, para la isométrica (E-077).
+radios; las notas y las rugosidades; las vistas con su escala y el borde útil, para la isométrica (E-077); y los campos
+del cajetín con su valor (E-078).
 
 Salida: un perfil con los mismos campos que PerfilEstilo (cad/tools/SyntheticGen.Intenciones/Perfil.cs), que el
 generador puede cargar con --perfil, y la confianza de cada parámetro (cuántas evidencias y cuánto coinciden). Es un
@@ -24,6 +25,14 @@ PASO_MAX_CM = 2.5         # un salto mayor entre filas no es un paso de fila (ot
 _TOL = re.compile(r"Tolerancias generales\s+(.+?)\.(?=\s|$|[A-ZÁÉÍÓÚÑ])", re.I)
 _ISO2768 = re.compile(r"ISO\s*2768-?\s*([fmcv])\b", re.I)
 _RA = re.compile(r"Ra\s*([0-9]+(?:[.,][0-9]+)?)")
+
+
+# Campos de aprobación: se rellenan al revisar y aprobar el plano, así que un plano en revisión los tiene vacíos aunque la
+# empresa los use siempre. No se aprenden como obligatorios; se pueden añadir a mano al perfil para revisar planos ya
+# aprobados.
+CAMPOS_APROBACION = {"Checked By", "Date Checked", "Engr Approved By", "Engr Date Approved", "Mfg Approved By", "Mfg Date Approved"}
+OBLIGATORIO = 0.9         # un campo es obligatorio si se rellena en el 90 % de los planos que lo tienen
+MIN_PLANOS_CAMPO = 3
 
 
 def _filas(distancias: list[float]) -> list[float]:
@@ -80,8 +89,13 @@ def _isometrica(e: dict) -> dict | None:
 def evidencias(huellas: list[dict]) -> dict:
     primeras, pasos, lado_h, lado_v, radial, tol, ra = [], [], [], [], [], [], []
     iso_hay, iso_esquina, iso_rel, iso_sombreada = [], [], [], []
+    campos: dict[str, list[bool]] = {}
     for h in huellas:
         e = h.get("estilo") or {}
+        for c in e.get("cajetin") or []:
+            if c["campo"].startswith("Derivada:") or c["campo"] in CAMPOS_APROBACION:
+                continue
+            campos.setdefault(c["campo"], []).append(bool((c.get("valor") or "").strip()))
         if (iso := _isometrica(e)) is not None:
             iso_hay.append(iso["hay"])
             if iso["hay"]:
@@ -123,7 +137,7 @@ def evidencias(huellas: list[dict]) -> dict:
     return {"primera_fila_cm": primeras, "paso_fila_cm": pasos, "lado_horizontales": lado_h, "lado_verticales": lado_v,
             "texto_radial_horizontal": radial, "tolerancia_general": tol, "rugosidad_general_ra": ra,
             "isometrica": iso_hay, "isometrica_esquina": iso_esquina, "isometrica_escala_relativa": iso_rel,
-            "isometrica_sombreada": iso_sombreada}
+            "isometrica_sombreada": iso_sombreada, "campos_cajetin": campos}
 
 
 def aprender(huellas: list[dict], nombre: str = "Perfil aprendido", base: dict | None = None) -> dict:
@@ -161,6 +175,10 @@ def aprender(huellas: list[dict], nombre: str = "Perfil aprendido", base: dict |
         norma["LadoHorizontales"] = NOMBRE_LADO[lh]
     if lv is not None:
         norma["LadoVerticales"] = NOMBRE_LADO[lv]
+    # Campos del cajetín que la empresa rellena siempre (E-078).
+    obligatorios = sorted(k for k, v in ev["campos_cajetin"].items() if len(v) >= MIN_PLANOS_CAMPO and sum(v) / len(v) >= OBLIGATORIO)
+    n_caj = max((len(v) for v in ev["campos_cajetin"].values()), default=0)
+    conf["CamposCajetin"] = {"evidencias": n_caj, "nivel": _nivel(n_caj, 1.0) if n_caj >= MIN_PLANOS_CAMPO else "baja"}
     perfil = {
         "Nombre": nombre,
         "Descripcion": f"Aprendido de {len(huellas)} planos (drawing_ai.estilo.aprender).",
@@ -170,6 +188,7 @@ def aprender(huellas: list[dict], nombre: str = "Perfil aprendido", base: dict |
         "RugosidadGeneralRa": rg if rg is not None else base["RugosidadGeneralRa"],
         "Plantilla": None,
         "Isometrica": isometrica,
+        "CamposCajetin": obligatorios if n_caj >= MIN_PLANOS_CAMPO else base.get("CamposCajetin"),
     }
     return {"perfil": perfil, "confianza": conf, "planos": len(huellas)}
 

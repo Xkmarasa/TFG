@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Inventor;
 using Planos.Geometria;
 using File = System.IO.File;
@@ -110,7 +111,8 @@ public static class EstiloPlano
     ///    LÍNEA de cota al rectángulo de la vista (cm), y qué lados de esa vista tienen otra vista al lado;
     ///  · la orientación del texto de Ø y radios del estilo del documento;
     ///  · el texto de las notas generales y las rugosidades (con la general marcada);
-    ///  · las vistas (tipo, rectángulo, escala y si están sombreadas) y el borde útil de la hoja, para la isométrica (E-077).</summary>
+    ///  · las vistas (tipo, rectángulo, escala y si están sombreadas) y el borde útil de la hoja, para la isométrica (E-077);
+    ///  · los campos del cajetín con su valor (E-078), para saber cuáles rellena siempre la empresa y qué escala indica.</summary>
     public static object Estilo(DrawingDocument doc, Sheet sheet)
     {
         const double holgura = 0.1;
@@ -186,11 +188,44 @@ public static class EstiloPlano
         double R3(double x) => Math.Round(x, 3);
         object? borde = null;
         try { var b = LectorHoja.BordeUtil(sheet); borde = new[] { R3(b.X0), R3(b.X1), R3(b.Y0), R3(b.Y1) }; } catch { }
-        var vistasHoja = vistas.Select(v => new
+        // Una vista sin geometría legible puede dar medidas infinitas, que no se pueden escribir en JSON (Arm_Rest, E-078).
+        var vistasHoja = vistas.Where(v => double.IsFinite(v.Escala) && double.IsFinite(v.Caja.X0) && double.IsFinite(v.Caja.X1)
+                                           && double.IsFinite(v.Caja.Y0) && double.IsFinite(v.Caja.Y1)).Select(v => new
         {
             indice = v.Indice, tipo = v.Tipo, escala = Math.Round(v.Escala, 6), sombreada = v.Sombreada,
             caja = new[] { R3(v.Caja.X0), R3(v.Caja.X1), R3(v.Caja.Y0), R3(v.Caja.Y1) },
         }).ToList();
-        return new { lineales, texto_radial = radial, notas, rugosidades, vistas = vistasHoja, borde_util = borde };
+        return new { lineales, texto_radial = radial, notas, rugosidades, vistas = vistasHoja, borde_util = borde, cajetin = Cajetin(sheet) };
+    }
+
+    // Campo del cajetín: propiedad del documento («Checked By»), pregunta al usuario (<Prompt>) o propiedad derivada (número
+    // de hoja, escala…). La etiqueta es el texto que muestra la plantilla en el editor del cajetín.
+    static readonly Regex ReCampo = new(@"<(?:Property\b[^>]*\bProperty='(?<prop>[^']+)'[^>]*|Prompt\b[^>]*|DerivedProperty\b[^>]*\bDerivedID='(?<der>\d+)'[^>]*)>(?<etiqueta>[^<]*)<",
+        RegexOptions.Compiled);
+
+    /// <summary>Campos del cajetín de la hoja: clave (la propiedad, «Prompt:etiqueta» o «Derivada:id»), etiqueta y valor
+    /// mostrado. Los textos fijos de la plantilla («Designed by») no son campos.</summary>
+    static List<object> Cajetin(Sheet sheet)
+    {
+        var l = new List<object>();
+        try
+        {
+            var tb = sheet.TitleBlock;
+            foreach (Inventor.TextBox t in tb.Definition.Sketch.TextBoxes)
+            {
+                try
+                {
+                    var m = ReCampo.Match(t.FormattedText);
+                    if (!m.Success) continue;
+                    var etiqueta = System.Net.WebUtility.HtmlDecode(m.Groups["etiqueta"].Value).Trim();   // «&lt;My Title&gt;»
+                    var clave = m.Groups["prop"].Success ? m.Groups["prop"].Value : m.Groups["der"].Success ? "Derivada:" + m.Groups["der"].Value : "Prompt:" + etiqueta;
+                    string valor; try { valor = tb.GetResultText(t) ?? ""; } catch { valor = ""; }
+                    l.Add(new { campo = clave, etiqueta, valor = valor.Trim() });
+                }
+                catch { }
+            }
+        }
+        catch { }   // hoja sin cajetín
+        return l;
     }
 }

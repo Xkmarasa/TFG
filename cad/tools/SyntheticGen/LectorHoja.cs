@@ -50,6 +50,9 @@ public static class LectorHoja
             }
         }
         catch { }
+        // Alguna curva (p. ej., en la pieza Arm_Rest de las muestras de Autodesk) da puntos no definidos: esos tramos no se
+        // pueden medir ni guardar en JSON, así que se descartan (E-078).
+        tramos.RemoveAll(s => !double.IsFinite(s.X1) || !double.IsFinite(s.Y1) || !double.IsFinite(s.X2) || !double.IsFinite(s.Y2));
         return new Obstaculo(limites, tramos);
     }
 

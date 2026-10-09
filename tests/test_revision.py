@@ -3,7 +3,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from drawing_ai.revision.revisar import a_html, desviaciones_estilo, informe  # noqa: E402
+from drawing_ai.revision.revisar import a_html, campos_vacios, desviaciones_estilo, escala_incoherente, informe  # noqa: E402
 
 PERFIL = {"Nombre": "Empresa", "Norma": {"PrimeraFilaCm": 1.2, "PasoFilaCm": 0.8, "LadoHorizontales": "Abajo", "LadoVerticales": "Derecha"},
           "TextoRadialHorizontal": True, "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-m)", "RugosidadGeneralRa": 3.2}
@@ -45,6 +45,31 @@ def test_isometrica_que_falta_o_en_otra_esquina():
     arriba = {**sin_iso, "vistas": [alzado, {"indice": 1, "tipo": "iso", "escala": 0.2, "sombreada": False, "caja": [33, 39, 21, 26]}]}
     assert desviaciones_estilo(arriba, perfil) == []
     assert desviaciones_estilo(sin_iso, PERFIL) == []      # el perfil no la pide
+
+
+def test_escala_indicada_frente_a_la_de_las_vistas():
+    vistas = [{"tipo": "orto", "escala": 0.5}, {"tipo": "corte", "escala": 0.5}, {"tipo": "iso", "escala": 0.25}, {"tipo": "detalle", "escala": 2}]
+    bien = {"notas": ["Cotas en mm. Escala 1:2. Tolerancias generales…"], "vistas": vistas}
+    assert escala_incoherente(bien) == []
+    mal = {**bien, "notas": ["Cotas en mm. Escala 1:1."]}
+    assert escala_incoherente(mal) == ["El plano indica escala 1:1 y ninguna vista está a esa escala (las vistas: 1:2)."]
+    # en el cajetín, un campo de escala con su valor
+    cajetin = {"vistas": vistas, "cajetin": [{"campo": "Prompt:SCALE", "etiqueta": "SCALE", "valor": "1 : 5"}]}
+    assert len(escala_incoherente(cajetin)) == 1
+    assert escala_incoherente({"notas": ["Escala 1:2"], "vistas": []}) == []        # sin vistas no se juzga
+
+
+def test_campos_del_cajetin_vacios():
+    perfil = {"CamposCajetin": ["Part Number", "Material"]}
+    estilo_caj = {"cajetin": [{"campo": "Part Number", "etiqueta": "PART NUMBER", "valor": "PZ-001"},
+                          {"campo": "Material", "etiqueta": "MATERIAL", "valor": ""}]}
+    assert campos_vacios(estilo_caj, perfil) == ["Campo «MATERIAL» del cajetín sin rellenar; la empresa lo rellena siempre."]
+    otro = {"cajetin": [{"campo": "Part Number", "etiqueta": "PART NUMBER", "valor": "PZ-001"}]}
+    assert "no tiene el campo «Material»" in campos_vacios(otro, perfil)[0]
+    assert campos_vacios({"cajetin": []}, perfil) == []                               # hoja sin cajetín
+    rev = {"plano": "P", "hojas": [{"hoja": "Hoja:1", "cotas": 3, "estilo": {**estilo(serie("abajo", [1.2, 2.0])), **estilo_caj}}]}
+    r = informe(rev, {**PERFIL, **perfil})
+    assert r["resumen"]["nota"] == "Completar el cajetín" and r["resumen"]["cajetin"] == 1
 
 
 def test_informe_nota_y_html():

@@ -33,6 +33,9 @@ public sealed record PerfilEstilo
     public string? Plantilla { get; init; }
     /// <summary>Vista isométrica de la pieza en un hueco libre de la hoja; null = sin isométrica (SyntheticGen 1.0).</summary>
     public VistaIsometricaPerfil? Isometrica { get; init; }
+    /// <summary>Campos del cajetín que la empresa rellena siempre (claves de <c>EstiloPlano</c>: la propiedad, p. ej.
+    /// «Part Number», o «Prompt:etiqueta»). No cambia el plano generado: lo comprueba el revisor (V8, E-078).</summary>
+    public string[]? CamposCajetin { get; init; }
 
     public static readonly PerfilEstilo Defecto = new();
 
