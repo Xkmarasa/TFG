@@ -345,6 +345,20 @@ Caso("Hueco libre (E-077): el más cercano a la esquina pedida, sin tocar cajas 
     Check(abajoIzq == new Planos.Geometria.Caja(0, 4, 0, 4), $"esquina inferior izquierda: {abajoIzq}");
     Check(Planos.Geometria.Hueco.Buscar(borde, new[] { borde }, sinLineas, 2, 2, Planos.Geometria.Esquina.ArribaDerecha) == null, "hoja llena: null");
 });
+Caso("Valores escritos en el plano (E-080): Ø con coma, sin cero, en fracciones de pulgada y en la fuente de símbolos", () =>
+{
+    bool Igual(IEnumerable<double> a, params double[] b) => a.Count() == b.Length && a.Zip(b).All(p => Math.Abs(p.First - p.Second) < 1e-9);
+    Check(Igual(TextoCota.Diametros("4× Ø13,5 pasante"), 13.5), "Ø con coma decimal");
+    Check(Igual(TextoCota.Diametros("n8,80 THRUv n15 x 9"), 8.8, 15), "tabla de taladros de Inventor: taladro y avellanado");
+    Check(Igual(TextoCota.Diametros("Ø.150 THRU", 25.4), 3.81), "pulgadas sin cero");
+    Check(Igual(TextoCota.Diametros("n1/8 THRU", 25.4), 3.175), "fracción de pulgada (antes se leía «1»)");
+    Check(Igual(TextoCota.Diametros("n2 3/16", 25.4), (2 + 3.0 / 16) * 25.4), "número mixto");
+    Check(Igual(TextoCota.Diametros("Ø20 H7/g6"), 20), "un ajuste no es una fracción");
+    Check(TextoCota.Diametros("RANURA DIN 471").Count() == 0 && TextoCota.Diametros("Pintura RAL 9005").Count() == 0, "la n de una palabra no es Ø");
+    var lanzado = false;
+    try { TextoCota.Numero("3/0"); } catch (FormatException) { lanzado = true; }
+    Check(lanzado, "denominador 0: error de lectura, no infinito");
+});
 Caso("Perfil con isométrica (E-077): por defecto no hay; se lee del JSON y se valida la escala relativa", () =>
 {
     Check(PerfilEstilo.Defecto.Isometrica == null, "la v1.0 no lleva isométrica");

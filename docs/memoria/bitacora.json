@@ -4764,6 +4764,54 @@
         "cad/tools/SyntheticGen.AddIn/LEEME.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-080",
+      "fecha": "2026-10-09",
+      "titulo": "Revisor: tablas de taladros de Inventor, cotas por coordenadas y planos en pulgadas (V8)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "En un piloto, el revisor tendrá que leer planos de una empresa, no del generador. Los planos de pieza de los ejemplos de Autodesk usan recursos que el revisor no leía: 4 de los 11 llevan tabla de taladros de Inventor (HoleTables), 3 llevan cotas por coordenadas y 3 están en pulgadas.",
+      "pasos": [
+        "Revisor.TextosDeTablas: celdas de las tablas genéricas (CustomTables) y de las tablas de taladros de Inventor (HoleTables → HoleTableRows, celda.Text). Su descripción lleva el Ø de cada grupo («n8,80 THRU v n15 x 9», con la «n» de la fuente de símbolos por Ø).",
+        "Una hoja con solo cotas por coordenadas o con tabla de taladros ya no se toma por hoja sin cotas; los textos de las cotas por coordenadas también se leen.",
+        "Unidades: el revisor toma las del estilo de cota del dibujo (o, si no, las del documento) y pasa a mm los valores de notas y tablas (pulgadas ×25,4). Las cotas se leían ya del modelo, en mm.",
+        "SyntheticGen.Intenciones/TextoCota: lectura de números sin Inventor, con coma decimal, sin cero («.150») y fracciones de pulgada («1/8», «2 3/16»), probada aparte."
+      ],
+      "decisiones": [
+        {
+          "decision": "Leer las tablas por valor, no asociándolas a cada taladro.",
+          "justificacion": "Es lo que ya se hacía con las tablas del generador y basta para no dar por sin acotar un taladro que la tabla define. La asociación fila-taladro (HoleTableRow → agujero del modelo) queda para cuando un piloto la necesite."
+        },
+        {
+          "decision": "Las roscas M siguen en mm aunque el plano esté en pulgadas.",
+          "justificacion": "La designación M es métrica por definición."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Con la lectura antigua, «n1/8 THRU» se leía como Ø1 (en un plano en pulgadas, 25,4 mm).",
+          "solucion": "Las fracciones van antes que los decimales en la expresión, y «Ø20 H7/g6» sigue leyéndose como Ø20 (prueba)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Los 11 planos de pieza de Autodesk antes y después (solo investigación, cifras agregadas).",
+          "resultado": "Hojas tomadas por error como «sin cotas»: 2 → 0. Cilindros sin cota: 71 → 51. Grupos de circunferencias sin acotar: 59 → 48 en las hojas que ya se revisaban (una placa pasa de 2 a 0 y una hoja de un cárter de 12 a 4); la hoja que antes no se revisaba añade 4. Lo que queda: taladros que de verdad no se acotan (las placas de molde), una tabla de punzonados de chapa que no da Ø y circunferencias de otro tamaño que el de la tabla."
+        },
+        {
+          "prueba": "Los 60 planos propios limpios, revisados de nuevo.",
+          "resultado": "0 diferencias (no usan tablas de Inventor ni pulgadas)."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "C# 36/36 (1 nueva: números con coma, sin cero, fracciones, fuente de símbolos y ajustes); Python 65."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Revisor.cs (TextosDeTablas, MmPorUnidad)",
+        "cad/tools/SyntheticGen.Intenciones/TextoCota.cs"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

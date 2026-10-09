@@ -55,8 +55,10 @@ public static class Revisor
     public static object RevisarDocumento(DrawingDocument doc, string archivo)
     {
         var hojas = new List<object>();
+        _mmPorUnidad = MmPorUnidad(doc);
         foreach (Sheet hoja in doc.Sheets) hojas.Add(RevisarHoja(doc, hoja));
-        return new { plano = Path.GetFileNameWithoutExtension(archivo), archivo, revisor = "SyntheticGen --revisar (propio)", fecha = DateTime.Now.ToString("s"), hojas };
+        return new { plano = Path.GetFileNameWithoutExtension(archivo), archivo, revisor = "SyntheticGen --revisar (propio)", fecha = DateTime.Now.ToString("s"),
+            mm_por_unidad = _mmPorUnidad, hojas };
     }
 
     /// <summary>Escribe &lt;plano&gt;.revision.json en <paramref name="salida"/> y devuelve su ruta.</summary>
@@ -80,7 +82,10 @@ public static class Revisor
         var vistasConjunto = 0;
         // Una hoja sin ninguna cota no es un plano de fabricación acotado (una ilustración, una vista de presentación): no se
         // buscan sus cotas que faltan, porque faltarían todas; el informe lo dice una sola vez.
-        var sinCotas = dims.Count == 0;
+        // Una hoja acotada solo con cotas por coordenadas o con una tabla de taladros también es un plano acotado (E-080).
+        var ordenadas = 0; try { ordenadas = hoja.DrawingDimensions.OrdinateDimensions.Count; } catch { }
+        var tablasTaladros = 0; try { tablasTaladros = hoja.HoleTables.Count; } catch { }
+        var sinCotas = dims.Count == 0 && ordenadas == 0 && tablasTaladros == 0;
         foreach (DrawingView v in sinCotas ? Array.Empty<DrawingView>() : hoja.DrawingViews.Cast<DrawingView>())
         {
             string vista; try { vista = v.Name; } catch { vista = "?"; }
@@ -126,7 +131,9 @@ public static class Revisor
         return new
         {
             hoja = nombre,
-            cotas = dims.Count,
+            cotas = dims.Count + ordenadas,
+            cotas_por_coordenadas = ordenadas,
+            tablas_de_taladros = tablasTaladros,
             circunferencias,
             vistas_sin_revisar_cotas = vistasConjunto,
             sin_cotas = sinCotas,
@@ -303,7 +310,7 @@ public static class Revisor
         void DeTexto(string t, HashSet<Asociacion.Cilindro> cs)
         {
             foreach (Match m in ReDiametro.Matches(t)) Contar(cs, Num(m.Groups[1].Value), false, Veces(t));
-            foreach (Match m in ReRosca.Matches(t)) Contar(cs, Num(m.Groups[1].Value), true, Veces(t));
+            foreach (Match m in ReRosca.Matches(t)) Contar(cs, NumMm(m.Groups[1].Value), true, Veces(t));
             foreach (Match m in ReRadio.Matches(t)) Contar(cs, 2 * Num(m.Groups[1].Value), false, Veces(t));
         }
         foreach (var d in dims)
@@ -328,21 +335,14 @@ public static class Revisor
         try { foreach (dynamic n in hoja.DrawingNotes.HoleThreadNotes) try { DeTexto((string)n.Text, asoc.DeNota(n)); } catch { } } catch { }
         // Sin asociación posible: notas generales y tablas de taladros cubren por valor.
         foreach (GeneralNote n in hoja.DrawingNotes.GeneralNotes)
-            try { foreach (Match m in ReDiametro.Matches(n.Text)) porValor.Diametros.Add(Num(m.Groups[1].Value)); foreach (Match m in ReRosca.Matches(n.Text)) porValor.Roscas.Add(Num(m.Groups[1].Value)); } catch { }
-        try
-        {
-            foreach (dynamic tabla in hoja.CustomTables)
-                foreach (dynamic fila in tabla.Rows)
-                    for (var j = 1; j <= (int)tabla.Columns.Count; j++)
-                        try
-                        {
-                            var t = (string)fila[j].Value;
-                            foreach (Match m in ReDiametro.Matches(t)) porValor.Diametros.Add(Num(m.Groups[1].Value));
-                            foreach (Match m in ReRosca.Matches(t)) porValor.Roscas.Add(Num(m.Groups[1].Value));
-                        }
-                        catch { }
-        }
-        catch { }
+            try { foreach (Match m in ReDiametro.Matches(n.Text)) porValor.Diametros.Add(Num(m.Groups[1].Value)); foreach (Match m in ReRosca.Matches(n.Text)) porValor.Roscas.Add(NumMm(m.Groups[1].Value)); } catch { }
+        foreach (var t in TextosDeTablas(hoja))
+            try
+            {
+                foreach (Match m in ReDiametro.Matches(t)) porValor.Diametros.Add(Num(m.Groups[1].Value));
+                foreach (Match m in ReRosca.Matches(t)) porValor.Roscas.Add(NumMm(m.Groups[1].Value));
+            }
+            catch { }   // un texto que no se puede leer no define nada
         // Ningún elemento asociado (p. ej., intenciones que no llegan al modelo): no se puede saber nada más que por valor.
         if (asociadas == 0) porValor = valores;
         var sinCota = new List<object>();
@@ -367,11 +367,32 @@ public static class Revisor
     /// <summary>Valores que definen diámetros en la hoja (y los de las cotas lineales, para los cilindros parciales).</summary>
     sealed record ValoresHoja(List<double> Diametros, List<double> Roscas, List<double> Chaflanes, List<double> Lineales);
 
-    static readonly Regex ReDiametro = new(@"(?<![A-Za-z])[nØø⌀]\s?(\d+(?:[.,]\d+)?)", RegexOptions.Compiled);
-    static readonly Regex ReRosca = new(@"(?<![A-Za-z])M\s?(\d+(?:[.,]\d+)?)", RegexOptions.Compiled);
-    static readonly Regex ReRadio = new(@"(?<![A-Za-z])R\s?(\d+(?:[.,]\d+)?)", RegexOptions.Compiled);
-    static readonly Regex ReChaflan = new(@"(\d+(?:[.,]\d+)?)\s*[x×]\s*45", RegexOptions.Compiled);
-    static double Num(string s) => double.Parse(s.Replace(',', '.'), CultureInfo.InvariantCulture);
+    // Lectura de los números de los textos (pulgadas y fracciones incluidas): TextoCota, sin Inventor (E-080).
+    static readonly Regex ReDiametro = TextoCota.Diametro, ReRosca = TextoCota.Rosca, ReRadio = TextoCota.Radio, ReChaflan = TextoCota.Chaflan;
+
+    /// <summary>mm por unidad de los textos del dibujo que se revisa: 1 en mm, 25,4 en pulgadas (E-080). Las cotas se leen
+    /// del modelo (<c>ModelValue</c>) y no dependen de ello; los textos de notas y tablas, sí.</summary>
+    static double _mmPorUnidad = 1;
+    /// <summary>Valor de un texto del dibujo, en mm.</summary>
+    static double Num(string s) => NumMm(s) * _mmPorUnidad;
+    /// <summary>Valor tal cual (las roscas M son siempre métricas).</summary>
+    static double NumMm(string s) => TextoCota.Numero(s);
+
+    /// <summary>Unidades en que escribe el dibujo: las del estilo de cota activo o, si no se pueden leer, las del documento.</summary>
+    static double MmPorUnidad(DrawingDocument doc)
+    {
+        UnitsTypeEnum u;
+        try { u = doc.StylesManager.ActiveStandardStyle.ActiveObjectDefaults.LinearDimensionStyle.LinearUnits; }
+        catch { try { u = doc.UnitsOfMeasure.LengthUnits; } catch { return 1; } }
+        return u switch
+        {
+            UnitsTypeEnum.kInchLengthUnits => 25.4,
+            UnitsTypeEnum.kFootLengthUnits => 304.8,
+            UnitsTypeEnum.kCentimeterLengthUnits => 10,
+            UnitsTypeEnum.kMeterLengthUnits => 1000,
+            _ => 1,
+        };
+    }
 
     /// <summary>
     /// Diámetros, roscas y chaflanes que el plano define: cotas de Ø y de radio (Ø = 2R), cotas lineales con símbolo Ø o
@@ -385,7 +406,7 @@ public static class Revisor
         {
             if (string.IsNullOrEmpty(t)) return;
             foreach (Match m in ReDiametro.Matches(t)) v.Diametros.Add(Num(m.Groups[1].Value));
-            foreach (Match m in ReRosca.Matches(t)) v.Roscas.Add(Num(m.Groups[1].Value));
+            foreach (Match m in ReRosca.Matches(t)) v.Roscas.Add(NumMm(m.Groups[1].Value));
             foreach (Match m in ReRadio.Matches(t)) v.Diametros.Add(2 * Num(m.Groups[1].Value));
             foreach (Match m in ReChaflan.Matches(t)) v.Chaflanes.Add(Num(m.Groups[1].Value));
         }
@@ -413,6 +434,20 @@ public static class Revisor
         foreach (GeneralNote nt in hoja.DrawingNotes.GeneralNotes) try { Texto(nt.Text); } catch { }
         try { foreach (dynamic nt in hoja.DrawingNotes.HoleThreadNotes) try { Texto((string)nt.Text); } catch { } } catch { }
         try { foreach (dynamic nt in hoja.DrawingNotes.ChamferNotes) try { Texto((string)nt.Text); } catch { } } catch { }
+        foreach (var t in TextosDeTablas(hoja)) try { Texto(t); } catch { }
+        // Cotas por coordenadas: dan posiciones, no Ø, pero su texto puede llevar uno (E-080).
+        try { foreach (dynamic o in hoja.DrawingDimensions.OrdinateDimensions) try { Texto((string)o.Text.Text); } catch { } } catch { }
+        return v;
+    }
+
+    /// <summary>
+    /// Textos de las celdas de las tablas de la hoja: las tablas genéricas (<c>CustomTables</c>, como la tabla de taladros del
+    /// generador, E-061) y las tablas de taladros de Inventor (<c>HoleTables</c>, E-080), cuya descripción lleva el Ø
+    /// («n8,80 THRU v n15 x 9», con la «n» de la fuente de símbolos por Ø).
+    /// </summary>
+    static List<string> TextosDeTablas(Sheet hoja)
+    {
+        var l = new List<string>();
         try
         {
             foreach (dynamic tabla in hoja.CustomTables)
@@ -420,12 +455,25 @@ public static class Revisor
                 {
                     foreach (dynamic fila in tabla.Rows)
                         for (var j = 1; j <= (int)tabla.Columns.Count; j++)
-                            try { Texto((string)fila[j].Value); } catch { }
+                            try { l.Add((string)fila[j].Value); } catch { }
                 }
                 catch { }
         }
         catch { }
-        return v;
+        try
+        {
+            foreach (dynamic tabla in hoja.HoleTables)
+                try
+                {
+                    var columnas = (int)tabla.HoleTableColumns.Count;
+                    foreach (dynamic fila in tabla.HoleTableRows)
+                        for (var j = 1; j <= columnas; j++)
+                            try { l.Add((string)fila[j].Text); } catch { }
+                }
+                catch { }
+        }
+        catch { }
+        return l;
     }
 
     /// <summary>

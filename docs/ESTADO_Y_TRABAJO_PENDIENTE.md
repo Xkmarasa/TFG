@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-079 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-080 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -250,6 +250,10 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-09 (E-080):**
+
+- **Revisor con planos de otras empresas:** lee las tablas de taladros de Inventor, las cotas por coordenadas y los planos en pulgadas (también fracciones, «1/8»). En los 11 planos de pieza de Autodesk: hojas tomadas como «sin cotas» 2 → 0, cilindros sin cota 71 → 51; en los 60 planos propios, nada cambia. **Falta:** la legibilidad de las cotas por coordenadas y de las tablas.
 
 **Actualización del 2026-10-09 (E-079):**
 
