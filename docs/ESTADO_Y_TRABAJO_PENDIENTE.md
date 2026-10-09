@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-069 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-070 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -247,6 +247,11 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-09 (E-070):**
+
+- **Depuración del repositorio:** eliminado todo lo de 3DDescomposer que no se usaba (`cad/src/App`, `Infrastructure`, `Core.Tests`, la solución antigua, 154 archivos de `Core`/`Inventor`, sus herramientas de `cad/tools` y `docs/legacy_3ddescomposer`; 361 archivos, unas 70.000 líneas). Quedan 90 archivos, solo para la investigación. Salidas temporales borradas de `output/` (pruebas de humo, comprobaciones y tandas intermedias, 146 MB).
+- Compila (investigación y producto) y pasan las pruebas (C# 33/33, Python 51). **Pendiente:** comprobar en Inventor que el QA reutilizado y la huella miden igual que antes (`--reqa` sobre una copia de 20 planos de v1.0 y `--huella` de 10 placas). No se pudo: Inventor no respondía tras arrancar.
 
 **Actualización del 2026-10-09 (E-069):**
 

@@ -6,6 +6,7 @@ Este capítulo resume el desarrollo en orden cronológico. El detalle de cada pa
 
 - Se instalaron Inventor 2027 (licencia educativa), su SDK, .NET 8 y un entorno Python con dependencias fijadas.
 - Del proyecto previo se incorporaron solo los componentes necesarios. Compilan sin errores y pasan sus pruebas: 87 bloques de prueba.
+- Más adelante (E-070), cuando el producto ya no usaba nada de 3DDescomposer, se eliminó del repositorio todo lo que no se usaba: unos 360 archivos, entre ellos sus proyectos de aplicación y de pruebas, sus herramientas y su documentación. Solo quedan los 90 archivos que usan las herramientas de investigación del TFG.
 - Se comprobó el control de Inventor por COM. Primera lección práctica: la conexión falla (MK_E_UNAVAILABLE) si Inventor no ha terminado de arrancar, así que hay que esperar a su estado *Ready* (E-008).
 
 ## Primera pieza propia: eje_001 (E-009, E-010)

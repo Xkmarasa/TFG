@@ -21,13 +21,16 @@ Sistema de IA/ML que aprende patrones profesionales de selección de vistas, aco
 | [dataset/synthetic/README.md](dataset/synthetic/README.md) | Dataset sintético (240 piezas y planos) y su hoja de verificación |
 | [docs/criterios_acotacion_sinteticos.md](docs/criterios_acotacion_sinteticos.md) | Reglas de acotación del generador sintético |
 | [docs/normativa/](docs/normativa/) | Especificación de acotación y composición, y su análisis frente al generador |
-| [docs/legacy_3ddescomposer/](docs/legacy_3ddescomposer/) | Conclusiones del proyecto previo propio 3DDescomposer |
 
 ## Estructura
 
 ```text
-cad/                 C# (.NET 8) — extractor y adaptador de Inventor (código reutilizado de 3DDescomposer)
-  tools/SyntheticGen   generador de piezas y planos sintéticos
+cad/
+  tools/SyntheticGen        generador de piezas y planos, lectores, plano de piezas leídas (producto + investigación)
+  tools/Planos.Geometria    geometría de la hoja del producto (propia, sin Inventor)
+  tools/SyntheticGen.AddIn  complemento de Inventor (producto: tools/Construir-Producto.ps1)
+  src/Core, src/Inventor    código reutilizado de 3DDescomposer: solo para la investigación del TFG (QA, optimizador y
+                            huella reutilizados); el producto se compila sin él
 src/drawing_ai/      Python — dataset, features, modelos de ML, inferencia
 dataset/             raw / processed / metadata (no se versiona)
 experiments/  models/  notebooks/  tests/  configs/  scripts/

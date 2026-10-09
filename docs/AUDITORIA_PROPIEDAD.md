@@ -8,7 +8,7 @@
 |---|---|---|
 | Código propio del TFG: generador, lectores, intenciones, complemento, informes, estilo y aprendizaje automático | ✅ Del autor | — |
 | Código reutilizado de 3DDescomposer: 7 componentes, unas 7.500 líneas. **Desde E-069 el producto no usa ninguno**: se compila sin `cad/src` (`Construir-Producto.ps1`) y solo la investigación del TFG los usa | ⚠️ Del autor según CLAUDE.md, pero lleva **criterios y números medidos en los planos de la empresa** (176 y 227 planos de su delineante) | Confirmar por escrito su titularidad y **sustituirlo por código propio** (plan abajo) |
-| Resto de 3DDescomposer (App, Infrastructure, calibración, minería de decisiones…) | No lo usa el producto | Dejarlo fuera del paquete del producto |
+| Resto de 3DDescomposer (App, Infrastructure, calibración, minería de decisiones, herramientas y documentación…) | No lo usaba nada | ✅ **Eliminado del repositorio (E-070)**; queda en el historial de git |
 | Modelos de aprendizaje automático | ✅ Entrenados solo con datos propios (piezas sintéticas, genéricas, chapas) | — |
 | Datos de terceros (`dataset/externo`: Precious Plastic, Leister, Autodesk, NIST) | Solo para evaluar en el TFG | Fuera del producto, de las demostraciones y del material comercial |
 | Planos generados hasta hoy | Hechos con la **licencia educativa** de Inventor | No usarlos como material comercial; regenerarlos con una licencia comercial |
@@ -56,9 +56,9 @@ El aprendizaje del estilo del producto solo lee el bloque `estilo` de la huella,
 1. **Titularidad del código de 3DDescomposer.** CLAUDE.md dice que es del autor. Si se escribió dentro de una relación con esa empresa (contrato, prácticas, encargo), su titular podría ser la empresa. Conviene confirmarlo por escrito.
 2. **Conocimiento derivado de los planos de la empresa**, aunque el código sea del autor. Aunque no se copie ningún plano, los números y criterios calibrados con ellos se derivan de sus datos.
 
-### 1.3 Reutilizado y no usado por el producto
+### 1.3 Reutilizado y no usado
 
-`cad/src/App`, `cad/src/Infrastructure` (con ClosedXML, MIT, y una compilación propia de PdfPig, Apache-2.0) y la mayor parte de `Core` (calibración, minería de decisiones, `VirtualDrafter`…) no entran en el producto. El paquete que se entregue no debe incluirlos.
+✅ **Eliminado del repositorio (E-070).** `cad/src/App`, `cad/src/Infrastructure` (con ClosedXML, MIT, y una compilación propia de PdfPig, Apache-2.0), `cad/src/Core.Tests`, la solución `InventorDrawingAutomation.sln`, 154 archivos de `Core` e `Inventor` (calibración, minería de decisiones, `VirtualDrafter`…), sus herramientas de `cad/tools` (calibración contra el delineante, corridas, partición de su corpus) y su documentación (`docs/legacy_3ddescomposer`). En `cad/src` quedan solo los 90 archivos de `Core` e `Inventor` que usan las herramientas de investigación del TFG (`Investigacion.cs`, `Huella.cs`, `Qa.cs`); el producto no los compila.
 
 ## 2. Datos y modelos
 

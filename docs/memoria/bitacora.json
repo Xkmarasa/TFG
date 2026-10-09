@@ -4229,6 +4229,50 @@
         "docs/AUDITORIA_PROPIEDAD.md (pasos 3 a 6)"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-070",
+      "fecha": "2026-10-09",
+      "titulo": "Depuración del repositorio: fuera todo lo de 3DDescomposer que no se usa",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Tras E-069 el producto ya no usaba código de 3DDescomposer, pero el repositorio seguía teniendo casi todo el proyecto previo: aplicación, infraestructura, pruebas, herramientas de calibración contra el delineante y documentación. El autor pidió eliminar lo que no se usara.",
+      "pasos": [
+        "Cierre de dependencias por nombres de tipo desde las herramientas de investigación que aún usan código reutilizado (Investigacion.cs, Huella.cs, Qa.cs): de 244 archivos de Core e Inventor, se necesitan 90.",
+        "Eliminados con git rm (recuperables desde el historial): los 154 archivos restantes de Core e Inventor; los proyectos App, Infrastructure y Core.Tests; la solución InventorDrawingAutomation.sln; las herramientas de 3DDescomposer en cad/tools (calibración, corridas, partición de su corpus, ViewDiag) y docs/legacy_3ddescomposer. En total, 361 archivos y unas 70.000 líneas.",
+        "Salidas temporales de output/ sin referencias en la documentación: pruebas de humo, comprobaciones de compilación, carpetas de prueba y de figuras, y tandas intermedias de E-068 (146 MB). Los A/B documentados y los datos de entrenamiento de los modelos se conservan.",
+        "README y auditoría de propiedad actualizados."
+      ],
+      "decisiones": [
+        {
+          "decision": "Conservar los 90 archivos que usa la investigación.",
+          "justificacion": "Son el instrumento de medida de todos los A/B del TFG (QA reutilizado) y permiten reproducir v1.0 y la huella de validación. El producto no los compila."
+        },
+        {
+          "decision": "No borrar ninguna salida citada en la documentación ni los datos de entrenamiento.",
+          "justificacion": "Son la evidencia de los resultados del TFG y los datos de los modelos del producto; las salidas no están en git y su borrado no se podría deshacer."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Un cierre por nombres no ve los tipos que se cargan por reflexión: borrar una regla del QA podría cambiar la medida sin error de compilación.",
+          "solucion": "Se comprobó que el código restante no usa reflexión. La comprobación en Inventor de que la medida es la misma queda pendiente: Inventor no respondía tras arrancar."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Compilación de investigación y del producto.",
+          "resultado": "Correctas, sin ningún archivo de los borrados."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "C# 33/33; Python 51."
+        }
+      ],
+      "referencias": [
+        "docs/AUDITORIA_PROPIEDAD.md (1.3)",
+        "README.md (estructura)"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
