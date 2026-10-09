@@ -54,6 +54,7 @@ public sealed class DrawingKit
     public Pipeline.ResumenColocacion? Colocacion;
     public Pipeline.ResumenCalidad? Calidad;
     public Pipeline.ResumenCalidad? Control;   // control propio del producto (E-069)
+    public VistaIsometrica.Resultado? Isometrica;   // isométrica del perfil de estilo (E-077)
     readonly Action<string> _log;
 
     public DrawingKit(Application app, Action<string> log)

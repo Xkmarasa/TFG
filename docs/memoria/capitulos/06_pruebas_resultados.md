@@ -125,7 +125,7 @@ Hacía falta ampliar la escala de grados con tres nuevos:
 - **MBD-PMI:** modelo con cotas y tolerancias semánticas, sin plano ortográfico;
 - **SOLO-PLANO:** plano humano sin 3D.
 
-Las láminas del NIST resultaron ser vistas isométricas anotadas (Figura 7) y no planos de vistas. Su STEP AP242, en cambio, enlaza cada cota con su cara, el mismo papel que el enlace N1 de `pieza.json`. Sirven, por tanto, para comparar qué se acota, no dónde se coloca.
+Las láminas del NIST resultaron ser vistas isométricas anotadas (Figura 8) y no planos de vistas. Su STEP AP242, en cambio, enlaza cada cota con su cara, el mismo papel que el enlace N1 de `pieza.json`. Sirven, por tanto, para comparar qué se acota, no dónde se coloca.
 
 Los planos del Shredder Pro de Precious Plastic siguen las convenciones del TFG: primer diedro, mm y tolerancias generales ISO 2768. Su eje de cuchillas (tramo hexagonal con entrecaras, muñones con ajuste g6, chavetero en corte y roscas en detalle) cubre dos de los huecos de las reglas: las entrecaras y la rosca por designación. Las piezas de chapa cortada por láser, en cambio, apenas llevan cotas porque las define el DXF, y no sirven como referencia de acotación.
 
@@ -283,7 +283,7 @@ Se añadió a la huella un bloque de colocación que atribuye la vista por los *
 La densidad de cotas por vista es parecida. Difieren dos cosas:
 
 - **El lado.** Los planos de Autodesk colocan el texto sobre todo abajo y a la derecha. La norma del generador declara preferentes esos mismos lados, pero con la excepción de que haya una vista vecina. En sus composiciones el corte o la vista lateral suelen ir debajo de la principal, así que usa más el lado de arriba.
-- **Las vistas.** El 64 % de los planos de Autodesk incluye una isométrica, y usan 7 vistas de detalle. El generador no pone ni lo uno ni lo otro, igual que se vio en Leister.
+- **Las vistas.** El 64 % de los planos de Autodesk incluye una isométrica, y usan 7 vistas de detalle. El generador no ponía ni lo uno ni lo otro, igual que se vio en Leister; desde E-077 la isométrica es una opción del perfil de estilo.
 
 La muestra es pequeña y de un solo origen. Indica una tendencia, no una regla.
 
@@ -318,6 +318,15 @@ El estilo cambia sin que cambie la acotación, y la calidad se mantiene en 38 de
 - **Perfil de ejemplo:** el eje que fallaba sube de 95 a 100. En los 40 planos probados ya no queda ningún texto sobre una línea.
 
 **Etapa 2 de la migración (E-047).** Las filas de ejes, bridas, casquillos y escuadras pasaron a salir del perfil. Con el perfil por defecto, los 160 planos de esas familias quedaron iguales. Con el de ejemplo, sus filas se acercan y la puntuación no cambia frente a la del perfil por defecto en ninguna de las cuatro familias.
+
+**Isométrica del perfil (E-077).** Se generaron 40 planos (8 por familia) con el perfil por defecto y con un perfil que solo añade la isométrica, con las mismas semillas (`experiments/perfil_estilo/AB_isometrica.md`):
+
+- la isométrica se pone en los 40;
+- las cotas son idénticas en los 40 (valor y posición del texto) y el control da la misma puntuación en todos (99,1 de media en los dos casos);
+- en 4 planos la esquina pedida estaba ocupada y la vista va al hueco libre más cercano;
+- el revisor da los mismos errores, avisos y cotas que faltan con y sin isométrica.
+
+La primera versión, con escalas solo de la serie normalizada, la ponía en 18 de los 40: entre 1:2 y 1:5 no hay término medio. Del estilo de los 40 planos con isométrica se aprende exactamente el perfil usado, con confianza alta, y del de los 40 sin ella, que no se pone. En los 11 planos de pieza de Autodesk (en local, solo investigación), 7 llevan isométrica, todas en la mitad derecha y 6 sombreadas: el perfil aprendido la pide con confianza media, y la esquina y la escala salen con confianza baja porque los planos no coinciden entre sí.
 
 ## Aprendizaje del perfil de estilo (E-050)
 
@@ -497,7 +506,7 @@ En los tres casos, con umbral 0,8 todos los errores van a revisión. El precio e
 
 **Interpretación.** Con datos sintéticos los modelos **reaprenden las reglas del generador**. El árbol del Modelo 1 reencuentra por sí solo «se acota desde el canto de origen», con su excepción en la cajera. El circuito de datos, entrenamiento y evaluación queda **verificado**, pero estas cifras no miden calidad profesional. El lado de colocación es la decisión más difícil, porque depende de la composición de la hoja, que no está entre los rasgos. Es precisamente una decisión de estilo (nivel C), que solo podrán enseñar los planos de referencia.
 
-La Figura 8 muestra la placa PLA-S-0001 con v0.9: las líneas auxiliares de las columnas de taladros parten de la fila inferior y cruzan toda la placa. La Figura 9 muestra el resultado de v1.0 en una placa que además cambia de composición.
+La Figura 9 muestra la placa PLA-S-0001 con v0.9: las líneas auxiliares de las columnas de taladros parten de la fila inferior y cruzan toda la placa. La Figura 10 muestra el resultado de v1.0 en una placa que además cambia de composición.
 
 ![Placa PLA-S-0001 generada con v0.9: las líneas auxiliares de la serie superior atraviesan la placa desde la fila inferior de taladros.](img/2026-09-30_v09_PLA-S-0001.png)
 

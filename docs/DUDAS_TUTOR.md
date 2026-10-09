@@ -136,9 +136,9 @@ La comparación con los planos de taller de Precious Plastic (E-039) confirma la
 
 ### 9. Vista isométrica (prioridad baja)
 
-**Contexto.** Todos los planos de Leister revisados incluyen una isométrica, y también 7 de los 11 planos de pieza de los ejemplos de Autodesk (E-043). El generador no la pone.
+**Contexto.** Todos los planos de Leister revisados incluyen una isométrica, y también 7 de los 11 planos de pieza de los ejemplos de Autodesk (E-043). Desde E-077 la isométrica es una opción del perfil de estilo: se pone en el hueco libre de la esquina elegida sin mover ninguna cota, y se aprende de los planos de una empresa. Por defecto el generador no la pone.
 
-**Pregunta.** ¿Se espera en un plano de fabricación de la asignatura?
+**Pregunta.** ¿Se espera en un plano de fabricación de la asignatura? Si es así, se activa en el perfil por defecto del TFG.
 
 ### 10. Contraste con las normas (prioridad media)
 

@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-076 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-077 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -168,7 +168,8 @@ Pendiente:
 2. **V3 + D1:** perfil de estilo como configuración; el lado, las filas y las anclas del `Colocador` salen de él.
    - ✅ E-046: `PerfilEstilo` (`--perfil`, `cad/perfiles/`). A/B con el perfil por defecto: 240 de 240 iguales.
    - ✅ E-047: las filas de las cinco familias salen del perfil; los ejes, también con el lado y la fila del `Colocador`. A/B: 160 de 160 iguales.
-   - **Falta:** el lado en bridas, casquillos y escuadras, que hoy fija su composición; la isométrica y las tablas, que todavía no forman parte del perfil.
+   - ✅ E-077: la isométrica (esquina, escala relativa y sombreado), aprendida de los planos y comprobada por el revisor.
+   - **Falta:** el lado en bridas, casquillos y escuadras, que hoy fija su composición, y las tablas, que todavía no forman parte del perfil.
 3. **V1:** medida del tiempo ahorrado y de las correcciones por plano. ✅ E-048: protocolo, plantilla y cálculo (`docs/PROTOCOLO_MEDIDA_TIEMPO.md`). **Falta** medir (A12 y A7).
 4. **V5:** reglas para piezas reales (Ø de conos, entrecaras, rosca por designación, chavetero interior); cierra las referencias externas.
 5. **V6:** aprender el perfil de estilo desde planos de referencia (el aprendizaje automático del TFG), con confianza por decisión (V11). ✅ E-050: `src/drawing_ai/estilo/aprender.py`. Con perfiles conocidos, los recupera exactamente; con 10 placas basta. ✅ E-065: la confianza vale (alta acierta el 99,9 %, baja el 75 %). **Falta:** planos humanos de varios autores.
@@ -249,6 +250,11 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-09 (E-077):**
+
+- **Isométrica en el perfil de estilo (V3):** `"Isometrica": { "Esquina", "EscalaRelativa", "Sombreada" }` en el perfil (ejemplo: `cad/perfiles/ejemplo_isometrica.json`). Se añade al final en el hueco libre más cercano a la esquina pedida, sin mover ninguna cota. A/B de 40 planos: puesta en 40 de 40, cotas idénticas y el mismo control (`experiments/perfil_estilo/AB_isometrica.md`).
+- **Se aprende de los planos (V6)** con `--estilo` y `aprender_perfil.py`, y el revisor (V8) señala su falta o su esquina distinta. En los planos de pieza de Autodesk (local), 7 de 11 la llevan.
 
 **Actualización del 2026-10-09 (E-076):**
 

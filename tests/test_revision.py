@@ -35,6 +35,18 @@ def test_tolerancia_y_rugosidad_generales():
     assert any("Ra 6,3" in x for x in d)
 
 
+def test_isometrica_que_falta_o_en_otra_esquina():
+    perfil = {**PERFIL, "Isometrica": {"Esquina": "ArribaDerecha", "EscalaRelativa": 0.5, "Sombreada": False}}
+    alzado = {"indice": 0, "tipo": "orto", "escala": 0.5, "sombreada": False, "caja": [5, 20, 10, 20]}
+    sin_iso = {**estilo(serie("abajo", [1.2, 2.0, 2.8])), "vistas": [alzado], "borde_util": [2, 40, 2, 27]}
+    assert any("no tiene vista isométrica" in x for x in desviaciones_estilo(sin_iso, perfil))
+    abajo = {**sin_iso, "vistas": [alzado, {"indice": 1, "tipo": "iso", "escala": 0.2, "sombreada": False, "caja": [33, 39, 3, 8]}]}
+    assert any("abajo a la derecha" in x for x in desviaciones_estilo(abajo, perfil))
+    arriba = {**sin_iso, "vistas": [alzado, {"indice": 1, "tipo": "iso", "escala": 0.2, "sombreada": False, "caja": [33, 39, 21, 26]}]}
+    assert desviaciones_estilo(arriba, perfil) == []
+    assert desviaciones_estilo(sin_iso, PERFIL) == []      # el perfil no la pide
+
+
 def test_informe_nota_y_html():
     rev = {"plano": "P1", "archivo": "P1.idw", "fecha": "hoy", "hojas": [{
         "hoja": "Hoja:1", "cotas": 5,

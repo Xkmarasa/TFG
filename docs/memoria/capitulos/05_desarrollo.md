@@ -166,6 +166,16 @@ En las placas, el `Colocador` ya decidía el lado, la fila y la distancia de cad
 - **Ejes:** la serie de longitudes pasa por el `Colocador`. El plan de vistas reserva el lado de abajo del alzado para la ranura, el chavetero y el corte A-A, y la serie va arriba con las filas que pida el perfil.
 - **Bridas, casquillos y escuadras:** las filas de las series y las distancias de las cotas sueltas salen del perfil. El lado de cada serie lo sigue fijando la composición de la familia. Depende de dónde están las otras vistas, y cambiarlo sería recomponer la hoja, no cambiar el estilo.
 
+## Vista isométrica en el perfil (E-077)
+
+Muchas empresas añaden al plano una vista isométrica de la pieza: la llevan todos los planos de Leister y 7 de los 11 planos de pieza de los ejemplos de Autodesk. Es una decisión de estilo, así que pasa a ser una opción del perfil: si se pone, en qué esquina, a qué escala respecto a las vistas y si va sombreada. Por defecto no se pone, como en la versión 1.0.
+
+La isométrica se añade al final, con las cotas ya colocadas, y no mueve nada de lo que hay. Va al hueco libre más cercano a la esquina pedida, a 1 cm de las vistas, las cotas, las notas, los símbolos, las tablas y el cajetín. La búsqueda del hueco es geometría pura (`Planos.Geometria.Hueco`) y se prueba sin Inventor. Al ser una vista ilustrativa, sin cotas ni escala indicada, su escala no tiene que ser de la serie normalizada: parte de la del perfil y se reduce poco a poco hasta que cabe, sin bajar de 4 cm de lado mayor. Si no cabe, no se pone y el informe dice por qué.
+
+El aprendizaje del perfil (E-050) la aprende también: de cada plano se extraen sus vistas, con su escala y su estilo, y la isométrica, si la hay, da su esquina, su escala relativa y si está sombreada. El revisor (V8) señala como desviación de estilo un plano sin la isométrica que pide el perfil, o con ella en otra esquina (Figura 3).
+
+![Isométrica añadida por el perfil sin mover ninguna cota. Izquierda: arriba a la derecha, a la mitad de la escala de las vistas y con aristas visibles (EJE-S-0003). Derecha: abajo a la derecha, sombreada y a la escala de las vistas (CAS-S-0001).](img/2026-10-09_isometrica_perfil.png)
+
 ## Medida del tiempo ahorrado (E-048)
 
 La validación humana necesita una medida en minutos, que es también lo que preguntará un cliente: cuánto tiempo le ahorra el sistema. Se definió un protocolo (`docs/PROTOCOLO_MEDIDA_TIEMPO.md`) con estos elementos:
@@ -208,13 +218,13 @@ Para trabajar con piezas de un cliente, el generador tiene que leer de su geomet
 - chavetero: un fondo plano con dos cilindros de extremo;
 - rosca: la función de rosca de Inventor.
 
-Lo que no encaja se informa como «no reconocido». Con una pieza de terceros se trabaja sobre una copia, que se gira si hace falta para que el eje quede horizontal y el chavetero hacia arriba. El plano se hace con el mismo pipeline que el de las piezas sintéticas, y si queda algo sin reconocer se marca «incompleto» (Figura 5).
+Lo que no encaja se informa como «no reconocido». Con una pieza de terceros se trabaja sobre una copia, que se gira si hace falta para que el eje quede horizontal y el chavetero hacia arriba. El plano se hace con el mismo pipeline que el de las piezas sintéticas, y si queda algo sin reconocer se marca «incompleto» (Figura 6).
 
 Después se añadieron los casquillos (E-052) y las placas (E-056). La placa se lee tal como la dibuja el generador: espesor, rejilla simétrica de 2 × N taladros, agujero central, cajera centrada y radios de esquina. En los taladros roscados, Inventor modela el diámetro menor de la rosca, así que la broca se toma de la información de rosca y no de la geometría. Por último se añadieron las bridas (E-059): disco, cubo, agujero central, taladros equidistantes en una circunferencia primitiva (con su cajeado, si lo tienen) y chaflán exterior. Por último, las escuadras en L (E-062): el eje de extrusión es el único con dos caras planas en los extremos, y en cada eje del perfil los tres niveles de caras dan el espesor y la esquina exterior. Las cinco familias tienen ya lector.
 
-**Placa general (E-060).** Las placas reales no tienen la rejilla simétrica de la familia. La placa admite ahora una lista de taladros por coordenadas: si los taladros no forman la rejilla, el lector describe cada uno por su posición, su Ø y su rosca. Las intenciones acotan cada coordenada distinta desde los cantos (R-P2) y ponen una nota por grupo de taladros iguales (R-P3). Para validarla se añadió una familia sintética, «placa general», con los taladros al azar (Figura 4).
+**Placa general (E-060).** Las placas reales no tienen la rejilla simétrica de la familia. La placa admite ahora una lista de taladros por coordenadas: si los taladros no forman la rejilla, el lector describe cada uno por su posición, su Ø y su rosca. Las intenciones acotan cada coordenada distinta desde los cantos (R-P2) y ponen una nota por grupo de taladros iguales (R-P3). Para validarla se añadió una familia sintética, «placa general», con los taladros al azar (Figura 5).
 
-**Tabla de taladros (R-P8, E-061).** Con muchas coordenadas distintas, la acotación en paralelo se llena de líneas que se cruzan. Por eso, cuando una serie tendría más de 3 coordenadas, las posiciones van en una tabla (Figura 3):
+**Tabla de taladros (R-P8, E-061).** Con muchas coordenadas distintas, la acotación en paralelo se llena de líneas que se cruzan. Por eso, cuando una serie tendría más de 3 coordenadas, las posiciones van en una tabla (Figura 4):
 
 - una marca junto a cada taladro;
 - una tabla con la marca, X, Y y el taladro, desde la esquina inferior izquierda.
@@ -247,7 +257,7 @@ La etiqueta es la función de Inventor que creó la cara: base, chaflán, redond
 - piezas **genéricas** (E-055), cuya geometría de partida no es ninguna familia:
   - formas de partida: un prisma (con escalón o resalte), un perfil en L, U o T, o un cuerpo de revolución de 1 a 4 escalones, macizo o hueco, con medidas al azar;
   - sobre ella se mecanizan de 1 a 4 elementos en caras elegidas al azar;
-  - al final se añaden chaflanes y redondeos en aristas al azar (Figura 6).
+  - al final se añaden chaflanes y redondeos en aristas al azar (Figura 7).
 
 Más tarde se añadieron **chapas** (E-064): placas de 1 a 4 mm con un contorno poligonal (entallas, pestañas y esquinas cortadas), con taladros, colisos y redondeos de esquina. Eran lo que más faltaba según la prueba con piezas reales (capítulo 6).
 
@@ -268,7 +278,7 @@ El producto tiene que ser del autor, y el optimizador global de colocación vien
 - con el punto inferior de una circunferencia (`kCircularBottomPointIntent`) devuelve el punto izquierdo, de modo que el lector «ve» una auxiliar que atraviesa el corte;
 - en las cotas a una arista sin punto no devuelve nada, y el lector las trataba sin auxiliares, así que no detectaba los cruces ni los textos sobre ellas.
 
-El lector toma ahora los anclajes de las auxiliares que Inventor dibuja de verdad. El optimizador antiguo «resolvía» el cruce inexistente metiendo la cota dentro del rayado; con el lector corregido la cota queda fuera del corte (Figura 10). El complemento de Inventor usa ya solo la colocación propia. Los resultados, medidos con el lector corregido en las dos versiones, están en el capítulo 6.
+El lector toma ahora los anclajes de las auxiliares que Inventor dibuja de verdad. El optimizador antiguo «resolvía» el cruce inexistente metiendo la cota dentro del rayado; con el lector corregido la cota queda fuera del corte (Figura 11). El complemento de Inventor usa ya solo la colocación propia. Los resultados, medidos con el lector corregido en las dos versiones, están en el capítulo 6.
 
 **Sustitución del resto (E-069).** El producto seguía enlazando las bibliotecas de 3DDescomposer para leer la hoja, puntuar el plano y extraer el estilo. Se sustituyeron por código nuevo:
 

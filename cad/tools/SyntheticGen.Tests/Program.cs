@@ -331,6 +331,28 @@ Caso("Obstáculo: un texto en un hueco interior de la vista no la pisa; uno sobr
     Check(vista.Pisa(new Planos.Geometria.Caja(4, 6, -0.3, 0.3)), "texto sobre la circunferencia");
     Check(Planos.Geometria.Obstaculo.Macizo(new(0, 1, 0, 1)).Pisa(new Planos.Geometria.Caja(0.4, 0.6, 0.4, 0.6)), "una nota es maciza");
 });
+Caso("Hueco libre (E-077): el más cercano a la esquina pedida, sin tocar cajas ni líneas; null si no cabe", () =>
+{
+    var borde = new Planos.Geometria.Caja(0, 40, 0, 27);
+    var vista = new Planos.Geometria.Caja(5, 30, 5, 20);
+    var sinLineas = Array.Empty<Planos.Geometria.Segmento>();
+    var arriba = Planos.Geometria.Hueco.Buscar(borde, new[] { vista }, sinLineas, 6, 4, Planos.Geometria.Esquina.ArribaDerecha);
+    Check(arriba == new Planos.Geometria.Caja(34, 40, 23, 27), $"pegado a la esquina superior derecha: {arriba}");
+    var cota = new Planos.Geometria.Segmento(32, 0, 32, 27);     // una línea vertical que corta la franja derecha
+    var conLinea = Planos.Geometria.Hueco.Buscar(borde, new[] { vista }, new[] { cota }, 9, 4, Planos.Geometria.Esquina.ArribaDerecha);
+    Check(conLinea is { } c && c.Dentro(borde) && !Planos.Geometria.Geometria.Toca(cota, c) && !c.Toca(vista), $"sin tocar la línea ni la vista: {conLinea}");
+    var abajoIzq = Planos.Geometria.Hueco.Buscar(borde, new[] { vista }, sinLineas, 4, 4, Planos.Geometria.Esquina.AbajoIzquierda);
+    Check(abajoIzq == new Planos.Geometria.Caja(0, 4, 0, 4), $"esquina inferior izquierda: {abajoIzq}");
+    Check(Planos.Geometria.Hueco.Buscar(borde, new[] { borde }, sinLineas, 2, 2, Planos.Geometria.Esquina.ArribaDerecha) == null, "hoja llena: null");
+});
+Caso("Perfil con isométrica (E-077): por defecto no hay; se lee del JSON y se valida la escala relativa", () =>
+{
+    Check(PerfilEstilo.Defecto.Isometrica == null, "la v1.0 no lleva isométrica");
+    var p = PerfilEstilo.Leer("""{ "Isometrica": { "Esquina": "AbajoDerecha", "EscalaRelativa": 0.5, "Sombreada": true } }""");
+    Check(p.Isometrica is { Esquina: EsquinaHoja.AbajoDerecha, EscalaRelativa: 0.5, Sombreada: true }, "campos de la isométrica");
+    Check(PerfilEstilo.Leer(p.Escribir()) == p, "escribir y leer debe devolver el mismo perfil");
+    Check((PerfilEstilo.Defecto with { Isometrica = new VistaIsometricaPerfil { EscalaRelativa = 2 } }).Errores().Count == 1, "escala relativa > 1: error");
+});
 
 Console.WriteLine($"{total - fallos}/{total} casos correctos");
 return fallos == 0 ? 0 : 1;

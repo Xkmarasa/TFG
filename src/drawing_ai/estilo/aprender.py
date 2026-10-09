@@ -2,7 +2,7 @@
 
 Entrada: el bloque «estilo» de las huellas (SyntheticGen --huella): por cada cota lineal, orientación, vista, lado y
 distancia de su línea de cota a la vista, y qué lados de la vista tienen otra vista al lado; el estilo del texto de Ø y
-radios; las notas y las rugosidades.
+radios; las notas y las rugosidades; y las vistas con su escala y el borde útil, para la isométrica (E-077).
 
 Salida: un perfil con los mismos campos que PerfilEstilo (cad/tools/SyntheticGen.Intenciones/Perfil.cs), que el
 generador puede cargar con --perfil, y la confianza de cada parámetro (cuántas evidencias y cuánto coinciden). Es un
@@ -59,10 +59,36 @@ def _categorico(valores: list) -> tuple[object | None, dict]:
     return v, {"evidencias": len(valores), "acuerdo": round(acuerdo, 2), "nivel": _nivel(len(valores), acuerdo)}
 
 
+def _isometrica(e: dict) -> dict | None:
+    """Isométrica de una hoja: si la hay, su esquina, su escala respecto a la primera vista que no lo es y si está
+    sombreada. None si la hoja no trae sus vistas (evidencias anteriores a E-077)."""
+    vistas = e.get("vistas")
+    if not vistas:
+        return None
+    iso = next((v for v in vistas if v.get("tipo") == "iso"), None)
+    if iso is None:
+        return {"hay": False}
+    base = next((v for v in vistas if v.get("tipo") != "iso" and (v.get("escala") or 0) > 0), None)
+    x0, x1, y0, y1 = e.get("borde_util") or [min(v["caja"][0] for v in vistas), max(v["caja"][1] for v in vistas),
+                                              min(v["caja"][2] for v in vistas), max(v["caja"][3] for v in vistas)]
+    cx, cy = (iso["caja"][0] + iso["caja"][1]) / 2, (iso["caja"][2] + iso["caja"][3]) / 2
+    esquina = ("Arriba" if cy >= (y0 + y1) / 2 else "Abajo") + ("Derecha" if cx >= (x0 + x1) / 2 else "Izquierda")
+    rel = iso["escala"] / base["escala"] if base and iso.get("escala") else None
+    return {"hay": True, "esquina": esquina, "escala_relativa": rel, "sombreada": bool(iso.get("sombreada"))}
+
+
 def evidencias(huellas: list[dict]) -> dict:
     primeras, pasos, lado_h, lado_v, radial, tol, ra = [], [], [], [], [], [], []
+    iso_hay, iso_esquina, iso_rel, iso_sombreada = [], [], [], []
     for h in huellas:
         e = h.get("estilo") or {}
+        if (iso := _isometrica(e)) is not None:
+            iso_hay.append(iso["hay"])
+            if iso["hay"]:
+                iso_esquina.append(iso["esquina"])
+                iso_sombreada.append(iso["sombreada"])
+                if iso["escala_relativa"]:
+                    iso_rel.append(iso["escala_relativa"])
         pilas, vecinas = {}, {}
         for c in e.get("lineales") or []:
             if c["lado"] == "dentro":
@@ -95,7 +121,9 @@ def evidencias(huellas: list[dict]) -> dict:
             if r.get("general") and (m := _RA.search(r.get("ra") or "")):
                 ra.append(float(m.group(1).replace(",", ".")))
     return {"primera_fila_cm": primeras, "paso_fila_cm": pasos, "lado_horizontales": lado_h, "lado_verticales": lado_v,
-            "texto_radial_horizontal": radial, "tolerancia_general": tol, "rugosidad_general_ra": ra}
+            "texto_radial_horizontal": radial, "tolerancia_general": tol, "rugosidad_general_ra": ra,
+            "isometrica": iso_hay, "isometrica_esquina": iso_esquina, "isometrica_escala_relativa": iso_rel,
+            "isometrica_sombreada": iso_sombreada}
 
 
 def aprender(huellas: list[dict], nombre: str = "Perfil aprendido", base: dict | None = None) -> dict:
@@ -113,6 +141,17 @@ def aprender(huellas: list[dict], nombre: str = "Perfil aprendido", base: dict |
     tr, conf["TextoRadialHorizontal"] = _categorico(ev["texto_radial_horizontal"])
     tg, conf["ToleranciaGeneral"] = _categorico(ev["tolerancia_general"])
     rg, conf["RugosidadGeneralRa"] = _categorico(ev["rugosidad_general_ra"])
+    hay_iso, conf["Isometrica"] = _categorico(ev["isometrica"])
+    isometrica = base.get("Isometrica")
+    if hay_iso is not None:
+        isometrica = None
+        if hay_iso:
+            esq, conf["Isometrica.Esquina"] = _categorico(ev["isometrica_esquina"])
+            rel, conf["Isometrica.EscalaRelativa"] = _numerico(ev["isometrica_escala_relativa"])
+            som, conf["Isometrica.Sombreada"] = _categorico(ev["isometrica_sombreada"])
+            # El generador no la pone mayor que las vistas ni por debajo de 0,1 (PerfilEstilo.Validar).
+            isometrica = {"Esquina": esq, "EscalaRelativa": round(min(1.0, max(0.1, rel if rel is not None else 0.5)), 2),
+                          "Sombreada": bool(som)}
     norma = dict(base["Norma"])
     if pf is not None:
         norma["PrimeraFilaCm"] = round(pf, 2)
@@ -130,6 +169,7 @@ def aprender(huellas: list[dict], nombre: str = "Perfil aprendido", base: dict |
         "ToleranciaGeneral": tg or base["ToleranciaGeneral"],
         "RugosidadGeneralRa": rg if rg is not None else base["RugosidadGeneralRa"],
         "Plantilla": None,
+        "Isometrica": isometrica,
     }
     return {"perfil": perfil, "confianza": conf, "planos": len(huellas)}
 
@@ -144,4 +184,7 @@ def comparar(aprendido: dict, verdadero: dict) -> dict:
         out[k] = a["Norma"][k] == v["Norma"][k]
     for k in ("TextoRadialHorizontal", "ToleranciaGeneral", "RugosidadGeneralRa"):
         out[k] = a[k] == v[k]
+    ia, iv = a.get("Isometrica"), v.get("Isometrica")
+    out["Isometrica"] = (ia is None) == (iv is None) and (ia is None or (ia["Esquina"] == iv["Esquina"]
+                                                                      and ia["Sombreada"] == iv["Sombreada"]))
     return out

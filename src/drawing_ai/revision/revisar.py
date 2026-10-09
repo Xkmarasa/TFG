@@ -22,7 +22,7 @@ def _n(x: float, decimales: int | None = 1) -> str:
 
 def desviaciones_estilo(estilo: dict, perfil: dict) -> list[str]:
     """Lo que se aparta del perfil de la empresa en una hoja: primera fila y paso de las series, lado de las series, texto
-    de Ø y radios, tolerancia general y rugosidad general."""
+    de Ø y radios, tolerancia general, rugosidad general y vista isométrica."""
     ev = evidencias([{"estilo": estilo}])
     norma = perfil.get("Norma") or {}
     out = []
@@ -54,7 +54,17 @@ def desviaciones_estilo(estilo: dict, perfil: dict) -> list[str]:
     ra = perfil.get("RugosidadGeneralRa")
     if ra is not None and ev["rugosidad_general_ra"] and all(abs(x - ra) > 1e-6 for x in ev["rugosidad_general_ra"]):
         out.append(f"Rugosidad general Ra {_n(ev['rugosidad_general_ra'][0], None)}; la de la empresa es Ra {_n(ra, None)}.")
+    # Isométrica (E-077): solo si el perfil la pide (un perfil sin ella puede ser uno sin evidencias).
+    iso = perfil.get("Isometrica")
+    if iso and ev["isometrica"] == [False]:
+        out.append(f"El plano no tiene vista isométrica; la empresa la pone ({_ESQUINA.get(iso.get('Esquina'), iso.get('Esquina'))}).")
+    elif iso and ev["isometrica_esquina"] and ev["isometrica_esquina"][0] != iso.get("Esquina"):
+        out.append(f"Isométrica {_ESQUINA.get(ev['isometrica_esquina'][0])}; la empresa la pone {_ESQUINA.get(iso.get('Esquina'), iso.get('Esquina'))}.")
     return out
+
+
+_ESQUINA = {"ArribaDerecha": "arriba a la derecha", "ArribaIzquierda": "arriba a la izquierda",
+            "AbajoDerecha": "abajo a la derecha", "AbajoIzquierda": "abajo a la izquierda"}
 
 
 def informe(revision: dict, perfil: dict | None = None) -> dict:

@@ -1,0 +1,9 @@
+{
+  "Nombre": "Ejemplo con isométrica (demostración)",
+  "Descripcion": "Perfil por defecto (SyntheticGen 1.0) más una vista isométrica arriba a la derecha, a la mitad de la escala de las vistas, solo con aristas visibles. Inventado para la demostración; no corresponde a ninguna empresa real.",
+  "Isometrica": {
+    "Esquina": "ArribaDerecha",
+    "EscalaRelativa": 0.5,
+    "Sombreada": false
+  }
+}

@@ -100,6 +100,9 @@ public static class Batch
         // Colocación global (Colocador, reparación y resolución de cruces del Medidor; en investigación, también el optimizador
         // reutilizado si no se pide --sin-optimizador) y control de calidad antes de guardar.
         if (!Opciones.V09) kit.Colocacion = Pipeline.Optimizar(kit, log);
+        // Isométrica del perfil (E-077): al final, en un hueco libre, sin mover nada de lo colocado.
+        if (Opciones.Perfil.Isometrica is { } iso)
+            try { kit.Isometrica = VistaIsometrica.Anadir(kit, iso, log); } catch (Exception ex) { log($"    ✗ isométrica: {ex.Message}"); }
         // QA reutilizado de 3DDescomposer: instrumento de medida del TFG; el producto no lo usa (E-069).
 #if !PRODUCTO
         if (!Opciones.Producto)
@@ -131,6 +134,7 @@ public static class Batch
         if (kit.Colocacion != null) info["colocacion_global"] = kit.Colocacion;
         if (kit.Calidad != null) info["qa_3ddescomposer"] = kit.Calidad;
         if (kit.Control != null) info["control"] = kit.Control;
+        if (kit.Isometrica != null) info["isometrica"] = kit.Isometrica;
         info["n_cotas_autovalidadas"] = cotas.Count(c => c.Ok);
         info["estado"] = cotas.All(c => c.Ok) ? "ok" : "ok_con_avisos";
     }

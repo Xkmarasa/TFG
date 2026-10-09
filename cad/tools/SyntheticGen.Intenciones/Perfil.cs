@@ -1,4 +1,4 @@
-using System.Text.Encodings.Web;
+﻿using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -15,7 +15,7 @@ namespace SyntheticGen;
 ///
 /// Hoy aplican al plano: filas y lados de las series de las placas (las únicas migradas al <see cref="Colocador"/>, D1),
 /// los parámetros del optimizador global, la orientación del texto de Ø y radios, la plantilla con el cajetín, la clase de
-/// tolerancia general de la nota y la rugosidad general.
+/// tolerancia general de la nota, la rugosidad general y la vista isométrica (E-077).
 /// </summary>
 public sealed record PerfilEstilo
 {
@@ -31,6 +31,8 @@ public sealed record PerfilEstilo
     public double RugosidadGeneralRa { get; init; } = 3.2;
     /// <summary>Plantilla .idw con el formato y el cajetín de la empresa; null = la ISO de Inventor.</summary>
     public string? Plantilla { get; init; }
+    /// <summary>Vista isométrica de la pieza en un hueco libre de la hoja; null = sin isométrica (SyntheticGen 1.0).</summary>
+    public VistaIsometricaPerfil? Isometrica { get; init; }
 
     public static readonly PerfilEstilo Defecto = new();
 
@@ -70,6 +72,8 @@ public sealed record PerfilEstilo
         if (!SerieRa.Any(r => Math.Abs(r - RugosidadGeneralRa) < 1e-9)) e.Add($"RugosidadGeneralRa = {RugosidadGeneralRa}: no es un valor de la serie preferente");
         if (string.IsNullOrWhiteSpace(ToleranciaGeneral)) e.Add("ToleranciaGeneral vacía");
         if (Plantilla != null && !Plantilla.EndsWith(".idw", StringComparison.OrdinalIgnoreCase)) e.Add("Plantilla debe ser un .idw");
+        if (Isometrica is { } iso && (iso.EscalaRelativa is < 0.1 or > 1 || double.IsNaN(iso.EscalaRelativa)))
+            e.Add($"Isometrica.EscalaRelativa = {iso.EscalaRelativa}: debe estar entre 0,1 y 1 (fracción de la escala de las vistas)");
         return e;
     }
 
@@ -78,4 +82,21 @@ public sealed record PerfilEstilo
         var e = Errores();
         if (e.Count > 0) throw new ArgumentException($"perfil «{Nombre}» no válido: " + string.Join("; ", e));
     }
+}
+
+/// <summary>Esquina de la hoja.</summary>
+public enum EsquinaHoja { ArribaDerecha, ArribaIzquierda, AbajoDerecha, AbajoIzquierda }
+
+/// <summary>
+/// Vista isométrica del perfil (E-077). Es estilo (nivel C): no añade ni quita cotas. Se coloca al final, en el hueco libre
+/// más cercano a <see cref="Esquina"/>, sin mover nada de lo que ya hay; si no cabe ni reduciendo la escala, no se pone y
+/// se avisa.
+/// </summary>
+public sealed record VistaIsometricaPerfil
+{
+    public EsquinaHoja Esquina { get; init; } = EsquinaHoja.ArribaDerecha;
+    /// <summary>Escala de la isométrica respecto a la de las vistas (se redondea a la escala normalizada inferior).</summary>
+    public double EscalaRelativa { get; init; } = 0.5;
+    /// <summary>Sombreada o solo con aristas visibles.</summary>
+    public bool Sombreada { get; init; }
 }

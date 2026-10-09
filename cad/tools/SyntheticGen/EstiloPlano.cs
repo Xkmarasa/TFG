@@ -18,8 +18,9 @@ public static class EstiloPlano
 {
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
-    /// <summary>Vista de la hoja: posición en la colección de vistas, si es isométrica y su rectángulo.</summary>
-    sealed record Vista(int Indice, bool Iso, string Tipo, Caja Caja);
+    /// <summary>Vista de la hoja: posición en la colección de vistas, si es isométrica, su rectángulo, su escala y si está
+    /// sombreada.</summary>
+    sealed record Vista(int Indice, bool Iso, string Tipo, Caja Caja, double Escala, bool Sombreada);
 
     public static void Run(Application app, string root, Action<string> log, string? outDir = null)
     {
@@ -62,7 +63,10 @@ public static class EstiloPlano
                 }
                 catch { }
                 var iso = tipo == "orto" && Isometrica(v);
-                l.Add(new Vista(i, iso, iso ? "iso" : tipo, LectorHoja.CajaVista(v)));
+                double escala = 0; try { escala = v.Scale; } catch { }
+                var sombreada = false;
+                try { sombreada = v.ViewStyle is DrawingViewStyleEnum.kShadedDrawingViewStyle or DrawingViewStyleEnum.kShadedHiddenLineDrawingViewStyle; } catch { }
+                l.Add(new Vista(i, iso, iso ? "iso" : tipo, LectorHoja.CajaVista(v), escala, sombreada));
             }
             catch { }   // vista sin rectángulo legible: no cuenta, pero conserva su posición
             i++;
@@ -105,7 +109,8 @@ public static class EstiloPlano
     ///  · de cada cota lineal, la orientación de su línea de cota, su vista (por los anclajes), el lado y la distancia de la
     ///    LÍNEA de cota al rectángulo de la vista (cm), y qué lados de esa vista tienen otra vista al lado;
     ///  · la orientación del texto de Ø y radios del estilo del documento;
-    ///  · el texto de las notas generales y las rugosidades (con la general marcada).</summary>
+    ///  · el texto de las notas generales y las rugosidades (con la general marcada);
+    ///  · las vistas (tipo, rectángulo, escala y si están sombreadas) y el borde útil de la hoja, para la isométrica (E-077).</summary>
     public static object Estilo(DrawingDocument doc, Sheet sheet)
     {
         const double holgura = 0.1;
@@ -178,6 +183,14 @@ public static class EstiloPlano
         var rugosidades = new List<object>();
         foreach (SurfaceTextureSymbol st in sheet.SurfaceTextureSymbols)
             try { rugosidades.Add(new { general = st.Majority, ra = st.MaximumRoughness }); } catch { }
-        return new { lineales, texto_radial = radial, notas, rugosidades };
+        double R3(double x) => Math.Round(x, 3);
+        object? borde = null;
+        try { var b = LectorHoja.BordeUtil(sheet); borde = new[] { R3(b.X0), R3(b.X1), R3(b.Y0), R3(b.Y1) }; } catch { }
+        var vistasHoja = vistas.Select(v => new
+        {
+            indice = v.Indice, tipo = v.Tipo, escala = Math.Round(v.Escala, 6), sombreada = v.Sombreada,
+            caja = new[] { R3(v.Caja.X0), R3(v.Caja.X1), R3(v.Caja.Y0), R3(v.Caja.Y1) },
+        }).ToList();
+        return new { lineales, texto_radial = radial, notas, rugosidades, vistas = vistasHoja, borde_util = borde };
     }
 }

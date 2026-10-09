@@ -4577,6 +4577,90 @@
         "cad/tools/SyntheticGen.AddIn/LEEME.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-077",
+      "fecha": "2026-10-09",
+      "titulo": "Vista isométrica como opción del perfil de estilo, aprendida de los planos (V3, V6)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Todos los planos de Leister y 7 de los 11 planos de pieza de Autodesk llevan una vista isométrica (E-035, E-043), y el generador no la ponía. Es una decisión de estilo de cada empresa, así que es de las que faltaban en el perfil de estilo (V3), junto con el lado de las series en tres familias.",
+      "pasos": [
+        "PerfilEstilo.Isometrica (null por defecto, como en la v1.0): esquina, escala relativa a la de las vistas (0,1 a 1) y si va sombreada. Se valida al cargar el perfil.",
+        "Planos.Geometria.Hueco.Buscar: rectángulo libre más cercano a una esquina, sin tocar cajas ni tramos; geometría pura, probada sin Inventor.",
+        "VistaIsometrica.Anadir, en Batch.Finalizar después de la colocación y antes del control: crea la vista isométrica de la pieza, la nombra «Isométrica» sin etiqueta y la lleva al hueco libre más cercano a la esquina del perfil, a 1 cm de vistas, textos y líneas de cotas, notas, símbolos, tablas, etiquetas de corte y cajetín. No mueve nada de lo que ya hay. pieza.json guarda si se puso, su escala y su caja, o el motivo si no.",
+        "Escala: parte de la de las vistas por la escala relativa; si así no llega a 4 cm de lado mayor, sube (sin pasar de la de las vistas), y si no cabe se reduce un 15 % en cada intento. Se comprueba con la caja real de la vista y, si no mide lo previsto, se busca otra vez con su tamaño real.",
+        "EstiloPlano (--estilo) guarda las vistas de cada hoja (tipo, rectángulo, escala y sombreado) y el borde útil. drawing_ai.estilo.aprender aprende de ellas si hay isométrica (mayoría de planos), su esquina, su escala relativa y si está sombreada, con su confianza.",
+        "El revisor (V8) compara con el perfil: plano sin la isométrica que pide el perfil, o con ella en otra esquina.",
+        "Perfil de ejemplo para demostraciones: cad/perfiles/ejemplo_isometrica.json."
+      ],
+      "decisiones": [
+        {
+          "decision": "Añadir la isométrica al final, en un hueco libre, en lugar de reservarle sitio al componer la hoja.",
+          "justificacion": "Así no cambia ninguna cota ni la composición de las vistas: un perfil con isométrica da el mismo plano más una vista, y el A/B lo puede comprobar cota a cota. Reservar sitio obligaría a recomponer la hoja de cada familia."
+        },
+        {
+          "decision": "Escala de la isométrica fuera de la serie normalizada.",
+          "justificacion": "La isométrica es una vista ilustrativa, sin cotas y sin escala indicada. Con solo la serie normalizada (1:2, 1:5…) cabía en 18 de 40 planos, porque entre 1:2 y 1:5 no hay término medio."
+        },
+        {
+          "decision": "Mínimo de 4 cm de lado mayor; si no cabe, no se pone y se dice por qué.",
+          "justificacion": "Más pequeña no se lee. Es la misma idea que los mínimos de la norma en el perfil: el estilo no puede empeorar la legibilidad."
+        },
+        {
+          "decision": "El revisor solo señala la falta de isométrica si el perfil la pide.",
+          "justificacion": "Un perfil sin isométrica puede ser uno sin evidencias, así que no prueba que la empresa no la use."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Con escalas solo de la serie normalizada, la isométrica se ponía en 18 de 40 planos.",
+          "solucion": "Reducción gradual de la escala (un 15 % por intento), sin bajar de 4 cm."
+        },
+        {
+          "problema": "Seguía en 18 de 40 aunque había hueco: la comprobación con la caja real exigía que la vista quedara dentro del borde útil sin tolerancia, y una vista pegada al borde se descartaba por redondeo (encontrado volcando los obstáculos de un eje).",
+          "solucion": "Tolerancia de 0,5 mm y, si la vista real no mide lo previsto, una segunda búsqueda con su tamaño real antes de pasar a otra escala."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B con las mismas semillas: 40 planos (8 por familia, modo producto) con el perfil por defecto y con uno que solo añade la isométrica (experiments/perfil_estilo/AB_isometrica.md).",
+          "resultado": "Isométrica en 40 de 40. Cotas idénticas en 40 de 40 (valor y posición del texto) y el mismo control en todos (99,1 de media en los dos casos). En 4 la esquina pedida estaba ocupada y quedó en el hueco libre más cercano."
+        },
+        {
+          "prueba": "Revisor con el perfil de la isométrica.",
+          "resultado": "Mismos errores, avisos y cotas que faltan con y sin isométrica (0 diferencias). Señala la falta de isométrica en los 40 planos sin ella y la esquina distinta en los 4 citados."
+        },
+        {
+          "prueba": "Aprendizaje del perfil.",
+          "resultado": "De los 40 planos con isométrica se recupera el perfil usado (arriba a la derecha, 0,5, sin sombrear) con confianza alta; de los 40 sin ella, que no se pone."
+        },
+        {
+          "prueba": "Isométrica sombreada a la escala de las vistas.",
+          "resultado": "Puesta en 10 de 10 planos (2 por familia), reducida en 5 para que cupiera."
+        },
+        {
+          "prueba": "Planos de pieza de Autodesk (en local, solo investigación).",
+          "resultado": "7 de 11 llevan isométrica, todas en la mitad derecha y 6 sombreadas. El perfil aprendido la pide con confianza media; la esquina y la escala, con confianza baja porque los planos no coinciden entre sí."
+        },
+        {
+          "prueba": "Pruebas y compilación del producto.",
+          "resultado": "C# 35/35 (2 nuevas: hueco libre y perfil con isométrica); Python 62 (3 nuevas). Construir-Producto.ps1 compila sin errores."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/VistaIsometrica.cs",
+        "cad/tools/Planos.Geometria/Hueco.cs",
+        "cad/tools/SyntheticGen.Intenciones/Perfil.cs (VistaIsometricaPerfil)",
+        "src/drawing_ai/estilo/aprender.py",
+        "src/drawing_ai/revision/revisar.py",
+        "experiments/perfil_estilo/AB_isometrica.md"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-09_isometrica_perfil.png",
+          "pie": "Isométrica añadida por el perfil sin mover ninguna cota. Izquierda: arriba a la derecha, a la mitad de la escala de las vistas y con aristas visibles (EJE-S-0003). Derecha: abajo a la derecha, sombreada y a la escala de las vistas (CAS-S-0001)."
+        }
+      ]
     }
   ],
   "pendientes": [

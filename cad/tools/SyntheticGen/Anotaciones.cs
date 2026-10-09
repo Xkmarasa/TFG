@@ -26,7 +26,8 @@ public static class Anotaciones
 
     public static void Completar(DrawingKit k)
     {
-        var vistas = Vistas(k);
+        // La isométrica no es la vista de ninguna cota (E-077).
+        var vistas = Vistas(k).Where(v => v.Nombre != VistaIsometrica.Nombre).ToList();
         foreach (var r in k.Records)
         {
             r.Prioridad ??= Prioridad(r);                                   // v1.0: ya la fija la intención

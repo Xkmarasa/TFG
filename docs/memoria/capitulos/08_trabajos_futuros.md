@@ -18,7 +18,7 @@
    - buscar escuadras y bloques mecanizados con 3D y plano de taller, que siguen siendo las familias con menos referencias.
 0. **Perfil de estilo y su aprendizaje:**
    - que el lado de bridas, casquillos y escuadras salga también del perfil, recomponiendo su hoja;
-   - añadir al perfil la isométrica y las tablas;
+   - añadir al perfil las tablas (la isométrica ya forma parte de él desde E-077);
    - validar el aprendizaje con planos humanos de varios autores, separados por autor, y calibrar la confianza de cada parámetro (V11).
 0. **Reconocimiento de elementos (V9):**
    - etiquetar a mano unas cuantas piezas reales complejas: las sencillas ya se miden con las etiquetas de la lectura con reglas (E-063);

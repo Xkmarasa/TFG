@@ -45,3 +45,35 @@ def test_sin_evidencias_queda_la_base_con_confianza_baja():
     r = aprender([{"estilo": {"lineales": [], "notas": [], "rugosidades": []}}])
     assert r["perfil"]["Norma"]["PrimeraFilaCm"] == 1.2 and r["confianza"]["PrimeraFilaCm"]["nivel"] == "baja"
     assert r["perfil"]["ToleranciaGeneral"].endswith("(ISO 2768-m)")
+
+
+def _vistas(iso: bool, esquina=("derecha", "arriba"), rel=0.5, sombreada=False):
+    """Vistas de una hoja A3 (borde útil 2..40 × 2..27): alzado a 1:2 y, si se pide, una isométrica en una esquina."""
+    vistas = [{"indice": 0, "tipo": "orto", "escala": 0.5, "sombreada": False, "caja": [5, 20, 10, 20]}]
+    if iso:
+        x = (33, 39) if esquina[0] == "derecha" else (3, 9)
+        y = (21, 26) if esquina[1] == "arriba" else (3, 8)
+        vistas.append({"indice": 1, "tipo": "iso", "escala": 0.5 * rel, "sombreada": sombreada, "caja": [*x, *y]})
+    return {"vistas": vistas, "borde_util": [2, 40, 2, 27]}
+
+
+def test_aprende_la_isometrica_esquina_escala_y_estilo():
+    hs = [_huella() for _ in range(5)]
+    for h in hs[:4]:
+        h["estilo"].update(_vistas(True, ("izquierda", "abajo"), 0.4, True))
+    hs[4]["estilo"].update(_vistas(False))
+    r = aprender(hs)
+    assert r["perfil"]["Isometrica"] == {"Esquina": "AbajoIzquierda", "EscalaRelativa": 0.4, "Sombreada": True}
+    assert r["confianza"]["Isometrica"]["acuerdo"] == 0.8
+    assert comparar(r["perfil"], {**VERDAD, "Isometrica": {"Esquina": "AbajoIzquierda", "EscalaRelativa": 0.5, "Sombreada": True}})["Isometrica"]
+
+
+def test_sin_isometrica_en_la_mayoria_no_la_pide_y_sin_evidencias_queda_la_base():
+    hs = [_huella() for _ in range(3)]
+    for h, iso in zip(hs, (True, False, False)):
+        h["estilo"].update(_vistas(iso))
+    assert aprender(hs)["perfil"]["Isometrica"] is None
+    base = {**VERDAD, "Isometrica": {"Esquina": "ArribaDerecha", "EscalaRelativa": 0.5, "Sombreada": False}}
+    base["Norma"] = {**VERDAD["Norma"], "SeparacionMinTextoCm": 0.2, "MargenRadialCm": 1.3}
+    assert aprender([_huella()], base=base)["perfil"]["Isometrica"] == base["Isometrica"]   # huella sin vistas
+
