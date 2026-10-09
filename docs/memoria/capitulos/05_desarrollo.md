@@ -229,6 +229,8 @@ La posición de cada fila se mide en la propia vista y se compara con la esperad
 
 **Complemento de Inventor (V7).** Sobre la detección se montó un complemento mínimo con un botón «Generar plano» en la cinta de piezas. Guarda una copia de la pieza activa, detecta su familia, hace el plano y lo abre junto con su informe de justificación. Lo instala el autor, porque cambia la configuración de Inventor. Instalado (E-066), hace el plano de una pieza propia en unos 5 s con todas sus cotas comprobadas en el modelo. Hizo falta renombrar dos bibliotecas reutilizadas: una se llamaba «Inventor» y, dentro del proceso de Inventor, chocaba con su ejecutable. Si se lanza desde la API en modo silencioso, el complemento no abre ningún diálogo y deja el resultado en un archivo, lo que permite probarlo de forma automática.
 
+**Alta de una familia nueva (E-076).** Para llevar el generador a la familia de una empresa, el procedimiento está escrito en ocho pasos, desde el análisis de sus piezas hasta la validación, con la escuadra como ejemplo de cada uno. Un script crea el esqueleto de la familia: los parámetros y las intenciones, el modelo, el plano y el lector. Solo crea archivos nuevos, que compilan desde el principio, y lista dónde hay que registrar la familia. Cada paso de la validación tiene un criterio de aceptación (lote sintético sin errores, lectura exacta, detección sin confusiones). El tiempo que cuesta dar de alta una familia está por medir [PENDIENTE: primera medida, con una familia real].
+
 ![Plano generado a partir de la lectura del STEP del eje de acoplamiento de la extrusora Precious Plastic (modelo CC BY-SA 4.0): tramos y chavetero real, no centrado, en el alzado y en el corte A-A. Sus agujeros interiores no los cubre la familia eje, así que el plano queda marcado «incompleto».](img/2026-10-08_eje_leido_precious_plastic.png)
 
 ## Datos sintéticos para reconocer elementos (E-053 a E-055)
@@ -275,7 +277,7 @@ El lector toma ahora los anclajes de las auxiliares que Inventor dibuja de verda
 - un control de calidad propio para el producto (`Control`), con errores (texto fuera del borde útil, sobre una vista, solapado o sobre líneas; cota que no mide lo esperado; intención sin colocar) y avisos (cruces);
 - un extractor de estilo propio (`EstiloPlano`) para aprender el perfil de una empresa.
 
-El código reutilizado sigue en el repositorio, solo para la investigación: es el instrumento de medida de los A/B del TFG y reproduce el dataset v1.0. El producto se compila sin él (`Construir-Producto.ps1`), y esa compilación falla si algo del producto vuelve a necesitarlo. El mismo script monta la parte Python que se entrega (E-071): el informe de justificación, el aprendizaje del estilo y el reconocimiento de elementos, sin la validación del TFG, sin datos de terceros y sin modelos entrenados con ellos.
+El código reutilizado sigue en el repositorio, solo para la investigación: es el instrumento de medida de los A/B del TFG y reproduce el dataset v1.0. El producto se compila sin él (`Construir-Producto.ps1`) y se instala con `Instalar-Producto.ps1` (E-076); la compilación falla si algo del producto vuelve a necesitarlo. El mismo script monta la parte Python que se entrega (E-071): el informe de justificación, el aprendizaje del estilo y el reconocimiento de elementos, sin la validación del TFG, sin datos de terceros y sin modelos entrenados con ellos.
 
 ## Revisor automático de planos (E-072, E-073)
 

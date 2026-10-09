@@ -4533,6 +4533,50 @@
         "src/drawing_ai/revision/revisar.py (esquema_svg)"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-076",
+      "fecha": "2026-10-09",
+      "titulo": "Plantilla para dar de alta una familia de piezas e instalador del producto",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "El plan comercial pide poder añadir la familia de un cliente en días (V4) y medir cuánto se tarda. Las cinco familias se añadieron de una en una, sin un procedimiento escrito. Además, instalar el complemento del producto exigía copiar a mano su manifiesto en la configuración de Inventor.",
+      "pasos": [
+        "docs/PLANTILLA_FAMILIA.md recoge el procedimiento en ocho pasos: análisis con el cliente (parámetros, intenciones y estilo), parámetros, intenciones, modelo, plano, lector, registro y validación, cada uno con el archivo de la escuadra que sirve de ejemplo y una tabla de pruebas con su criterio de aceptación.",
+        "scripts/familia/nueva_familia.py crea el esqueleto: los parámetros y las intenciones en SyntheticGen.Intenciones, y el modelo, el plano (con la clase que implementa IFamilia) y el lector en SyntheticGen. Cada función por programar lanza una excepción «PENDIENTE». Al final lista los puntos de registro (PlanoPieza, Program y las pruebas).",
+        "cad/tools/Instalar-Producto.ps1 instala el complemento del producto: comprueba que Inventor está cerrado y que el manifiesto de dist/producto apunta a su DLL, guarda una copia del manifiesto anterior y copia el nuevo. Con -Desinstalar restaura el anterior."
+      ],
+      "decisiones": [
+        {
+          "decision": "El esqueleto solo crea archivos nuevos y no registra la familia.",
+          "justificacion": "Registrarla exige decidir la alineación de la copia, el volumen y el orden de detección, que dependen de la familia. Si el script no modifica archivos existentes, no puede romper las familias que ya funcionan, y si falla basta con borrar los archivos que creó."
+        },
+        {
+          "decision": "Los parámetros y las intenciones de una familia nueva van juntos en un archivo propio.",
+          "justificacion": "Así el alta de una familia no toca Parametros.cs ni IntencionesFamilias.cs, que comparten las cinco familias actuales."
+        },
+        {
+          "decision": "El instalador no se ejecuta en el desarrollo.",
+          "justificacion": "Cambia la configuración de Inventor; lo ejecuta el autor (o el cliente)."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Esqueleto de una familia de prueba y compilación.",
+          "resultado": "Compila sin errores; los archivos de prueba se borraron después."
+        },
+        {
+          "prueba": "Sintaxis del instalador.",
+          "resultado": "Correcta (analizador de PowerShell). Sin ejecutar: pendiente del autor."
+        }
+      ],
+      "referencias": [
+        "docs/PLANTILLA_FAMILIA.md",
+        "scripts/familia/nueva_familia.py",
+        "cad/tools/Instalar-Producto.ps1",
+        "cad/tools/SyntheticGen.AddIn/LEEME.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
