@@ -17,7 +17,9 @@ El complemento que se entrega se compila solo con código propio:
 powershell -ExecutionPolicy Bypass -File cad\tools\Construir-Producto.ps1
 ```
 
-Deja el complemento en `dist\producto` y falla si alguna biblioteca de 3DDescomposer entra en él. En ese modo el complemento coloca las cotas sin el optimizador reutilizado y las comprueba con el control propio.
+Deja en `dist\producto` el complemento, la parte Python del producto (`python\`: informe de justificación y aprendizaje del estilo) y la configuración y el manifiesto `.addin` ya apuntando a ellos. Falla si alguna biblioteca de 3DDescomposer entra en el complemento o si el paquete Python lleva algo de la investigación. En ese modo el complemento coloca las cotas sin el optimizador reutilizado y las comprueba con el control propio.
+
+Para instalar el producto, con Inventor cerrado, copia `dist\producto\Autodesk.SyntheticGen.AddIn.addin` a `%APPDATA%\Autodesk\Inventor 2027\Addins\`.
 
 ## Instalación (la hace el autor: cambia la configuración de Inventor)
 

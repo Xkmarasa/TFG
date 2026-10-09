@@ -275,4 +275,4 @@ El lector toma ahora los anclajes de las auxiliares que Inventor dibuja de verda
 - un control de calidad propio para el producto (`Control`), con errores (texto fuera del borde útil, sobre una vista, solapado o sobre líneas; cota que no mide lo esperado; intención sin colocar) y avisos (cruces);
 - un extractor de estilo propio (`EstiloPlano`) para aprender el perfil de una empresa.
 
-El código reutilizado sigue en el repositorio, solo para la investigación: es el instrumento de medida de los A/B del TFG y reproduce el dataset v1.0. El producto se compila sin él (`Construir-Producto.ps1`), y esa compilación falla si algo del producto vuelve a necesitarlo.
+El código reutilizado sigue en el repositorio, solo para la investigación: es el instrumento de medida de los A/B del TFG y reproduce el dataset v1.0. El producto se compila sin él (`Construir-Producto.ps1`), y esa compilación falla si algo del producto vuelve a necesitarlo. El mismo script monta la parte Python que se entrega (E-071): el informe de justificación, el aprendizaje del estilo y el reconocimiento de elementos, sin la validación del TFG, sin datos de terceros y sin modelos entrenados con ellos.

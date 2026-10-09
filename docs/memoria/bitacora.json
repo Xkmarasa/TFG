@@ -4273,6 +4273,59 @@
         "README.md (estructura)"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-071",
+      "fecha": "2026-10-09",
+      "titulo": "Paquete completo del producto: complemento y parte Python",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Paso 6 de la auditoría de propiedad: separar lo que se entrega del repositorio del TFG. La parte C# ya se compilaba sin código reutilizado (E-069); faltaba la parte Python y que el paquete funcionara solo.",
+      "pasos": [
+        "scripts/construir_paquete_python.py monta la parte Python del producto con la misma estructura de carpetas que el repositorio: informe de justificación y catálogo de reglas (V2), aprendizaje del estilo (V6) y reconocimiento de elementos (V9). Comprueba que nada importa PyMuPDF ni la validación del TFG, que no nombra datos de terceros ni el proyecto previo y que todos los módulos se importan en un intérprete aislado.",
+        "Comando del producto para aprender el perfil de una empresa: scripts/estilo/aprender_perfil.py, a partir de las evidencias de SyntheticGen --estilo; escribe el perfil y la confianza de cada parámetro.",
+        "Construir-Producto.ps1 monta todo: complemento, parte Python, configuración apuntando al paquete Python y manifiesto .addin apuntando a la DLL del producto.",
+        "La etiqueta del instrumento en el informe deja de nombrar el proyecto previo («QA de investigación (reutilizado)»)."
+      ],
+      "decisiones": [
+        {
+          "decision": "No entregar modelos entrenados.",
+          "justificacion": "El reconocimiento se entrena con datos propios (sintéticos, genéricos y chapas) cuando hace falta; así el paquete no lleva nada derivado de piezas de terceros, que solo se han usado para evaluar."
+        },
+        {
+          "decision": "Misma estructura de carpetas que el repositorio.",
+          "justificacion": "El complemento encuentra el informe igual que en el repositorio, sin cambiar código: basta con apuntar «Repositorio» al paquete."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "En un intérprete aislado (-I), Python ignora PYTHONIOENCODING y la consola de Windows (cp1252) no puede escribir «→».",
+          "solucion": "Los comandos del producto fijan UTF-8 en su salida."
+        },
+        {
+          "problema": "La prueba de importación dejaba carpetas __pycache__ en el paquete.",
+          "solucion": "Se importa con -B (sin escribir bytecode)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Paquete Python montado y comprobado.",
+          "resultado": "10 archivos, 7 módulos importables en aislado; dependencias de terceros: numpy, pandas y scikit-learn (BSD-3)."
+        },
+        {
+          "prueba": "Uso desde el paquete, en un intérprete aislado.",
+          "resultado": "Informe de EJE-S-0003 con el control propio (100, sin incidencias graves, 22 de 22 cotas comprobadas y con su regla del catálogo). Perfil aprendido de 80 placas: el del generador (primera fila 12 mm, paso 8 mm), con confianza alta."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "Python 52 (1 nueva: el paquete se monta y pasa sus comprobaciones)."
+        }
+      ],
+      "referencias": [
+        "scripts/construir_paquete_python.py, scripts/estilo/aprender_perfil.py, cad/tools/Construir-Producto.ps1",
+        "tests/test_paquete_producto.py",
+        "docs/AUDITORIA_PROPIEDAD.md (paso 6)"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

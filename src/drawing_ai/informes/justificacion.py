@@ -48,9 +48,10 @@ def _avisos(cota: dict, incidencias: list[str]) -> list[str]:
 def informe(pieza: dict, catalogo: dict | None = None, scorecard: dict | None = None) -> dict:
     cat = {r["id"]: r for r in (catalogo or {}).get("reglas", [])}
     intenciones = {i.get("Id"): i for i in pieza.get("intenciones") or []}
-    # Control de calidad: el propio del producto (E-069) si el plano lo tiene; si no, el QA reutilizado de 3DDescomposer.
+    # Control de calidad: el propio del producto (E-069) si el plano lo tiene; si no, el QA reutilizado que usa la
+    # investigación del TFG (campo «qa_3ddescomposer» de los planos de investigación).
     qa = pieza.get("control") or pieza.get("qa_3ddescomposer") or {}
-    instrumento = "control propio" if pieza.get("control") else ("QA de 3DDescomposer" if qa else None)
+    instrumento = "control propio" if pieza.get("control") else ("QA de investigación (reutilizado)" if qa else None)
     incidencias = qa.get("Incidencias") or []
     cotas = []
     for c in pieza.get("cotas") or []:

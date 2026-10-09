@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-070 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-071 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -247,6 +247,12 @@ Pendiente:
 **Estado del arte:** primera iteración en `docs/estado_del_arte.md` y `docs/referencias.bib`.
 
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-06, trabajo autónomo)
+
+**Actualización del 2026-10-09 (E-071):**
+
+- **Paquete completo del producto:** `powershell -ExecutionPolicy Bypass -File cad	ools\Construir-Producto.ps1` → `dist\producto` con el complemento (sin `cad/src`), la parte Python (`python\`, comprobada al montarla) y la configuración y el manifiesto apuntando a ellos.
+- **Nuevo comando del producto:** `python scripts/estilo/aprender_perfil.py <evidencias de --estilo> <perfil.json>` (V6), que escribe también la confianza de cada parámetro.
+- **Pendiente (autor):** instalar el complemento del producto: con Inventor cerrado, copiar `dist\producto\Autodesk.SyntheticGen.AddIn.addin` a `%APPDATA%\Autodesk\Inventor 2027\Addins\` (sustituye al de investigación).
 
 **Actualización del 2026-10-09 (E-070):**
 

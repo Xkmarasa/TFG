@@ -5,7 +5,8 @@
 #   compilación falla.
 # - Usa carpetas intermedias propias (obj\producto, en cad/tools/Directory.Build.props), para no mezclarse con la
 #   compilación de investigación.
-# - Al final comprueba que en la salida no hay ninguna biblioteca de 3DDescomposer.
+# - Al final comprueba que en la salida no hay ninguna biblioteca de 3DDescomposer, monta el paquete Python del producto
+#   (scripts/construir_paquete_python.py, con sus propias comprobaciones) y apunta a él la configuración del complemento.
 #
 # Uso: powershell -ExecutionPolicy Bypass -File cad\tools\Construir-Producto.ps1 [-Salida <carpeta>]
 param([string]$Salida = (Join-Path $PSScriptRoot "..\..\dist\producto"))
@@ -20,5 +21,25 @@ if ($LASTEXITCODE -ne 0) { Write-Error "La compilación del producto ha fallado.
 $ajenas = Get-ChildItem $Salida -Filter "InventorDrawingAutomation*.dll"
 if ($ajenas) { Write-Error ("El producto contiene bibliotecas de 3DDescomposer: " + ($ajenas.Name -join ", ")) }
 
+# Parte Python (informe de justificación, aprendizaje del estilo y reconocimiento de elementos), con sus comprobaciones.
+$raiz = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."))
+$python = Join-Path $raiz ".venv\Scripts\python.exe"
+if (-not (Test-Path $python)) { $python = "python" }
+& $python (Join-Path $raiz "scripts\construir_paquete_python.py") (Join-Path $Salida "python")
+if ($LASTEXITCODE -ne 0) { Write-Error "El paquete Python del producto no es válido." }
+
+# Configuración del complemento: el informe se genera con el paquete Python del producto, no con el repositorio.
+$cfg = Join-Path $Salida "SyntheticGen.AddIn.json"
+$c = Get-Content $cfg -Raw -Encoding UTF8 | ConvertFrom-Json
+$c.Repositorio = (Join-Path $Salida "python")
+$c | ConvertTo-Json | Set-Content $cfg -Encoding UTF8
+
+# Manifiesto del complemento: apunta a la DLL del producto (para instalarlo, copiarlo a %APPDATA%\Autodesk\Inventor 2027\Addins).
+$addin = Join-Path $Salida "Autodesk.SyntheticGen.AddIn.addin"
+$m = [System.IO.File]::ReadAllText($addin)
+$m = [regex]::Replace($m, "<Assembly>[^<]*</Assembly>", "<Assembly>$(Join-Path $Salida 'SyntheticGen.AddIn.dll')</Assembly>")
+[System.IO.File]::WriteAllText($addin, $m, (New-Object System.Text.UTF8Encoding($false)))
+
 Write-Host "Producto compilado en $Salida, sin bibliotecas de 3DDescomposer:"
 Get-ChildItem $Salida -Filter "*.dll" | ForEach-Object { Write-Host "  $($_.Name)" }
+Write-Host "  python\ (paquete Python del producto)"
