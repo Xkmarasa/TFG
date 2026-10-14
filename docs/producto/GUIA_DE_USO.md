@@ -57,7 +57,21 @@ Con un dibujo abierto, **Revisar plano** lo revisa; **Revisar carpeta** revisa t
 
 Cada problema aparece numerado sobre un esquema de la hoja. La nota del plano es «Revisar» si hay errores o posibles cotas que faltan, «Revisar el estilo», «Completar el cajetín», «Con avisos» o «Sin incidencias».
 
-**Cómo leerlo:** es una lista de lo que conviene mirar, no un veredicto. La decisión es de quien firma el plano. En las pruebas con planos propios con defectos conocidos detectó el 97 % sin falsas alarmas en los planos limpios; con planos de la empresa hay que comprobarlo en el piloto.
+**Cómo leerlo:** es una lista de lo que conviene mirar, no un veredicto. La decisión es de quien firma el plano. En las pruebas con planos propios con defectos inyectados detectó el 97 % sin falsas alarmas en los planos limpios; con planos de la empresa hay que comprobarlo en el piloto.
+
+**Medir el revisor con sus planos.** Después de «Revisar carpeta», con Python (en la carpeta `python` del producto):
+
+```powershell
+python scripts\revision\validar_revisor.py hoja "<Salida>\_revisiones\_<carpeta>\informes" hoja.csv
+```
+
+La hoja se abre con Excel: en cada aviso se marca «sí» o «no» según sea correcto y, en la fila «defectos no señalados» de cada plano, cuántos defectos se vieron que el revisor no señaló. Después:
+
+```powershell
+python scripts\revision\validar_revisor.py precision hoja.csv
+```
+
+da la precisión por tipo de aviso y una cobertura estimada.
 
 ### Aprender estilo
 

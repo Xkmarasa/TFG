@@ -4975,6 +4975,46 @@
         "scripts/revision/informe_revision.py"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-085",
+      "fecha": "2026-10-14",
+      "titulo": "Hoja de validación del revisor con planos reales: precisión por tipo y cobertura estimada (V8)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Toda la evidencia del revisor es técnica: defectos inyectados en planos propios (E-073 a E-078). Con planos de una empresa o de un profesional no hay una verdad conocida. El autor ha escrito a profesores y profesionales para conseguir evaluación de planos reales (docs/CONTACTO_EVALUADORES.md); hacía falta la herramienta para registrarla y medirla.",
+      "pasos": [
+        "drawing_ai.revision.validacion: filas (una por aviso de cada plano, con su tipo, y una por plano para anotar los defectos no señalados), a_csv/de_csv (CSV con «;» y BOM, que Excel en español abre directamente) y precision (por tipo: avisos, marcados, correctos y precisión; defectos no señalados y cobertura estimada).",
+        "scripts/revision/validar_revisor.py: «hoja <informes> <hoja.csv>» y «precision <hoja.csv> [resultado.json]».",
+        "Entra en el paquete Python del producto, para usarlo en el piloto, y se explica en la guía de uso y en docs/CONTACTO_EVALUADORES.md."
+      ],
+      "decisiones": [
+        {
+          "decision": "Precisión medida sobre los avisos marcados y cobertura estimada con los defectos no señalados que anota el evaluador.",
+          "justificacion": "Sin verdad completa no se puede medir la exhaustividad real; la anotación por plano da una estimación, y separar los avisos sin marcar evita contar como fallos los que nadie revisó."
+        },
+        {
+          "decision": "CSV en lugar de una hoja de cálculo con formato.",
+          "justificacion": "Se abre con cualquier Excel o LibreOffice sin dependencias, y se vuelve a leer sin perder el texto de los avisos aunque lleven «;»."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Hoja de las 120 copias con escala equivocada o campo del cajetín vacío (E-078).",
+          "resultado": "120 planos y 84 avisos en la hoja; el cálculo de la precisión funciona sin marcas (sin cifras) y con marcas (pruebas)."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "Python 69 (3 nuevas: filas por aviso y por plano, CSV de ida y vuelta con «;» dentro del texto, precisión y cobertura)."
+        }
+      ],
+      "referencias": [
+        "src/drawing_ai/revision/validacion.py",
+        "scripts/revision/validar_revisor.py",
+        "tests/test_validacion_revisor.py",
+        "docs/CONTACTO_EVALUADORES.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

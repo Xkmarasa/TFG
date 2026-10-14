@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-084 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-06 · **Generador:** SyntheticGen 1.1 + perfil de estilo · **Bitácora:** hasta E-085 · **Última sesión:** 2026-10-09 · **Punto de reanudación:** §6
 
 Documento de consulta rápida. Reúne:
 
@@ -255,8 +255,8 @@ Pendiente:
 
 **Próximo hito de evidencia (2026-10-14):** 10 planos o piezas reales evaluados por un profesional. Toda la evidencia actual es técnica (datos sintéticos y defectos inyectados); falta la profesional y la de tiempo ahorrado. Cómo conseguirla sin presupuesto: `docs/CONTACTO_EVALUADORES.md`. Resumen del proyecto para un análisis externo: `docs/DOSIER_ANALISIS_EXTERNO.md`.
 
-1. **E-085, segunda pasada de la reparación** (`experiments/pendiente/LEEME.md`): aplicar el parche y hacer el A/B completo en modo producto, con las mismas semillas, de las 280 piezas. Corrige el solape del Ø20 H7 con el Ø180 en 2 de 8 bridas (88 → 98 en las dos). Se paró a mitad del A/B; no está en el código.
-2. **E-086, hoja de validación del revisor con planos reales** (mismo LEEME): terminar el script de consola y las pruebas del borrador. Es la herramienta para medir el revisor en el piloto (A10, A11).
+1. **E-086, segunda pasada de la reparación** (`experiments/pendiente/LEEME.md`): A/B completo en modo producto, con las mismas semillas, de las 280 piezas (en marcha el 2026-10-14). Corrige el solape del Ø20 H7 con el Ø180 en 2 de 8 bridas (88 → 98 en las dos).
+2. ~~Hoja de validación del revisor con planos reales~~ ✅ E-085 (`scripts/revision/validar_revisor.py`): lista para las sesiones con evaluadores.
 3. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, «Vender un complemento de Inventor»): con el resultado de A15, quitar la DLL de Autodesk del paquete (P2) y, si el complemento la necesita para la consola, cargarla de la instalación de Inventor; nombre comercial (P3); instalador con Python incluido (P4).
 4. Después, por valor para la venta: el lado de las series en bridas, casquillos y escuadras (V3); los cruces que quedan en los ejes (Ø del corte frente a la serie de longitudes); V5 y el modo chapa, en cuanto el tutor responda a las dudas 4, 5 y 19.
 5. Antes de lanzar lotes largos, reiniciar Inventor: hoy, con el mismo Inventor abierto todo el día, la revisión de los 37 planos de Autodesk tardó unas 2 h (40 min en E-074).

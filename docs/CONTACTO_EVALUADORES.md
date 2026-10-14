@@ -35,7 +35,7 @@ Antes de enviarlo, acordar con el tutor la orientación (duda 18 de `docs/DUDAS_
 
 - El complemento instalado (o un portátil con Inventor) y la guía `docs/producto/GUIA_DE_USO.md`.
 - Tres ejemplos propios preparados: un plano correcto, uno con defectos y uno difícil.
-- La hoja de validación (cuando esté terminada, `experiments/pendiente/LEEME.md`, E-086): cada aviso con «correcto sí/no» y, por plano, los defectos que el revisor no vio.
+- La hoja de validación (E-085): tras «Revisar carpeta» (o `--revisar` + `informe_revision.py`), `python scripts/revision/validar_revisor.py hoja <revisiones>/informes hoja.csv` da un CSV que se abre con Excel, con una fila por aviso para marcar «sí/no» y una por plano para anotar cuántos defectos no señaló el revisor. Después, `python scripts/revision/validar_revisor.py precision hoja.csv` da la precisión por tipo de aviso y la cobertura estimada. También viene en el paquete del producto (`dist\producto\python`).
 - Para el generador: el protocolo de tiempos (`docs/PROTOCOLO_MEDIDA_TIEMPO.md`): cuánto tarda en corregir el plano generado frente a hacerlo desde cero.
 
 ## Qué medir en cada plano

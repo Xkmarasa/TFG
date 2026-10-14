@@ -32,6 +32,8 @@ ARCHIVOS = [
     "src/drawing_ai/revision/__init__.py",
     "src/drawing_ai/revision/revisar.py",
     "scripts/revision/informe_revision.py",
+    "src/drawing_ai/revision/validacion.py",          # hoja de validación con planos de la empresa (E-086)
+    "scripts/revision/validar_revisor.py",
     "docs/normativa/catalogo_reglas.json",
 ]
 # Dependencias de terceros del producto: todas con licencia permisiva (BSD-3: numpy, pandas, scikit-learn). El informe y el
