@@ -17,7 +17,7 @@ Foto del estado actual: qué hay, con cifras; qué falta, repartido entre el **a
 - **Dataset sintético:** 240 piezas de cinco familias (50 ejes, 50 bridas, 20 casquillos, 80 placas, 40 escuadras) más 40 placas generales; 3.145 cotas, todas comprobadas contra el modelo; completitud 3D→plano sin huecos (2.909 intenciones). `dataset/synthetic/`.
 - **Arquitectura por capas** (intención → vistas → asignación → colocación → creación → colocación global → control), con cada decisión clasificada como restricción, heurística o estilo (`docs/criterios_acotacion_sinteticos.md`, `docs/DRAWING_INTENT.md`).
 - **A/B v0.9 → v1.0:** 91,7 → 99,5 de media con el mismo analizador (163 mejor, 77 igual, 0 peor).
-- **Producto con código propio** (E-067 a E-072): colocación propia 97,2 → 99,3 frente a la reutilizada (280 planos, 0 peor); control propio (`Control.cs`) equivalente al QA reutilizado; geometría de la hoja propia (`Planos.Geometria`). El producto se compila sin código de 3DDescomposer. Tras ver las circunferencias como obstáculo, control medio 98,9; con la segunda pasada de la reparación (E-086), 99,0 (2 bridas mejor, 0 peor).
+- **Producto con código propio** (E-067 a E-072): colocación propia 97,2 → 99,3 frente a la reutilizada (280 planos, 0 peor); control propio (`Control.cs`) equivalente al QA reutilizado; geometría de la hoja propia (`Planos.Geometria`). El producto se compila sin código de 3DDescomposer. Tras ver las circunferencias como obstáculo, control medio 98,9; con la segunda pasada de la reparación (E-086), 99,0 (2 bridas mejor, 0 peor), y moviendo los símbolos de rugosidad atravesados (E-090), 99,3 (5 ejes mejor, 0 peor; errores 21 → 12).
 - **Informe de justificación** por plano (E-045): cada cota con su regla, su norma y su nivel; catálogo de 38 reglas.
 
 ### 1.2 Estilo de empresa (V3, V6, V11)
@@ -85,7 +85,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); instalador empaquetado (P4; Python ya va incluido, E-087); licencia de uso y activación (P5); varias versiones de Inventor (P6).
 2. **V3:** el lado de las series en bridas, casquillos y escuadras desde el perfil (hoy lo fija la composición de cada familia).
-3. **Colocación:** los cruces que quedan en algunos ejes (Ø del corte frente a la serie de longitudes); notas y símbolos atravesados por una auxiliar anclada.
+3. **Colocación:** notas y símbolos con directriz atravesados por una línea de cota (los errores que quedan en bridas y placas; los símbolos apoyados en la superficie ya se mueven, E-090); EJE-S-0047 y el Ø sobre la vista de EJE-S-0031; los cruces que quedan en algunos ejes (Ø del corte frente a la serie de longitudes).
 4. **V5 y modo chapa** (tras las dudas 4, 5 y 19 del tutor): Ø de conos, entrecaras, chaveteros interiores, patrón cuadrado, rosca por designación; placas simétricas desde el eje de simetría.
 5. **V4:** contorno con pestañas de las placas de chapa; chaflanes interiores y agujeros escalonados en bridas y casquillos; agujeros interiores y entrecaras en ejes; roscas de un STEP. Medir el tiempo de alta con la familia de un piloto.
 6. **V9:** equilibrar las formas de partida de las piezas genéricas; casos que fallan (ranuras estrechas, radios interiores a lo largo de una arista). El etiquetado a mano de piezas complejas necesita al autor o a un evaluador.
@@ -142,7 +142,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 6. Punto de reanudación
 
-**Última sesión:** 2026-10-14. Todo está subido. Hechos en ella: limpieza de la documentación, E-086 (segunda pasada de la reparación, adoptada), E-087 (Python incluido en el paquete), E-088 (el paquete ya no lleva la DLL de Autodesk) y `dist/producto` recompilado con todo; los cuatro botones del complemento instalado probados en modo silencioso con el Python incluido y sin la DLL.
+**Última sesión:** 2026-10-14. Todo está subido. Hechos en ella: limpieza de la documentación, E-086 (segunda pasada de la reparación, adoptada), E-087 (Python incluido en el paquete), E-088 (el paquete ya no lleva la DLL de Autodesk), E-089 (DWG: se piden IDW), E-090 (símbolos atravesados, control 99,3) y `dist/producto` recompilado con todo; los cuatro botones del complemento instalado probados en modo silencioso con el Python incluido y sin la DLL.
 
 1. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
 2. Seguir el orden de §3: instalador empaquetado (P4), lado de las series desde el perfil (V3)…

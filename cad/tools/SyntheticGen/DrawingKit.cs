@@ -55,6 +55,10 @@ public sealed class DrawingKit
     public Pipeline.ResumenCalidad? Calidad;
     public Pipeline.ResumenCalidad? Control;   // control propio del producto (E-069)
     public VistaIsometrica.Resultado? Isometrica;   // isométrica del perfil de estilo (E-077)
+    /// <summary>Símbolos de rugosidad con la arista a la que se aplican: si al final una línea de cota los atraviesa, se
+    /// rehacen en otro punto de la misma arista (E-090).</summary>
+    public readonly List<SimboloRugosidad> Simbolos = new();
+    public sealed record SimboloRugosidad(string Id, SurfaceTextureSymbol Simbolo, Seg Arista, bool SobreSuperficie, double Tx, double Ty, string Texto);
     readonly Action<string> _log;
 
     public DrawingKit(Application app, Action<string> log)
@@ -316,19 +320,8 @@ public sealed class DrawingKit
         var txt = $"Ra {ra.ToString("0.0##", System.Globalization.CultureInfo.GetCultureInfo("es-ES"))}";
         try
         {
-            var pts = App.TransientObjects.CreateObjectCollection();
-            double mx, my;
-            if (target.Kind == "line") { mx = (target.X1 + target.X2) / 2; my = (target.Y1 + target.Y2) / 2; }
-            else
-            {
-                // Punto de la circunferencia orientado hacia el símbolo: la directriz no cruza la pieza.
-                var a = Math.Atan2(ty - target.Cy, tx - target.Cx);
-                mx = target.Cx + target.R * Math.Cos(a); my = target.Cy + target.R * Math.Sin(a);
-            }
-            if (sobreSuperficie) mx = tx; else pts.Add(P(tx, ty));
-            pts.Add(Sheet.CreateGeometryIntent(target.Curve, P(mx, my)));
-            Sheet.SurfaceTextureSymbols.Add(pts, SurfaceTextureTypeEnum.kMaterialRemovalRequiredSurfaceType, false, false, false,
-                txt, "", "", "", "", "", SinDireccion, "", "", "", Type.Missing, Type.Missing);
+            var (simbolo, my) = CrearRugosidad(target, tx, ty, txt, sobreSuperficie);
+            Simbolos.Add(new SimboloRugosidad(id, simbolo, target, sobreSuperficie, tx, ty, txt));
             Records.Add(new DimRecord(id, "rugosidad", vista, ra, ra, txt, feature, regla, N1302, true, tx, sobreSuperficie ? my : ty));
             Colocada(id, vista);
         }
@@ -337,6 +330,26 @@ public sealed class DrawingKit
             _log($"    ✗ {id}: {ex.Message}");
             Records.Add(new DimRecord(id, "rugosidad", vista, ra, null, txt, feature, regla, N1302, false));
         }
+    }
+
+    /// <summary>Crea el símbolo sobre la arista: sobre la propia superficie en el punto <paramref name="tx"/> o con directriz
+    /// desde (<paramref name="tx"/>, <paramref name="ty"/>). Devuelve el símbolo y la Y del punto de la arista.</summary>
+    internal (SurfaceTextureSymbol Simbolo, double My) CrearRugosidad(Seg target, double tx, double ty, string txt, bool sobreSuperficie)
+    {
+        var pts = App.TransientObjects.CreateObjectCollection();
+        double mx, my;
+        if (target.Kind == "line") { mx = (target.X1 + target.X2) / 2; my = (target.Y1 + target.Y2) / 2; }
+        else
+        {
+            // Punto de la circunferencia orientado hacia el símbolo: la directriz no cruza la pieza.
+            var a = Math.Atan2(ty - target.Cy, tx - target.Cx);
+            mx = target.Cx + target.R * Math.Cos(a); my = target.Cy + target.R * Math.Sin(a);
+        }
+        if (sobreSuperficie) mx = tx; else pts.Add(P(tx, ty));
+        pts.Add(Sheet.CreateGeometryIntent(target.Curve, P(mx, my)));
+        var s = Sheet.SurfaceTextureSymbols.Add(pts, SurfaceTextureTypeEnum.kMaterialRemovalRequiredSurfaceType, false, false, false,
+            txt, "", "", "", "", "", SinDireccion, "", "", "", Type.Missing, Type.Missing);
+        return (s, my);
     }
 
     /// <summary>Rugosidad general del plano (símbolo «mayoritario» junto a la nota general).</summary>

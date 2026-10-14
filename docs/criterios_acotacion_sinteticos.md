@@ -59,7 +59,8 @@ Cómo se cumple:
 
 1. el `Colocador` pone cada cota en su lado, fila y distancia (en v1.0 actuaba además el optimizador reutilizado; el producto ya no lo usa, E-068);
 2. una **guardia** deshace los movimientos que empeoran la posición real;
-3. una **reparación** recoloca las cotas que aún incumplen, probando posiciones y midiendo cada una de verdad. Desliza la cota a lo largo de su fila si pertenece a una serie, la mueve en un anillo alrededor si es un Ø o un radio, y prueba ambos ejes en el resto.
+3. una **reparación** recoloca las cotas que aún incumplen, probando posiciones y midiendo cada una de verdad. Desliza la cota a lo largo de su fila si pertenece a una serie, la mueve en un anillo alrededor si es un Ø o un radio, y prueba ambos ejes en el resto. Una segunda pasada repara las cotas que la primera ha estropeado sin haberlas intentado (E-086);
+4. con la colocación propia, los **símbolos de rugosidad** apoyados en la superficie que atraviesa una línea de cota se rehacen en otro punto de su misma arista, el más cercano libre; si no hay ninguno, vuelven a su sitio (E-090). Los símbolos con directriz y las notas aún no se mueven.
 
 El control propio (`Control.cs`, E-069) cuenta cada caso restante como error `texto-sobre-linea` (−10 puntos); el QA reutilizado, que se conserva solo como instrumento de la investigación, lo contaba con −5.
 

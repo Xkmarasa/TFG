@@ -83,8 +83,65 @@ public static class Pipeline
         l.AddRange(Tablas(sheet));   // una línea de cota tampoco debe cruzar una tabla (E-081)
         foreach (LeaderNote n in sheet.DrawingNotes.LeaderNotes) try { l.Add(LectorHoja.Caja(n.RangeBox)); } catch { }
         foreach (SurfaceTextureSymbol s in sheet.SurfaceTextureSymbols)
-            try { var q = s.Position; l.Add(new Caja(q.X - 0.1, q.X + 1.6, q.Y - 0.1, q.Y + 0.7)); } catch { }
+            try { l.Add(CajaSimbolo(s.Position)); } catch { }
         return l;
+    }
+
+    /// <summary>Caja del texto de un símbolo de rugosidad a partir de su posición (aproximada: la API no la da).</summary>
+    static Caja CajaSimbolo(Point2d q) => new(q.X - 0.1, q.X + 1.6, q.Y - 0.1, q.Y + 0.7);
+
+    /// <summary>
+    /// Símbolos de rugosidad que, tras colocar las cotas, quedan atravesados por una línea de cota (E-090): la reparación
+    /// solo mueve cotas, así que el símbolo se rehace en otro punto de la MISMA arista, el más cercano al original donde no
+    /// lo toque ninguna línea ni texto de cota ni otra anotación. Solo los símbolos apoyados en la superficie (sin
+    /// directriz); si ningún punto queda libre, vuelve a su sitio. Devuelve cuántos se han movido.
+    /// </summary>
+    static int RecolocarSimbolos(DrawingKit k, Medidor medidor, Action<string> log)
+    {
+        var movidos = 0;
+        for (var i = 0; i < k.Simbolos.Count; i++)
+        {
+            var s = k.Simbolos[i];
+            if (!s.SobreSuperficie || !s.Arista.IsHorizontal()) continue;
+            Point2d q0; try { q0 = s.Simbolo.Position; } catch { continue; }
+            if (!medidor.Ocupada(CajaSimbolo(q0))) continue;
+            var otras = CajasAnotacion(k.Sheet).Where(c => !c.Equals(CajaSimbolo(q0))).ToList();
+            bool Libre(Caja c) => !medidor.Ocupada(c) && !otras.Any(o => o.Toca(c));
+            var cands = new List<double>();
+            for (var x = s.Arista.MinX + 0.3; x <= s.Arista.MaxX - 1.9; x += 0.2) cands.Add(x);
+            var probadas = 0;
+            foreach (var tx in cands.Where(x => Math.Abs(x - s.Tx) > 0.1).OrderBy(x => Math.Abs(x - s.Tx)))
+            {
+                if (!Libre(CajaSimbolo(q0).Mover(tx - s.Tx, 0))) continue;          // predicción
+                if (++probadas > 6) break;
+                if (Rehacer(tx) is { } nuevo && Libre(CajaSimbolo(nuevo.Simbolo.Position)))   // medida real
+                {
+                    k.Simbolos[i] = s with { Simbolo = nuevo.Simbolo, Tx = tx };
+                    var r = k.Records.FindIndex(x => x.Id == s.Id);
+                    if (r >= 0) k.Records[r] = k.Records[r] with { TextoX = tx };
+                    log($"    símbolo {s.Id} movido {Math.Round(Mm(tx - s.Tx))} mm por su arista: lo atravesaba una línea de cota");
+                    movidos++;
+                    goto siguiente;
+                }
+            }
+            Rehacer(s.Tx);   // sin hueco: a su sitio
+            log($"    símbolo {s.Id}: lo atraviesa una línea de cota y no hay hueco libre en su arista");
+            siguiente:;
+
+            (SurfaceTextureSymbol Simbolo, double My)? Rehacer(double tx)
+            {
+                try
+                {
+                    try { k.Simbolos[i].Simbolo.Delete(); } catch { }
+                    var n = k.CrearRugosidad(s.Arista, tx, s.Ty, s.Texto, true);
+                    k.Simbolos[i] = s with { Simbolo = n.Simbolo, Tx = tx };
+                    try { k.Sheet.Update(); } catch { }
+                    return n;
+                }
+                catch (Exception ex) { log($"    ✗ símbolo {s.Id}: {ex.Message}"); return null; }
+            }
+        }
+        return movidos;
     }
 
     /// <summary>Medidor de una hoja cualquiera (generada ahora o abierta de disco) con todas sus cotas.</summary>
@@ -130,6 +187,14 @@ public static class Pipeline
         var cruces = 0;
         if (res == null && medidor.ParesQueSeCruzan().Count > 0)
             cruces = medidor.ResolverCruces(k.App, k.Sheet, series, log, d => regs.First(r => r.Dim == d).Id);
+        // Símbolos de rugosidad atravesados por una línea de cota: se mueven por su arista (E-090). Solo con la colocación
+        // propia: la del optimizador reutilizado reproduce v1.0.
+        var simbolos = res == null ? RecolocarSimbolos(k, medidor, log) : 0;
+        if (simbolos > 0)
+        {
+            try { k.Sheet.Update(); } catch { }
+            medidor = new Medidor(k.Sheet, orden, Obstaculos(k.Sheet), LectorHoja.BordeUtil(k.Sheet), CajasAnotacion(k.Sheet));
+        }
         var pendientes = orden.Count(d => medidor.Violaciones(d) > 0);
 
         var movidas = 0;

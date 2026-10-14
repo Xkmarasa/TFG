@@ -341,6 +341,17 @@ public sealed class Medidor
     public List<GeneralDimension> LineasSobreAnotaciones() =>
         _dims.Where(d => _anotaciones.Any(a => Toca(_lineas[d], a))).ToList();
 
+    /// <summary>¿Pasa alguna línea de cota por la caja, o la toca el texto de alguna cota? Para colocar un símbolo (E-090).</summary>
+    public bool Ocupada(in Caja c)
+    {
+        foreach (var d in _dims)
+        {
+            if (_lineas.TryGetValue(d, out var segs) && Toca(segs, c)) return true;
+            if (_caja.GetValueOrDefault(d) is Caja t && t.Toca(c.Ampliar(-Holgura))) return true;
+        }
+        return false;
+    }
+
     /// <summary>
     /// Reparación: para cada cota con violaciones se prueban posiciones candidatas del texto (deslizar a lo largo de su
     /// fila si pertenece a una serie; anillo de posiciones alrededor si es un Ø o un radio; ambos ejes en el resto). Se
@@ -351,7 +362,7 @@ public sealed class Medidor
     {
         var reparadas = 0;
         var intentadas = new HashSet<GeneralDimension>();
-        // Segunda pasada (E-085): reparar una cota puede crear una violación en otra que al empezar estaba limpia (su texto
+        // Segunda pasada (E-086): reparar una cota puede crear una violación en otra que al empezar estaba limpia (su texto
         // queda encima del de la otra); esas se reparan también, una sola vez cada una.
         for (var pasada = 0; pasada < 2; pasada++)
         foreach (var d in _dims.Where(x => Violaciones(x) > 0 && (pasada == 0 || !intentadas.Contains(x))).ToList())

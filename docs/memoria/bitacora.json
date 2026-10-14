@@ -5214,6 +5214,56 @@
         "docs/CONTACTO_EVALUADORES.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-090",
+      "fecha": "2026-10-14",
+      "titulo": "Símbolos de rugosidad atravesados por una línea de cota: se rehacen en otro punto de su arista",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Tras E-086, 7 de los 50 ejes seguían con algún error del control propio, y en 6 era el mismo: una línea de cota pasaba sobre el texto de una nota o de un símbolo. En los planos se ve que es el «Ra 0,8» del asiento h6, colocado en la silueta inferior del tramo junto a la cota del Ø: si el tramo tiene una ranura, las líneas de sus cotas (anchura y Ø del fondo) lo atraviesan. La reparación solo mueve cotas, así que el símbolo se quedaba así (ESTADO §3: notas y símbolos atravesados).",
+      "pasos": [
+        "DrawingKit guarda cada símbolo de rugosidad con la arista a la que se aplica, el punto y el texto (Simbolos), y su creación pasa a CrearRugosidad para poder rehacerlo.",
+        "Medidor.Ocupada(caja): si alguna línea de cota pasa por la caja o la toca el texto de alguna cota.",
+        "Pipeline.RecolocarSimbolos, al final de la colocación propia (tras la reparación y los cruces): si una línea de cota atraviesa un símbolo apoyado en la superficie, se prueban puntos de la misma arista, de 2 en 2 mm y del más cercano al más lejano; se descartan con la caja prevista los que tocan cotas u otras anotaciones, se rehace el símbolo en el primero y se comprueba con su posición real (hasta 6 intentos). Si ninguno queda libre, vuelve a su sitio.",
+        "A/B en modo producto con las mismas semillas: 280 piezas frente a la salida del A/B de E-086 (experiments/colocacion/AB_simbolos_atravesados.md); producto recompilado y probado con Probar-Producto.ps1."
+      ],
+      "decisiones": [
+        {
+          "decision": "Mover el símbolo por su misma arista en lugar de cambiar las cotas de la ranura.",
+          "justificacion": "El símbolo indica la rugosidad de esa superficie y vale en cualquier punto de ella; las cotas de la ranura tienen su sitio fijado por la serie y por la ranura."
+        },
+        {
+          "decision": "Solo con la colocación propia y solo para los símbolos apoyados en la superficie.",
+          "justificacion": "Con el optimizador reutilizado la generación reproduce la v1.0 de la investigación y no debe cambiar. Los símbolos con directriz y las notas necesitan otra búsqueda (mover el texto y la directriz) y no causan los errores de los ejes."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Ese Inventor generaba más despacio (10,8 s de media por eje frente a 4,3 en el A/B anterior), también en las piezas en las que no se mueve nada.",
+          "solucion": "No viene del cambio: EJE-S-0044, que sí mueve el símbolo, tarda lo mismo que antes. No afecta al resultado del A/B, que compara posiciones y puntuaciones."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B de 280 planos en modo producto, mismas semillas y mismo control propio.",
+          "resultado": "5 mejor (EJE-S-0012, 0015, 0029, 0044 y 0046 pasan a 100), 275 igual con todo en la misma posición, 0 peor. Ejes: 97,1 → 98,9, errores 12 → 3. Total: 99,0 → 99,3, errores 21 → 12, planos con error 14 → 9."
+        },
+        {
+          "prueba": "Revisión a ojo de EJE-S-0029 y EJE-S-0044.",
+          "resultado": "Se leen bien; el símbolo queda en el mismo tramo, fuera de las cotas de la ranura, y la tolerancia del Ø h6 queda despejada."
+        },
+        {
+          "prueba": "Pruebas y producto.",
+          "resultado": "C# 36/36; producto recompilado sin archivos de Autodesk y los cuatro botones correctos con Probar-Producto.ps1."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Pipeline.cs",
+        "cad/tools/SyntheticGen/DrawingKit.cs",
+        "cad/tools/SyntheticGen/Medidor.cs",
+        "experiments/colocacion/AB_simbolos_atravesados.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
