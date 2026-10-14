@@ -419,7 +419,7 @@ Para un piloto, esto indica que hace falta:
 - ampliar la familia con agujeros interiores y entrecaras (V5 y la familia casquillo);
 - leer el ajuste o pedirlo al cliente.
 
-## Primeros modelos de aprendizaje automático (Fase 6)
+## Primeros modelos de aprendizaje automático (E-029)
 
 Se entrenaron modelos pequeños para las decisiones del plan con las 240 piezas:
 

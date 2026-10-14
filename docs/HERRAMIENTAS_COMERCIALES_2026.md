@@ -4,7 +4,7 @@ Revisión de qué ofrecen los fabricantes de CAD y las empresas emergentes para 
 
 **Aviso.** Las cifras de esta tabla (porcentajes de acierto o de plano completado) son **afirmaciones de los propios fabricantes**, sin metodología publicada ni verificación independiente. Se citan como tales.
 
-Pendiente: integrar un resumen en el capítulo 2 de la memoria y en la bitácora cuando termine la sesión paralela que está editando esos archivos.
+Resumen integrado en el capítulo 2 de la memoria (E-044). Uso comercial de esta revisión: `docs/PLAN_COMERCIAL.md`.
 
 ## Fabricantes de CAD
 

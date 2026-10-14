@@ -1,6 +1,6 @@
 # Dudas para consultar con el tutor
 
-TFG «IA para la automatización inteligente de planos de fabricación» · Grado en Ingeniería Informática (UPV) · Preparado el 2026-10-06 · actualizado el 2026-10-07 (E-039)
+TFG «IA para la automatización inteligente de planos de fabricación» · Grado en Ingeniería Informática (UPV) · Preparado el 2026-10-06 · actualizado el 2026-10-14 (E-085)
 
 Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada duda lleva el contexto, una propuesta del autor y lo que depende de la respuesta. Las marcadas como **prioridad alta** bloquean trabajo; las demás pueden esperar.
 
@@ -13,6 +13,14 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
   - **Leister**, 13 planos de cliente: las reglas reproducen el 70 % de lo que acota el delineante (87 % contando formas equivalentes), y el delineante pone el 48 % de lo que acotarían las reglas.
   - **Precious Plastic**, 32 planos de taller de ejes y discos: 70 % (86 %) y 74 %.
 - **Orientación:** además del TFG, el autor quiere explotar el resultado en la industria. Eso cambia las prioridades del trabajo (dudas 11, 15 y 18).
+- **Desde el 2026-10-07** (con esa orientación, pendiente de su visto bueno):
+  - el prototipo usa **solo código propio** (colocación y control de calidad reescritos, con mejores resultados que el código reutilizado);
+  - **lee piezas ajenas** de las cinco familias (IPT o STEP) y hace su plano;
+  - **aprende el estilo** de una empresa a partir de unos 10 planos, como un perfil legible con la confianza de cada parámetro (aprendizaje automático, duda 11);
+  - **reconoce los elementos** de piezas que no ha visto, con un modelo entrenado solo con datos sintéticos propios;
+  - un **revisor de planos existentes** detecta el 97 % de 8 tipos de defectos inyectados en planos propios, sin falsas alarmas (duda 19);
+  - complemento de Inventor con cuatro botones y paquete instalable.
+- **Lo que falta:** toda la evidencia es técnica. El autor ha escrito a profesores y profesionales para evaluar planos reales (dudas 1 y 2).
 - **Documentación:** memoria en borrador (`docs/memoria/Memoria_TFG.docx`), bitácora y estado (`docs/ESTADO_Y_TRABAJO_PENDIENTE.md`).
 
 ## Resumen de las dudas
@@ -37,6 +45,7 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
 | 16 | Formato de la memoria: citas, anexos, coste, valenciano, ODS | Media |
 | 17 | Calendario y búsqueda bibliográfica | Alta |
 | 18 | Enfoque aplicado del TFG: estilo de empresa, tiempo ahorrado y piloto con una empresa | Alta |
+| 19 | El revisor de planos dentro del TFG | Media |
 
 ## Referencias humanas y validación
 
@@ -55,7 +64,7 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
 
 ### 2. Evaluación ciega: evaluadores y protocolo (prioridad alta)
 
-**Contexto.** Está preparado un kit con 12 pares de planos (v0.9 frente a v1.0) sin identificar. La concordancia entre evaluadores se mide con el α de Krippendorff; el cálculo está validado con el ejemplo publicado.
+**Contexto.** Está preparado un kit con 12 pares de planos (v0.9 frente a v1.0) sin identificar. La concordancia entre evaluadores se mide con el α de Krippendorff; el cálculo está validado con el ejemplo publicado. Además, para el revisor hay una hoja de validación (E-085): un profesional marca cada aviso sobre sus planos como correcto o no y anota lo que no se señaló, y de ahí salen la precisión y una cobertura estimada. El objetivo inmediato es tener al menos 10 planos reales evaluados así (`docs/CONTACTO_EVALUADORES.md`).
 
 **Preguntas.**
 - ¿Puede participar como evaluador o proponer 2–3 personas (profesores o alumnos de últimos cursos)?

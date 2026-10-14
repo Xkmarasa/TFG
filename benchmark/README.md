@@ -27,10 +27,12 @@ schemas/                     JSON Schema de metadata.json y links.json
 - **Nunca** se incluyen los planos de la empresa del proyecto previo, 3DDescomposer (bitácora E-004).
 - Los datos de una empresa colaboradora van en `benchmark_privado/`, fuera del repositorio, con autorización escrita.
 
-## Estado
+## Estado (2026-10-14)
 
-Vacío. Los primeros casos previstos son:
+`references/` sigue sin casos GOLD. Los previstos:
 
-- `EJE-R-001`: eje_001 acotado a mano por el autor;
-- ejercicios de Expresión Gráfica de la UPV;
-- Inventor Sample Files.
+- `EJE-R-001`: eje_001 acotado a mano por el autor (A3);
+- ejercicios de Expresión Gráfica u Oficina Técnica corregidos por profesores (A2);
+- planos de un profesional o de una empresa colaboradora (A7, A11), en `benchmark_privado/` si son confidenciales.
+
+Las referencias externas usadas en la investigación (Leister, Precious Plastic, NIST, muestras de Autodesk) están en `dataset/externo/`, solo para el TFG. La evaluación de los avisos del revisor por un profesional se registra con la hoja de validación (`scripts/revision/validar_revisor.py`, E-085); la medida de tiempos, en `tiempos/`.

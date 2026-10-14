@@ -51,7 +51,7 @@ El árbol de decisión expresaba algunas reglas como verdades universales («dim
 | `EstrategiaColocacion` | CÓMO | «serie en paralelo desde una referencia», «junto al elemento», «radial, en la dirección despejada», «con directriz», «individual» |
 | `Grupo`, `Referencia`, `Lado`, `Fila`, `DistanciaCm` | CÓMO | Serie, referencia y colocación inicial |
 | `PrioridadColocacion` | CÓMO | Orden en que se coloca (0 = primero). **Independiente** de la importancia: un estilo puede colocar antes las cotas generales |
-| `CosteMovimiento` | CÓMO | Cuánto le cuesta al optimizador moverla |
+| `CosteMovimiento` | CÓMO | Cuánto cuesta moverla (lo usa el optimizador reutilizado de la investigación) |
 | `NivelesDecision` | — | Nivel (Restriccion, Heuristica o Estilo) de cada decisión: `existencia`, `representacion`, `vista`, `referencia`, `colocacion` |
 
 El esquema está en `benchmark/schemas/drawing_intent.schema.json`.
@@ -72,17 +72,17 @@ El esquema está en `benchmark/schemas/drawing_intent.schema.json`.
 
 1. **Necesidad y redundancia como decisión explícita.** Hoy la garantiza la forma de derivar las intenciones (cada magnitud, una vez) y la comprueba la completitud, pero no hay un paso que descarte una candidata por redundante. El QA sí ha detectado una redundancia real: la posición Z de los taladros de las escuadras se acota en dos vistas.
 2. **Adecuación de vista calculada** a partir de la geometría (eje de la característica respecto a la dirección de la vista), en lugar del orden fijado en cada regla.
-3. **`CompanyStyle`** como capa entre `NormaDibujo` y el optimizador, aprendida de referencias.
+3. ~~**`CompanyStyle`** como capa entre `NormaDibujo` y la colocación, aprendida de referencias~~ ✅ Es el perfil de estilo (`PerfilEstilo`, E-046), que se aprende de 5–20 planos de la empresa (E-050) con la confianza de cada parámetro (E-065).
 
 ## 5. Informe de calidad por bloques
 
 | Bloque | Contenido | Dónde |
 |---|---|---|
-| Restricciones duras | Fuera de hoja, texto sobre texto, texto sobre líneas u otros elementos, texto sobre geometría, valor distinto del modelo | `qa_3ddescomposer.Incidencias` (errores), `colocacion_global.ConViolacionDura` |
+| Restricciones duras | Fuera de hoja, texto sobre texto, texto sobre líneas u otros elementos, texto sobre geometría, valor distinto del modelo | `control.Incidencias` (errores del control propio, E-069), `colocacion_global.ConViolacionDura`; en la investigación, `qa_3ddescomposer` |
 | Cobertura | Completitud 3D→plano, intenciones funcionales cubiertas, rechazadas con motivo | `completitud.py`, `scorecard.py` |
-| Colocación | Cruces, separaciones, longitud de auxiliares, ocupación | `qa_3ddescomposer`, `qa_metricas.csv` |
+| Colocación | Cruces, separaciones, longitud de auxiliares, ocupación | `control` (cruces); en la investigación, `qa_3ddescomposer` y `qa_metricas.csv` |
 | Estilo | Estrategia de acotación, de vistas, agrupación y colocación frente a una referencia | `comparar_decisiones.py`, huella (`--huella`) |
-| Validación humana | Correcciones y preferencia en evaluación ciega | pendiente (V4) |
+| Validación humana | Correcciones y preferencia en evaluación ciega; avisos del revisor marcados por un profesional | kit ciego preparado; hoja de validación (E-085); pendiente de hacer |
 
 La puntuación 0–100 **no significa «profesionalidad»**: solo sirve para ordenar dos versiones del generador medidas con las mismas reglas.
 

@@ -23,10 +23,10 @@ parámetros / modelo 3D
 5. Adaptador Inventor ────── resuelve anclas sobre la geometría real y crea las cotas
    │
    ▼
-6. Colocación global ─────── optimizador con función de coste (resuelve conflictos)
+6. Colocación global ─────── reparación y resolución de cruces midiendo en Inventor (en v1.0, el optimizador reutilizado)
    │
    ▼
-7. Calidad ───────────────── analizador + autovalidación + completitud → estado «Validada»
+7. Calidad ───────────────── control propio + autovalidación + completitud → estado «Validada»
 ```
 
 Así se cumple el principio central de la especificación de acotación que sirve de referencia al trabajo: **separar «qué acotar» de «cómo presentarlo»**. Además, cada capa podrá sustituirse por un modelo aprendido sin tocar las demás.
@@ -127,5 +127,6 @@ El resultado se informa **por dimensiones**, sin una nota única de «profesiona
 | Capa de intención y pruebas | C# (.NET 8), biblioteca sin dependencias de Inventor |
 | Geometría de la hoja (producto) | C# (.NET 8), biblioteca propia `Planos.Geometria` sin dependencias de Inventor, y `LectorHoja` (E-069) |
 | Código reutilizado (solo investigación del TFG) | 3DDescomposer: lector de hojas, extractor de métricas, optimizador de colocación y analizador de calidad. El producto se compila sin él (E-069) |
-| Métricas, verificación y aprendizaje automático | Python 3.11: pandas, scikit-learn, xgboost, jsonschema, PyMuPDF (`src/drawing_ai`: modelos de la Fase 6 y evaluación ciega) |
+| Métricas, verificación y aprendizaje automático | Python 3.11: pandas, scikit-learn, xgboost, jsonschema, PyMuPDF (`src/drawing_ai`: aprendizaje del estilo, reconocimiento de elementos, primeros modelos y evaluación ciega). PyMuPDF (AGPL) solo en la validación del TFG, nunca en el producto |
+| Informes, revisión de planos y estilo del producto | Python, solo con la biblioteca estándar (el reconocimiento de elementos usa numpy, pandas y scikit-learn) |
 | Documentación | Markdown; bitácora y memoria en Word generadas con docx (Node.js) |

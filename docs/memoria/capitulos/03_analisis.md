@@ -67,17 +67,18 @@ La proporción del dataset sintético la fijó el autor: ¼ ejes, ¼ bridas y di
 
 [PENDIENTE: diagrama de Gantt con las fechas reales del curso y los hitos acordados con el tutor.]
 
-| Fase | Contenido | Estado (2026-09-30) |
+| Fase | Contenido | Estado (2026-10-14) |
 |---|---|---|
-| 0 | Alcance, restricciones y plan | Hecho |
-| 1 | Estado del arte | Pendiente |
+| 0 | Alcance, restricciones y plan | Hecho; reorientado a la aplicación industrial el 2026-10-07 (E-044) |
+| 1 | Estado del arte | Primera iteración hecha; falta la búsqueda sistemática |
 | 2 | Entorno, reutilización y primera pieza propia | Hecho |
 | 3 | Dataset sintético y análisis frente a la especificación | Hecho (240 piezas, v1.0) |
-| 4 | Arquitectura por capas (acción 5) | Placas completas; resto de familias en etapa 1 |
-| 5 | Validación en tres niveles | Diseño y fase V0 hechos |
-| 6 | Banco de referencia (planos reales) | Pendiente del tutor y de las fuentes |
-| 7 | Modelos de aprendizaje automático | Pendiente |
-| 8 | Evaluación y memoria | En curso |
+| 4 | Arquitectura por capas | Hecho en las cinco familias; colocación y control propios (E-068, E-069) |
+| 5 | Validación en tres niveles | Normativo y comparativo hechos; humano preparado, falta hacerlo |
+| 6 | Banco de referencia (planos reales) | Referencias externas para investigación (E-032 a E-043); faltan las de profesores y empresas |
+| 7 | Aprendizaje automático | Estilo aprendido (V6) y reconocimiento de elementos (V9), con confianza (V11) |
+| 8 | Aplicación industrial | Lectura de piezas ajenas, complemento de Inventor y revisor de planos (V4, V7, V8) |
+| 9 | Evaluación y memoria | En curso |
 
 ## Presupuesto
 

@@ -1,6 +1,8 @@
 # Especificación de acotación y legibilidad para planos de fabricación de maquinaria
 ## Sistema de automatización de planos — TFG / entorno industrial español
 
+> **Nota del proyecto (2026-10-14).** Es la especificación de referencia que citan el código y la memoria con sus apartados (§N). Dos apartados no se aplican: el **§56** (usar como banco de referencia los 227 planos de la empresa del proyecto previo) está excluido por las reglas del proyecto, que prohíben esos planos y cualquier dato derivado de ellos; las referencias se construyen con planos propios, públicos con licencia compatible o de una empresa con autorización escrita. El **§79** describe la arquitectura de 3DDescomposer, de la que solo se reutilizó código para la investigación; el producto usa código propio. Lo implementado regla a regla está en `docs/criterios_acotacion_sinteticos.md` y en la memoria (capítulos 4 a 6).
+
 **Versión:** 1.0  
 **Ámbito:** piezas de fabricación, piezas mecanizadas, chapa, piezas soldadas y elementos de maquinaria.  
 **Objetivo:** definir reglas que permitan a un sistema automático **decidir qué cotas necesita una pieza, en qué vista deben aparecer, cómo agruparlas y dónde colocarlas**, además de permitir comprobar planos existentes.

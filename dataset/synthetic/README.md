@@ -11,7 +11,7 @@ Piezas y planos **generados y acotados automáticamente** con `cad/tools/Synthet
 >
 > Un modelo entrenado solo con estos planos aprendería las reglas del generador, no el criterio de un delineante.
 
-## Contenido (versión 0.5)
+## Contenido (generado con SyntheticGen 1.0)
 
 | Familia | Carpeta | Piezas | Variantes |
 |---|---|---|---|
@@ -45,7 +45,7 @@ El script no sobrescribe una hoja con correcciones salvo con `--force`.
 Cada pieza sale de una semilla fija, así que se puede regenerar idéntica:
 
 ```bash
-dotnet run --project cad\tools\SyntheticGen -- --lote <eje|brida|placa> <desde> <hasta> dataset\synthetic [--rehacer]
+dotnet run --project cad\tools\SyntheticGen -- --lote <eje|brida|casquillo|placa|escuadra|placa-general> <desde> <hasta> dataset\synthetic [--rehacer]
 ```
 
 El lote es **reanudable**: las piezas ya generadas se saltan, salvo con `--rehacer`.

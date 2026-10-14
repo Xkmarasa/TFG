@@ -18,8 +18,9 @@ El repositorio del proyecto incluye además estos documentos de trabajo:
 
 | Documento | Contenido |
 |---|---|
-| `docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md` | Plan del TFG |
-| `docs/criterios_acotacion_sinteticos.md` | Criterios de acotación del generador y arquitectura v1.0 |
-| `docs/normativa/ANALISIS_REGLAS_VS_GENERADOR.md` | Análisis regla a regla frente a la especificación de acotación |
+| `docs/ESTADO_Y_TRABAJO_PENDIENTE.md` | Estado del proyecto, tareas pendientes y punto de reanudación |
+| `docs/criterios_acotacion_sinteticos.md` | Criterios de acotación del generador y arquitectura |
+| `docs/normativa/REGLAS_ACOTACION_Y_COMPOSICION_PLANOS.md` | Especificación de acotación de referencia (§N) |
+| `docs/DRAWING_INTENT.md` y `docs/ARBOL_DECISION_ACOTACION.md` | Intención de dibujo y cómo decide el programa |
 | `docs/VALIDACION_TRES_NIVELES.md` | Diseño de la validación |
-| `docs/ESTADO_Y_TRABAJO_PENDIENTE.md` | Estado del proyecto y tareas pendientes |
+| `docs/PLAN_COMERCIAL.md` | Orientación a la aplicación industrial y orden de trabajo |

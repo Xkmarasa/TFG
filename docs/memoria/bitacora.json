@@ -5018,19 +5018,13 @@
     }
   ],
   "pendientes": [
-    "Orden de trabajo desde E-044: V2 + D3 (informe de justificación) → V3 + D1 (perfil de estilo) → V1 (tiempo ahorrado) → V5 (reglas para piezas reales) → V6 y V9 (aprendizaje automático reorientado) → V4 → V7. Autor: dudas 11, 15 y 18 con el tutor, entrevistas y piloto.",
-    "Estado y tareas priorizadas en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación).",
-    "Reunión con el tutor con docs/DUDAS_TUTOR.docx; aplicar sus respuestas a las reglas, al QA y a la memoria.",
-    "Desarrollo: recolocar NOTAS y símbolos cuando una línea auxiliar anclada los atraviesa (4 de los 5 planos restantes); cruce del Ø h6 con la cota del chavetero en el corte de los ejes; etapa 2 de la migración (D1); búsqueda bibliográfica sistemática.",
-    "Autor: pasar el kit output/evaluacion_ciega_v09_v10 a 2–3 evaluadores (validador C) y git push de los commits locales.",
-    "Desarrollo inmediato: casos que la colocación no resuelve (placas pequeñas a 1:2 con agujero con ajuste: escala y composición de hoja); Ø concéntricos de las bridas al corte; posición Z duplicada en escuadras; medir textos de notas sobre líneas.",
-    "Desarrollo: etapa 2 de la migración (colocación de ejes, bridas, casquillos y escuadras en el Colocador); necesidad y redundancia como paso explícito; adecuación de vista desde la geometría.",
-    "Regenerar la hoja de verificación (--force, tras comprobar que no tiene correcciones del autor) y qa_metricas.csv (--qa).",
-    "Reunión con el tutor: referencias GOLD, alcance y calendario.",
-    "Experimento R6: acotar A MANO eje_001.idw y registrarlo como caso EJE-R-001 del benchmark.",
-    "Contrastar las reglas R-* con las normas UNE en AENORmás y anotar el apartado.",
-    "Revisar una muestra de planos v1.0 (dataset/synthetic) y anotar los defectos: cada uno puede convertirse en una regla medible.",
-    "Limpiar las carpetas OldVersions de dataset/synthetic y de output.",
-    "Referencias externas: hecho hasta E-043 (fichas sin [verificar], términos de Autodesk, Extrusion Pro separado, extractor de SolidWorks, comparadores de ejes y placas, lector de PMI AP242, colocación con la huella). Pendiente: corregir la atribución de vista de SnapshotReader (por anclajes) y repetir el A/B del QA; buscar escuadras y bloques mecanizados con plano; reglas para entrecaras, chavetero interior, Ø de conos y rosca por designación."
+    "Estado, tareas del autor y desarrollo pendiente al día en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación). Orientación: producto para la venta sin dejar de ser un TFG defendible (docs/PLAN_COMERCIAL.md).",
+    "Autor: reunión con el tutor con docs/DUDAS_TUTOR.docx (alcance, referencias GOLD, V5 y modo chapa, el revisor en el TFG) y aplicar sus respuestas a las reglas, al control y a la memoria.",
+    "Autor: evaluación por un profesional de 10 planos reales con la hoja de validación del revisor (E-085) y evaluación ciega con 2–3 evaluadores (docs/CONTACTO_EVALUADORES.md); medida de tiempos (docs/PROTOCOLO_MEDIDA_TIEMPO.md).",
+    "Autor: ejercicios corregidos de Expresión Gráfica u Oficina Técnica, entrevistas a oficinas técnicas, empresa para un piloto, acotar a mano eje_001 (R6, EJE-R-001), contrastar las reglas con las normas UNE y revisar una muestra de planos generados.",
+    "Autor, para vender: probar el producto instalado y si carga sin la DLL de Autodesk (A15), titularidad y revisión legal (A14), licencia comercial de Inventor (P1) y nombre comercial (P3).",
+    "Desarrollo: E-086, segunda pasada de la reparación, pendiente del A/B en modo producto con las mismas semillas (experiments/pendiente/).",
+    "Desarrollo: preparar la venta (P2, P4 a P6: paquete sin la DLL de Autodesk, instalador con Python, licencia de uso, varias versiones de Inventor); lado de las series desde el perfil (V3); cruces que quedan en algunos ejes; V5 y modo chapa tras el tutor; ampliaciones de los lectores (V4) y del reconocimiento de elementos (V9).",
+    "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6)."
   ]
 }

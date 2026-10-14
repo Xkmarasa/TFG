@@ -1,6 +1,6 @@
 # Criterios de acotación de los planos sintéticos
 
-Generador: `cad/tools/SyntheticGen` (versión 1.0, 2026-09-30; arquitectura por capas descrita al final). Planos A3, método de proyección europeo (primer diedro), plantilla ISO de Inventor 2027.
+Generador: `cad/tools/SyntheticGen` (versión 1.1, con colocación y control propios desde el 2026-10-08; el dataset sintético se generó con la 1.0, del 2026-09-30; arquitectura por capas descrita al final). Planos A3, método de proyección europeo (primer diedro), plantilla ISO de Inventor 2027.
 
 > ⚠️ **Aviso de alcance.** Estas reglas aplican **principios generales** de las normas UNE-EN ISO de dibujo técnico, según el conocimiento del autor del generador. El texto oficial de las normas **todavía no** se ha consultado. Es **gratuito para estudiantes** a través de **AENORmás** (Biblioteca UPV; desde fuera del campus, con VPN): se debe contrastar cada regla y anotar el apartado antes de citarla como cumplida en la memoria (ver `VALIDACION_TRES_NIVELES.md`). Los planos son **sintéticos** y están **pendientes de verificación humana**.
 
@@ -57,11 +57,11 @@ Aplicación en el generador (`Medidor.cs`), con las cajas y las líneas **reales
 
 Cómo se cumple:
 
-1. el optimizador coloca;
+1. el `Colocador` pone cada cota en su lado, fila y distancia (en v1.0 actuaba además el optimizador reutilizado; el producto ya no lo usa, E-068);
 2. una **guardia** deshace los movimientos que empeoran la posición real;
 3. una **reparación** recoloca las cotas que aún incumplen, probando posiciones y midiendo cada una de verdad. Desliza la cota a lo largo de su fila si pertenece a una serie, la mueve en un anillo alrededor si es un Ø o un radio, y prueba ambos ejes en el resto.
 
-El QA cuenta cada caso restante como error `texto-sobre-linea` (−5 puntos).
+El control propio (`Control.cs`, E-069) cuenta cada caso restante como error `texto-sobre-linea` (−10 puntos); el QA reutilizado, que se conserva solo como instrumento de la investigación, lo contaba con −5.
 
 **Cómo se mide el texto.** Inventor solo da la caja del texto alineada con los ejes de la hoja. Para un texto en diagonal (los Ø y los radios se alinean con su directriz) esa caja es mucho mayor que el texto: 2,5 × 4 cm para un «Ø16 H7» con tolerancia. Por eso el `Medidor` reconstruye la **caja orientada** (ancho, alto y ángulo) y mide con ella. Con la caja alineada, casi cualquier posición «tocaba» algo y la reparación no encontraba sitio; el analizador reutilizado tiene el mismo sesgo en su aviso `invade-vista`, que se descarta cuando la caja orientada no toca nada.
 
@@ -169,8 +169,8 @@ Hasta la v0.9, cada builder decidía **en la misma línea de código** qué acot
 | 3. Asignación | `AsignadorVistas` | En qué vista va cada intención: la natural si existe; si no, otra admisible o su **alternativa** (p. ej. profundidad → nota); si no, **rechazo con motivo** | §7, §76–78, §82 |
 | 4. Colocación inicial | `Colocador` + `NormaDibujo` | Lado de cada serie (§10: horizontales abajo y verticales a la derecha salvo vista vecina), fila por magnitud (§11), distancia (§12), **ancla equivalente** más cercana al lado (§17), reserva de espacio para elegir la escala | §10–12, §17, §45 |
 | 5. Creación | builders de Inventor | Solo **resuelven** las anclas sobre la geometría real y crean las cotas **aceptadas** | — |
-| 6. Colocación global | `Pipeline.Optimizar` (reutiliza `DimensionLayoutOptimizer` de 3DDescomposer) | Resuelve los conflictos que queden con una función de coste. El peso de desplazamiento sale de la prioridad (P0 = 3, P1 = 1,5, P3 = 1) y la fila de una serie es un **contrato** (la cota se desliza a lo largo de su fila, pero no cambia de fila) | §46–47 |
-| 7. QA | `Pipeline.Validar` (reutiliza `DrawingQualityAnalyzer`) | Puntuación e incidencias por categoría; cierra el ciclo **Candidata → Aceptada → Colocada → Validada** | §48, §82 |
+| 6. Colocación global | `Pipeline.Optimizar`: reparación y resolución de cruces del `Medidor`, midiendo cada candidata en Inventor (E-068). La fila de una serie es un **contrato** (la cota se desliza a lo largo de su fila, pero no cambia de fila). En la investigación se puede añadir el optimizador reutilizado de 3DDescomposer (`DimensionLayoutOptimizer`, con peso de desplazamiento por prioridad: P0 = 3, P1 = 1,5, P3 = 1) para reproducir v1.0 | §46–47 |
+| 7. Control | `Control.cs` (propio, E-069): legibilidad, cota medida igual a la esperada e intenciones colocadas; cierra el ciclo **Candidata → Aceptada → Colocada → Validada**. El QA reutilizado (`DrawingQualityAnalyzer`) queda como instrumento de medida de la investigación | §48, §82 |
 
 **Norma de dibujo configurable (`NormaDibujo`, acción 6):**
 
@@ -180,7 +180,7 @@ Hasta la v0.9, cada builder decidía **en la misma línea de código** qué acot
 - separación mínima entre textos de 2 mm;
 - margen radial de 13 mm.
 
-El optimizador reutilizado **no** usa su configuración original, calibrada para el estilo de la empresa del proyecto previo con 13 mm entre textos: con ella deshacía las series ISO (§5 de `VALIDACION_TRES_NIVELES.md`).
+Cuando se usa en la investigación, el optimizador reutilizado **no** usa su configuración original, calibrada para el estilo de la empresa del proyecto previo con 13 mm entre textos: con ella deshacía las series ISO (§5 de `VALIDACION_TRES_NIVELES.md`).
 
 **Perfil de estilo de empresa (V3, E-046).** La `NormaDibujo` forma parte de un perfil de estilo (`PerfilEstilo`, en `SyntheticGen.Intenciones/Perfil.cs`). Reúne las decisiones de nivel C:
 
@@ -188,12 +188,16 @@ El optimizador reutilizado **no** usa su configuración original, calibrada para
 - texto de Ø y radios horizontal o alineado con la directriz;
 - clase de tolerancia general de la nota;
 - rugosidad general;
-- plantilla con el cajetín.
+- plantilla con el cajetín;
+- vista isométrica: esquina, escala relativa y sombreado (E-077);
+- campos del cajetín que la empresa rellena siempre (los comprueba el revisor, E-078).
 
 Se carga con `SyntheticGen --lote … --perfil <archivo.json>`. Hay dos perfiles en `cad/perfiles/`:
 
 - `une_tfg.json`, que reproduce exactamente la v1.0 (es el perfil por defecto);
-- `ejemplo_empresa.json`, para demostraciones.
+- `ejemplo_empresa.json` y `ejemplo_isometrica.json`, para demostraciones.
+
+El perfil de una empresa se aprende de 5–20 de sus planos (`SyntheticGen --estilo` y `scripts/estilo/aprender_perfil.py`, o «Aprender estilo» en el complemento), con la confianza de cada parámetro.
 
 Al cargar un perfil se rechaza si:
 
@@ -222,7 +226,8 @@ dotnet run --project cad/tools/SyntheticGen.Tests
 - `plan_vistas`, con el motivo de cada vista;
 - `intenciones`: todas, con anclas, vistas admisibles, vista asignada, lado, fila, estado, motivo e historial de estados;
 - `colocacion_global`: cotas movidas, coste inicial y final, conflictos y cruces;
-- `qa_3ddescomposer`: puntuación, errores, avisos, incidencias y estadísticas;
+- `control`: puntuación, errores, avisos e incidencias del control propio (E-069); en la investigación, también `qa_3ddescomposer`, el del QA reutilizado;
+- `isometrica`: si se puso la vista isométrica del perfil, su escala y su caja (E-077);
 - en cada cota: `Estado`, `Motivo`, `Grupo`, `Fila`, `Lado` y `MovidaMm`.
 
 La opción `--v09` regenera con el generador anterior (conservado en `PlacaDrawingV09.cs`) para comparaciones A/B.

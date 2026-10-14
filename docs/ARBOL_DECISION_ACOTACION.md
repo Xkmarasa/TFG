@@ -1,6 +1,6 @@
-# Árbol de decisión de la acotación (SyntheticGen v1.0)
+# Árbol de decisión de la acotación (SyntheticGen 1.1)
 
-Cómo decide hoy el programa qué cota poner, en qué vista y dónde. Cada decisión indica el código que la toma. Fecha: 2026-10-01.
+Cómo decide hoy el programa qué cota poner, en qué vista y dónde. Cada decisión indica el código que la toma. Fecha: 2026-10-01; actualizado el 2026-10-14 (colocación y control propios).
 
 ```
 PIEZA (parámetros de la familia)
@@ -54,11 +54,9 @@ PIEZA (parámetros de la familia)
 │   ├─ ¿Se encuentra la geometría de la cota? ................................ no → RECHAZADA (geometría no resuelta)
 │   └─ sí → se crea → ¿mide en el modelo lo esperado? ........................ sí → Ok · no → aviso
 │
-├─ 7. ¿HAY QUE MOVERLA?  (Pipeline.Optimizar + Medidor)
-│   ├─ ¿Hay conflictos según la función de coste? ............................ no → se queda donde está
-│   ├─ sí → el optimizador mueve el texto
-│   │    ├─ Las P0 cuestan más de mover que las P1 y P3
-│   │    └─ Una cota de serie se desliza por su fila, pero no cambia de fila
+├─ 7. ¿HAY QUE MOVERLA?  (Pipeline.Optimizar + Medidor; desde E-068 sin el optimizador reutilizado)
+│   ├─ (solo en la investigación, para reproducir v1.0: el optimizador reutilizado mueve los textos en conflicto;
+│   │   las P0 cuestan más de mover y una cota de serie no cambia de fila)
 │   ├─ GUARDIA: ¿la posición REAL queda peor que antes? ...................... sí → se deshace el movimiento
 │   └─ ¿Queda alguna violación dura?
 │        (fuera de hoja · texto sobre geometría · texto sobre texto ·
@@ -70,9 +68,11 @@ PIEZA (parámetros de la familia)
 │             ├─ resto ........ ambos ejes
 │             └─ ¿Hay una posición sin violaciones?
 │                  ├─ sí → VALIDADA en la posición nueva
-│                  └─ no → queda la menos mala y cuenta como ERROR en el QA
+│                  └─ no → queda la menos mala y cuenta como ERROR en el control
+│   └─ ¿Se cruzan sus líneas con las de otra cota? → RESOLUCIÓN DE CRUCES: mover la más libre (Ø o radio primero),
+│        aceptando solo posiciones medidas sin más cruces ni violaciones
 │
-└─ 8. CALIDAD DEL PLANO  (Pipeline.Analizar + completitud.py)
+└─ 8. CALIDAD DEL PLANO  (Control.cs + completitud.py; en la investigación, también el QA reutilizado)
     ├─ Cada cota mide lo que debe ............................................ autovalidación
     ├─ Cada característica de la pieza está definida ......................... completitud 3D → plano
     ├─ Reglas duras de legibilidad ........................................... errores e incidencias
@@ -82,6 +82,6 @@ PIEZA (parámetros de la familia)
 ## Lo que hoy NO decide el programa (limitaciones)
 
 - **Qué acotar lo fijan reglas escritas por familia**, no un modelo aprendido. Es la línea base que los modelos de aprendizaje automático deberán igualar o mejorar.
-- La **colocación inicial** de ejes, bridas, casquillos y escuadras aún la calcula cada familia por su cuenta (etapa 2 pendiente). Los pasos 1–4 y 6–8 sí son comunes.
-- Los **textos de notas y de símbolos de rugosidad** sobre líneas no se miden todavía.
+- En bridas, casquillos y escuadras, el **lado** de cada serie lo fija todavía la composición de la familia; las filas y distancias ya salen del perfil de estilo (E-047). Los pasos 1–4 y 6–8 son comunes.
+- El control mide las líneas de cota que pasan sobre el texto de una nota o un símbolo, pero el texto de una nota sobre otra nota no se mide todavía.
 - No hay tolerancias geométricas (fuera del alcance del MVP).

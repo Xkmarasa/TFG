@@ -3,7 +3,7 @@
 Añade a la pestaña **Herramientas** de las piezas un botón **Generar plano**. Al pulsarlo:
 
 1. Se guarda una copia de la pieza activa en `<Salida>\_entrada`. La pieza abierta no se modifica.
-2. Se detecta la familia con los lectores (eje, casquillo o placa) y se hace el plano con el pipeline del generador: colocación, QA y estado.
+2. Se detecta la familia con los lectores (eje, casquillo, brida o disco, placa o escuadra) y se hace el plano con el pipeline del generador: colocación, control y estado.
 3. Si `Python` y `Repositorio` están configurados, se genera el informe de justificación (HTML).
 4. Se abren el plano (IDW) y el informe.
 
@@ -21,7 +21,7 @@ En la misma pestaña (E-079):
 
 Sin diálogos (`SilentOperation`), las dos usan la carpeta del campo `Carpeta` de la configuración, y «Aprender estilo» no cambia la configuración.
 
-Es una herramienta de **demostración**. Trabaja en el hilo de Inventor y bloquea la interfaz mientras genera, y solo reconoce las tres familias que tienen lector. Las piezas de demostración comercial tienen que ser propias o de clientes con contrato, nunca de `dataset/externo` ni de las muestras de Autodesk.
+Es una herramienta de **demostración**. Trabaja en el hilo de Inventor y bloquea la interfaz mientras genera, y «Generar plano» solo reconoce las cinco familias que tienen lector (el revisor funciona con cualquier plano). Guía para el cliente: `docs/producto/GUIA_DE_USO.md`. Las piezas de demostración comercial tienen que ser propias o de clientes con contrato, nunca de `dataset/externo` ni de las muestras de Autodesk.
 
 ## Compilación del producto (E-069)
 

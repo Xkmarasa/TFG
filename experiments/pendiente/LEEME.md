@@ -12,7 +12,7 @@ Cambios que no están en el código hasta pasar su prueba (CLAUDE.md: cambios en
 
 **Resultado parcial.** BRI-S-0004 y BRI-S-0007 pasan de 88 a 98 (sin el error; queda un aviso de cruce) y el plano se lee bien.
 
-**Falta.** El A/B completo con las mismas semillas, en modo producto (`--producto`), de las 280 piezas (eje 1–50, brida 1–50, casquillo 1–20, placa 1–80, escuadra 1–40, placa-general 1–40), antes y después, comparando la puntuación del control, los errores y las posiciones de las cotas. Si no empeora ningún plano: adoptarlo y actualizar el párrafo del capítulo 6 que habla de los 2 solapes en bridas. (En marcha el 2026-10-14.)
+**Falta.** El A/B completo con las mismas semillas, en modo producto (`--producto`), de las 280 piezas (eje 1–50, brida 1–50, casquillo 1–20, placa 1–80, escuadra 1–40, placa-general 1–40), antes y después, comparando la puntuación del control, los errores y las posiciones de las cotas. Si no empeora ningún plano: adoptarlo y actualizar el párrafo del capítulo 6 que habla de los 2 solapes en bridas. El intento del 2026-10-14 no sirvió: la fase «antes» no pudo arrancar Inventor (CO_E_SERVER_EXEC_FAILURE) y en la fase «después» Inventor dejó de responder en la primera pieza. Hay que repetirlo entero, con una sola instancia de Inventor abierta y libre.
 
 Nota: en la primera prueba se ordenó la segunda fase de la reparación «primero a lo largo de la línea»; no ayudaba en este caso (la sección tiene cotas arriba y abajo) y se descartó.
 

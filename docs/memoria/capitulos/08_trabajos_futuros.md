@@ -2,57 +2,26 @@
 
 **A corto plazo (dentro del TFG):**
 
-0. **Referencias externas:**
-   - incorporar a las reglas lo que las comparaciones con Leister y Precious Plastic (E-034, E-039) muestran que falta:
-     - Ø de conos;
-     - entrecaras, tanto de ejes como de agujeros hexagonales;
-     - chaveteros interiores;
-     - patrón cuadrado;
-     - rosca por designación;
-   - decidir con el tutor las convenciones del chavetero: por los centros o por los extremos, y t1 o d − t1;
-   - ampliar la comparación de la colocación (E-043, 11 planos de Autodesk) con más planos nativos, y decidir con el tutor el lado preferente cuando hay una vista vecina, la isométrica y las vistas de detalle;
-   - corregir en el código reutilizado la atribución de cada cota a su vista (por anclajes, no por la posición del texto) y repetir el A/B del QA;
-   - las comparaciones con Precious Plastic, Autodesk y el NIST ya están hechas (E-039 a E-042). Del NIST queda comparar la brida CTC-05, que está en pulgadas;
-   - un «modo chapa» del generador, si el tutor lo considera dentro del alcance: plano mínimo (contorno, espesor y distancias clave) cuando la pieza se define por su archivo de corte (E-040);
-   - una variante de R-P2 para placas simétricas: situación desde el eje de simetría o tabla de taladros cuando hay muchos (E-041);
-   - buscar escuadras y bloques mecanizados con 3D y plano de taller, que siguen siendo las familias con menos referencias.
-0. **Perfil de estilo y su aprendizaje:**
-   - que el lado de bridas, casquillos y escuadras salga también del perfil, recomponiendo su hoja;
-   - añadir al perfil las tablas (la isométrica ya forma parte de él desde E-077);
-   - validar el aprendizaje con planos humanos de varios autores, separados por autor, y calibrar la confianza de cada parámetro (V11).
-0. **Reconocimiento de elementos (V9):**
-   - etiquetar a mano unas cuantas piezas reales complejas: las sencillas ya se miden con las etiquetas de la lectura con reglas (E-063);
-   - equilibrar las formas de partida de las piezas genéricas: las chapas (E-064) mejoran mucho las piezas reales pero empeoran algo las placas y casquillos sintéticos;
-   - ampliar las piezas genéricas con los casos que aún fallan (E-055): ranuras estrechas, radios interiores a lo largo de una arista y agujeros hechos en la propia revolución;
-   - extender la lectura con reglas a las escuadras, y añadir a las familias los chaflanes de agujeros y cubos y los agujeros escalonados que tienen las bridas y los adaptadores reales (E-059);
-   - en la placa general, el contorno con pestañas y entallas de las placas de chapa, y la colocación de las notas de taladros cuando hay varios grupos (E-060); la tabla de taladros ya está hecha (E-061);
-   - probar el complemento de Inventor instalado (V7, E-057).
-0. **Casos pendientes de colocación:**
-   - recolocar notas y símbolos cuando una línea auxiliar anclada los atraviesa;
-   - el cruce del Ø con la cota del chavetero en el corte de los ejes.
-1. **Etapa 2 de la arquitectura:** trasladar al `Colocador` la colocación de ejes, bridas, casquillos y escuadras, como ya se ha hecho en las placas.
-2. **Banco de referencia:** reunir los primeros 27 casos:
-   - ejercicios de Expresión Gráfica u Oficina Técnica de la UPV corregidos por profesores (GOLD);
-   - Inventor Sample Files: términos revisados (uso local y no comercial) y 10 planos de pieza acotados revisados en Inventor (E-037);
-   - pares de fabricante y de proyectos abiertos (Leister, Precious Plastic, NIST), ya reunidos en `dataset/externo`;
-   - eje_001 acotado a mano por el autor.
-3. **Contraste normativo:** revisar cada regla del generador con el texto UNE en AENORmás y anotar el apartado.
-4. **Aprendizaje automático con referencias.** El circuito ya está montado y verificado con datos sintéticos (capítulo 6), pero ahí solo reaprende las reglas. Se reorienta a dos tareas que generalizan a datos reales [PENDIENTE: acordarlo con el tutor, duda 11]:
-   - **aprender el perfil de estilo** (lado de las cotas, filas, referencias, orientación del texto, vistas) a partir de los planos de un autor o de una empresa, y medir si lo reproduce con planos que el modelo no ha visto;
-   - **reconocer elementos** (taladros, roscas, chaveteros, alojamientos, ranuras) en piezas no generadas: se entrena con los datos sintéticos propios y se evalúa con las referencias externas;
-   - en ambos casos, una **confianza calibrada** por decisión, para marcar lo dudoso en lugar de decidirlo.
+1. **Validación con personas y con planos reales.** Es lo que más falta: toda la evidencia actual es técnica (datos sintéticos y defectos inyectados).
+   - Evaluación de al menos 10 planos reales por un profesional: avisos del revisor marcados como correctos o no, con la hoja de validación (E-085), y planos generados comparados con los suyos.
+   - Evaluación ciega con 2–3 evaluadores y medida del acuerdo entre ellos (kit preparado).
+   - Medida del tiempo que ahorra revisar un plano generado frente a acotarlo a mano (protocolo preparado, E-048).
+   - Validar el aprendizaje del estilo con planos humanos de varios autores, separados por autor [PENDIENTE: acordarlo con el tutor, duda 11].
+   - Completar el banco de referencia con casos GOLD: ejercicios de Expresión Gráfica u Oficina Técnica corregidos por profesores y la pieza propia eje_001 acotada a mano por el autor.
+2. **Reglas para piezas reales** (lo que las comparaciones con Leister y Precious Plastic muestran que falta, E-034, E-039): Ø de conos, entrecaras, chaveteros interiores, patrón cuadrado y rosca por designación. Decidir con el tutor las convenciones del chavetero (por los centros o por los extremos; t1 o d − t1) y si entra un «modo chapa»: plano mínimo cuando la pieza se define por su archivo de corte (E-040). En placas simétricas, situar los taladros desde el eje de simetría, como hacen los delineantes (E-041).
+3. **Perfil de estilo:** que el lado de las series de bridas, casquillos y escuadras salga también del perfil, recomponiendo su hoja; añadir las tablas al perfil; decidir con el tutor el lado preferente cuando hay una vista vecina y si se usan vistas de detalle.
+4. **Lectura de piezas:** el contorno con pestañas y entallas de las placas de chapa; los chaflanes interiores y los agujeros escalonados de bridas y casquillos; los agujeros interiores y las entrecaras de los ejes; las roscas de un STEP.
+5. **Reconocimiento de elementos (V9):** etiquetar a mano unas cuantas piezas reales complejas; equilibrar las formas de partida de las piezas genéricas (las chapas mejoran las piezas reales y empeoran algo las familias sintéticas, E-064); ampliarlas con los casos que fallan (ranuras estrechas, radios interiores a lo largo de una arista).
+6. **Casos de colocación pendientes:** recolocar notas y símbolos cuando una línea auxiliar anclada los atraviesa; el cruce del Ø del corte con la serie de longitudes en algunos ejes; el solape de un Ø con tolerancia en dos bridas (corrección en prueba, E-086).
+7. **Contraste normativo:** revisar cada regla del generador con el texto UNE en AENORmás y anotar el apartado en el catálogo de reglas.
+8. **Investigación con el código reutilizado:** corregir la atribución de cada cota a su vista (por anclajes, no por la posición del texto) en el lector reutilizado y repetir el A/B de su QA; comparar la brida CTC-05 del NIST, que está en pulgadas.
 
-   Para las decisiones de necesidad de cota siguen haciendo falta candidatas a partir de todas las aristas del modelo, para reproducir el desbalance real.
-5. **Evaluación humana ciega** con 2–3 evaluadores y medición del acuerdo entre ellos, junto con la **medida del tiempo que ahorra** revisar un plano generado frente a acotarlo a mano, y las correcciones que necesita.
-6. **Informe de justificación por plano:** cada cota con su regla, el apartado de la norma, su nivel de decisión y la nota de calidad del plano (se apoya en el validador A).
-7. **Perfil de estilo como configuración:** sacar del código las decisiones de estilo (nivel C), como el cajetín, la orientación del texto, el lado de los Ø, las filas, la isométrica o las tolerancias generales, para que cada empresa las ajuste sin programar.
+**A medio plazo (aplicación industrial):**
 
-**A medio plazo:**
-
-- adaptación al estilo de una empresa con pocos ejemplos, con un piloto en una empresa real;
-- revisión automática de planos existentes: cotas que faltan o sobran, legibilidad, cumplimiento de la norma y desviaciones del estilo de la empresa;
-- sugerencia de ajustes, tolerancias y rugosidades según el tipo de elemento, aprendida de lo que usa cada empresa y siempre sujeta a la aprobación de una persona;
-- dar de alta las familias de piezas de una empresa a partir de sus modelos con parámetros, sin programarlas;
-- nuevas familias (carcasas, bloques, chapa);
+- un piloto con una empresa: su familia de piezas, su cajetín y su estilo, midiendo el tiempo de alta de la familia (plantilla preparada, E-076) y el tiempo ahorrado;
+- el revisor con planos de empresas: medir su precisión con la hoja de validación y ampliar lo que lee (tablas de punzonado de chapa, conjuntos);
+- sugerencia de ajustes, tolerancias y rugosidades según el tipo de elemento, aprendida de lo que usa cada empresa y siempre sujeta a la aprobación de una persona (V10);
+- piezas genéricas, empezando por las de revolución, apoyadas en el reconocimiento de elementos;
+- nuevas familias (carcasas, bloques, chapa plegada) solo si las pide un cliente;
 - tolerancias geométricas (UNE-EN ISO 1101). Las piezas del NIST ya dan 221 tolerancias y 78 datums leídos de su PMI con los que contrastarlas (E-042);
 - adaptadores para otros sistemas CAD, apoyados en la separación entre intención y ejecución.
