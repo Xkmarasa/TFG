@@ -5143,6 +5143,7 @@
         "SyntheticGen.csproj: en la compilación del producto, la referencia a la interop no se copia (Private=false), como ya hacía el complemento.",
         "InteropInventor.cs: si la consola no tiene la interop al lado, la carga de la instalación de Inventor: la carpeta del ejecutable que registra Inventor.Application en el registro COM y, si no se puede leer, la de Inventor 2027. Se registra como inicializador del módulo, antes de que se use ningún tipo de Inventor.",
         "Construir-Producto.ps1: borra las copias de la interop de compilaciones anteriores y falla si en el paquete entra cualquier Autodesk.*.dll.",
+        "cad/tools/Probar-Producto.ps1: la prueba automática de los cuatro botones del producto instalado, para repetirla tras cada compilación (apunta temporalmente la configuración del paquete a las carpetas de la prueba y la restaura byte a byte).",
         "Auditoría de propiedad, plan comercial (P2), dosier, LEEME del complemento, memoria (capítulo 5) y ESTADO (A15 queda en el uso a mano con diálogos)."
       ],
       "decisiones": [
@@ -5175,7 +5176,8 @@
         "cad/tools/SyntheticGen/SyntheticGen.csproj",
         "cad/tools/Construir-Producto.ps1",
         "docs/AUDITORIA_PROPIEDAD.md",
-        "docs/PLAN_COMERCIAL.md"
+        "docs/PLAN_COMERCIAL.md",
+        "cad/tools/Probar-Producto.ps1"
       ],
       "imagenes": []
     }

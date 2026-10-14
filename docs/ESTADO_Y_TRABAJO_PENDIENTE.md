@@ -103,7 +103,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 | Memoria y bitácora | `docs/memoria/` (capítulos en `capitulos/*.md`, fuente de la bitácora en `bitacora.json`) |
 | Reglas y arquitectura | `docs/criterios_acotacion_sinteticos.md`, `docs/DRAWING_INTENT.md`, `docs/ARBOL_DECISION_ACOTACION.md`, `docs/normativa/` |
 | Validación | `docs/VALIDACION_TRES_NIVELES.md`, `benchmark/`, `docs/CONTACTO_EVALUADORES.md`, `docs/PROTOCOLO_MEDIDA_TIEMPO.md` |
-| Producto | `cad/tools/SyntheticGen.AddIn/LEEME.md`, `docs/producto/GUIA_DE_USO.md`, `cad/tools/Construir-Producto.ps1`, `cad/tools/Instalar-Producto.ps1` |
+| Producto | `cad/tools/SyntheticGen.AddIn/LEEME.md`, `docs/producto/GUIA_DE_USO.md`, `cad/tools/Construir-Producto.ps1`, `cad/tools/Instalar-Producto.ps1`, `cad/tools/Probar-Producto.ps1` (prueba automática de los cuatro botones) |
 | Generador y lectores | `cad/tools/SyntheticGen` (Inventor), `cad/tools/SyntheticGen.Intenciones` (sin Inventor), `cad/tools/Planos.Geometria` |
 | Python | `src/drawing_ai/` (informes, estilo, revisión, ml, validación) y `scripts/` |
 | Datos | `dataset/synthetic/` (propio), `dataset/externo/` (terceros, solo investigación, fuera de git) |
@@ -122,7 +122,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 | Control propio de planos existentes | `SyntheticGen.exe --control <carpeta>` |
 | Informe de justificación | `python scripts/informes/informe_justificacion.py <carpeta>` |
 | Evaluar el revisor con defectos inyectados | `SyntheticGen.exe --inyectar-defectos <limpios> <copias> [semilla] [tipos]`, `--revisar` y `python scripts/revision/evaluar_revisor.py …` |
-| Compilar e instalar el producto (Inventor cerrado) | `powershell -ExecutionPolicy Bypass -File cad\tools\Construir-Producto.ps1` · `… dist\producto\Instalar-Producto.ps1 [-Simular]` |
+| Compilar e instalar el producto (Inventor cerrado) | `powershell -ExecutionPolicy Bypass -File cad\tools\Construir-Producto.ps1` · `… dist\producto\Instalar-Producto.ps1 [-Simular]` · probarlo: `… cad\tools\Probar-Producto.ps1 -Pieza <ipt> -Planos <carpeta> -Salida <carpeta>` |
 | Nueva familia | `python scripts/familia/nueva_familia.py <clave> <Clase> "<Nombre>" <COD> <carpeta>` (`docs/PLANTILLA_FAMILIA.md`) |
 
 `SyntheticGen.exe` es `cad\tools\SyntheticGen\bin\Debug\net8.0-windows\SyntheticGen.exe` (compilar con `dotnet build cad/tools/SyntheticGen`).
