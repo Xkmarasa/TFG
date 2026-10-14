@@ -1,0 +1,122 @@
+diff --git a/cad/tools/SyntheticGen/Pipeline.cs b/cad/tools/SyntheticGen/Pipeline.cs
+index 81c94cb..1bb7c0a 100644
+--- a/cad/tools/SyntheticGen/Pipeline.cs
++++ b/cad/tools/SyntheticGen/Pipeline.cs
+@@ -51,12 +51,16 @@ public static class Pipeline
+ 
+     /// <summary>
+     /// Zonas de las ETIQUETAS de las líneas de corte («A / .B5»). La API no las expone, pero la línea de corte es un
+-    /// boceto de la vista padre: sus extremos marcan dónde van las etiquetas. Se reserva una caja junto a cada extremo
+-    /// (debajo o encima si la línea es horizontal; a los lados si es vertical). Sirve igual al generar y al re-medir.
++    /// boceto de la vista padre: sus extremos marcan dónde van las etiquetas. Las cajas salen de la posición medida de las
++    /// etiquetas de Inventor (<see cref="EtiquetaCorte"/>, E-092), del lado de la vista en corte. Sirve igual al generar y al
++    /// re-medir.
+     /// </summary>
+     internal static List<Caja> EtiquetasDeCorte(Sheet sheet)
+     {
+         var l = new List<Caja>();
++        var cortes = new List<DrawingView>();
++        foreach (DrawingView v in sheet.DrawingViews)
++            try { if (v.ViewType == DrawingViewTypeEnum.kSectionDrawingViewType) cortes.Add(v); } catch { }
+         foreach (DrawingView v in sheet.DrawingViews)
+         {
+             try
+@@ -65,10 +69,11 @@ public static class Pipeline
+                     foreach (SketchLine ln in sk.SketchLines)
+                     {
+                         var a = sk.SketchToSheetSpace(ln.StartSketchPoint.Geometry); var b = sk.SketchToSheetSpace(ln.EndSketchPoint.Geometry);
+-                        var horizontal = Math.Abs(b.X - a.X) >= Math.Abs(b.Y - a.Y);
+-                        foreach (var q in new[] { a, b })
+-                            l.Add(horizontal ? new Caja(q.X - 1.7, q.X + 1.7, q.Y - 1.1, q.Y + 1.1)
+-                                             : new Caja(q.X - 0.3, q.X + 2.0, q.Y - 0.6, q.Y + 0.6));   // la etiqueta va a la derecha del extremo
++                        // Lado de las etiquetas: el de la vista en corte que sale de esta vista, si queda claramente a un lado de la línea.
++                        (double X, double Y)? centro = null;
++                        foreach (var c in cortes)
++                            try { if (ReferenceEquals(c.ParentView, v) || c.ParentView.Name == v.Name) { centro = (c.Center.X, c.Center.Y); break; } } catch { }
++                        l.AddRange(EtiquetaCorte.Cajas((a.X, a.Y), (b.X, b.Y), centro));
+                     }
+             }
+             catch { }
+diff --git a/cad/tools/Planos.Geometria/EtiquetaCorte.cs b/cad/tools/Planos.Geometria/EtiquetaCorte.cs
+new file mode 100644
+index 0000000..50c3275
+--- /dev/null
++++ b/cad/tools/Planos.Geometria/EtiquetaCorte.cs
+@@ -0,0 +1,51 @@
++namespace Planos.Geometria;
++
++/// <summary>
++/// Zonas de las etiquetas de una línea de corte («A / .B4»), que la API de Inventor no expone (E-092). Medidas en 232
++/// extremos de los planos generados (PDF de Inventor 2027): la etiqueta va del lado de la vista en corte, centrada junto a
++/// la flecha, que está a 0,55 cm del extremo hacia dentro.
++///  · Línea vertical: de 1,0 a 3,3 cm de la línea, y desde el extremo hasta 1 cm hacia dentro.
++///  · Línea horizontal: de 1,0 a 1,8 cm de la línea, y de 0,7 cm por fuera a 1,65 cm por dentro del extremo.
++/// Si la vista en corte no queda claramente a un lado de la línea (o no se conoce), se reservan los dos lados. Cada extremo
++/// lleva además una caja pequeña para la flecha. Las cajas tienen 1 mm de margen y 2–3 mm más de largo para etiquetas más
++/// largas («B / .D12»).
++/// </summary>
++public static class EtiquetaCorte
++{
++    /// <param name="a">Un extremo de la línea de corte (cm de hoja).</param>
++    /// <param name="b">El otro extremo.</param>
++    /// <param name="centroCorte">Centro de la vista en corte, si se conoce.</param>
++    public static List<Caja> Cajas((double X, double Y) a, (double X, double Y) b, (double X, double Y)? centroCorte)
++    {
++        var l = new List<Caja>();
++        var horizontal = Math.Abs(b.X - a.X) >= Math.Abs(b.Y - a.Y);
++        var lados = new List<int>();
++        if (centroCorte is var (cx, cy))
++        {
++            var perp = horizontal ? cy - (a.Y + b.Y) / 2 : cx - (a.X + b.X) / 2;
++            if (Math.Abs(perp) > 1.0) lados.Add(Math.Sign(perp));
++        }
++        if (lados.Count == 0) lados.AddRange(new[] { 1, -1 });
++        foreach (var (q, otro) in new[] { (a, b), (b, a) })
++        {
++            var hacia = horizontal ? Math.Sign(otro.X - q.X) : Math.Sign(otro.Y - q.Y);   // hacia dentro de la línea
++            if (hacia == 0) hacia = 1;
++            foreach (var s in lados)
++            {
++                if (horizontal)
++                {
++                    l.Add(Entre(q.X - hacia * 0.8, q.X + hacia * 1.85, q.Y + s * 0.9, q.Y + s * 1.9));
++                    l.Add(Entre(q.X + hacia * 0.3, q.X + hacia * 0.8, q.Y, q.Y + s * 0.8));   // flecha
++                }
++                else
++                {
++                    l.Add(Entre(q.X + s * 0.9, q.X + s * 3.6, q.Y - hacia * 0.1, q.Y + hacia * 1.1));
++                    l.Add(Entre(q.X, q.X + s * 0.8, q.Y + hacia * 0.3, q.Y + hacia * 0.8));   // flecha
++                }
++            }
++        }
++        return l;
++    }
++
++    static Caja Entre(double x0, double x1, double y0, double y1) => new(Math.Min(x0, x1), Math.Max(x0, x1), Math.Min(y0, y1), Math.Max(y0, y1));
++}
+diff --git a/cad/tools/SyntheticGen.Tests/Program.cs b/cad/tools/SyntheticGen.Tests/Program.cs
+index 0507a34..42621c8 100644
+--- a/cad/tools/SyntheticGen.Tests/Program.cs
++++ b/cad/tools/SyntheticGen.Tests/Program.cs
+@@ -345,6 +345,21 @@ Caso("Hueco libre (E-077): el más cercano a la esquina pedida, sin tocar cajas
+     Check(abajoIzq == new Planos.Geometria.Caja(0, 4, 0, 4), $"esquina inferior izquierda: {abajoIzq}");
+     Check(Planos.Geometria.Hueco.Buscar(borde, new[] { borde }, sinLineas, 2, 2, Planos.Geometria.Esquina.ArribaDerecha) == null, "hoja llena: null");
+ });
++Caso("Etiquetas de corte (E-092): las cajas cubren las etiquetas medidas en los PDF de Inventor y no la zona del otro lado", () =>
++{
++    bool Cubierta(List<Planos.Geometria.Caja> cajas, Planos.Geometria.Caja e) => cajas.Any(c => e.Dentro(c));
++    // PLA-S-0059: línea horizontal, corte debajo; etiquetas medidas en el PDF (cm de hoja)
++    var placa = Planos.Geometria.EtiquetaCorte.Cajas((4.40, 19.15), (28.60, 19.15), (16.5, 12.0));
++    Check(Cubierta(placa, new(3.85, 6.04, 17.36, 18.07)) && Cubierta(placa, new(26.96, 29.15, 17.36, 18.07)), "placa: etiquetas «A / .B4» debajo");
++    Check(!placa.Any(c => c.Toca(new Planos.Geometria.Caja(27.5, 29.5, 19.6, 20.6))), "placa: encima de la línea queda libre (ahí no hay etiqueta)");
++    // BRI-S-0009: línea vertical, corte a la derecha
++    var brida = Planos.Geometria.EtiquetaCorte.Cajas((14.0, 24.09), (14.0, 8.90), (28.5, 16.0));
++    Check(Cubierta(brida, new(15.06, 17.27, 23.16, 23.88)) && Cubierta(brida, new(15.06, 17.27, 8.97, 9.69)), "brida: etiquetas «A / .C2» a la derecha");
++    Check(!brida.Any(c => c.Toca(new Planos.Geometria.Caja(10.5, 12.8, 23.2, 23.9))), "brida: a la izquierda queda libre");
++    // Corte justo debajo de una línea vertical (ejes): lado dudoso, se reservan los dos
++    var eje = Planos.Geometria.EtiquetaCorte.Cajas((17.5, 27.0), (17.5, 19.0), (17.6, 14.0));
++    Check(eje.Any(c => c.X0 > 17.5) && eje.Any(c => c.X1 < 17.5), "eje: los dos lados");
++});
+ Caso("Valores escritos en el plano (E-080): Ø con coma, sin cero, en fracciones de pulgada y en la fuente de símbolos", () =>
+ {
+     bool Igual(IEnumerable<double> a, params double[] b) => a.Count() == b.Length && a.Zip(b).All(p => Math.Abs(p.First - p.Second) < 1e-9);

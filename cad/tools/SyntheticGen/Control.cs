@@ -35,7 +35,12 @@ public static class Control
         foreach (var (a, b) in med.Solapes()) Error("solape", $"El texto de '{Etiqueta(a)}' se solapa con el de '{Etiqueta(b)}'.");
         foreach (var (texto, linea) in med.TextosSobreLineas())
             Error("texto-sobre-linea", $"El texto de '{Etiqueta(texto)}' queda sobre " + (linea == null ? "una línea de centros, de corte o la directriz de una nota o símbolo." : $"una línea de la cota '{Etiqueta(linea)}'."));
-        foreach (var d in med.LineasSobreAnotaciones()) Error("texto-sobre-linea", $"Una línea de la cota '{Etiqueta(d)}' pasa sobre el texto de una nota o de un símbolo.");
+        foreach (var d in med.LineasSobreAnotaciones())
+        {
+            Error("texto-sobre-linea", $"Una línea de la cota '{Etiqueta(d)}' pasa sobre el texto de una nota o de un símbolo.");
+            if (System.Environment.GetEnvironmentVariable("SG_DEBUG") == "1")
+                foreach (var x in med.DetalleAnotaciones(d)) log($"      [debug] {Etiqueta(d)}: {x}");
+        }
         foreach (var r in records.Where(r => !r.Ok))
             Error("cota-no-comprobada", r.ValorMedidoMm is double m
                 ? $"La cota {r.Id} ({r.Feature}) mide {m:0.###} mm en el modelo y debía medir {r.ValorEsperadoMm:0.###} mm."

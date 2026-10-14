@@ -85,7 +85,10 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); instalador empaquetado (P4; Python ya va incluido, E-087); licencia de uso y activación (P5); varias versiones de Inventor (P6).
 2. **V3:** el lado de las series en bridas, casquillos y escuadras desde el perfil (hoy lo fija la composición de cada familia).
-3. **Colocación:** notas y símbolos con directriz atravesados por una línea de cota (los errores que quedan en bridas y placas; los símbolos apoyados en la superficie ya se mueven, E-090); EJE-S-0047 y el Ø sobre la vista de EJE-S-0031; los cruces que quedan en algunos ejes (Ø del corte frente a la serie de longitudes).
+3. **Colocación y control** (`experiments/pendiente/LEEME.md`):
+   - **E-091**, símbolos con directriz atravesados: en prueba; A/B parcial de 126 de 280 planos, con 3 bridas mejor y 0 peor. Falta el A/B completo.
+   - **E-092**, zonas de las etiquetas de corte medidas en los PDF: el control actual da 3 falsas alarmas en placas y no ve 3 textos de ejes encima de una etiqueta. Es un cambio del instrumento que también usa el revisor, así que se evalúa en dos partes: el instrumento y la generación.
+   - Después: EJE-S-0047, el Ø sobre la vista de EJE-S-0031, las notas atravesadas (PLG-S-0011) y los cruces que quedan en algunos ejes.
 4. **V5 y modo chapa** (tras las dudas 4, 5 y 19 del tutor): Ø de conos, entrecaras, chaveteros interiores, patrón cuadrado, rosca por designación; placas simétricas desde el eje de simetría.
 5. **V4:** contorno con pestañas de las placas de chapa; chaflanes interiores y agujeros escalonados en bridas y casquillos; agujeros interiores y entrecaras en ejes; roscas de un STEP. Medir el tiempo de alta con la familia de un piloto.
 6. **V9:** equilibrar las formas de partida de las piezas genéricas; casos que fallan (ranuras estrechas, radios interiores a lo largo de una arista). El etiquetado a mano de piezas complejas necesita al autor o a un evaluador.
@@ -142,7 +145,19 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 6. Punto de reanudación
 
-**Última sesión:** 2026-10-14. Todo está subido. Hechos en ella: limpieza de la documentación, E-086 (segunda pasada de la reparación, adoptada), E-087 (Python incluido en el paquete), E-088 (el paquete ya no lleva la DLL de Autodesk), E-089 (DWG: se piden IDW), E-090 (símbolos atravesados, control 99,3) y `dist/producto` recompilado con todo; los cuatro botones del complemento instalado probados en modo silencioso con el Python incluido y sin la DLL.
+**Última sesión:** 2026-10-14, cerrada por el autor a las 18:20. Todo está subido.
 
-1. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-2. Seguir el orden de §3: instalador empaquetado (P4), lado de las series desde el perfil (V3)…
+- **Hecho:**
+  - limpieza de la documentación;
+  - E-086, segunda pasada de la reparación;
+  - E-087, Python incluido en el paquete;
+  - E-088, el paquete ya no lleva la DLL de Autodesk;
+  - prueba automática del producto instalado (`cad/tools/Probar-Producto.ps1`);
+  - E-089, DWG: se piden IDW;
+  - E-090, símbolos apoyados en la superficie atravesados: control 99,3.
+- `dist/producto` está recompilado con todo, y sus cuatro botones funcionan con el Python incluido y sin la DLL.
+- **En prueba**, como parches en `experiments/pendiente` y no en el código: E-091 y E-092. El A/B de E-091 se paró a mitad.
+
+1. **Terminar E-091 y E-092** (`experiments/pendiente/LEEME.md`): la referencia «antes» ya está generada en `output/ab/base_e090`. Cada A/B tarda 35–50 minutos con Inventor libre (`herramientas/ab.sh`).
+2. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
+3. Seguir el orden de §3: instalador empaquetado (P4), activación (P5)…

@@ -341,6 +341,12 @@ public sealed class Medidor
     public List<GeneralDimension> LineasSobreAnotaciones() =>
         _dims.Where(d => _anotaciones.Any(a => Toca(_lineas[d], a))).ToList();
 
+    /// <summary>Diagnóstico: qué cajas de anotación toca cada línea de la cota (SG_DEBUG).</summary>
+    public IEnumerable<string> DetalleAnotaciones(GeneralDimension d) =>
+        _anotaciones.Where(a => Toca(_lineas[d], a))
+            .Select(a => $"caja [{a.X0:0.00}, {a.X1:0.00}] × [{a.Y0:0.00}, {a.Y1:0.00}]; líneas: " +
+                         string.Join(" ", _lineas[d].Where(s => Geometria.Toca(s, a.Ampliar(-Holgura))).Select(s => $"({s.X1:0.00},{s.Y1:0.00})-({s.X2:0.00},{s.Y2:0.00})")));
+
     /// <summary>¿Pasa alguna línea de cota por la caja, o la toca el texto de alguna cota? Para colocar un símbolo (E-090).</summary>
     public bool Ocupada(in Caja c)
     {
