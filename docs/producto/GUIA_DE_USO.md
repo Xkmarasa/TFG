@@ -11,7 +11,7 @@ Todo se ejecuta en el equipo: no se envía ningún plano, modelo ni dato a ning�
 ## Requisitos
 
 - Windows y Autodesk Inventor 2027.
-- Para los informes HTML, Python 3.10 o posterior. El informe y el aprendizaje del estilo solo usan la biblioteca estándar; el reconocimiento de elementos necesita además los paquetes de `python\requisitos.txt`. Sin Python, los planos y las revisiones se hacen igual, pero sin informes.
+- Nada más: los informes HTML y el aprendizaje del estilo usan el Python que va dentro del paquete (`python\runtime`). Si un paquete no lo lleva, hace falta Python 3.10 o posterior en el equipo; sin ninguno, los planos y las revisiones se hacen igual, pero sin informes.
 
 ## Instalación
 
@@ -23,7 +23,7 @@ Todo se ejecuta en el equipo: no se envía ningún plano, modelo ni dato a ning�
    powershell -ExecutionPolicy Bypass -File Instalar-Producto.ps1
    ```
 
-   El instalador escribe las rutas de esa carpeta y busca Python. Si Python está en otro sitio, añade `-Python "C:\ruta\python.exe"`.
+   El instalador escribe las rutas de esa carpeta y usa el Python incluido (si el paquete no lo lleva, busca uno en el equipo). Para usar otro, añade `-Python "C:\ruta\python.exe"`.
 4. Abre Inventor. Los botones están en **Herramientas → Planos TFG**: «Generar plano» en las piezas; «Revisar plano», «Revisar carpeta» y «Aprender estilo» en los dibujos.
 
 Para desinstalarlo: `Instalar-Producto.ps1 -Desinstalar`, con Inventor cerrado.
@@ -59,16 +59,16 @@ Cada problema aparece numerado sobre un esquema de la hoja. La nota del plano es
 
 **Cómo leerlo:** es una lista de lo que conviene mirar, no un veredicto. La decisión es de quien firma el plano. En las pruebas con planos propios con defectos inyectados detectó el 97 % sin falsas alarmas en los planos limpios; con planos de la empresa hay que comprobarlo en el piloto.
 
-**Medir el revisor con sus planos.** Después de «Revisar carpeta», con Python (en la carpeta `python` del producto):
+**Medir el revisor con sus planos.** Después de «Revisar carpeta», desde la carpeta `python` del producto y con el Python incluido:
 
 ```powershell
-python scripts\revision\validar_revisor.py hoja "<Salida>\_revisiones\_<carpeta>\informes" hoja.csv
+runtime\python.exe scripts\revision\validar_revisor.py hoja "<Salida>\_revisiones\_<carpeta>\informes" hoja.csv
 ```
 
 La hoja se abre con Excel: en cada aviso se marca «sí» o «no» según sea correcto y, en la fila «defectos no señalados» de cada plano, cuántos defectos se vieron que el revisor no señaló. Después:
 
 ```powershell
-python scripts\revision\validar_revisor.py precision hoja.csv
+runtime\python.exe scripts\revision\validar_revisor.py precision hoja.csv
 ```
 
 da la precisión por tipo de aviso y una cobertura estimada.

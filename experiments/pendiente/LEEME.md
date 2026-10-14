@@ -2,20 +2,9 @@
 
 Cambios que no están en el código hasta pasar su prueba (CLAUDE.md: cambios en el generador, con A/B con las mismas semillas y el mismo control). Para aplicar uno: `git apply experiments/pendiente/<parche>.patch`.
 
-## E-086: segunda pasada de la reparación (`E-086_reparacion_segunda_pasada.patch`)
-
-**Problema.** En modo producto, 2 de 8 bridas (BRI-S-0004 y BRI-S-0007) tienen un error: el texto «Ø20 H7» (con la tolerancia apilada mide 4 cm) se solapa con el del Ø180. Muy probablemente son los «2 solapes de texto» en bridas que ya anotaba el capítulo 6 tras la colocación propia (E-068).
-
-**Causa** (vista con `SG_DEBUG=1`). Al empezar, el Ø180 estaba limpio. La reparación (`Medidor.Reparar`) mueve el Ø20 H7 20 mm de lado: para él es mejor (de 4 a 2 violaciones), pero lo deja encima del Ø180. El Ø180 no estaba en la lista de cotas por reparar, que se calcula al principio, así que nadie lo arregla.
-
-**Cambio.** Una segunda pasada: tras la primera, se reparan una vez las cotas que han quedado con violaciones y no se habían intentado.
-
-**Resultado parcial.** BRI-S-0004 y BRI-S-0007 pasan de 88 a 98 (sin el error; queda un aviso de cruce) y el plano se lee bien.
-
-**Falta.** El A/B completo con las mismas semillas, en modo producto (`--producto`), de las 280 piezas (eje 1–50, brida 1–50, casquillo 1–20, placa 1–80, escuadra 1–40, placa-general 1–40), antes y después, comparando la puntuación del control, los errores y las posiciones de las cotas. Si no empeora ningún plano: adoptarlo y actualizar el párrafo del capítulo 6 que habla de los 2 solapes en bridas. El intento del 2026-10-14 no sirvió: la fase «antes» no pudo arrancar Inventor (CO_E_SERVER_EXEC_FAILURE) y en la fase «después» Inventor dejó de responder en la primera pieza. Hay que repetirlo entero, con una sola instancia de Inventor abierta y libre.
-
-Nota: en la primera prueba se ordenó la segunda fase de la reparación «primero a lo largo de la línea»; no ayudaba en este caso (la sección tiene cotas arriba y abajo) y se descartó.
+No hay cambios pendientes.
 
 ## Hechos
 
 - **E-085, hoja de validación del revisor con planos reales:** adoptada el 2026-10-14 (`src/drawing_ai/revision/validacion.py`, `scripts/revision/validar_revisor.py`).
+- **E-086, segunda pasada de la reparación:** adoptada el 2026-10-14 tras el A/B de 280 planos en modo producto (2 mejor, 278 igual, 0 peor; `experiments/colocacion/AB_reparacion_segunda_pasada.md`).

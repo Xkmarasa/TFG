@@ -57,3 +57,7 @@ experiments/referencias_externas/inventor/autodesk/
 
 # Paquete del producto compilado (cad/tools/Construir-Producto.ps1)
 dist/
+
+# Binarios de terceros para montar el producto (p. ej., la distribución embebible de Python, tarea P4): no se versionan
+cad/terceros/*
+!cad/terceros/README.md

@@ -1,4 +1,4 @@
-"""Validación del revisor con planos reales (V8, E-086): hoja para que una persona marque cada aviso y cálculo de la precisión.
+"""Validación del revisor con planos reales (V8, E-085): hoja para que una persona marque cada aviso y cálculo de la precisión.
 
 Con planos de una empresa no hay una verdad conocida, como con los defectos inyectados (E-073). Se mide así:
 

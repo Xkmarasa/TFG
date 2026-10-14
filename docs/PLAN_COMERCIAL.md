@@ -117,7 +117,7 @@ V10 queda para después del TFG. V8 se adelantó (E-073) porque se montaba con p
 | P1 | Licencia comercial de Inventor | Autor | Antes de la primera demostración comercial |
 | P2 | Quitar `Autodesk.Inventor.Interop.dll` del paquete: comprobar al instalar (A15) que el complemento carga sin ella; para la consola, cargarla de la instalación de Inventor del cliente | Desarrollo | Antes del piloto |
 | P3 | Nombre comercial: manifiesto, botones, textos e informes sin «TFG» ni «Autodesk» como marca; comprobar que el nombre está libre (OEPM, EUIPO) | Autor y desarrollo | Antes del piloto |
-| P4 | Instalación sin pasos manuales: instalador empaquetado (MSI o el formato de la tienda) que incluya Python (la distribución embebible de python.org se puede redistribuir) o los informes hechos en C# | Desarrollo | Antes de vender sin el autor delante |
+| P4 | Instalación sin pasos manuales: instalador empaquetado (MSI o el formato de la tienda) que incluya Python (la distribución embebible de python.org se puede redistribuir) o los informes hechos en C#. **Python incluido: hecho (E-087)**; el paquete lleva Python 3.14 en `python/runtime` y el instalador lo usa. Falta el instalador empaquetado (hoy, un script de PowerShell) | Desarrollo | Antes de vender sin el autor delante |
 | P5 | Licencia de uso del software (qué puede hacer el cliente, sin ceder la propiedad) y activación o periodo de prueba | Autor (con el asesor) y desarrollo | Antes de la primera venta |
 | P6 | Compatibilidad con más de una versión de Inventor (p. ej., 2026 y 2028) y plan de actualización anual | Desarrollo | Antes de la tienda |
 | P7 | Firma del código con un certificado, para que Windows no lo trate como software desconocido | Autor | Antes de la tienda (tiene coste) |

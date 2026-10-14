@@ -4,8 +4,9 @@
 # - Comprueba que Inventor está cerrado (si no, no puede cargar la DLL nueva).
 # - El paquete es trasladable: se puede copiar la carpeta dist\producto a cualquier sitio del equipo del cliente. Al
 #   instalar se escriben las rutas reales: en el manifiesto, la DLL de esa carpeta; en SyntheticGen.AddIn.json, su carpeta
-#   python\ y el intérprete de Python (el de -Python o, si no, el primero que se encuentre). Sin Python, los planos y las
-#   revisiones se hacen igual, pero sin los informes HTML.
+#   python\ y el intérprete de Python: el de -Python; si no, el incluido en el paquete (python\runtime, tarea P4); si no,
+#   el primero que se encuentre en el equipo. Sin Python, los planos y las revisiones se hacen igual, pero sin los
+#   informes HTML.
 # - Copia el manifiesto a %APPDATA%\Autodesk\Inventor 2027\Addins, guardando antes una copia del que hubiera (p. ej., el
 #   de la versión de investigación) con la extensión .anterior.
 # - Con -Desinstalar, quita el manifiesto y, si existe, restaura el anterior.
@@ -40,8 +41,9 @@ $dll = Join-Path $Producto "SyntheticGen.AddIn.dll"
 $config = Join-Path $Producto "SyntheticGen.AddIn.json"
 if (-not (Test-Path $manifiesto) -or -not (Test-Path $dll)) { Write-Error "No está el producto en $Producto (falta $nombre o la DLL)." }
 
-# Python para los informes: el indicado o el primero que responda con la versión 3.10 o posterior (lanzador py, python del
-# PATH, incluido el de la Microsoft Store, y carpetas de instalación habituales). Se usa la ruta que da el propio intérprete.
+# Python para los informes: el indicado, el incluido en el paquete o el primero que responda con la versión 3.10 o
+# posterior (lanzador py, python del PATH, incluido el de la Microsoft Store, y carpetas de instalación habituales). Se
+# usa la ruta que da el propio intérprete.
 function Probar([string]$exe, [string[]]$antes = @()) {
     try {
         $r = & $exe @antes -c "import sys; print(sys.executable if sys.version_info >= (3, 10) else '')" 2>$null
@@ -49,6 +51,8 @@ function Probar([string]$exe, [string[]]$antes = @()) {
     } catch { }
     return $null
 }
+$incluido = Join-Path $Producto "python\runtime\python.exe"           # Python incluido en el paquete (P4)
+if (-not $Python -and (Test-Path $incluido)) { $Python = Probar $incluido }
 if (-not $Python) {
     $Python = Probar "py" @("-3")
     if (-not $Python -and (Get-Command python -ErrorAction SilentlyContinue)) { $Python = Probar "python" }

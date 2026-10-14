@@ -39,7 +39,9 @@ El paquete es trasladable (E-083): la carpeta `dist\producto` lleva el instalado
 powershell -ExecutionPolicy Bypass -File Instalar-Producto.ps1
 ```
 
-Escribe la ruta real de la DLL en el manifiesto que copia a `%APPDATA%\Autodesk\Inventor 2027\Addins\` (guarda el que hubiera como `.anterior`) y, en `SyntheticGen.AddIn.json`, la carpeta `python\` y el primer Python 3.10+ que encuentre (o el de `-Python`). Con `-Simular` solo dice qué escribiría; con `-Desinstalar` quita el complemento y restaura el anterior.
+Escribe la ruta real de la DLL en el manifiesto que copia a `%APPDATA%\Autodesk\Inventor 2027\Addins\` (guarda el que hubiera como `.anterior`) y, en `SyntheticGen.AddIn.json`, la carpeta `python\` y el intérprete: el de `-Python`, el incluido en el paquete o el primer Python 3.10+ que encuentre.
+
+Python incluido (E-087): si en `cad\terceros` está la distribución embebible de python.org (`python-3.x.y-embed-amd64.zip`, ver su README) o se pasa con `-PythonEmbebido`, `Construir-Producto.ps1` la descomprime en `python\runtime` y comprueba que ejecuta los informes. Con `-Simular` solo dice qué escribiría; con `-Desinstalar` quita el complemento y restaura el anterior.
 
 ## Instalación (la hace el autor: cambia la configuración de Inventor)
 

@@ -1,4 +1,4 @@
-"""Validación del revisor con planos de una empresa o de un profesional (V8, E-086): hoja para marcar los avisos y precisión.
+"""Validación del revisor con planos de una empresa o de un profesional (V8, E-085): hoja para marcar los avisos y precisión.
 
 1. Revisar los planos y hacer los informes (con el perfil de la empresa, si lo hay):
      SyntheticGen --revisar <planos> <revisiones>        (o «Revisar carpeta» en el complemento)

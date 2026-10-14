@@ -1,4 +1,4 @@
-"""Pruebas de la hoja de validación del revisor con planos reales (V8, E-086)."""
+"""Pruebas de la hoja de validación del revisor con planos reales (V8, E-085)."""
 import os
 import sys
 

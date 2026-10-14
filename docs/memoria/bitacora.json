@@ -5015,6 +5015,114 @@
         "docs/CONTACTO_EVALUADORES.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-086",
+      "fecha": "2026-10-14",
+      "titulo": "Segunda pasada de la reparación de la colocación: solape del Ø con tolerancia en dos bridas",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "En modo producto, 2 de las 50 bridas (BRI-S-0004 y BRI-S-0007) tenían un error del control propio: el texto «Ø20 H7», que con la tolerancia apilada mide 4 cm, se solapaba con el del Ø180. Son los 2 solapes de texto en bridas que el capítulo 6 anotaba tras la colocación propia (E-068).",
+      "pasos": [
+        "Diagnóstico con SG_DEBUG=1: al empezar, el Ø180 estaba limpio. La reparación (Medidor.Reparar) movía el Ø20 H7 20 mm de lado, lo que para esa cota era mejor (de 4 a 2 violaciones), pero lo dejaba encima del Ø180. El Ø180 no estaba en la lista de cotas por reparar, que se calcula al principio, así que nadie lo arreglaba.",
+        "Cambio en Medidor.Reparar: tras la primera pasada, se reparan una vez las cotas que han quedado con violaciones y no se habían intentado.",
+        "A/B en modo producto (--producto) con las mismas semillas: 280 piezas (eje 1–50, brida 1–50, casquillo 1–20, escuadra 1–40, placa 1–80, placa-general 1–40), antes y después, comparando la puntuación del control, los errores y la posición de cada cota (experiments/colocacion/AB_reparacion_segunda_pasada.md)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Una sola pasada adicional, limitada a las cotas que no se habían intentado.",
+          "justificacion": "Corrige el caso de una cota limpia que otra reparación estropea, sin abrir un bucle de reparaciones que podría no terminar ni mover cotas que ya estaban bien."
+        },
+        {
+          "decision": "Descartado ordenar la segunda fase «primero a lo largo de la línea».",
+          "justificacion": "Se probó antes y no ayudaba en este caso: la sección tiene cotas arriba y abajo."
+        },
+        {
+          "decision": "Adoptado.",
+          "justificacion": "Ningún plano empeora y las cotas de los otros 278 planos quedan en la misma posición."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El primer intento del A/B no sirvió: el lote no pudo arrancar Inventor (CO_E_SERVER_EXEC_FAILURE) y, en la segunda fase, la instancia que arrancó dejó de responder en la primera pieza.",
+          "solucion": "Se cerraron esas instancias y se repitió con Inventor abierto a mano, por familias y con la fase «antes» y «después» de cada una seguidas, para tener pares completos aunque se cortara."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B de 280 planos en modo producto, mismas semillas y mismo control propio.",
+          "resultado": "2 mejor, 278 igual, 0 peor. BRI-S-0004 y BRI-S-0007: 88 → 98, sin el error (queda un aviso de cruce). Bridas: media 98,2 → 98,6, errores 7 → 5. Total: 98,9 → 99,0, errores 23 → 21, planos con error 16 → 14. 278 planos con todas las cotas en la misma posición."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Medidor.cs",
+        "experiments/colocacion/AB_reparacion_segunda_pasada.md"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-087",
+      "fecha": "2026-10-14",
+      "titulo": "Python incluido en el paquete del producto: distribución embebible de python.org (P4)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Los informes del producto (justificación, revisión y hoja de validación) y el aprendizaje del estilo están en Python. Hasta ahora el instalador buscaba un Python 3.10 o posterior en el equipo del cliente y, si no lo había, los planos y las revisiones salían sin informes. Para vender sin el autor delante, la instalación no puede tener pasos manuales (tarea P4 de docs/PLAN_COMERCIAL.md).",
+      "pasos": [
+        "Construir-Producto.ps1: parámetro -PythonEmbebido o, si no se pasa, la versión más alta de python-3.x.y-embed-amd64.zip que haya en cad/terceros. Se descomprime en python\\runtime después de montar el paquete Python (que rehace esa carpeta), se comprueba que el intérprete importa los módulos que usan los botones y la configuración del paquete apunta a él.",
+        "Instalar-Producto.ps1: el intérprete es el de -Python; si no, el incluido en el paquete; si no, el primero que encuentre en el equipo.",
+        "cad/terceros: carpeta para binarios de terceros, fuera de git salvo su README, que guarda la versión, el tamaño y el SHA-256 del zip.",
+        "Python 3.14.8 embebible para Windows de 64 bits descargado de python.org (12,6 MB); el SHA-256 coincide con el que publica la página de la versión.",
+        "Guía de uso (requisitos, instalación y órdenes de la hoja de validación con runtime\\python.exe), LEEME del complemento, auditoría de propiedad (licencia) y plan comercial (P4)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Incluir la distribución embebible en lugar de reescribir los informes en C#.",
+          "justificacion": "Son unas 1.050 líneas de Python que también usa la investigación del TFG (evaluación del revisor, aprendizaje del estilo); reescribirlas duplicaría la lógica. La distribución embebible es oficial, su licencia (PSF) permite redistribuirla y ocupa 24 MB descomprimida."
+        },
+        {
+          "decision": "Python 3.14 y no 3.15.0.",
+          "justificacion": "3.14 es la rama estable con correcciones; 3.15.0 se había publicado cinco días antes."
+        },
+        {
+          "decision": "El intérprete incluido solo trae la biblioteca estándar.",
+          "justificacion": "Los cuatro botones no usan numpy ni scikit-learn. El reconocimiento de elementos (V9), que no se usa desde el complemento, sigue necesitando un Python con los paquetes de requisitos.txt."
+        },
+        {
+          "decision": "El zip no se versiona.",
+          "justificacion": "Es un binario de terceros; con la versión y el SHA-256 del README el paquete se puede reproducir."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El LICENSE.txt de la versión para Windows añade las condiciones del código redistribuible de Microsoft (la licencia del producto debe protegerlo al menos como las de Microsoft) y no recoge los avisos de OpenSSL y SQLite, que también vienen en el zip.",
+          "solucion": "Anotado en docs/AUDITORIA_PROPIEDAD.md para la revisión del asesor (A14) y para la licencia de uso del producto (P5)."
+        },
+        {
+          "problema": "dist/producto no se puede recompilar mientras Inventor tiene cargado el complemento instalado (bloquea sus DLL).",
+          "solucion": "Prueba con la compilación completa en una carpeta aparte (-Salida); dist/producto se recompila con Inventor cerrado."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Compilación del producto con el zip en cad/terceros e instalador en simulación.",
+          "resultado": "El paquete lleva python\\runtime con Python 3.14.8 y su LICENSE.txt; la configuración apunta a él y el instalador lo elige."
+        },
+        {
+          "prueba": "Los guiones del producto con el intérprete incluido (3.14.8) y con el del repositorio (3.11.9): informes de justificación de BRI-S-0004 y BRI-S-0007, revisión de los 290 planos con defectos inyectados de E-078 (243 a revisar) y su hoja de validación (617 avisos).",
+          "resultado": "Salidas idénticas byte a byte."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "Python 69."
+        }
+      ],
+      "referencias": [
+        "cad/tools/Construir-Producto.ps1",
+        "cad/tools/Instalar-Producto.ps1",
+        "cad/terceros/README.md",
+        "docs/producto/GUIA_DE_USO.md",
+        "docs/AUDITORIA_PROPIEDAD.md",
+        "https://www.python.org/downloads/release/python-3148/"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

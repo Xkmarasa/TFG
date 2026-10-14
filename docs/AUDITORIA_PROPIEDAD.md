@@ -82,6 +82,7 @@ El aprendizaje del estilo del producto solo lee el bloque `estilo` de la huella,
 | openpyxl | 3.1.5 | MIT | Solo validación del TFG |
 | jsonschema, pytest | — | MIT | Solo pruebas |
 | **PyMuPDF** | 1.28.2 | **AGPL-3.0 o licencia comercial de Artifex** | **No:** solo scripts de validación de referencias externas. No incluirlo nunca en el producto |
+| Python, distribución embebible para Windows (`python\runtime`, P4) | 3.14.8 | PSF License v2; el `LICENSE.txt` del zip añade las condiciones del código redistribuible de Microsoft que lleva la versión para Windows y los avisos de bzip2, libffi y Zstandard | Sí (intérprete de los informes). Permite redistribuirlo. Para el asesor (A14): el zip trae también OpenSSL (Apache-2.0) y SQLite (dominio público), cuyos avisos no están en ese `LICENSE.txt`, y las condiciones de Microsoft piden que la licencia de uso del producto (P5) proteja ese código al menos como las suyas |
 | Autodesk.Inventor.Interop | Inventor 2027 | Kit de Autodesk; no se redistribuye | Lo aporta la instalación de Inventor del cliente. **Ojo:** hoy la referencia del proyecto la copia a `dist/producto`; hay que quitarla del paquete (tarea P2 de `docs/PLAN_COMERCIAL.md`) |
 | docx (Node) | — | MIT | Solo para generar la documentación |
 
