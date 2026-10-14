@@ -5180,6 +5180,40 @@
         "cad/tools/Probar-Producto.ps1"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-089",
+      "fecha": "2026-10-14",
+      "titulo": "Planos en DWG: el revisor sigue limitado a IDW y se pide a los evaluadores el formato",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Los evaluadores van a traer planos reales (A7). Muchas empresas guardan los dibujos de Inventor como .dwg (DWG de Inventor), y el revisor, «Revisar carpeta» y «Aprender estilo» solo buscan .idw. Para la API, un DWG de Inventor es también un DrawingDocument, así que bastaría con buscar .dwg, si se comprueba antes que Inventor los abre bien sin diálogos.",
+      "pasos": [
+        "Sondeo con copias de planos propios: guardar un .idw como .dwg (SaveAs) y exportar un DWG de AutoCAD con el traductor DWG.",
+        "Segundo sondeo: dibujo nuevo desde la plantilla ISO.dwg de Inventor con una vista de una pieza propia, guardado como .dwg."
+      ],
+      "decisiones": [
+        {
+          "decision": "No añadir .dwg al revisor todavía; pedir a los evaluadores los planos en .idw con sus .ipt y documentarlo como limitación en la guía de uso.",
+          "justificacion": "Sin un DWG probado, «Revisar carpeta» podría colgar Inventor con los planos de un cliente, que es peor que no admitirlos. Guardar un DWG como IDW desde Inventor lo hace el propio usuario en segundos."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "En modo silencioso, SaveAs a .dwg devuelve E_FAIL con el plano abierto oculto y deja Inventor sin responder con el plano visible; crear un dibujo desde ISO.dwg también lo deja sin responder (0 % de CPU, sin ningún diálogo visible).",
+          "solucion": "Se pararon los sondeos y su Inventor. Queda pendiente probarlo con Inventor visible y un DWG real de un evaluador (ESTADO §3, punto 7)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Sondeos de DWG con Inventor 2027.1 y copias de planos propios.",
+          "resultado": "No se pudo crear ningún DWG desde la API; sin DWG no se ha probado la revisión."
+        }
+      ],
+      "referencias": [
+        "docs/producto/GUIA_DE_USO.md",
+        "docs/CONTACTO_EVALUADORES.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

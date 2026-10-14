@@ -82,6 +82,7 @@ Pulsa **Aprender estilo** y elige una carpeta con 5–20 planos representativos 
 - Genera planos solo de las familias que reconoce; las demás piezas se informan como no reconocidas.
 - El revisor busca cotas que faltan en vistas de piezas, no de conjuntos; una hoja sin ninguna cota se trata como ilustración.
 - Las tablas de punzonado de chapa (herramientas, sin Ø) no definen el Ø de sus agujeros, así que esos agujeros pueden salir como posibles cotas que faltan.
+- Revisa planos `.idw`. Los `.dwg` de Inventor hay que guardarlos antes como `.idw` (Archivo › Guardar como); no revisa PDF ni DWG de AutoCAD.
 - Trabaja en el hilo de Inventor: mientras genera o revisa, Inventor no responde.
 
 ## Qué pasa con los datos

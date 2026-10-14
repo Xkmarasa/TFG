@@ -35,6 +35,7 @@ Antes de enviarlo, acordar con el tutor la orientación (duda 18 de `docs/DUDAS_
 
 - El complemento instalado (o un portátil con Inventor) y la guía `docs/producto/GUIA_DE_USO.md`.
 - Tres ejemplos propios preparados: un plano correcto, uno con defectos y uno difícil.
+- Qué pedir a quien trae planos: los `.idw` con sus `.ipt` (el revisor usa el modelo para comprobar los cilindros) y de Inventor 2027 o anterior. Si los tiene en `.dwg` de Inventor, que los guarde antes como `.idw` desde Inventor: el revisor aún no abre DWG (E-089). Los PDF y los DWG de AutoCAD no sirven.
 - La hoja de validación (E-085): tras «Revisar carpeta» (o `--revisar` + `informe_revision.py`), `python scripts/revision/validar_revisor.py hoja <revisiones>/informes hoja.csv` da un CSV que se abre con Excel, con una fila por aviso para marcar «sí/no» y una por plano para anotar cuántos defectos no señaló el revisor. Después, `python scripts/revision/validar_revisor.py precision hoja.csv` da la precisión por tipo de aviso y la cobertura estimada. También viene en el paquete del producto (`dist\producto\python`).
 - Para el generador: el protocolo de tiempos (`docs/PROTOCOLO_MEDIDA_TIEMPO.md`): cuánto tarda en corregir el plano generado frente a hacerlo desde cero.
 

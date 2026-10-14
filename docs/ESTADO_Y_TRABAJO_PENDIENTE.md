@@ -89,7 +89,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 4. **V5 y modo chapa** (tras las dudas 4, 5 y 19 del tutor): Ø de conos, entrecaras, chaveteros interiores, patrón cuadrado, rosca por designación; placas simétricas desde el eje de simetría.
 5. **V4:** contorno con pestañas de las placas de chapa; chaflanes interiores y agujeros escalonados en bridas y casquillos; agujeros interiores y entrecaras en ejes; roscas de un STEP. Medir el tiempo de alta con la familia de un piloto.
 6. **V9:** equilibrar las formas de partida de las piezas genéricas; casos que fallan (ranuras estrechas, radios interiores a lo largo de una arista). El etiquetado a mano de piezas complejas necesita al autor o a un evaluador.
-7. **Con los planos de los evaluadores:** medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6).
+7. **Con los planos de los evaluadores:** medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6). Si traen `.dwg` de Inventor: admitirlos en el revisor y en «Aprender estilo», probándolo antes con Inventor visible y un DWG real (E-089: crear o guardar DWG desde la API en modo silencioso colgó Inventor).
 
 **Aplazados** (solo si sirven a lo anterior): corregir la atribución de la vista en el lector reutilizado (investigación, E-043); nuevas fuentes de referencias externas; familias sin demanda; la brida CTC-05 del NIST (en pulgadas).
 
