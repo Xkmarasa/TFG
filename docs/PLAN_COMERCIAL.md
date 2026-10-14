@@ -65,6 +65,7 @@ V10 queda para después del TFG. V8 se adelantó (E-073) porque se montaba con p
 
 - **Desarrollo:** V2, V3, V1, V5 y V6, y V4 al menos con una familia nueva midiendo lo que se tarda.
 - **Autor:** entrevistar a 10 oficinas técnicas o talleres. Preguntar cuántos planos hacen al mes, cuánto tardan en cada uno, qué parte son variantes, qué CAD usan, si conocen las funciones automáticas y cuánto les cuesta hoy delinear.
+- **Hito de evidencia:** 10 planos reales evaluados por un profesional (avisos del revisor marcados como correctos o no; tiempo de corrección de planos generados). Sin presupuesto: pedir una sesión corta, no sus archivos (`docs/CONTACTO_EVALUADORES.md`). Toda la evidencia actual es técnica; no presentar el 97 % del revisor como acierto con errores reales: es sobre defectos inyectados en planos propios.
 - **Para seguir adelante:** al menos 3 de las 10 con familias repetitivas, que noten el problema y estén dispuestas a probar.
 
 **Fase 1 · Piloto con una empresa** (2–3 meses, a ser posible como validación del TFG).

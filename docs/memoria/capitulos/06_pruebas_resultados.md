@@ -608,6 +608,8 @@ En los 60 planos limpios hubo 0 falsas alarmas de cotas que faltan, 0 de cotas r
 
 En los 60 planos limpios, 0 escalas incoherentes y 0 campos obligatorios vacíos, además de las cifras anteriores, que no cambian. En los 37 planos de Autodesk (solo para el TFG), ninguno indica la escala de forma legible (en dos, el campo de escala del cajetín dice «Varies» o está vacío), así que no hay alarmas de escala; de los 11 planos de pieza se aprenden como obligatorios el autor, la fecha y el número de pieza.
 
+**Alcance de estas cifras.** Miden la detección de **defectos inyectados en planos propios**, no de los errores que comete un delineante: un plano real puede tener defectos que no se parecen a ninguno de los ocho tipos. Además, las copias salen de los mismos 60 planos, de seis familias, así que no son observaciones independientes y la tasa puede sobrestimar el rendimiento con planos más variados. Es una **validación técnica**. La validación profesional exige que una persona con experiencia marque, en planos reales, qué avisos son correctos y qué defectos no se señalaron. [PENDIENTE: evaluación de al menos 10 planos reales por un profesional (tareas A2, A7 y A11; `docs/CONTACTO_EVALUADORES.md`).]
+
 ## Incidencias de los validadores
 
 La comparación A/B reveló que el analizador reutilizado produce **falsos positivos**. Se verificaron por separado antes de descartarlos:

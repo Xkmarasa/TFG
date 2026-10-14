@@ -72,7 +72,7 @@ Por orden de impacto en el TFG:
 | A5 | **Revisar una muestra de planos** con `dataset/synthetic/verificacion_planos.xlsx` (p. ej. 5 ejes, 5 bridas y 10 placas) | Primera *Human Correction Rate* | Marcar en la hoja lo que corregiría |
 | A6 | ~~Descargar los Inventor Sample Files y leer su licencia~~ ✅ Leída el 2026-10-07: uso personal no comercial, sin modificar ni redistribuir (`autodesk/fichas.json`). ✅ Zip descargado a mano por el autor el 2026-10-07 (mismo MD5) y extraído encima; sus 37 `.idw` revisados en Inventor (E-037) | 10 planos de pieza útiles (placas, soportes de chapa, carcasas, placas de molde) | — |
 | A6b | ~~Borrar de Descargas los 7 zips del NIST~~ ✅ Hecho por el autor el 2026-10-07 | — | — |
-| A7 | **Buscar evaluadores** para la prueba ciega (2–3 profesores o compañeros) | Validador C | Cuando haya 10–15 pares de planos |
+| A7 | **Buscar evaluadores** para la prueba ciega (2–3 profesores o compañeros) y, sobre todo, **un profesional que evalúe 10 planos reales** (próximo hito, §6) | Validador C; es la evidencia profesional que falta para el TFG y para la venta | Mensaje, qué llevar y qué medir en `docs/CONTACTO_EVALUADORES.md`. Basta una persona con experiencia |
 | A8 | ~~Limpiar las carpetas `OldVersions` de `dataset/synthetic`~~ ✅ hecho el 2026-10-09 (E-073) | Ocupan cientos de MB | Borrarlas desde el Explorador (el generador no las necesita) |
 | A9 | ~~Restaurar «Suspender» al cerrar la tapa~~ ✅ **Hecho y verificado el 2026-09-30** (0x00000001 enchufado y con batería) | — | Para volver a trabajar desatendido: README, «Trabajo desatendido», punto 1 |
 | A10 | **Entrevistar a 10 oficinas técnicas o talleres** (orientación a la venta, E-044) | Comprobar si hay demanda antes de invertir más; da contexto real para el TFG | Preguntas en `docs/PLAN_COMERCIAL.md`, fase 0 |
@@ -252,6 +252,8 @@ Pendiente:
 ## 6. PUNTO DE REANUDACIÓN (cierre del 2026-10-09, noche)
 
 **Cómo continuar en la próxima sesión** (todo lo anterior está subido; bitácora hasta E-084):
+
+**Próximo hito de evidencia (2026-10-14):** 10 planos o piezas reales evaluados por un profesional. Toda la evidencia actual es técnica (datos sintéticos y defectos inyectados); falta la profesional y la de tiempo ahorrado. Cómo conseguirla sin presupuesto: `docs/CONTACTO_EVALUADORES.md`. Resumen del proyecto para un análisis externo: `docs/DOSIER_ANALISIS_EXTERNO.md`.
 
 1. **E-085, segunda pasada de la reparación** (`experiments/pendiente/LEEME.md`): aplicar el parche y hacer el A/B completo en modo producto, con las mismas semillas, de las 280 piezas. Corrige el solape del Ø20 H7 con el Ø180 en 2 de 8 bridas (88 → 98 en las dos). Se paró a mitad del A/B; no está en el código.
 2. **E-086, hoja de validación del revisor con planos reales** (mismo LEEME): terminar el script de consola y las pruebas del borrador. Es la herramienta para medir el revisor en el piloto (A10, A11).
