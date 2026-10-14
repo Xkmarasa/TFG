@@ -18,6 +18,10 @@
   <PropertyGroup Condition="'$(Producto)' == 'true'">
     <DefineConstants>$(DefineConstants);PRODUCTO</DefineConstants>
   </PropertyGroup>
+  <!-- El producto no distribuye la interop de Autodesk (P2, E-088): la aporta la instalación de Inventor (InteropInventor.cs) -->
+  <ItemGroup Condition="'$(Producto)' == 'true'">
+    <Reference Update="Autodesk.Inventor.Interop" Private="false" />
+  </ItemGroup>
   <ItemGroup Condition="'$(Producto)' == 'true'">
     <Compile Remove="Investigacion.cs;Huella.cs;Qa.cs" />
   </ItemGroup>

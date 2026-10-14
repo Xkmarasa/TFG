@@ -19,11 +19,16 @@ $ErrorActionPreference = "Stop"
 $proyecto = Join-Path $PSScriptRoot "SyntheticGen.AddIn\SyntheticGen.AddIn.csproj"
 $Salida = [System.IO.Path]::GetFullPath($Salida)
 
+# Copias de la interop de Autodesk de compilaciones anteriores: el producto ya no la distribuye (P2, E-088).
+Remove-Item (Join-Path $Salida "Autodesk.Inventor.Interop.*") -ErrorAction SilentlyContinue
+
 dotnet build $proyecto -c Release -p:Producto=true -o $Salida
 if ($LASTEXITCODE -ne 0) { Write-Error "La compilación del producto ha fallado." }
 
 $ajenas = Get-ChildItem $Salida -Filter "InventorDrawingAutomation*.dll"
 if ($ajenas) { Write-Error ("El producto contiene bibliotecas de 3DDescomposer: " + ($ajenas.Name -join ", ")) }
+$autodesk = Get-ChildItem $Salida -Filter "Autodesk.*.dll"
+if ($autodesk) { Write-Error ("El producto contiene bibliotecas de Autodesk, que no se pueden redistribuir: " + ($autodesk.Name -join ", ")) }
 
 # Parte Python (informe de justificación, aprendizaje del estilo y reconocimiento de elementos), con sus comprobaciones.
 $raiz = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."))
@@ -72,7 +77,7 @@ $m = [regex]::Replace($m, "<Assembly>[^<]*</Assembly>", "<Assembly>$(Join-Path $
 Copy-Item (Join-Path $PSScriptRoot "Instalar-Producto.ps1") $Salida -Force
 Copy-Item (Join-Path $raiz "docs\producto\GUIA_DE_USO.md") $Salida -Force
 
-Write-Host "Producto compilado en $Salida, sin bibliotecas de 3DDescomposer:"
+Write-Host "Producto compilado en $Salida, sin bibliotecas de 3DDescomposer ni de Autodesk:"
 Get-ChildItem $Salida -Filter "*.dll" | ForEach-Object { Write-Host "  $($_.Name)" }
 Write-Host "  python\ (paquete Python del producto)"
 if ($incluido) { Write-Host "  python\runtime\ (Python $v incluido, de $(Split-Path $PythonEmbebido -Leaf))" }

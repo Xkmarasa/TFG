@@ -50,7 +50,7 @@ Leister, Precious Plastic, NIST y muestras de Autodesk (`dataset/externo/`, fuer
 ### 1.7 Producto y material comercial
 
 - **Complemento de Inventor** con cuatro botones: «Generar plano», «Revisar plano», «Revisar carpeta» y «Aprender estilo» (E-057, E-066, E-079).
-- **Paquete del producto** (`cad/tools/Construir-Producto.ps1` → `dist/producto`), trasladable, con instalador (`-Simular`), guía de uso para el cliente (E-071, E-083) y Python incluido (`python\runtime`, E-087): el cliente no instala nada más que el complemento. **Instalado por el autor** (comprobado el 2026-10-14: el manifiesto apunta a `dist\producto` y la configuración tiene Python).
+- **Paquete del producto** (`cad/tools/Construir-Producto.ps1` → `dist/producto`), trasladable, con instalador (`-Simular`), guía de uso para el cliente (E-071, E-083) y Python incluido (`python\runtime`, E-087): el cliente no instala nada más que el complemento. Sin ningún archivo de Autodesk (E-088). El paquete instalado está al día (2026-10-14) y sus cuatro botones funcionan en modo silencioso con el Python incluido. **Instalado por el autor** (comprobado el 2026-10-14: el manifiesto apunta a `dist\producto` y la configuración tiene Python).
 - **Presentación comercial** (versión 16, en inglés, solo con datos propios) y condiciones para vender el complemento (`docs/PLAN_COMERCIAL.md`, tareas P1 a P8).
 
 ### 1.8 Pruebas
@@ -69,7 +69,7 @@ C# 36 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 69 (`.
 | A10 | **Entrevistar a 10 oficinas técnicas o talleres** | Comprobar la demanda antes de invertir más | Preguntas en `docs/PLAN_COMERCIAL.md`, fase 0 |
 | A11 | **Buscar una empresa para un piloto** (Inventor, familias repetitivas) | Validación real y primer cliente | Tras hablarlo con el tutor (duda 18); acuerdo de confidencialidad. Material: paquete, guía y presentación |
 | A12 | **Medir tiempos:** delinear a mano frente a revisar un plano generado (≥ 5 piezas por familia y modo, grupos cruzados) | Primer dato de tiempo ahorrado | `docs/PROTOCOLO_MEDIDA_TIEMPO.md`; registros en `benchmark/tiempos/registros/`; `python scripts/validacion/tiempos.py` |
-| A15 | **Probar el producto instalado:** los cuatro botones con piezas y planos propios; y si carga sin `Autodesk.Inventor.Interop.dll` | Es la versión que se vende | Instalación ✅ hecha. Para la DLL: con Inventor cerrado, renombrarla a `.dll.no` en `dist\producto`, abrir Inventor y probar un botón (tarea P2). Si el instalador dice que Inventor sigue abierto, puede quedar una instancia sin ventana: cerrarla desde el Administrador de tareas |
+| A15 | **Usar el producto instalado como un cliente:** los cuatro botones a mano, con sus diálogos (elegir carpeta, aceptar el perfil), con piezas y planos propios | Es la versión que se vende | Instalación ✅. Prueba automática ✅ (2026-10-14): los cuatro botones en modo silencioso, con el Python incluido y sin la DLL de Autodesk (E-087, E-088). Falta el uso a mano. Si el instalador dice que Inventor sigue abierto, puede quedar una instancia sin ventana: cerrarla desde el Administrador de tareas |
 | A14 | **Titularidad y revisión legal:** confirmar por escrito que 3DDescomposer no se hizo por encargo ni bajo contrato; que un asesor revise `docs/AUDITORIA_PROPIEDAD.md`, las condiciones de Autodesk (tienda, API, marca) y la licencia de uso del producto | Para vender, todo tiene que ser del autor | Auditoría §6 y tareas P1 a P8 del plan comercial |
 | P1 | **Licencia comercial de Inventor** | La educativa no admite demostraciones comerciales | Antes de la primera demostración comercial; regenerar con ella el material de demostración |
 | P3 | **Nombre comercial** | El complemento se llama aún «Planos TFG» | Elegirlo y comprobar que está libre (OEPM, EUIPO); el cambio en el código lo hace el desarrollo |
@@ -83,7 +83,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 3. Desarrollo pendiente (por orden)
 
-1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P2 a P8): quitar la DLL de Autodesk del paquete en cuanto A15 confirme que carga sin ella (y cargarla de la instalación de Inventor para la consola); nombre comercial cuando el autor lo elija (P3); instalador empaquetado (P4; Python ya va incluido, E-087); licencia de uso y activación (P5); varias versiones de Inventor (P6).
+1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); instalador empaquetado (P4; Python ya va incluido, E-087); licencia de uso y activación (P5); varias versiones de Inventor (P6).
 2. **V3:** el lado de las series en bridas, casquillos y escuadras desde el perfil (hoy lo fija la composición de cada familia).
 3. **Colocación:** los cruces que quedan en algunos ejes (Ø del corte frente a la serie de longitudes); notas y símbolos atravesados por una auxiliar anclada.
 4. **V5 y modo chapa** (tras las dudas 4, 5 y 19 del tutor): Ø de conos, entrecaras, chaveteros interiores, patrón cuadrado, rosca por designación; placas simétricas desde el eje de simetría.
@@ -142,9 +142,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 6. Punto de reanudación
 
-**Última sesión:** 2026-10-14 (cerrada por batería). Todo está subido. Hechos en ella: limpieza de la documentación, E-086 (segunda pasada de la reparación, adoptada) y E-087 (Python incluido en el paquete). No queda nada a medias en el código.
+**Última sesión:** 2026-10-14. Todo está subido. Hechos en ella: limpieza de la documentación, E-086 (segunda pasada de la reparación, adoptada), E-087 (Python incluido en el paquete), E-088 (el paquete ya no lleva la DLL de Autodesk) y `dist/producto` recompilado con todo; los cuatro botones del complemento instalado probados en modo silencioso con el Python incluido y sin la DLL.
 
-1. **Recompilar `dist/producto` con Inventor cerrado** (`cad/tools/Construir-Producto.ps1`): el instalado aún no lleva E-086 ni el Python incluido (su parte Python ya tiene la hoja de validación). Después, con Inventor abierto, probar en modo silencioso (LEEME del complemento) «Revisar plano» y «Aprender estilo» con el Python incluido, y comparar `aprender_perfil.py` con los dos intérpretes (falta en E-087 porque necesita evidencias de estilo sacadas con Inventor).
-2. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-3. Con el resultado de A15: quitar la DLL de Autodesk del paquete (P2).
-4. Seguir el orden de §3.
+1. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
+2. Seguir el orden de §3: instalador empaquetado (P4), lado de las series desde el perfil (V3)…

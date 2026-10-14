@@ -96,7 +96,7 @@ V10 queda para después del TFG. V8 se adelantó (E-073) porque se montaba con p
 **Condiciones:**
 
 - **Licencia de Inventor para desarrollar y hacer demostraciones.** La educativa no admite fines comerciales: hace falta una licencia comercial, y con ella se regenera el material de demostración. Queda fuera del coste cero del TFG.
-- **No se distribuye ningún archivo de Autodesk.** Hoy `dist/producto` lleva `Autodesk.Inventor.Interop.dll` porque la referencia del proyecto la copia al compilar (tarea P2).
+- **No se distribuye ningún archivo de Autodesk.** Cumplido desde E-088: el paquete no lleva `Autodesk.Inventor.Interop.dll` (el complemento usa la que carga Inventor y la consola la busca en la instalación) y la compilación del producto falla si entra algún archivo de Autodesk.
 - **Marca.** Autodesk e Inventor no pueden ser el nombre del producto ni sugerir que es de Autodesk; describirlo como «para Autodesk Inventor» sí, según sus normas de uso de la marca. El manifiesto se llama `Autodesk.SyntheticGen.AddIn.addin` y los botones, «Planos TFG» (tarea P3).
 - **Dependencia de Inventor.** Cada versión anual obliga a recompilar y probar, y Autodesk podría incluir una función parecida. Lo atenúa que la capa de intención y la parte Python no dependen de Inventor.
 - **Datos del cliente.** Todo se hace en su equipo y no se envía nada a ningún servidor. Es un argumento de venta y simplifica la protección de datos: los cajetines llevan nombres de personas, que solo se leen en local.
@@ -115,7 +115,7 @@ V10 queda para después del TFG. V8 se adelantó (E-073) porque se montaba con p
 | # | Tarea | Quién | Cuándo |
 |---|---|---|---|
 | P1 | Licencia comercial de Inventor | Autor | Antes de la primera demostración comercial |
-| P2 | Quitar `Autodesk.Inventor.Interop.dll` del paquete: comprobar al instalar (A15) que el complemento carga sin ella; para la consola, cargarla de la instalación de Inventor del cliente | Desarrollo | Antes del piloto |
+| P2 | Quitar `Autodesk.Inventor.Interop.dll` del paquete: comprobar al instalar (A15) que el complemento carga sin ella; para la consola, cargarla de la instalación de Inventor del cliente. **Hecho (E-088)**: probado con los cuatro botones y con la consola del paquete | Desarrollo | Antes del piloto |
 | P3 | Nombre comercial: manifiesto, botones, textos e informes sin «TFG» ni «Autodesk» como marca; comprobar que el nombre está libre (OEPM, EUIPO) | Autor y desarrollo | Antes del piloto |
 | P4 | Instalación sin pasos manuales: instalador empaquetado (MSI o el formato de la tienda) que incluya Python (la distribución embebible de python.org se puede redistribuir) o los informes hechos en C#. **Python incluido: hecho (E-087)**; el paquete lleva Python 3.14 en `python/runtime` y el instalador lo usa. Falta el instalador empaquetado (hoy, un script de PowerShell) | Desarrollo | Antes de vender sin el autor delante |
 | P5 | Licencia de uso del software (qué puede hacer el cliente, sin ceder la propiedad) y activación o periodo de prueba | Autor (con el asesor) y desarrollo | Antes de la primera venta |

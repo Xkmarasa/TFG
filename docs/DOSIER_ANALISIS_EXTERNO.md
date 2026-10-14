@@ -170,7 +170,7 @@ Familias de piezas soportadas: **ejes escalonados, casquillos, bridas y discos, 
 | Código de 3DDescomposer | Del autor según él; parte llevaba criterios medidos en planos de la empresa con la que se hizo. Solo se usa en la investigación del TFG; se eliminó del repositorio lo que no se usaba. Su procedencia está documentada, no se oculta | **Confirmación escrita de titularidad** (no hecho por encargo ni bajo contrato) y revisión por un asesor |
 | Asistente de IA | Código y documentación escritos con Claude | Revisar con el asesor los términos sobre titularidad de lo generado y lo que pida la UPV |
 | Licencia de Inventor | Educativa (solo TFG) | Licencia comercial para desarrollar y hacer demostraciones; el cliente usa la suya |
-| Archivos de Autodesk | El paquete incluye hoy `Autodesk.Inventor.Interop.dll` | Quitarlo si el complemento carga sin él |
+| Archivos de Autodesk | Resuelto (E-088): el paquete no incluye ningún archivo de Autodesk; el complemento usa la interop de la instalación de Inventor | — |
 | Datos de terceros | Solo evaluación del TFG; fuera del producto y de las demostraciones | — |
 | Modelos de aprendizaje | Entrenados solo con piezas propias (sintéticas, genéricas, chapas) | — |
 | Dependencias | Permisivas (BSD, MIT, Apache). PyMuPDF (AGPL) solo en scripts de investigación | — |

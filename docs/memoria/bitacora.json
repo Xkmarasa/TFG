@@ -5110,6 +5110,14 @@
           "resultado": "Salidas idénticas byte a byte."
         },
         {
+          "prueba": "dist/producto recompilado con Inventor cerrado (lleva E-086 y el Python incluido; el complemento instalado apunta a él) y los cuatro botones ejecutados desde la API en modo silencioso, con la configuración del paquete apuntando a una carpeta de 10 placas propias.",
+          "resultado": "«Generar plano» (EJE-S-0001): ok en 29 s, con el informe de justificación. «Revisar plano»: revisado en 1 s, con su informe. «Revisar carpeta»: 10 informes e índice en 3 s. «Aprender estilo»: perfil y confianza en 2 s. Todos los informes los hace el Python incluido."
+        },
+        {
+          "prueba": "aprender_perfil.py con las evidencias de esas 10 placas, con el intérprete incluido y con el del repositorio.",
+          "resultado": "Perfil y confianza idénticos byte a byte; el del botón solo cambia el nombre del perfil (el de la carpeta)."
+        },
+        {
           "prueba": "Pruebas.",
           "resultado": "Python 69."
         }
@@ -5121,6 +5129,53 @@
         "docs/producto/GUIA_DE_USO.md",
         "docs/AUDITORIA_PROPIEDAD.md",
         "https://www.python.org/downloads/release/python-3148/"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-088",
+      "fecha": "2026-10-14",
+      "titulo": "El paquete del producto sin archivos de Autodesk: la interop la aporta la instalación de Inventor (P2)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Para vender el complemento no se puede distribuir ningún archivo de Autodesk (docs/PLAN_COMERCIAL.md, «Vender un complemento de Inventor»). dist/producto llevaba Autodesk.Inventor.Interop.dll porque la referencia del proyecto SyntheticGen la copiaba al compilar (tarea P2). Faltaba saber si el complemento carga sin ella (tarea A15).",
+      "pasos": [
+        "Prueba con el producto instalado: Autodesk.Inventor.Interop.dll renombrada en dist/producto, Inventor abierto y los cuatro botones ejecutados desde la API en modo silencioso. El complemento se activa y los cuatro botones funcionan con la interop que carga Inventor.",
+        "SyntheticGen.csproj: en la compilación del producto, la referencia a la interop no se copia (Private=false), como ya hacía el complemento.",
+        "InteropInventor.cs: si la consola no tiene la interop al lado, la carga de la instalación de Inventor: la carpeta del ejecutable que registra Inventor.Application en el registro COM y, si no se puede leer, la de Inventor 2027. Se registra como inicializador del módulo, antes de que se use ningún tipo de Inventor.",
+        "Construir-Producto.ps1: borra las copias de la interop de compilaciones anteriores y falla si en el paquete entra cualquier Autodesk.*.dll.",
+        "Auditoría de propiedad, plan comercial (P2), dosier, LEEME del complemento, memoria (capítulo 5) y ESTADO (A15 queda en el uso a mano con diálogos)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Buscar la interop desde el registro COM de Inventor.Application en lugar de fijar la ruta.",
+          "justificacion": "Es la instalación con la que la consola va a hablar, y sirve para otra versión o carpeta de instalación (tarea P6) sin cambiar el código."
+        },
+        {
+          "decision": "La compilación de investigación sigue copiando la interop.",
+          "justificacion": "Las herramientas del TFG se ejecutan desde su carpeta de compilación y no se distribuyen."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Complemento instalado sin la interop en el paquete: los cuatro botones en modo silencioso (antes del cambio, con la DLL renombrada; después, con el paquete recompilado sin ella).",
+          "resultado": "Complemento activado; «Generar plano» ok, «Revisar plano», «Revisar carpeta» (10 planos) y «Aprender estilo» correctos, con los informes del Python incluido."
+        },
+        {
+          "prueba": "Consola del paquete sin la interop al lado: lote de una pieza (EJE-S-0002) en modo producto.",
+          "resultado": "ok, 19/19 cotas autovalidadas: la interop se carga de la instalación de Inventor."
+        },
+        {
+          "prueba": "Compilación de investigación y pruebas.",
+          "resultado": "Compila sin advertencias y conserva la interop en su carpeta; C# 36/36."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/InteropInventor.cs",
+        "cad/tools/SyntheticGen/SyntheticGen.csproj",
+        "cad/tools/Construir-Producto.ps1",
+        "docs/AUDITORIA_PROPIEDAD.md",
+        "docs/PLAN_COMERCIAL.md"
       ],
       "imagenes": []
     }

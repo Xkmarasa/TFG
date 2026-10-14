@@ -31,7 +31,7 @@ El complemento que se entrega se compila solo con código propio:
 powershell -ExecutionPolicy Bypass -File cad\tools\Construir-Producto.ps1
 ```
 
-Deja en `dist\producto` el complemento, la parte Python del producto (`python\`: informe de justificación y aprendizaje del estilo) y la configuración y el manifiesto `.addin` ya apuntando a ellos. Falla si alguna biblioteca de 3DDescomposer entra en el complemento o si el paquete Python lleva algo de la investigación. En ese modo el complemento coloca las cotas sin el optimizador reutilizado y las comprueba con el control propio.
+Deja en `dist\producto` el complemento, la parte Python del producto (`python\`: informe de justificación y aprendizaje del estilo) y la configuración y el manifiesto `.addin` ya apuntando a ellos. Falla si alguna biblioteca de 3DDescomposer o de Autodesk entra en el complemento o si el paquete Python lleva algo de la investigación. La interop de Inventor no se distribuye (E-088): el complemento usa la que carga Inventor, y `SyntheticGen.exe` la busca en la instalación de Inventor (`InteropInventor.cs`). En ese modo el complemento coloca las cotas sin el optimizador reutilizado y las comprueba con el control propio.
 
 El paquete es trasladable (E-083): la carpeta `dist\producto` lleva el instalador y la guía de uso para el cliente (`GUIA_DE_USO.md`) y se puede copiar a cualquier sitio. Para instalarlo, con Inventor cerrado, desde esa carpeta:
 
