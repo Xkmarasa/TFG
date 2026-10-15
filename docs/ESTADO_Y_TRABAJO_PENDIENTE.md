@@ -150,9 +150,8 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 6. Punto de reanudación
 
-**Última sesión:** 2026-10-15. Adoptados **E-091** (símbolos con directriz) y **E-092** (etiquetas de corte medidas). El control con las zonas nuevas es el instrumento a partir de ahora; sus cifras no se comparan con las de antes.
+**Última sesión:** 2026-10-15. Adoptados **E-091** (símbolos con directriz) y **E-092** (etiquetas de corte medidas). El control con las zonas nuevas es el instrumento a partir de ahora; sus cifras no se comparan con las de antes. `dist/producto` está recompilado con los dos, y los cuatro botones pasan `Probar-Producto.ps1` (2026-10-15).
 
-1. **Producto:** recompilado e instalado con E-091 y E-092 si así lo dice el último commit; si no, recompilarlo con Inventor cerrado y pasar `cad/tools/Probar-Producto.ps1`.
-2. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-3. Colocación (§3, punto 3): E-093, las etiquetas de vista como obstáculo; E-094, la prolongación de las auxiliares. La referencia de las 280 piezas para el próximo A/B es `output/ab/e092c`, ya generada con E-092.
-4. Seguir el orden de §3: instalador empaquetado (P4), activación (P5)…
+1. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
+2. Colocación (§3, punto 3): E-093, las etiquetas de vista como obstáculo; E-094, la prolongación de las auxiliares. La referencia de las 280 piezas para el próximo A/B es `output/ab/e092c`, ya generada con E-092.
+3. Seguir el orden de §3: instalador empaquetado (P4), activación (P5)…
