@@ -91,50 +91,58 @@ public static class Pipeline
     static Caja CajaSimbolo(Point2d q) => new(q.X - 0.1, q.X + 1.6, q.Y - 0.1, q.Y + 0.7);
 
     /// <summary>
-    /// Símbolos de rugosidad que, tras colocar las cotas, quedan atravesados por una línea de cota (E-090): la reparación
-    /// solo mueve cotas, así que el símbolo se rehace en otro punto de la MISMA arista, el más cercano al original donde no
-    /// lo toque ninguna línea ni texto de cota ni otra anotación. Solo los símbolos apoyados en la superficie (sin
-    /// directriz); si ningún punto queda libre, vuelve a su sitio. Devuelve cuántos se han movido.
+    /// Símbolos de rugosidad que, tras colocar las cotas, quedan atravesados por una línea de cota (E-090, E-091): la
+    /// reparación solo mueve cotas, así que el símbolo se rehace en el punto libre más cercano donde no lo toque ninguna línea
+    /// ni texto de cota ni otra anotación. El apoyado en la superficie se mueve por su MISMA arista (la indicación vale para
+    /// toda la superficie); el que lleva directriz mueve su texto alrededor de donde estaba, sin pisar ninguna vista, y la
+    /// directriz sigue llegando al mismo punto. Si ningún punto queda libre, vuelve a su sitio. Devuelve cuántos se mueven.
     /// </summary>
     static int RecolocarSimbolos(DrawingKit k, Medidor medidor, Action<string> log)
     {
         var movidos = 0;
+        var vistas = Obstaculos(k.Sheet).Where(o => o.Tramos.Count > 0).ToList();
         for (var i = 0; i < k.Simbolos.Count; i++)
         {
             var s = k.Simbolos[i];
-            if (!s.SobreSuperficie || !s.Arista.IsHorizontal()) continue;
+            if (s.SobreSuperficie && !s.Arista.IsHorizontal()) continue;
             Point2d q0; try { q0 = s.Simbolo.Position; } catch { continue; }
-            if (!medidor.Ocupada(CajaSimbolo(q0))) continue;
+            // Solo si lo atraviesa una línea de cota (el error que cuenta el control): si solo lo roza un texto, la caja aproximada
+            // del símbolo no basta para saber si moverlo lo mejora (en CAS-S-0015 lo llevaba sobre la etiqueta «A-A»).
+            if (!medidor.LineaSobre(CajaSimbolo(q0))) continue;
             var otras = CajasAnotacion(k.Sheet).Where(c => !c.Equals(CajaSimbolo(q0))).ToList();
-            bool Libre(Caja c) => !medidor.Ocupada(c) && !otras.Any(o => o.Toca(c));
-            var cands = new List<double>();
-            for (var x = s.Arista.MinX + 0.3; x <= s.Arista.MaxX - 1.9; x += 0.2) cands.Add(x);
+            bool Libre(Caja c) => !medidor.Ocupada(c) && !otras.Any(o => o.Toca(c)) && (s.SobreSuperficie || !vistas.Any(o => o.Pisa(c)));
+            var cands = new List<(double X, double Y)>();
+            if (s.SobreSuperficie)
+                for (var x = s.Arista.MinX + 0.3; x <= s.Arista.MaxX - 1.9; x += 0.2) cands.Add((x, s.Ty));
+            else
+                for (var dx = -2.0; dx <= 2.0 + 1e-9; dx += 0.4)
+                    for (var dy = -0.8; dy <= 0.8 + 1e-9; dy += 0.4) cands.Add((s.Tx + dx, s.Ty + dy));
+            double Dist((double X, double Y) c) => Math.Sqrt((c.X - s.Tx) * (c.X - s.Tx) + (c.Y - s.Ty) * (c.Y - s.Ty));
             var probadas = 0;
-            foreach (var tx in cands.Where(x => Math.Abs(x - s.Tx) > 0.1).OrderBy(x => Math.Abs(x - s.Tx)))
+            foreach (var c in cands.Where(c => Dist(c) > 0.1).OrderBy(Dist))
             {
-                if (!Libre(CajaSimbolo(q0).Mover(tx - s.Tx, 0))) continue;          // predicción
+                if (!Libre(CajaSimbolo(q0).Mover(c.X - s.Tx, c.Y - s.Ty))) continue;   // predicción
                 if (++probadas > 6) break;
-                if (Rehacer(tx) is { } nuevo && Libre(CajaSimbolo(nuevo.Simbolo.Position)))   // medida real
+                if (Rehacer(c.X, c.Y) is { } nuevo && Libre(CajaSimbolo(nuevo.Simbolo.Position)))   // medida real
                 {
-                    k.Simbolos[i] = s with { Simbolo = nuevo.Simbolo, Tx = tx };
                     var r = k.Records.FindIndex(x => x.Id == s.Id);
-                    if (r >= 0) k.Records[r] = k.Records[r] with { TextoX = tx };
-                    log($"    símbolo {s.Id} movido {Math.Round(Mm(tx - s.Tx))} mm por su arista: lo atravesaba una línea de cota");
+                    if (r >= 0) k.Records[r] = k.Records[r] with { TextoX = c.X, TextoY = s.SobreSuperficie ? nuevo.My : c.Y };
+                    log($"    símbolo {s.Id} movido {Math.Round(Mm(Dist(c)))} mm{(s.SobreSuperficie ? " por su arista" : "")}: lo atravesaba una línea de cota");
                     movidos++;
                     goto siguiente;
                 }
             }
-            Rehacer(s.Tx);   // sin hueco: a su sitio
-            log($"    símbolo {s.Id}: lo atraviesa una línea de cota y no hay hueco libre en su arista");
+            Rehacer(s.Tx, s.Ty);   // sin hueco: a su sitio
+            log($"    símbolo {s.Id}: lo atraviesa una línea de cota y no hay hueco libre cerca");
             siguiente:;
 
-            (SurfaceTextureSymbol Simbolo, double My)? Rehacer(double tx)
+            (SurfaceTextureSymbol Simbolo, double My)? Rehacer(double tx, double ty)
             {
                 try
                 {
                     try { k.Simbolos[i].Simbolo.Delete(); } catch { }
-                    var n = k.CrearRugosidad(s.Arista, tx, s.Ty, s.Texto, true);
-                    k.Simbolos[i] = s with { Simbolo = n.Simbolo, Tx = tx };
+                    var n = k.CrearRugosidad(s.Arista, tx, ty, s.Texto, s.SobreSuperficie);
+                    k.Simbolos[i] = s with { Simbolo = n.Simbolo, Tx = tx, Ty = ty };
                     try { k.Sheet.Update(); } catch { }
                     return n;
                 }
@@ -187,7 +195,7 @@ public static class Pipeline
         var cruces = 0;
         if (res == null && medidor.ParesQueSeCruzan().Count > 0)
             cruces = medidor.ResolverCruces(k.App, k.Sheet, series, log, d => regs.First(r => r.Dim == d).Id);
-        // Símbolos de rugosidad atravesados por una línea de cota: se mueven por su arista (E-090). Solo con la colocación
+        // Símbolos de rugosidad atravesados por una línea de cota: se mueven a un punto libre (E-090, E-091). Solo con la colocación
         // propia: la del optimizador reutilizado reproduce v1.0.
         var simbolos = res == null ? RecolocarSimbolos(k, medidor, log) : 0;
         if (simbolos > 0)

@@ -5264,6 +5264,55 @@
         "experiments/colocacion/AB_simbolos_atravesados.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-091",
+      "fecha": "2026-10-15",
+      "titulo": "Símbolos de rugosidad con directriz atravesados por una línea de cota: se mueve su texto",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Tras E-090 quedaban 12 errores del control en los 280 planos. Con SG_DEBUG (el control dice qué caja toca cada línea) se vio de dónde venía cada uno. En 3 bridas, las auxiliares de las cotas de espesor, que Inventor dibuja solapadas con la cara del corte, atravesaban el «Ra 1,6» del agujero H7, un símbolo con directriz que E-090 no movía.",
+      "pasos": [
+        "Pipeline.RecolocarSimbolos trata también los símbolos con directriz: prueba posiciones del texto alrededor de la original (±2 cm en x y ±0,8 cm en y, de 4 en 4 mm y de la más cercana a la más lejana), descarta las que tocan cotas, otras anotaciones o una vista, rehace el símbolo y comprueba su posición real. La directriz sigue llegando al mismo punto.",
+        "Primer A/B completo con las mismas semillas y revisión a ojo de los planos que cambian.",
+        "Corrección (E-091b): el símbolo solo se mueve si lo atraviesa una LÍNEA de cota (Medidor.LineaSobre); antes bastaba con que lo rozara un texto.",
+        "Segundo A/B completo (experiments/colocacion/AB_simbolos_con_directriz.md)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Mover el símbolo solo cuando lo atraviesa una línea de cota.",
+          "justificacion": "Es el error que cuenta el control. Cuando solo lo roza un texto, la caja aproximada del símbolo (la API no la da) no basta para saber si moverlo lo mejora."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "La primera versión dio 3 mejor y 0 peor según el control, pero movió el símbolo en dos casquillos sin cambiar su puntuación. En CAS-S-0015 empeoraba: el triángulo quedaba sobre la etiqueta de la vista «A-A», que no está entre los obstáculos.",
+          "solucion": "Disparador limitado a las líneas de cota (E-091b). La etiqueta de vista queda como trabajo pendiente: la API da su caja (DrawingView.Label.RangeBox)."
+        },
+        {
+          "problema": "La cola de evaluación lanzada desde PowerShell no hizo nada: allí «bash» es el de WSL, sin cygpath, y SyntheticGen recibió rutas vacías.",
+          "solucion": "Los scripts del A/B ya no dependen de cygpath, y el LEEME indica cómo lanzarlos con el bash de Git."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "A/B de 280 planos en modo producto, mismas semillas y mismo control propio (E-091b frente a E-090).",
+          "resultado": "3 mejor (BRI-S-0009, 0011 y 0050 pasan a 100), 277 igual con todo en la misma posición, 0 peor. Bridas: 98,6 → 99,6, errores 5 → 0. Total: 99,3 → 99,5, errores 12 → 7."
+        },
+        {
+          "prueba": "Revisión a ojo de los planos que cambian (BRI-S-0011; en la primera versión, CAS-S-0003 y CAS-S-0015).",
+          "resultado": "Las bridas se leen bien. Los casquillos justificaron la corrección del disparador."
+        },
+        {
+          "prueba": "Pruebas.",
+          "resultado": "C# 36/36."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Pipeline.cs",
+        "cad/tools/SyntheticGen/Medidor.cs",
+        "experiments/colocacion/AB_simbolos_con_directriz.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
@@ -5272,7 +5321,7 @@
     "Autor: evaluación por un profesional de 10 planos reales con la hoja de validación del revisor (E-085) y evaluación ciega con 2–3 evaluadores (docs/CONTACTO_EVALUADORES.md); medida de tiempos (docs/PROTOCOLO_MEDIDA_TIEMPO.md).",
     "Autor: ejercicios corregidos de Expresión Gráfica u Oficina Técnica, entrevistas a oficinas técnicas, empresa para un piloto, acotar a mano eje_001 (R6, EJE-R-001), contrastar las reglas con las normas UNE y revisar una muestra de planos generados.",
     "Autor, para vender: usar el producto instalado a mano, con sus diálogos (A15; la prueba automática ya pasa), titularidad y revisión legal (A14), licencia comercial de Inventor (P1) y nombre comercial (P3).",
-    "Desarrollo: E-091 (símbolos de rugosidad con directriz atravesados) y E-092 (zonas de las etiquetas de corte medidas en los PDF) están en prueba como parches en experiments/pendiente; falta su A/B completo con las mismas semillas.",
+    "Desarrollo: E-092 (zonas de las etiquetas de corte medidas en los PDF) en prueba como parche en experiments/pendiente; su evaluación (instrumento, revisor con defectos inyectados y generación) está en marcha.",
     "Desarrollo: preparar la venta (P4 instalador empaquetado, P5 licencia de uso y activación, P6 varias versiones de Inventor; P2 y el Python incluido ya están hechos, E-087 y E-088); lado de las series desde el perfil (V3); cruces que quedan en algunos ejes; V5 y modo chapa tras el tutor; ampliaciones de los lectores (V4) y del reconocimiento de elementos (V9).",
     "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6)."
   ]

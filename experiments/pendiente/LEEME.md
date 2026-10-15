@@ -1,6 +1,6 @@
 # Cambios pendientes de validar
 
-Cambios que no están en el código hasta pasar su prueba (CLAUDE.md: cambios en el generador, con A/B con las mismas semillas y el mismo control). Para aplicar uno: `git apply experiments/pendiente/<parche>.patch`. Los dos de abajo se aplican sobre `HEAD`, solos o juntos (E-091 y luego E-092).
+Cambios que no están en el código hasta pasar su prueba (CLAUDE.md: cambios en el generador, con A/B con las mismas semillas y el mismo control). Para aplicar uno: `git apply experiments/pendiente/<parche>.patch`. El de abajo se aplica sobre `HEAD` (que ya lleva E-091).
 
 Herramientas (`herramientas/`):
 
@@ -19,31 +19,6 @@ Referencia guardada (fuera de git): `output/ab/base_e090`, las 280 piezas genera
   - Relanzada el 2026-10-15 a las 18:05.
 - `output/ab/e091` es el primer A/B de E-091, el de antes de la corrección; sirve solo de consulta.
 - Si se recompila desde los parches, aplicar E-091 y E-092 en ese orden y copiar las compilaciones como arriba.
-
-## E-091: símbolos de rugosidad con directriz atravesados (`E-091_simbolos_con_directriz.patch`)
-
-**Problema.** En 3 bridas (BRI-S-0009, 0011 y 0050) las auxiliares de las cotas de espesor, que Inventor dibuja solapadas con la cara del corte, atraviesan el «Ra 1,6» del agujero H7. El símbolo está montado sobre esa cara. E-090 solo mueve los símbolos apoyados en la superficie.
-
-**Cambio.** `Pipeline.RecolocarSimbolos` también trata los símbolos con directriz:
-- prueba posiciones del texto alrededor de la original (±2 cm en x, ±0,8 cm en y, de la más cercana a la más lejana);
-- descarta las que tocan cotas, otras anotaciones o una vista;
-- la directriz sigue llegando al mismo punto.
-
-**Primer A/B completo (2026-10-15)**, con la versión que movía el símbolo también cuando solo lo rozaba el texto de una cota:
-- 3 mejor (las tres bridas, de 80–90 a 100), 277 igual, 0 peor; control medio de 99,3 a 99,5 y errores de 12 a 7.
-- Pero en dos casquillos el símbolo se movió sin cambiar la puntuación, y revisados a ojo:
-  - **CAS-S-0003** mejora poco: el «Ra 0,8» sale de encima de la tolerancia del Ø H7, pero queda pegado a su paréntesis;
-  - **CAS-S-0015 empeora:** el triángulo queda sobre la etiqueta de la vista «A-A».
-- El control no ve ninguna de las dos cosas: la caja del símbolo es aproximada (la API no la da), y las etiquetas de vista no están entre los obstáculos.
-
-**Corrección (E-091b).** El símbolo solo se mueve si lo atraviesa una LÍNEA de cota (`Medidor.LineaSobre`), que es el error que cuenta el control. Para elegir el sitio nuevo se sigue exigiendo que no lo toque ninguna línea ni texto. El A/B de E-091b es el paso 1 de `output/ab/cola_e092.sh`; se paró el 2026-10-15 a las 12:25, por el límite de uso, con solo 9 ejes generados. Hay que relanzar la cola entera.
-
-**Falta.**
-1. Comparar `output/ab/e091b` con `output/ab/base_e090` (`comparar_ab.py`). Deben cambiar solo las tres bridas.
-2. Mirarlas en el PDF.
-3. Si ningún plano empeora: adoptarlo, con su entrada en la bitácora y los capítulos 5, 6 y 8.
-
-**Siguiente (E-093, idea):** la API sí da la caja de la etiqueta de vista («A-A», `DrawingView.Label.RangeBox`). Añadirla a los obstáculos y a las anotaciones del `Medidor` haría ver el caso de CAS-S-0015. En ese plano, el triángulo del símbolo ya tocaba la etiqueta antes de E-091.
 
 ## E-092: zonas de las etiquetas de corte medidas (`E-092_etiquetas_de_corte.patch`)
 
@@ -71,3 +46,4 @@ Referencia guardada (fuera de git): `output/ab/base_e090`, las 280 piezas genera
 - **E-085, hoja de validación del revisor con planos reales:** adoptada el 2026-10-14 (`src/drawing_ai/revision/validacion.py`, `scripts/revision/validar_revisor.py`).
 - **E-086, segunda pasada de la reparación:** adoptada el 2026-10-14 tras el A/B de 280 planos en modo producto (2 mejor, 278 igual, 0 peor; `experiments/colocacion/AB_reparacion_segunda_pasada.md`).
 - **E-090, símbolos apoyados en la superficie atravesados:** adoptado el 2026-10-14 (5 mejor, 275 igual, 0 peor; `experiments/colocacion/AB_simbolos_atravesados.md`).
+- **E-091, símbolos con directriz atravesados:** adoptado el 2026-10-15 (3 mejor, 277 igual, 0 peor; `experiments/colocacion/AB_simbolos_con_directriz.md`). Su primera versión movía también el símbolo rozado por un texto y empeoraba CAS-S-0015 (sobre la etiqueta «A-A»); idea para después (E-093): las etiquetas de vista como obstáculo, porque la API da su caja (`DrawingView.Label.RangeBox`).

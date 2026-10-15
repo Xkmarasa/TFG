@@ -347,6 +347,14 @@ public sealed class Medidor
             .Select(a => $"caja [{a.X0:0.00}, {a.X1:0.00}] × [{a.Y0:0.00}, {a.Y1:0.00}]; líneas: " +
                          string.Join(" ", _lineas[d].Where(s => Geometria.Toca(s, a.Ampliar(-Holgura))).Select(s => $"({s.X1:0.00},{s.Y1:0.00})-({s.X2:0.00},{s.Y2:0.00})")));
 
+    /// <summary>¿Pasa alguna línea de cota por la caja? Es el error que cuenta el control (E-091).</summary>
+    public bool LineaSobre(in Caja c)
+    {
+        foreach (var d in _dims)
+            if (_lineas.TryGetValue(d, out var segs) && Toca(segs, c)) return true;
+        return false;
+    }
+
     /// <summary>¿Pasa alguna línea de cota por la caja, o la toca el texto de alguna cota? Para colocar un símbolo (E-090).</summary>
     public bool Ocupada(in Caja c)
     {
