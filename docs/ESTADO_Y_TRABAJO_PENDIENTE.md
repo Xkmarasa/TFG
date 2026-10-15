@@ -86,7 +86,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); instalador empaquetado (P4; Python ya va incluido, E-087); licencia de uso y activación (P5); varias versiones de Inventor (P6).
 2. **V3:** el lado de las series en bridas, casquillos y escuadras desde el perfil (hoy lo fija la composición de cada familia).
 3. **Colocación y control** (`experiments/pendiente/LEEME.md`):
-   - **E-091**, símbolos con directriz atravesados: en prueba; A/B parcial de 126 de 280 planos, con 3 bridas mejor y 0 peor. Falta el A/B completo.
+   - **E-091**, símbolos con directriz atravesados: en prueba. El primer A/B completo dio 3 mejor y 0 peor, pero CAS-S-0015 empeoraba a ojo. Está corregido (E-091b) y falta repetir el A/B.
    - **E-092**, zonas de las etiquetas de corte medidas en los PDF: el control actual da 3 falsas alarmas en placas y no ve 3 textos de ejes encima de una etiqueta. Es un cambio del instrumento que también usa el revisor, así que se evalúa en dos partes: el instrumento y la generación.
    - Después: EJE-S-0047, el Ø sobre la vista de EJE-S-0031, las notas atravesadas (PLG-S-0011) y los cruces que quedan en algunos ejes.
 4. **V5 y modo chapa** (tras las dudas 4, 5 y 19 del tutor): Ø de conos, entrecaras, chaveteros interiores, patrón cuadrado, rosca por designación; placas simétricas desde el eje de simetría.
@@ -145,19 +145,22 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 6. Punto de reanudación
 
-**Última sesión:** 2026-10-14, cerrada por el autor a las 18:20. Todo está subido.
+**Última sesión:** 2026-10-15, parada a las 12:25 por el límite de uso. Todo está subido; el código está en `HEAD`, sin cambios.
 
-- **Hecho:**
-  - limpieza de la documentación;
+- **Hecho el 2026-10-14:**
   - E-086, segunda pasada de la reparación;
-  - E-087, Python incluido en el paquete;
-  - E-088, el paquete ya no lleva la DLL de Autodesk;
-  - prueba automática del producto instalado (`cad/tools/Probar-Producto.ps1`);
+  - E-087, Python incluido;
+  - E-088, sin la DLL de Autodesk;
   - E-089, DWG: se piden IDW;
-  - E-090, símbolos apoyados en la superficie atravesados: control 99,3.
-- `dist/producto` está recompilado con todo, y sus cuatro botones funcionan con el Python incluido y sin la DLL.
-- **En prueba**, como parches en `experiments/pendiente` y no en el código: E-091 y E-092. El A/B de E-091 se paró a mitad.
+  - E-090, símbolos apoyados en la superficie: control 99,3.
+  - El producto instalado está probado (`cad/tools/Probar-Producto.ps1`).
+- **2026-10-15:**
+  - **E-091:** el primer A/B completo dio 3 bridas mejor y 0 peor según el control, pero a ojo CAS-S-0015 empeora. Se ha corregido el disparador (E-091b: solo si lo atraviesa una línea de cota).
+  - La evaluación de **E-091b y E-092** está preparada, pero no se llegó a ejecutar.
 
-1. **Terminar E-091 y E-092** (`experiments/pendiente/LEEME.md`): la referencia «antes» ya está generada en `output/ab/base_e090`. Cada A/B tarda 35–50 minutos con Inventor libre (`herramientas/ab.sh`).
-2. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-3. Seguir el orden de §3: instalador empaquetado (P4), activación (P5)…
+1. **Relanzar la cola de evaluación** (`experiments/pendiente/LEEME.md`, «Para seguir»): Inventor abierto y libre, unas 3 h 40 min. Después:
+   - comparar `output/ab/e091b` con `output/ab/base_e090` y adoptar E-091 si solo cambian las bridas;
+   - evaluar E-092: el instrumento, el revisor con defectos inyectados y la generación, como dice el LEEME.
+2. E-093 (idea): las etiquetas de vista («A-A») como obstáculo, porque la API da su caja.
+3. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
+4. Seguir el orden de §3: instalador empaquetado (P4), activación (P5)…

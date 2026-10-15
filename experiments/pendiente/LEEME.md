@@ -11,6 +11,12 @@ Herramientas (`herramientas/`):
 
 Referencia guardada (fuera de git): `output/ab/base_e090`, las 280 piezas generadas con el código de `HEAD` (E-090). Sirve como «antes» de los dos A/B sin regenerarlo.
 
+**Para seguir (fuera de git, en `output/ab`):**
+- Compilaciones ya hechas: `bin_head` (HEAD), `bin_e091b` (HEAD + E-091) y `bin_e092b` (HEAD + E-091 + E-092).
+- Cola completa, unas 3 h 40 min con Inventor libre: `bash output/ab/cola_e092.sh > output/ab/cola_e092.log 2>&1`, desde la raíz del repositorio. Antes, borrar `output/ab/e091b` (parcial).
+- `output/ab/e091` es el primer A/B de E-091, el de antes de la corrección; sirve solo de consulta.
+- Si se recompila desde los parches, aplicar E-091 y E-092 en ese orden y copiar las compilaciones como arriba.
+
 ## E-091: símbolos de rugosidad con directriz atravesados (`E-091_simbolos_con_directriz.patch`)
 
 **Problema.** En 3 bridas (BRI-S-0009, 0011 y 0050) las auxiliares de las cotas de espesor, que Inventor dibuja solapadas con la cara del corte, atraviesan el «Ra 1,6» del agujero H7. El símbolo está montado sobre esa cara. E-090 solo mueve los símbolos apoyados en la superficie.
@@ -20,16 +26,21 @@ Referencia guardada (fuera de git): `output/ab/base_e090`, las 280 piezas genera
 - descarta las que tocan cotas, otras anotaciones o una vista;
 - la directriz sigue llegando al mismo punto.
 
-**Resultado parcial** (A/B parado el 2026-10-14 a mitad, con 126 de 280 planos):
-- 3 mejor (las tres bridas, de 80–90 a 100), 123 igual, 0 peor;
-- bridas: errores de 5 a 0.
+**Primer A/B completo (2026-10-15)**, con la versión que movía el símbolo también cuando solo lo rozaba el texto de una cota:
+- 3 mejor (las tres bridas, de 80–90 a 100), 277 igual, 0 peor; control medio de 99,3 a 99,5 y errores de 12 a 7.
+- Pero en dos casquillos el símbolo se movió sin cambiar la puntuación, y revisados a ojo:
+  - **CAS-S-0003** mejora poco: el «Ra 0,8» sale de encima de la tolerancia del Ø H7, pero queda pegado a su paréntesis;
+  - **CAS-S-0015 empeora:** el triángulo queda sobre la etiqueta de la vista «A-A».
+- El control no ve ninguna de las dos cosas: la caja del símbolo es aproximada (la API no la da), y las etiquetas de vista no están entre los obstáculos.
 
-Ojo: en 2 casquillos (p. ej. CAS-S-0003) se movió el símbolo sin cambiar la puntuación, porque el paso lo mueve también cuando lo toca el texto de una cota, aunque el control no lo cuente como error. Hay que mirarlos en el PDF.
+**Corrección (E-091b).** El símbolo solo se mueve si lo atraviesa una LÍNEA de cota (`Medidor.LineaSobre`), que es el error que cuenta el control. Para elegir el sitio nuevo se sigue exigiendo que no lo toque ninguna línea ni texto. El A/B de E-091b es el paso 1 de `output/ab/cola_e092.sh`; se paró el 2026-10-15 a las 12:25, por el límite de uso, con solo 9 ejes generados. Hay que relanzar la cola entera.
 
 **Falta.**
-1. El A/B completo frente a `output/ab/base_e090`.
-2. Revisar a ojo los casquillos que cambian.
+1. Comparar `output/ab/e091b` con `output/ab/base_e090` (`comparar_ab.py`). Deben cambiar solo las tres bridas.
+2. Mirarlas en el PDF.
 3. Si ningún plano empeora: adoptarlo, con su entrada en la bitácora y los capítulos 5, 6 y 8.
+
+**Siguiente (E-093, idea):** la API sí da la caja de la etiqueta de vista («A-A», `DrawingView.Label.RangeBox`). Añadirla a los obstáculos y a las anotaciones del `Medidor` haría ver el caso de CAS-S-0015. En ese plano, el triángulo del símbolo ya tocaba la etiqueta antes de E-091.
 
 ## E-092: zonas de las etiquetas de corte medidas (`E-092_etiquetas_de_corte.patch`)
 
@@ -43,10 +54,10 @@ Ojo: en 2 casquillos (p. ej. CAS-S-0003) se movió el símbolo sin cambiar la pu
 
 **Cambio.**
 - `Planos.Geometria.EtiquetaCorte.Cajas` pone esas zonas, más una caja pequeña para la flecha, del lado de la vista en corte; si el lado no está claro, en los dos.
-- `Pipeline.EtiquetasDeCorte` la usa con el centro de la vista en corte hija.
+- `Pipeline.EtiquetasDeCorte` la usa con el centro de la vista en corte hija. Mejora posible: emparejar cada línea con su corte por `SectionDrawingView.SectionLineSketch`, en vez de tomar el primer corte de la vista padre.
 - Prueba nueva en `SyntheticGen.Tests` con las etiquetas medidas de PLA-S-0059 y BRI-S-0009 (37/37).
 
-**Falta.** Es un cambio del instrumento de medida, y el revisor lo usa también con planos de clientes:
+**Evaluación preparada** (`output/ab/cola_e092.sh`, pasos 2 a 4, con E-091b debajo; parada antes de empezar). **Falta.** Es un cambio del instrumento de medida, y el revisor lo usa también con planos de clientes:
 1. **El instrumento:** revisar `output/ab/base_e090` con `--revisar`, con el control de `HEAD` y con el del parche (`comparar_revisiones.py`). Comprobar con `verdad_etiquetas.py` que desaparecen las 3 falsas alarmas y aparecen los 3 ejes.
 2. **La generación:** A/B de las 280 piezas, midiendo los dos lotes con el control NUEVO (`--revisar` + `comparar_revisiones.py`). Comprobar con `verdad_etiquetas.py` que ninguna etiqueta queda con un texto encima.
 3. Con el revisor: volver a pasar la evaluación de defectos inyectados (E-078) para confirmar que no aparecen falsas alarmas.

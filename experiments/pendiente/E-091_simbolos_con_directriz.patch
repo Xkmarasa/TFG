@@ -1,8 +1,8 @@
 diff --git a/cad/tools/SyntheticGen/Pipeline.cs b/cad/tools/SyntheticGen/Pipeline.cs
-index 81c94cb..1bb7c0a 100644
+index 81c94cb..484b6ec 100644
 --- a/cad/tools/SyntheticGen/Pipeline.cs
 +++ b/cad/tools/SyntheticGen/Pipeline.cs
-@@ -91,50 +96,56 @@ public static class Pipeline
+@@ -91,50 +96,58 @@ public static class Pipeline
      static Caja CajaSimbolo(Point2d q) => new(q.X - 0.1, q.X + 1.6, q.Y - 0.1, q.Y + 0.7);
  
      /// <summary>
@@ -26,7 +26,10 @@ index 81c94cb..1bb7c0a 100644
 -            if (!s.SobreSuperficie || !s.Arista.IsHorizontal()) continue;
 +            if (s.SobreSuperficie && !s.Arista.IsHorizontal()) continue;
              Point2d q0; try { q0 = s.Simbolo.Position; } catch { continue; }
-             if (!medidor.Ocupada(CajaSimbolo(q0))) continue;
+-            if (!medidor.Ocupada(CajaSimbolo(q0))) continue;
++            // Solo si lo atraviesa una línea de cota (el error que cuenta el control): si solo lo roza un texto, la caja aproximada
++            // del símbolo no basta para saber si moverlo lo mejora (en CAS-S-0015 lo llevaba sobre la etiqueta «A-A»).
++            if (!medidor.LineaSobre(CajaSimbolo(q0))) continue;
              var otras = CajasAnotacion(k.Sheet).Where(c => !c.Equals(CajaSimbolo(q0))).ToList();
 -            bool Libre(Caja c) => !medidor.Ocupada(c) && !otras.Any(o => o.Toca(c));
 -            var cands = new List<double>();
@@ -78,7 +81,7 @@ index 81c94cb..1bb7c0a 100644
                      try { k.Sheet.Update(); } catch { }
                      return n;
                  }
-@@ -187,7 +198,7 @@ public static class Pipeline
+@@ -187,7 +200,7 @@ public static class Pipeline
          var cruces = 0;
          if (res == null && medidor.ParesQueSeCruzan().Count > 0)
              cruces = medidor.ResolverCruces(k.App, k.Sheet, series, log, d => regs.First(r => r.Dim == d).Id);
@@ -87,3 +90,22 @@ index 81c94cb..1bb7c0a 100644
          // propia: la del optimizador reutilizado reproduce v1.0.
          var simbolos = res == null ? RecolocarSimbolos(k, medidor, log) : 0;
          if (simbolos > 0)
+diff --git a/cad/tools/SyntheticGen/Medidor.cs b/cad/tools/SyntheticGen/Medidor.cs
+index f4ef090..02a0f50 100644
+--- a/cad/tools/SyntheticGen/Medidor.cs
++++ b/cad/tools/SyntheticGen/Medidor.cs
+@@ -347,6 +347,14 @@ public sealed class Medidor
+             .Select(a => $"caja [{a.X0:0.00}, {a.X1:0.00}] × [{a.Y0:0.00}, {a.Y1:0.00}]; líneas: " +
+                          string.Join(" ", _lineas[d].Where(s => Geometria.Toca(s, a.Ampliar(-Holgura))).Select(s => $"({s.X1:0.00},{s.Y1:0.00})-({s.X2:0.00},{s.Y2:0.00})")));
+ 
++    /// <summary>¿Pasa alguna línea de cota por la caja? Es el error que cuenta el control (E-091).</summary>
++    public bool LineaSobre(in Caja c)
++    {
++        foreach (var d in _dims)
++            if (_lineas.TryGetValue(d, out var segs) && Toca(segs, c)) return true;
++        return false;
++    }
++
+     /// <summary>¿Pasa alguna línea de cota por la caja, o la toca el texto de alguna cota? Para colocar un símbolo (E-090).</summary>
+     public bool Ocupada(in Caja c)
+     {

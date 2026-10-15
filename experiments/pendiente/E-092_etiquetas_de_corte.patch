@@ -1,5 +1,5 @@
 diff --git a/cad/tools/SyntheticGen/Pipeline.cs b/cad/tools/SyntheticGen/Pipeline.cs
-index 81c94cb..1bb7c0a 100644
+index 81c94cb..484b6ec 100644
 --- a/cad/tools/SyntheticGen/Pipeline.cs
 +++ b/cad/tools/SyntheticGen/Pipeline.cs
 @@ -51,12 +51,16 @@ public static class Pipeline
