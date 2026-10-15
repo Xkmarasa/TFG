@@ -150,7 +150,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 **E-092** (etiquetas de corte) está en evaluación:
 - El primer modelo daba muchas falsas alarmas y se descartó.
 - El modelo ajustado coincide con la verdad medida en los PDF en los 280 planos: 16 planos con un texto o una línea sobre una etiqueta real, que el control actual no ve, y 3 falsas alarmas que desaparecen.
-- La cola `output/ab/cola_e092c.sh` corre desde las 20:05 (unos 80 minutos; registro en `output/ab/cola_e092c.log`).
+- La cola `output/ab/cola_e092c.sh` corre desde las 19:49 (unos 80 minutos; registro en `output/ab/cola_e092c.log`).
 
 1. **Cuando termine la cola:** los pasos 1–4 de E-092 en `experiments/pendiente/LEEME.md` (el instrumento, el revisor con defectos inyectados y la generación) y adoptarlo o descartarlo.
 2. **Recompilar el producto** con Inventor cerrado (lleva E-091 y, si se adopta, E-092) y pasar `cad/tools/Probar-Producto.ps1`.

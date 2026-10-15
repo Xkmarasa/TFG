@@ -38,7 +38,16 @@ Referencia guardada (fuera de git): `output/ab/base_e090`, las 280 piezas genera
 
 Evaluado sin Inventor sobre la geometría de los PDF (`herramientas/evaluar_modelo_etiquetas.py output/ab/base_e090`), marca exactamente los 16 planos reales: 0 de más y 0 que se escapen. La prueba de `SyntheticGen.Tests` usa las etiquetas medidas de PLA-S-0059 y BRI-S-0009 (37/37).
 
-**Evaluación en marcha** (`output/ab/cola_e092c.sh`, desde el 2026-10-15 a las 20:05; registro en `output/ab/cola_e092c.log`):
+**Paso 1, instrumento: hecho** (`output/ab/instrumento_e092c.md`). Revisando la referencia con `--revisar` y el control ajustado, el control:
+- marca 9 planos nuevos, todos reales: los 3 ejes con texto sobre la etiqueta y 6 placas con una línea de cota sobre ella;
+- quita las 3 falsas alarmas de PLA-S-0050, 0059 y 0068;
+- no marca nada que no exista. El actual no veía ninguno de los 16.
+
+Se le escapan 7 de los 16 casos que da el PDF:
+- **4 ejes** (EJE-S-0010, 0024, 0030 y 0043): lo que entra en la etiqueta es la prolongación de la auxiliar por encima de la línea de cota (unos 3 mm), que el `Medidor` no dibuja, porque modela la auxiliar solo hasta la línea de cota. Es un hueco del modelo de cotas en general (posible E-094: la prolongación en `FormaCota.Lineal`).
+- **3 placas** (PLA-S-0020, 0023 y 0054): son directrices de notas, que esta regla del control no mide.
+
+**Evaluación en marcha** (`output/ab/cola_e092c.sh`, desde el 2026-10-15 a las 19:49; registro en `output/ab/cola_e092c.log`):
 1. **Instrumento:** `comparar_revisiones.py output/ab/rev/base_head output/ab/rev/base_e092c`. Deben aparecer los 16 planos y desaparecer las 3 falsas alarmas.
 2. **Revisor:** `scripts/revision/evaluar_revisor.py` con `output/ab/rev/v8_limpios_X` y `v8_defectos_X;v8_doc_X` (con `output/v8/defectos/defectos.json;output/v8/defectos_doc/defectos.json`), para X = `head` y `e092c`. No debe bajar la detección ni aparecer falsas alarmas.
 3. **Generación:** `comparar_revisiones.py output/ab/rev/e091b_e092c output/ab/rev/e092c_e092c`, los dos lotes medidos con el control nuevo. Además, `evaluar_modelo_etiquetas.py output/ab/e092c` debe dar 0 planos con algo sobre una etiqueta.
