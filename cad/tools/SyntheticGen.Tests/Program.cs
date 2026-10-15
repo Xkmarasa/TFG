@@ -345,6 +345,24 @@ Caso("Hueco libre (E-077): el más cercano a la esquina pedida, sin tocar cajas 
     Check(abajoIzq == new Planos.Geometria.Caja(0, 4, 0, 4), $"esquina inferior izquierda: {abajoIzq}");
     Check(Planos.Geometria.Hueco.Buscar(borde, new[] { borde }, sinLineas, 2, 2, Planos.Geometria.Esquina.ArribaDerecha) == null, "hoja llena: null");
 });
+Caso("Etiquetas de corte (E-092): las cajas cubren las etiquetas medidas en los PDF de Inventor y no la zona del otro lado", () =>
+{
+    // Etiqueta medida (cm de hoja, sin los márgenes de la fuente): la cubre si alguna caja tapa al menos el 80 % de ella.
+    bool Cubierta(List<Planos.Geometria.Caja> cajas, Planos.Geometria.Caja e) => cajas.Any(c =>
+        Math.Max(0, Math.Min(c.X1, e.X1) - Math.Max(c.X0, e.X0)) * Math.Max(0, Math.Min(c.Y1, e.Y1) - Math.Max(c.Y0, e.Y0)) >= 0.8 * e.Ancho * e.Alto);
+    // PLA-S-0059: línea horizontal, corte debajo
+    var placa = Planos.Geometria.EtiquetaCorte.Cajas((4.40, 19.15), (28.60, 19.15), (16.5, 12.0));
+    Check(Cubierta(placa, new(3.89, 6.00, 17.46, 17.97)) && Cubierta(placa, new(27.00, 29.11, 17.46, 17.97)), "placa: etiquetas «A / .B4» debajo");
+    Check(!placa.Any(c => c.Toca(new Planos.Geometria.Caja(21.0, 30.3, 18.13, 18.16))), "placa: la auxiliar que pasa 0,8 mm por encima de la etiqueta no la toca (era falsa alarma)");
+    Check(!placa.Any(c => c.Toca(new Planos.Geometria.Caja(27.5, 29.5, 19.6, 20.6))), "placa: encima de la línea queda libre");
+    // BRI-S-0009: línea vertical, corte a la derecha
+    var brida = Planos.Geometria.EtiquetaCorte.Cajas((14.0, 24.09), (14.0, 8.90), (28.5, 16.0));
+    Check(Cubierta(brida, new(15.10, 17.23, 23.26, 23.78)) && Cubierta(brida, new(15.10, 17.23, 9.07, 9.59)), "brida: etiquetas «A / .C2» a la derecha");
+    Check(!brida.Any(c => c.Toca(new Planos.Geometria.Caja(10.5, 12.8, 23.2, 23.9))), "brida: a la izquierda queda libre");
+    // Corte justo debajo de una línea vertical (ejes): lado dudoso → a la derecha, como pone Inventor
+    var eje = Planos.Geometria.EtiquetaCorte.Cajas((17.5, 27.0), (17.5, 19.0), (17.6, 14.0));
+    Check(eje.All(c => c.X0 > 17.5), "eje: a la derecha");
+});
 Caso("Valores escritos en el plano (E-080): Ø con coma, sin cero, en fracciones de pulgada y en la fuente de símbolos", () =>
 {
     bool Igual(IEnumerable<double> a, params double[] b) => a.Count() == b.Length && a.Zip(b).All(p => Math.Abs(p.First - p.Second) < 1e-9);

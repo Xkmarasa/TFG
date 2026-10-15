@@ -52,7 +52,7 @@ Aplicación en el generador (`Medidor.cs`), con las cajas y las líneas **reales
 | Símbolo de rugosidad en un hueco sin cotas, líneas ni geometría | Se coloca buscando hueco libre (placas) | v1.0 |
 | **Texto de cota sobre líneas de centros CIRCULARES** (circunferencia de taladros) | **Sí** | v1.0 (2026-10-06) |
 | **Texto de cota sobre la directriz de una nota o de un símbolo de rugosidad** | **Sí** | v1.0 (2026-10-06) |
-| **Texto de cota sobre la LÍNEA DE CORTE**, y líneas o textos sobre sus **etiquetas** («A / .B3») | **Sí** | v1.0 (2026-10-06). La API no da la caja de la etiqueta: se reserva una zona junto a cada extremo de la línea de corte. En los ejes, la línea de corte sale por fuera de las series de cotas para que sus etiquetas queden libres |
+| **Texto de cota sobre la LÍNEA DE CORTE**, y líneas o textos sobre sus **etiquetas** («A / .B3») | **Sí** | v1.0 (2026-10-06). La API no da la caja de la etiqueta: se reserva una zona junto a cada extremo de la línea de corte. Desde E-092 (2026-10-15) la zona sale de la posición medida de las etiquetas en 232 extremos de los PDF, del lado de la vista en corte (`Planos.Geometria.EtiquetaCorte`): la anterior, centrada en el extremo, no cubría la etiqueta real. En los ejes, la línea de corte sale por fuera de las series de cotas para que sus etiquetas queden libres |
 | Texto de una nota sobre el texto de otra nota | ⏳ Pendiente (no se ha visto en los planos) | — |
 
 Cómo se cumple:

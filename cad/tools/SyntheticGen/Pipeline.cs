@@ -51,12 +51,16 @@ public static class Pipeline
 
     /// <summary>
     /// Zonas de las ETIQUETAS de las líneas de corte («A / .B5»). La API no las expone, pero la línea de corte es un
-    /// boceto de la vista padre: sus extremos marcan dónde van las etiquetas. Se reserva una caja junto a cada extremo
-    /// (debajo o encima si la línea es horizontal; a los lados si es vertical). Sirve igual al generar y al re-medir.
+    /// boceto de la vista padre: sus extremos marcan dónde van las etiquetas. Las cajas salen de la posición medida de las
+    /// etiquetas de Inventor (<see cref="EtiquetaCorte"/>, E-092), del lado de la vista en corte. Sirve igual al generar y al
+    /// re-medir.
     /// </summary>
     internal static List<Caja> EtiquetasDeCorte(Sheet sheet)
     {
         var l = new List<Caja>();
+        var cortes = new List<DrawingView>();
+        foreach (DrawingView v in sheet.DrawingViews)
+            try { if (v.ViewType == DrawingViewTypeEnum.kSectionDrawingViewType) cortes.Add(v); } catch { }
         foreach (DrawingView v in sheet.DrawingViews)
         {
             try
@@ -65,10 +69,11 @@ public static class Pipeline
                     foreach (SketchLine ln in sk.SketchLines)
                     {
                         var a = sk.SketchToSheetSpace(ln.StartSketchPoint.Geometry); var b = sk.SketchToSheetSpace(ln.EndSketchPoint.Geometry);
-                        var horizontal = Math.Abs(b.X - a.X) >= Math.Abs(b.Y - a.Y);
-                        foreach (var q in new[] { a, b })
-                            l.Add(horizontal ? new Caja(q.X - 1.7, q.X + 1.7, q.Y - 1.1, q.Y + 1.1)
-                                             : new Caja(q.X - 0.3, q.X + 2.0, q.Y - 0.6, q.Y + 0.6));   // la etiqueta va a la derecha del extremo
+                        // Lado de las etiquetas: el de la vista en corte que sale de esta vista, si queda claramente a un lado de la línea.
+                        (double X, double Y)? centro = null;
+                        foreach (var c in cortes)
+                            try { if (ReferenceEquals(c.ParentView, v) || c.ParentView.Name == v.Name) { centro = (c.Center.X, c.Center.Y); break; } } catch { }
+                        l.AddRange(EtiquetaCorte.Cajas((a.X, a.Y), (b.X, b.Y), centro));
                     }
             }
             catch { }

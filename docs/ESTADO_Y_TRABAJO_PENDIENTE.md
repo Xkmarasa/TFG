@@ -87,8 +87,13 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 2. **V3:** el lado de las series en bridas, casquillos y escuadras desde el perfil (hoy lo fija la composición de cada familia).
 3. **Colocación y control** (`experiments/pendiente/LEEME.md`):
    - **E-091**, símbolos con directriz atravesados: adoptado el 2026-10-15 (3 bridas mejor, 0 peor; control 99,5).
-   - **E-092**, zonas de las etiquetas de corte medidas en los PDF: el control actual da 3 falsas alarmas en placas y no ve 3 textos de ejes encima de una etiqueta. Es un cambio del instrumento que también usa el revisor, así que se evalúa en dos partes: el instrumento y la generación.
-   - Después: EJE-S-0047, el Ø sobre la vista de EJE-S-0031, las notas atravesadas (PLG-S-0011) y los cruces que quedan en algunos ejes.
+   - **E-092**, zonas de las etiquetas de corte medidas en los PDF: adoptado el 2026-10-15. El control ve 9 de los 16 planos con algo sobre una etiqueta real, sin falsas alarmas (antes, 0 y 3), y al generar desaparecen los textos sobre etiquetas.
+   - Después:
+     - las etiquetas de vista como obstáculo (E-093; la API da su caja);
+     - la prolongación de las auxiliares en el `Medidor` (E-094);
+     - un margen para los textos junto a las etiquetas de corte;
+     - las 6 placas con una auxiliar sobre la etiqueta (habría que mover la línea de corte o su etiqueta);
+     - EJE-S-0047, el Ø sobre la vista de EJE-S-0031, las notas atravesadas (PLG-S-0011) y los cruces que quedan en algunos ejes.
 4. **V5 y modo chapa** (tras las dudas 4, 5 y 19 del tutor): Ø de conos, entrecaras, chaveteros interiores, patrón cuadrado, rosca por designación; placas simétricas desde el eje de simetría.
 5. **V4:** contorno con pestañas de las placas de chapa; chaflanes interiores y agujeros escalonados en bridas y casquillos; agujeros interiores y entrecaras en ejes; roscas de un STEP. Medir el tiempo de alta con la familia de un piloto.
 6. **V9:** equilibrar las formas de partida de las piezas genéricas; casos que fallan (ranuras estrechas, radios interiores a lo largo de una arista). El etiquetado a mano de piezas complejas necesita al autor o a un evaluador.
@@ -145,15 +150,9 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 6. Punto de reanudación
 
-**Última sesión:** 2026-10-15. **E-091** está adoptado (símbolos con directriz: 3 bridas mejor, 0 peor; control 99,5).
+**Última sesión:** 2026-10-15. Adoptados **E-091** (símbolos con directriz) y **E-092** (etiquetas de corte medidas). El control con las zonas nuevas es el instrumento a partir de ahora; sus cifras no se comparan con las de antes.
 
-**E-092** (etiquetas de corte) está en evaluación:
-- El primer modelo daba muchas falsas alarmas y se descartó.
-- El modelo ajustado coincide con la verdad medida en los PDF en los 280 planos: 16 planos con un texto o una línea sobre una etiqueta real, que el control actual no ve, y 3 falsas alarmas que desaparecen.
-- La cola `output/ab/cola_e092c.sh` corre desde las 19:49 (unos 80 minutos; registro en `output/ab/cola_e092c.log`).
-
-1. **Cuando termine la cola:** los pasos 1–4 de E-092 en `experiments/pendiente/LEEME.md` (el instrumento, el revisor con defectos inyectados y la generación) y adoptarlo o descartarlo.
-2. **Recompilar el producto** con Inventor cerrado (lleva E-091 y, si se adopta, E-092) y pasar `cad/tools/Probar-Producto.ps1`.
-3. E-093 (idea): las etiquetas de vista («A-A») como obstáculo, porque la API da su caja.
-4. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-5. Seguir el orden de §3: instalador empaquetado (P4), activación (P5)…
+1. **Producto:** recompilado e instalado con E-091 y E-092 si así lo dice el último commit; si no, recompilarlo con Inventor cerrado y pasar `cad/tools/Probar-Producto.ps1`.
+2. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
+3. Colocación (§3, punto 3): E-093, las etiquetas de vista como obstáculo; E-094, la prolongación de las auxiliares. La referencia de las 280 piezas para el próximo A/B es `output/ab/e092c`, ya generada con E-092.
+4. Seguir el orden de §3: instalador empaquetado (P4), activación (P5)…
