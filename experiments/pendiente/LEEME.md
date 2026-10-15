@@ -13,7 +13,10 @@ Referencia guardada (fuera de git): `output/ab/base_e090`, las 280 piezas genera
 
 **Para seguir (fuera de git, en `output/ab`):**
 - Compilaciones ya hechas: `bin_head` (HEAD), `bin_e091b` (HEAD + E-091) y `bin_e092b` (HEAD + E-091 + E-092).
-- Cola completa, unas 3 h 40 min con Inventor libre: `bash output/ab/cola_e092.sh > output/ab/cola_e092.log 2>&1`, desde la raíz del repositorio. Antes, borrar `output/ab/e091b` (parcial).
+- Cola completa, unas 3 h 40 min con Inventor libre, desde la raíz del repositorio y con el bash de **Git**: `bash output/ab/cola_e092.sh > output/ab/cola_e092.log 2>&1`. Antes, borrar `output/ab/e091b` si quedó a medias.
+  - Desde PowerShell, `bash` es el de WSL: el 2026-10-15 la cola terminó en 2 minutos sin generar nada («cygpath: command not found», «The path is empty»). Hay que usar `& "C:\Program Files\Git\bin\bash.exe" output/ab/cola_e092.sh > output/ab/cola_e092.log 2>&1`.
+  - Los scripts ya no dependen de `cygpath`.
+  - Relanzada el 2026-10-15 a las 18:05.
 - `output/ab/e091` es el primer A/B de E-091, el de antes de la corrección; sirve solo de consulta.
 - Si se recompila desde los parches, aplicar E-091 y E-092 en ese orden y copiar las compilaciones como arriba.
 
