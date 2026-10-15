@@ -1,5 +1,5 @@
 """Verdad de terreno (PDF de Inventor, PyMuPDF; solo investigación): etiquetas de corte con un texto o una línea fina de
-cota encima. Uso: verdad_etiquetas.py <carpeta de planos generados>"""
+cota (0,72 pt) encima. Uso: verdad_etiquetas.py <carpeta de planos generados>"""
 import glob
 import os
 import re
@@ -15,7 +15,7 @@ for pdf in sorted(glob.glob(os.path.join(sys.argv[1], '*', '*', '*.pdf'))):
     spans = [(sp['text'].strip(), fitz.Rect(sp['bbox'])) for b in pg.get_text('dict')['blocks']
              for l in b.get('lines', []) for sp in l['spans'] if sp['text'].strip()]
     finos = [fitz.Rect(min(it[1].x, it[2].x), min(it[1].y, it[2].y), max(it[1].x, it[2].x) + 0.01, max(it[1].y, it[2].y) + 0.01)
-             for d in pg.get_drawings() if abs((d.get('width') or 0) - 0.54) < 0.02 for it in d['items'] if it[0] == 'l']
+             for d in pg.get_drawings() if abs((d.get("width") or 0) - 0.72) < 0.02 for it in d['items'] if it[0] == 'l']
     for t, e in spans:
         if not ETQ.fullmatch(t):
             continue

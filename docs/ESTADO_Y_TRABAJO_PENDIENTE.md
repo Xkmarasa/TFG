@@ -145,13 +145,14 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 6. Punto de reanudación
 
-**Última sesión:** 2026-10-15. **E-091** está adoptado (símbolos con directriz: 3 bridas mejor, 0 peor; control 99,5). La **evaluación de E-092** está en marcha desde las 18:05: el instrumento, el revisor con defectos inyectados y la generación (`output/ab/cola_e092.sh`, registro en `output/ab/cola_e092.log`; termina hacia las 21:45).
+**Última sesión:** 2026-10-15. **E-091** está adoptado (símbolos con directriz: 3 bridas mejor, 0 peor; control 99,5).
 
-1. **Cuando termine la cola** (`experiments/pendiente/LEEME.md`, E-092):
-   - comparar `rev/base_head` con `rev/base_e092` y contrastarlo con `verdad_etiquetas.py`;
-   - repetir `evaluar_revisor.py` con las revisiones `v8_*_head` y `v8_*_e092b`;
-   - comparar `rev/e091b_nuevo` con `rev/e092b_nuevo`;
-   - adoptar o descartar E-092.
+**E-092** (etiquetas de corte) está en evaluación:
+- El primer modelo daba muchas falsas alarmas y se descartó.
+- El modelo ajustado coincide con la verdad medida en los PDF en los 280 planos: 16 planos con un texto o una línea sobre una etiqueta real, que el control actual no ve, y 3 falsas alarmas que desaparecen.
+- La cola `output/ab/cola_e092c.sh` corre desde las 20:05 (unos 80 minutos; registro en `output/ab/cola_e092c.log`).
+
+1. **Cuando termine la cola:** los pasos 1–4 de E-092 en `experiments/pendiente/LEEME.md` (el instrumento, el revisor con defectos inyectados y la generación) y adoptarlo o descartarlo.
 2. **Recompilar el producto** con Inventor cerrado (lleva E-091 y, si se adopta, E-092) y pasar `cad/tools/Probar-Producto.ps1`.
 3. E-093 (idea): las etiquetas de vista («A-A») como obstáculo, porque la API da su caja.
 4. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).

@@ -22,24 +22,27 @@ Referencia guardada (fuera de git): `output/ab/base_e090`, las 280 piezas genera
 
 ## E-092: zonas de las etiquetas de corte medidas (`E-092_etiquetas_de_corte.patch`)
 
-**Problema.** La API no da la posición de las etiquetas de las líneas de corte («A / .B4»), y el control reservaba una caja de ±1,7 × ±1,1 cm centrada en cada extremo. Medido en los PDF de las 280 piezas, con 232 extremos, esa caja casi no se superpone con la etiqueta real. Así salen las dos clases de error:
-- **Falsas alarmas:** 3 placas (PLA-S-0050, 0059 y 0068) tienen error «una línea de cota pasa sobre una nota o símbolo» por una auxiliar que pasa junto al extremo, donde no hay etiqueta.
-- **Defectos que no se ven:** en 3 ejes (EJE-S-0014, 0026 y 0032) un texto de la serie de longitudes («185», «140», «275») está ENCIMA de la etiqueta real y el control no lo detecta. Se ve en el PDF: «A / .C4185».
+**Problema.** La API no da la posición de las etiquetas de las líneas de corte («A / .B4»; solo da la de las etiquetas de vista). El control reservaba una caja de ±1,7 × ±1,1 cm centrada en cada extremo de la línea, que casi no se superpone con la etiqueta real. La verdad medida en los PDF de las 280 piezas de referencia (líneas de cota de 0,72 pt y textos) es esta:
+- **16 planos con algo sobre una etiqueta real:** en 3 ejes (EJE-S-0014, 0026 y 0032) un texto de la serie de longitudes («A / .C4185»), y en 13 planos (4 ejes y 9 placas, p. ej. PLA-S-0025) una línea de cota que la cruza. El control actual no ve ninguno.
+- **3 falsas alarmas** del control actual en placas (PLA-S-0050, 0059 y 0068): la auxiliar pasa junto al extremo, donde no hay etiqueta.
 
-**Medida.** La etiqueta va del lado de la vista en corte, centrada junto a la flecha, que está a 0,55 cm del extremo hacia dentro:
-- con la línea vertical (bridas, casquillos y ejes: 190 extremos), de 1,0 a 3,3 cm de la línea y desde el extremo hasta 1 cm hacia dentro;
-- con la horizontal (placas y casquillos: 42), de 1,0 a 1,8 cm de la línea y de 0,7 cm por fuera a 1,65 cm por dentro.
+**Medida** (232 extremos, `herramientas/medir_etiquetas.py`): la etiqueta va junto a la flecha, que está a 0,55 cm del extremo hacia dentro.
+- Línea vertical (190 extremos): siempre a la derecha, de 1,0 a 3,3 cm de la línea.
+- Línea horizontal (42): siempre debajo, de 1,0 a 1,8 cm de la línea.
 
-**Cambio.**
-- `Planos.Geometria.EtiquetaCorte.Cajas` pone esas zonas, más una caja pequeña para la flecha, del lado de la vista en corte; si el lado no está claro, en los dos.
-- `Pipeline.EtiquetasDeCorte` la usa con el centro de la vista en corte hija. Mejora posible: emparejar cada línea con su corte por `SectionDrawingView.SectionLineSketch`, en vez de tomar el primer corte de la vista padre.
-- Prueba nueva en `SyntheticGen.Tests` con las etiquetas medidas de PLA-S-0059 y BRI-S-0009 (37/37).
+**Primer modelo, descartado (2026-10-15).** Reservaba los dos lados cuando la vista en corte no quedaba claramente a uno (los ejes), con márgenes generosos y una caja para la flecha. Revisando la referencia con `--revisar`, añadía 88 errores en 45 planos: muchas falsas alarmas. Además, la «verdad» de entonces buscaba las líneas con el grosor equivocado (0,54 pt), así que solo veía los 3 textos.
 
-**Evaluación preparada** (`output/ab/cola_e092.sh`, pasos 2 a 4, con E-091b debajo; parada antes de empezar). **Falta.** Es un cambio del instrumento de medida, y el revisor lo usa también con planos de clientes:
-1. **El instrumento:** revisar `output/ab/base_e090` con `--revisar`, con el control de `HEAD` y con el del parche (`comparar_revisiones.py`). Comprobar con `verdad_etiquetas.py` que desaparecen las 3 falsas alarmas y aparecen los 3 ejes.
-2. **La generación:** A/B de las 280 piezas, midiendo los dos lotes con el control NUEVO (`--revisar` + `comparar_revisiones.py`). Comprobar con `verdad_etiquetas.py` que ninguna etiqueta queda con un texto encima.
-3. Con el revisor: volver a pasar la evaluación de defectos inyectados (E-078) para confirmar que no aparecen falsas alarmas.
-4. Si todo va bien: adoptarlo, con su entrada en la bitácora y la actualización de los criterios de acotación (tabla R-G3) y de los capítulos 5 y 6.
+**Modelo ajustado** (`Planos.Geometria.EtiquetaCorte.Cajas`):
+- el lado de la vista en corte si queda claramente a uno; si no, el que pone Inventor por defecto (derecha o abajo);
+- cajas sin los márgenes de la fuente y sin la caja de la flecha.
+
+Evaluado sin Inventor sobre la geometría de los PDF (`herramientas/evaluar_modelo_etiquetas.py output/ab/base_e090`), marca exactamente los 16 planos reales: 0 de más y 0 que se escapen. La prueba de `SyntheticGen.Tests` usa las etiquetas medidas de PLA-S-0059 y BRI-S-0009 (37/37).
+
+**Evaluación en marcha** (`output/ab/cola_e092c.sh`, desde el 2026-10-15 a las 20:05; registro en `output/ab/cola_e092c.log`):
+1. **Instrumento:** `comparar_revisiones.py output/ab/rev/base_head output/ab/rev/base_e092c`. Deben aparecer los 16 planos y desaparecer las 3 falsas alarmas.
+2. **Revisor:** `scripts/revision/evaluar_revisor.py` con `output/ab/rev/v8_limpios_X` y `v8_defectos_X;v8_doc_X` (con `output/v8/defectos/defectos.json;output/v8/defectos_doc/defectos.json`), para X = `head` y `e092c`. No debe bajar la detección ni aparecer falsas alarmas.
+3. **Generación:** `comparar_revisiones.py output/ab/rev/e091b_e092c output/ab/rev/e092c_e092c`, los dos lotes medidos con el control nuevo. Además, `evaluar_modelo_etiquetas.py output/ab/e092c` debe dar 0 planos con algo sobre una etiqueta.
+4. Si todo va bien: adoptarlo, con su entrada en la bitácora y la actualización de los criterios (tabla R-G3), de los capítulos 5 y 6 y del revisor (V8) en ESTADO. Después, recompilar el producto y pasar `Probar-Producto.ps1`.
 
 ## Hechos
 
