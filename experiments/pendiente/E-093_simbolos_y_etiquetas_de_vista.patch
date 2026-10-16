@@ -1,9 +1,9 @@
 diff --git a/cad/tools/Planos.Geometria/SimboloRugosidad.cs b/cad/tools/Planos.Geometria/SimboloRugosidad.cs
 new file mode 100644
-index 0000000..b54aafc
+index 0000000..b6bc2e9
 --- /dev/null
 +++ b/cad/tools/Planos.Geometria/SimboloRugosidad.cs
-@@ -0,0 +1,44 @@
+@@ -0,0 +1,48 @@
 +namespace Planos.Geometria;
 +
 +/// <summary>
@@ -28,10 +28,14 @@ index 0000000..b54aafc
 +        ? new Caja(x - 1.22 - Ancho(caracteres), x - 1.22, y - 1.07, y - 0.81)
 +        : new Caja(x + 1.06, x + 1.06 + Ancho(caracteres), y + 0.80, y + 1.06);
 +
-+    /// <summary>Caja del símbolo entero (triángulo, barra y texto): ningún texto de cota debe pisarlo.</summary>
++    /// <summary>
++    /// Caja del símbolo entero (triángulo, barra y texto): ningún texto de cota debe pisarlo. Medida en el trazo del PDF de
++    /// 167 símbolos: normal, de −0,37 a +2,40 cm en x y de 0 a +1,38 en y; girado, de −2,56 a +0,22 en x y de −1,39 a 0.
++    /// No pasa de la superficie en la que se apoya: una caja estimada que la pasaba 1 mm tocaba el texto del Ø dentro del eje.
++    /// </summary>
 +    public static Caja CajaEntera(double x, double y, bool girado, int caracteres = 6) => girado
-+        ? new Caja(x - 1.22 - Ancho(caracteres) - 0.05, x + 0.1, y - 1.2, y + 0.1)
-+        : new Caja(x - 0.1, x + 1.06 + Ancho(caracteres) + 0.05, y - 0.1, y + 1.2);
++        ? new Caja(x - 1.26 - Ancho(caracteres), x + 0.22, y - 1.39, y)
++        : new Caja(x - 0.37, x + 1.10 + Ancho(caracteres), y, y + 1.38);
 +
 +    /// <summary>
 +    /// ¿Va girado? Solo el símbolo apoyado en la superficie (los nodos de su directriz coinciden) cuando la arista es inferior:

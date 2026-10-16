@@ -38,11 +38,25 @@ Herramientas (`herramientas/`):
 - Prueba en `SyntheticGen.Tests` con los símbolos medidos de CAS-S-0015 (normal) y EJE-S-0004 (girado): 38/38.
 - Prueba rápida: CAS-S-0005, 0010 y 0015 quedan con 0 etiquetas pisadas según el PDF.
 
-**Evaluación en marcha** (`output/ab/cola_e093.sh`, desde el 2026-10-16 a las 11:57; registro en `output/ab/cola_e093.log`):
-1. **Instrumento:** `comparar_revisiones.py output/ab/rev/e092c_e092c output/ab/rev/e092c_e093`, contrastado con `evaluar_modelo_simbolos.py` y `verdad_etiquetas_vista.py`.
-2. **Revisor:** `evaluar_revisor.py` con `output/ab/rev/v8_*_e093` frente a `v8_*_e092c` (344/353, 0 falsas alarmas).
-3. **Generación:** `comparar_revisiones.py output/ab/rev/e092c_e093 output/ab/rev/e093_e093` (los dos lotes medidos con el control nuevo). La verdad del PDF de `output/ab/e093` debe dar 0 etiquetas de vista pisadas.
-4. Revisar a ojo los planos que cambian, y adoptarlo o descartarlo.
+**Caja del símbolo entero, medida.** La primera versión la estimaba. Medida en el trazo del PDF de 167 símbolos (`medir_simbolo_entero.py`):
+- normal: de −0,37 a +2,40 cm en x y de 0 a +1,38 en y;
+- girado: de −2,56 a +0,22 en x y de −1,39 a 0.
+
+**Paso 1, instrumento: hecho** (`output/ab/instrumento_e093.md`). La verdad del PDF son 26 planos:
+- 9 con una etiqueta de vista pisada (`verdad_etiquetas_vista.py`);
+- 19 con un texto sobre un símbolo (`verdad_textos_sobre_simbolos.py`). Sobre todo la tolerancia «−0,011» del Ø h6, que cae sobre el símbolo girado bajo la silueta del eje.
+
+El control nuevo marca 25 planos nuevos, de los que 23 son reales (92 %):
+- las 9 etiquetas y 14 textos sobre un símbolo;
+- falsos: CAS-S-0018 (por la línea reconstruida del Ø18) y EJE-S-0047 (la caja rectangular cubre el hueco junto al triángulo);
+- no ve PLG-S-0015, donde la etiqueta «A3» de una tabla pisa el símbolo, porque no es una cota.
+
+El control actual no veía ninguno de los 26 y daba una falsa alarma en EJE-S-0047.
+
+**Evaluación en marcha, pasos 2 y 3** (`output/ab/cola_e093.sh`, desde el 2026-10-16 a las 12:43; registro en `output/ab/cola_e093.log`):
+1. **Revisor:** `evaluar_revisor.py` con `output/ab/rev/v8_*_e093` frente a `v8_*_e092c` (344/353, 0 falsas alarmas).
+2. **Generación:** `comparar_revisiones.py output/ab/rev/e092c_e093 output/ab/rev/e093_e093` (los dos lotes medidos con el control nuevo). La verdad del PDF de `output/ab/e093` debe dar 0 etiquetas de vista pisadas.
+3. Revisar a ojo los planos que cambian, y adoptarlo o descartarlo.
 
 ## Hechos
 
