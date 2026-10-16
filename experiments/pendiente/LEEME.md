@@ -53,10 +53,16 @@ El control nuevo marca 25 planos nuevos, de los que 23 son reales (92 %):
 
 El control actual no veía ninguno de los 26 y daba una falsa alarma en EJE-S-0047.
 
-**Evaluación en marcha, pasos 2 y 3** (`output/ab/cola_e093.sh`, desde el 2026-10-16 a las 12:43; registro en `output/ab/cola_e093.log`):
-1. **Revisor:** `evaluar_revisor.py` con `output/ab/rev/v8_*_e093` frente a `v8_*_e092c` (344/353, 0 falsas alarmas).
-2. **Generación:** `comparar_revisiones.py output/ab/rev/e092c_e093 output/ab/rev/e093_e093` (los dos lotes medidos con el control nuevo). La verdad del PDF de `output/ab/e093` debe dar 0 etiquetas de vista pisadas.
-3. Revisar a ojo los planos que cambian, y adoptarlo o descartarlo.
+**Paso 2, revisor: hecho** (`output/ab/evaluacion_revisor_e093.md`). La detección de defectos inyectados no cambia: 344 de 353 (97 %), y sigue sin falsas alarmas en las categorías que mide la evaluación. En los 60 planos limpios, el control ve errores reales de legibilidad en 9 en lugar de 3. Los 6 nuevos (CAS-S-0003, 0005, 0008 y 0010, EJE-S-0004 y 0007, PLA-S-0005) son las mismas piezas y los mismos casos que da la verdad del PDF en la referencia: tolerancias sobre el símbolo girado, símbolos sobre «A-A» y paréntesis sobre el texto del símbolo. No son falsas alarmas.
+
+**Paso 3, generación: falta.** Se paró el 2026-10-16 a las 13:15 a petición del autor, con 54 de las 280 piezas generadas. Para seguir:
+1. Con Inventor abierto y libre, desde la raíz del repositorio y con el bash de Git: `bash output/ab/cola_e093.sh > output/ab/cola_e093.log 2>&1`. Desde PowerShell, `& "C:\Program Files\Git\bin\bash.exe" output/ab/cola_e093.sh > output/ab/cola_e093.log 2>&1`. Borra antes `output/ab/e093`, genera las 280 piezas con `output/ab/bin_e093` (unos 25 minutos) y las revisa con el control nuevo (de 17 a 27 minutos).
+2. Comparar con la referencia medida con el mismo control: `python experiments/pendiente/herramientas/comparar_revisiones.py output/ab/rev/e092c_e093 output/ab/rev/e093_e093`.
+3. Verdad del PDF en la salida nueva: `verdad_etiquetas_vista.py output/ab/e093` debe dar 0. Para `verdad_textos_sobre_simbolos.py` hacen falta antes las posiciones de sus símbolos: `posiciones_simbolos.ps1 -Carpeta output\ab\e093 -Salida output\ab\simbolos_e093.csv`.
+4. Revisar a ojo los planos que cambian, en especial los ejes cuya tolerancia del Ø h6 pisaba el símbolo girado.
+5. Si ningún plano empeora: `git apply experiments/pendiente/E-093_simbolos_y_etiquetas_de_vista.patch`, pasar las pruebas (38/38), la entrada E-093 de la bitácora, los criterios (tabla R-G3), los capítulos 5 y 6 de la memoria, ESTADO, recompilar el producto y pasar `Probar-Producto.ps1`.
+
+**Rendimiento.** La revisión de 280 planos tardó 27 minutos con el control nuevo, frente a 11–17 con el anterior. Puede ser el estado de Inventor: la primera pasada con el control nuevo tardó 17. Medirlo con los dos controles en la misma sesión de Inventor antes de adoptarlo, porque «Revisar carpeta» es un botón del producto.
 
 ## Hechos
 

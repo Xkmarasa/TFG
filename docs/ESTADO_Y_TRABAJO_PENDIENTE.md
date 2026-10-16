@@ -150,17 +150,15 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 6. Punto de reanudación
 
-**Última sesión:** 2026-10-15, cerrada a las 21:40. Todo está subido; no queda nada en marcha ni a medias en el código. Adoptados **E-091** (símbolos con directriz) y **E-092** (etiquetas de corte medidas). El control con las zonas nuevas es el instrumento a partir de ahora; sus cifras no se comparan con las de antes. `dist/producto` está recompilado con los dos, y los cuatro botones pasan `Probar-Producto.ps1` (2026-10-15).
+**Última sesión:** 2026-10-16, parada a las 13:15 por el autor. Todo está subido, el código está en `HEAD` (E-092) y no queda nada en marcha; Inventor está cerrado.
 
-1. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-2. **Colocación y control** (§3, punto 3). Cada cambio va con su A/B de 280 piezas (`experiments/pendiente/LEEME.md`, «Cómo lanzar un A/B»). La referencia ya está generada en `output/ab/e092c`, con sus revisiones en `output/ab/rev/e092c_e092c`.
-   - **E-093, etiquetas de vista («A-A») como obstáculo:**
-     - en `Pipeline.Obstaculos` y `Pipeline.CajasAnotacion`, añadir la caja de `DrawingView.Label.RangeBox` de cada vista que la muestre (`ShowLabel`). La API sí la da, así que no hay que estimarla;
-     - toca el instrumento: medir los dos lotes con el control nuevo, como en E-092;
-     - sirve para el caso de CAS-S-0015, donde el símbolo de rugosidad pisaba «A-A».
-   - **E-094, prolongación de las auxiliares** unos 2–3 mm más allá de la línea de cota, en `FormaCota.Lineal` (Planos.Geometria). Son 4 ejes con la auxiliar sobre una etiqueta que el control no ve (EJE-S-0010, 0024, 0030 y 0043). Comprobarlo con `evaluar_modelo_etiquetas.py`.
-   - Después:
-     - un margen para los textos junto a las etiquetas de corte (EJE-S-0014, con el «185» pegado);
-     - las directrices de notas sobre etiquetas;
-     - las 6 placas con una auxiliar sobre la etiqueta: habría que mover la etiqueta o la línea de corte.
-3. Seguir el orden de §3: instalador empaquetado (P4), activación (P5)…
+**En prueba: E-093** (`experiments/pendiente/E-093_simbolos_y_etiquetas_de_vista.patch`). Mide la caja de los símbolos de rugosidad en 447 símbolos (la aproximada no cubría su texto) y añade las etiquetas de vista («A-A») como obstáculo y una regla nueva del control.
+- **Hecho:**
+  - el instrumento: 23 de sus 25 marcas son reales, y el control actual no veía ninguno de los 26 casos;
+  - el revisor: misma detección (97 %) y ninguna falsa alarma.
+- **Falta:** la generación y su medida. Los pasos están en `experiments/pendiente/LEEME.md` (E-093, «Paso 3»); son unos 50 minutos con Inventor.
+
+1. Terminar E-093 y adoptarlo o descartarlo.
+2. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
+3. E-094, la prolongación de las auxiliares en el `Medidor` (§3, punto 3).
+4. Seguir el orden de §3: instalador empaquetado (P4), activación (P5)…
