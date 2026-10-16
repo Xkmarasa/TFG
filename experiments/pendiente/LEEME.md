@@ -17,7 +17,32 @@ Herramientas (`herramientas/`):
 - La referencia «antes» del próximo cambio es `output/ab/e092c`, fuera de git: las 280 piezas con el código actual (E-091 y E-092). Sus revisiones con el control actual están en `output/ab/rev/e092c_e092c`.
 - Si el cambio toca el control, hay que medir los dos lotes con el MISMO control: `--revisar` + `comparar_revisiones.py`.
 
-No hay cambios pendientes. La referencia para el próximo A/B es `output/ab/e092c` (280 piezas con E-091 y E-092; sus revisiones con el control actual, en `output/ab/rev/e092c_e092c`).
+## E-093: caja medida de los símbolos de rugosidad y etiquetas de vista (`E-093_simbolos_y_etiquetas_de_vista.patch`)
+
+**Problema 1, la caja del símbolo.** La API no da la caja de un símbolo de rugosidad, y el control usaba una aproximada respecto a su posición: de −0,1 a +1,6 cm en x y de −0,1 a +0,7 en y.
+- Medido en los 447 símbolos de los 280 planos de referencia (`posiciones_simbolos.ps1` con la API + `medir_simbolos.py` con los PDF), el texto va de +1,06 a +2,36 cm en x y de +0,80 a +1,06 en y.
+- Está girado 180° solo cuando el símbolo se apoya en la superficie bajo una arista inferior (el asiento h6 de los ejes, 18 símbolos): de −2,52 a −1,22 en x y de −1,07 a −0,81 en y.
+- Contra la verdad del PDF (`evaluar_modelo_simbolos.py`), la caja de antes acierta 8 de los 18 símbolos con algo encima y se le escapan 10. La medida acierta los 18, sin ninguno de más.
+
+**Problema 2, las etiquetas de vista («A-A»).** No estaban entre los obstáculos ni entre las anotaciones. Con la verdad del PDF (`verdad_etiquetas_vista.py`, cruzando cada línea como segmento):
+- 9 casquillos tienen el símbolo «Ra 0,8» del agujero, o su directriz, sobre «A-A»;
+- ningún texto ni línea de cota pisa una etiqueta de vista;
+- una primera versión de la verdad cruzaba la caja de cada línea con la etiqueta y daba también 8 bridas, que eran falsos cruces.
+
+**Cambio.**
+- `Planos.Geometria.SimboloRugosidad`: caja del texto y del símbolo entero; si va girado, se ve en la directriz de longitud nula y en el contorno que tiene encima.
+- `Pipeline`: el modelo sustituye a la caja aproximada en los obstáculos (símbolo entero), las anotaciones (texto) y la recolocación de E-090 y E-091.
+- Las etiquetas de vista, con su caja de `DrawingView.Label.RangeBox`, entran en los obstáculos y las anotaciones.
+- Control: error nuevo `sobre-etiqueta` cuando una nota o un símbolo, o su directriz, pisa una etiqueta de vista. También lo usa el revisor.
+- Generación: un símbolo cuya directriz pisa una etiqueta de vista se recoloca, como en E-091.
+- Prueba en `SyntheticGen.Tests` con los símbolos medidos de CAS-S-0015 (normal) y EJE-S-0004 (girado): 38/38.
+- Prueba rápida: CAS-S-0005, 0010 y 0015 quedan con 0 etiquetas pisadas según el PDF.
+
+**Evaluación en marcha** (`output/ab/cola_e093.sh`, desde el 2026-10-16 a las 11:57; registro en `output/ab/cola_e093.log`):
+1. **Instrumento:** `comparar_revisiones.py output/ab/rev/e092c_e092c output/ab/rev/e092c_e093`, contrastado con `evaluar_modelo_simbolos.py` y `verdad_etiquetas_vista.py`.
+2. **Revisor:** `evaluar_revisor.py` con `output/ab/rev/v8_*_e093` frente a `v8_*_e092c` (344/353, 0 falsas alarmas).
+3. **Generación:** `comparar_revisiones.py output/ab/rev/e092c_e093 output/ab/rev/e093_e093` (los dos lotes medidos con el control nuevo). La verdad del PDF de `output/ab/e093` debe dar 0 etiquetas de vista pisadas.
+4. Revisar a ojo los planos que cambian, y adoptarlo o descartarlo.
 
 ## Hechos
 
