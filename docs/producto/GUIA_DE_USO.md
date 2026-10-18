@@ -91,6 +91,19 @@ da la precisión por tipo de aviso y una cobertura estimada.
 
 Pulsa **Aprender estilo** y elige una carpeta con 5–20 planos representativos de la empresa. Al terminar enseña lo aprendido y la confianza de cada parámetro (alta, media o baja). Los parámetros de confianza baja conviene revisarlos: el perfil es un archivo JSON legible (`perfil.json`) que se puede corregir a mano. Si se acepta, «Generar plano» y «Revisar plano» lo usan desde ese momento.
 
+Qué dice cada campo del perfil (medidas en cm de papel):
+
+| Campo | Qué controla |
+|---|---|
+| `Norma.PrimeraFilaCm`, `Norma.PasoFilaCm` | Distancia de la primera línea de cota a la vista y separación entre filas. No pueden bajar de 1,0 y 0,7 (mínimos de la norma). |
+| `Norma.LadoHorizontales`, `Norma.LadoVerticales` | Lado preferente de las series: `Arriba` o `Abajo`, `Izquierda` o `Derecha`. |
+| `LadoHorizontalesEnTodas`, `LadoVerticalesEnTodas` | Con `true`, ese lado se aplica también en bridas, casquillos y escuadras, en las series que pueden ir a los dos lados de su vista. Con `false`, cada familia sigue con su composición. «Aprender estilo» los pone a `true` si aprendió el lado con confianza media o alta. |
+| `TextoRadialHorizontal` | Texto de Ø y radios horizontal (`true`) o alineado con la directriz (`false`). |
+| `ToleranciaGeneral`, `RugosidadGeneralRa` | Lo que dice la nota general y la rugosidad general del plano. |
+| `Plantilla` | Plantilla `.idw` con el formato y el cajetín de la empresa; vacío, la ISO de Inventor. |
+| `Isometrica` | Vista isométrica en una esquina (`Esquina`, `EscalaRelativa`, `Sombreada`); vacío, sin isométrica. |
+| `CamposCajetin` | Campos del cajetín que la empresa rellena siempre; el revisor avisa si están vacíos. |
+
 ## Limitaciones conocidas
 
 - Genera planos solo de las familias que reconoce; las demás piezas se informan como no reconocidas.
