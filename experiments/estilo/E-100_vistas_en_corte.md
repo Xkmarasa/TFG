@@ -57,3 +57,11 @@ Series de dos filas o más en los 50 planos del perfil de los lados de la norma 
 - que el aprendizaje y el revisor cuenten la primera fila «corta» (la del perfil menos 2 mm) como parte del mismo estilo.
 
 Las series compuestas por la familia, como la de debajo del eje o los Ø de la brida, habría que excluirlas como evidencia de la primera fila, igual que ya se hace con el lado cuando hay una vista vecina.
+
+**Prueba de la exclusión (2026-10-18, sin adoptar).** En el aprendizaje y en el revisor se dejaron fuera las series encajadas entre su vista y otra vista vecina de ese lado. Se evaluó sin Inventor, con las revisiones guardadas:
+- las falsas desviaciones de estilo en los 60 planos limpios bajan a 0, con el extractor de antes y con el nuevo;
+- los defectos de «primera fila» detectados bajan de 12 a 6 de 21, también con los dos extractores. En los ejes, la inyección (`--inyectar-defectos`) mueve la serie de debajo, que está junto al corte A-A y queda excluida.
+
+Con el extractor nuevo, la serie de longitudes de arriba de los ejes sí se lee (1,2 / 0,8), y con el de antes no. Para seguir:
+- que la inyección mueva una serie de estilo y no una encajada;
+- o comparar cada serie solo con las de su mismo tipo y posición.

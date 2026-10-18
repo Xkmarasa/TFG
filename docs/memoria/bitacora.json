@@ -5841,6 +5841,10 @@
         {
           "prueba": "Revisor con los defectos inyectados.",
           "resultado": "De 344 a 341 de 353; «primera_fila», de 12 a 9 de 21 (ahora ve los de los casquillos y deja de ver los de los ejes); desviaciones de estilo en los 60 planos limpios, de 0 a 13."
+        },
+        {
+          "prueba": "Variante: dejar fuera del aprendizaje y del revisor las series encajadas entre su vista y otra vista vecina de ese lado (evaluada sin Inventor, con las revisiones guardadas).",
+          "resultado": "Falsas desviaciones en los planos limpios: 0. Defectos de «primera fila» detectados: de 12 a 6 de 21, con los dos extractores, porque la inyección mueve en los ejes la serie de debajo, junto al corte. Tampoco se adopta: hay que inyectar en una serie de estilo o comparar cada serie con las de su tipo."
         }
       ],
       "referencias": [
