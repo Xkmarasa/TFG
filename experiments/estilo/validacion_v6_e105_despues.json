@@ -1,0 +1,437 @@
+{
+ "prueba_lados_todas": {
+  "planos": 50,
+  "curva": [
+   {
+    "n": 1,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.5,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 0.9,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 3,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.16666666666666666,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 0.8666666666666667,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 5,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.37,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 0.9,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 10,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.03666666666666667,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 0.9666666666666667,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 20,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 50,
+    "repeticiones": 1,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   }
+  ],
+  "aprendido": {
+   "perfil": {
+    "Nombre": "Aprendido de «Lados de la norma en todas las familias (prueba de V3, E-098)»",
+    "Descripcion": "Aprendido de 50 planos (drawing_ai.estilo.aprender).",
+    "Norma": {
+     "PrimeraFilaCm": 1.2,
+     "PasoFilaCm": 0.8,
+     "LadoHorizontales": "Abajo",
+     "LadoVerticales": "Derecha",
+     "SeparacionMinTextoCm": 0.2,
+     "MargenRadialCm": 1.3
+    },
+    "LadoHorizontalesEnTodas": true,
+    "LadoVerticalesEnTodas": true,
+    "TextoRadialHorizontal": true,
+    "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-m)",
+    "RugosidadGeneralRa": 3.2,
+    "Plantilla": null,
+    "Isometrica": null,
+    "CamposCajetin": [
+     "Author",
+     "Creation Time",
+     "Part Number",
+     "Title"
+    ]
+   },
+   "confianza": {
+    "PrimeraFilaCm": {
+     "evidencias": 65,
+     "acuerdo": 0.69,
+     "nivel": "media"
+    },
+    "PasoFilaCm": {
+     "evidencias": 135,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "LadoHorizontales": {
+     "evidencias": 22,
+     "acuerdo": 0.82,
+     "nivel": "alta"
+    },
+    "LadoVerticales": {
+     "evidencias": 18,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "TextoRadialHorizontal": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "ToleranciaGeneral": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "RugosidadGeneralRa": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "Isometrica": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "CamposCajetin": {
+     "evidencias": 50,
+     "nivel": "alta"
+    }
+   },
+   "planos": 50
+  }
+ },
+ "ejemplo_empresa_todas": {
+  "planos": 50,
+  "curva": [
+   {
+    "n": 1,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.26666666666666666,
+    "PasoFilaCm": 0.3,
+    "LadoHorizontales": 0.4,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 3,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 0.6,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 5,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 0.8666666666666667,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 10,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 0.9,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 20,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 50,
+    "repeticiones": 1,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   }
+  ],
+  "aprendido": {
+   "perfil": {
+    "Nombre": "Aprendido de «Empresa de ejemplo (demostración) — lados en todas las familias (E-100)»",
+    "Descripcion": "Aprendido de 50 planos (drawing_ai.estilo.aprender).",
+    "Norma": {
+     "PrimeraFilaCm": 1,
+     "PasoFilaCm": 0.7,
+     "LadoHorizontales": "Arriba",
+     "LadoVerticales": "Derecha",
+     "SeparacionMinTextoCm": 0.2,
+     "MargenRadialCm": 1.3
+    },
+    "LadoHorizontalesEnTodas": true,
+    "LadoVerticalesEnTodas": true,
+    "TextoRadialHorizontal": false,
+    "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-f)",
+    "RugosidadGeneralRa": 6.3,
+    "Plantilla": null,
+    "Isometrica": null,
+    "CamposCajetin": [
+     "Author",
+     "Creation Time",
+     "Part Number",
+     "Title"
+    ]
+   },
+   "confianza": {
+    "PrimeraFilaCm": {
+     "evidencias": 65,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "PasoFilaCm": {
+     "evidencias": 135,
+     "acuerdo": 0.96,
+     "nivel": "alta"
+    },
+    "LadoHorizontales": {
+     "evidencias": 22,
+     "acuerdo": 0.82,
+     "nivel": "alta"
+    },
+    "LadoVerticales": {
+     "evidencias": 18,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "TextoRadialHorizontal": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "ToleranciaGeneral": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "RugosidadGeneralRa": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "Isometrica": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "CamposCajetin": {
+     "evidencias": 50,
+     "nivel": "alta"
+    }
+   },
+   "planos": 50
+  }
+ },
+ "prueba_holgado_todas": {
+  "planos": 50,
+  "curva": [
+   {
+    "n": 1,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.7666666666666667,
+    "PasoFilaCm": 0.9333333333333333,
+    "LadoHorizontales": 0.9,
+    "LadoVerticales": 0.4,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 3,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.16666666666666666,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 0.8666666666666667,
+    "LadoVerticales": 0.9333333333333333,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 5,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.37,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 0.9,
+    "LadoVerticales": 0.9,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 10,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.03666666666666667,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 0.9666666666666667,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 20,
+    "repeticiones": 30,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   },
+   {
+    "n": 50,
+    "repeticiones": 1,
+    "PrimeraFilaCm": 0.0,
+    "PasoFilaCm": 0.0,
+    "LadoHorizontales": 1.0,
+    "LadoVerticales": 1.0,
+    "TextoRadialHorizontal": 1.0,
+    "ToleranciaGeneral": 1.0,
+    "RugosidadGeneralRa": 1.0
+   }
+  ],
+  "aprendido": {
+   "perfil": {
+    "Nombre": "Aprendido de «Perfil de prueba holgado (validación V6) — lados en todas las familias (E-100)»",
+    "Descripcion": "Aprendido de 50 planos (drawing_ai.estilo.aprender).",
+    "Norma": {
+     "PrimeraFilaCm": 1.4,
+     "PasoFilaCm": 1.0,
+     "LadoHorizontales": "Abajo",
+     "LadoVerticales": "Izquierda",
+     "SeparacionMinTextoCm": 0.2,
+     "MargenRadialCm": 1.3
+    },
+    "LadoHorizontalesEnTodas": true,
+    "LadoVerticalesEnTodas": true,
+    "TextoRadialHorizontal": true,
+    "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-c)",
+    "RugosidadGeneralRa": 1.6,
+    "Plantilla": null,
+    "Isometrica": null,
+    "CamposCajetin": [
+     "Author",
+     "Creation Time",
+     "Part Number",
+     "Title"
+    ]
+   },
+   "confianza": {
+    "PrimeraFilaCm": {
+     "evidencias": 65,
+     "acuerdo": 0.69,
+     "nivel": "media"
+    },
+    "PasoFilaCm": {
+     "evidencias": 135,
+     "acuerdo": 0.96,
+     "nivel": "alta"
+    },
+    "LadoHorizontales": {
+     "evidencias": 21,
+     "acuerdo": 0.81,
+     "nivel": "alta"
+    },
+    "LadoVerticales": {
+     "evidencias": 19,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "TextoRadialHorizontal": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "ToleranciaGeneral": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "RugosidadGeneralRa": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "Isometrica": {
+     "evidencias": 50,
+     "acuerdo": 1.0,
+     "nivel": "alta"
+    },
+    "CamposCajetin": {
+     "evidencias": 50,
+     "nivel": "alta"
+    }
+   },
+   "planos": 50
+  }
+ }
+}

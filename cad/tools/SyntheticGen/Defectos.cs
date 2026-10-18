@@ -15,7 +15,8 @@ namespace SyntheticGen;
 ///  · texto_sobre_linea: el texto de una cota se pone sobre una línea auxiliar de otra;
 ///  · fuera_de_hoja: el texto de una cota se saca del borde útil;
 ///  · solape: el texto de una cota se pone encima del de otra;
-///  · primera_fila: las cotas horizontales de debajo de la vista principal se acercan 5 mm a ella (desviación de estilo);
+///  · primera_fila: una serie de estilo (dos filas o más en un lado de una vista sin otra vista al lado) se acerca 5 mm a su
+///    vista (desviación de estilo; E-105: antes, las horizontales de debajo de la primera vista, aunque estuvieran encajadas);
 ///  · cota_repetida: una cota de Ø se duplica en otra posición, sobre el mismo elemento (una cota que sobra, E-074);
 ///  · escala_equivocada: la nota general indica otra escala (1:1, o 1:2 si era 1:1) (E-078);
 ///  · campo_vacio: se vacía el título del plano, un campo del cajetín que los planos propios rellenan siempre (E-078).
@@ -180,24 +181,42 @@ public static class Defectos
             }
             case "primera_fila":
             {
-                // Cotas horizontales con la línea de cota por debajo de la primera vista: se acercan 5 mm a ella.
-                if (hoja.DrawingViews.Count == 0) return null;
-                var v = LectorHoja.CajaVista(hoja.DrawingViews[1]);
-                var debajo = lineales.Where(d =>
+                // Una serie de ESTILO (E-105): cotas lineales de un mismo lado de una vista, en dos filas o más, en un lado sin
+                // otra vista al lado. Las encajadas entre dos vistas las impone el hueco, no el estilo (las deja fuera el
+                // aprendizaje, igual que su lado), y antes la inyección movía, en los ejes, la de debajo junto al corte A-A.
+                // Se acerca 5 mm a su vista. Se prueban las vistas por orden y, en cada una, abajo, arriba, derecha, izquierda.
+                var cajas = hoja.DrawingViews.Cast<DrawingView>().Select(LectorHoja.CajaVista).ToList();
+                bool Vecina(int i, string lado) => cajas.Where((o, j) => j != i).Any(o =>
                 {
-                    try
+                    var v = cajas[i];
+                    var solX = Math.Min(v.X1, o.X1) - Math.Max(v.X0, o.X0) > 0; var solY = Math.Min(v.Y1, o.Y1) - Math.Max(v.Y0, o.Y0) > 0;
+                    return lado switch { "abajo" => solX && o.Y1 <= v.Y0, "arriba" => solX && o.Y0 >= v.Y1, "izquierda" => solY && o.X1 <= v.X0, _ => solY && o.X0 >= v.X1 };
+                });
+                for (var i = 0; i < cajas.Count; i++)
+                    foreach (var lado in new[] { "abajo", "arriba", "derecha", "izquierda" })
                     {
-                        var l = (LineSegment2d)((LinearGeneralDimension)d).DimensionLine;
-                        var y = (l.StartPoint.Y + l.EndPoint.Y) / 2;
-                        return Math.Abs(l.StartPoint.Y - l.EndPoint.Y) < 1e-3 && y < v.Y0 && l.StartPoint.X < v.X1 && l.EndPoint.X > v.X0;
+                        if (Vecina(i, lado)) continue;
+                        var v = cajas[i]; var horiz = lado is "abajo" or "arriba";
+                        var serie = lineales.Where(d =>
+                        {
+                            try
+                            {
+                                var l = (LineSegment2d)((LinearGeneralDimension)d).DimensionLine;
+                                double x1 = l.StartPoint.X, y1 = l.StartPoint.Y, x2 = l.EndPoint.X, y2 = l.EndPoint.Y;
+                                if (horiz ? Math.Abs(y1 - y2) > 1e-3 : Math.Abs(x1 - x2) > 1e-3) return false;
+                                if (horiz ? Math.Max(x1, x2) <= v.X0 || Math.Min(x1, x2) >= v.X1 : Math.Max(y1, y2) <= v.Y0 || Math.Min(y1, y2) >= v.Y1) return false;
+                                return lado switch { "abajo" => y1 < v.Y0, "arriba" => y1 > v.Y1, "izquierda" => x1 < v.X0, _ => x1 > v.X1 };
+                            }
+                            catch { return false; }
+                        }).ToList();
+                        // Hace falta una serie (dos filas distintas o más) para que haya «primera fila».
+                        var filas = serie.Select(d => { var l = (LineSegment2d)((LinearGeneralDimension)d).DimensionLine; return Math.Round((horiz ? l.StartPoint.Y : l.StartPoint.X) / 0.05); }).Distinct().Count();
+                        if (filas < 2) continue;
+                        var (dx, dy) = lado switch { "abajo" => (0.0, 0.5), "arriba" => (0.0, -0.5), "izquierda" => (0.5, 0.0), _ => (-0.5, 0.0) };
+                        foreach (var d in serie) { var o = d.Text.Origin; d.Text.Origin = P(o.X + dx, o.Y + dy); }
+                        return new() { ["cotas"] = serie.Count, ["desplazamiento_cm"] = 0.5, ["vista"] = i + 1, ["lado"] = lado };
                     }
-                    catch { return false; }
-                }).ToList();
-                // Hace falta una serie (dos filas distintas o más) para que haya «primera fila».
-                var filas = debajo.Select(d => { var l = (LineSegment2d)((LinearGeneralDimension)d).DimensionLine; return Math.Round(l.StartPoint.Y / 0.05); }).Distinct().Count();
-                if (filas < 2) return null;
-                foreach (var d in debajo) { var o = d.Text.Origin; d.Text.Origin = P(o.X, o.Y + 0.5); }
-                return new() { ["cotas"] = debajo.Count, ["desplazamiento_cm"] = 0.5 };
+                return null;
             }
         }
         return null;

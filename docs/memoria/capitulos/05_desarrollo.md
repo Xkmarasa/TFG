@@ -208,6 +208,8 @@ También registra el estilo del texto de Ø y radios, las notas y las rugosidade
 
 **Estimación.** Las cotas paralelas de cada lado de cada vista se agrupan en filas. De cada serie salen la primera fila, los pasos y un voto de lado. Ese voto solo cuenta si ninguno de los dos lados posibles tiene una vista vecina, porque entonces el lado lo impone la composición y no el estilo. Los parámetros categóricos salen de la mayoría. El resultado se puede cargar directamente en el generador.
 
+
+**Cotas de los cortes y series encajadas (E-100, E-105).** El extractor de estilo toma ahora los anclajes de cada cota de las auxiliares que Inventor dibuja, como el `Medidor`, y no del punto de su intención, que falla en las cotas de una vista en corte. Sin eso no leía ninguna cota de las bridas ni de los casquillos. Además, una serie encajada entre su vista y otra vista vecina no cuenta como evidencia de filas, igual que no cuenta para el lado: sus filas las impone el hueco entre las dos vistas.
 ## Plano de una pieza que el generador no ha modelado (E-051, E-052, E-056, E-057, E-059 a E-062)
 
 Para trabajar con piezas de un cliente, el generador tiene que leer de su geometría los parámetros de la familia. Se empezó por los ejes, con reglas geométricas explícitas. El lector toma el eje de revolución del cilindro mayor y clasifica cada cara de la B-rep:

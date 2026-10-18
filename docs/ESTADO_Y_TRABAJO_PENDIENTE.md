@@ -34,7 +34,7 @@ Foto del estado actual: qué hay, con cifras; qué falta, repartido entre el **a
 ### 1.4 Revisor de planos (V8)
 
 - Legibilidad, cotas que faltan y que sobran (cada cota unida al cilindro del modelo que mide), escala, cajetín y desviaciones del estilo, con un esquema de la hoja donde se marca cada problema (E-072 a E-078).
-- **Evaluación con defectos inyectados** en 60 planos propios: **344 de 353 (97 %)** de 8 tipos, **0 falsas alarmas** en los planos limpios (`experiments/revision/evaluacion_v8_e078.md`). Es validación técnica.
+- **Evaluación con defectos inyectados** en 60 planos propios: **344 de 353 (97 %)** de 8 tipos, **0 falsas alarmas** en los planos limpios (`experiments/revision/evaluacion_v8_e078.md`). Desde E-105, con la «primera fila» inyectada en una serie de estilo y las cotas de los cortes leídas: **377 de 377**, 0 falsas alarmas (`experiments/revision/evaluacion_v8_e105.md`). Es validación técnica.
 - **Planos de otras empresas** (E-080 a E-082): lee tablas de taladros de Inventor, cotas por coordenadas y planos en pulgadas; las tablas son obstáculo; comprueba la legibilidad de las cotas por coordenadas.
 - **Revisión de carpetas** con índice y resumen (E-079, E-084); **hoja de validación** para medirlo con planos reales (E-085).
 
@@ -55,7 +55,7 @@ Leister, Precious Plastic, NIST y muestras de Autodesk (`dataset/externo/`, fuer
 
 ### 1.8 Pruebas
 
-C# 43 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 70 (`.venv\Scripts\python -m pytest tests`).
+C# 43 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 71 (`.venv\Scripts\python -m pytest tests`).
 
 ---
 
@@ -69,7 +69,7 @@ C# 43 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 70 (`.
 | A10 | **Entrevistar a 10 oficinas técnicas o talleres** | Comprobar la demanda antes de invertir más | Preguntas en `docs/PLAN_COMERCIAL.md`, fase 0 |
 | A11 | **Buscar una empresa para un piloto** (Inventor, familias repetitivas) | Validación real y primer cliente | Tras hablarlo con el tutor (duda 18); acuerdo de confidencialidad. Material: paquete, guía y presentación |
 | A12 | **Medir tiempos:** delinear a mano frente a revisar un plano generado (≥ 5 piezas por familia y modo, grupos cruzados) | Primer dato de tiempo ahorrado | `docs/PROTOCOLO_MEDIDA_TIEMPO.md`; registros en `benchmark/tiempos/registros/`; `python scripts/validacion/tiempos.py` |
-| A15 | **Usar el producto instalado como un cliente:** los cuatro botones a mano, con sus diálogos (elegir carpeta, aceptar el perfil), con piezas y planos propios | Es la versión que se vende | Instalación ✅. Prueba automática ✅ (2026-10-14 y, con E-094 a E-102, el 2026-10-18): los cuatro botones en modo silencioso, con el Python incluido y sin la DLL de Autodesk (E-087, E-088). Falta el uso a mano, y probar el instalador de un solo archivo (`dist/PlanosTFG-Instalador.exe`, E-095), que cambia la instalación a `%LOCALAPPDATA%\Programs\PlanosTFG`. Si el instalador dice que Inventor sigue abierto, puede quedar una instancia sin ventana: cerrarla desde el Administrador de tareas |
+| A15 | **Usar el producto instalado como un cliente:** los cuatro botones a mano, con sus diálogos (elegir carpeta, aceptar el perfil), con piezas y planos propios | Es la versión que se vende | Instalación ✅. Prueba automática ✅ (2026-10-14 y, con E-094 a E-105, el 2026-10-18 y 19): los cuatro botones en modo silencioso, con el Python incluido y sin la DLL de Autodesk (E-087, E-088). Falta el uso a mano, y probar el instalador de un solo archivo (`dist/PlanosTFG-Instalador.exe`, E-095), que cambia la instalación a `%LOCALAPPDATA%\Programs\PlanosTFG`. Si el instalador dice que Inventor sigue abierto, puede quedar una instancia sin ventana: cerrarla desde el Administrador de tareas |
 | A14 | **Titularidad y revisión legal:** confirmar por escrito que 3DDescomposer no se hizo por encargo ni bajo contrato; que un asesor revise `docs/AUDITORIA_PROPIEDAD.md`, las condiciones de Autodesk (tienda, API, marca) y la licencia de uso del producto | Para vender, todo tiene que ser del autor | Auditoría §6 y tareas P1 a P8 del plan comercial |
 | P1 | **Licencia comercial de Inventor** | La educativa no admite demostraciones comerciales | Antes de la primera demostración comercial; regenerar con ella el material de demostración |
 | P5 | **Clave de las licencias** | Sin la clave privada no se pueden emitir licencias | Está en `%USERPROFILE%\.planos-tfg\clave_privada.pem` (creada el 2026-10-18, fuera del repositorio): guardar una copia en un sitio seguro. Términos de la licencia con el asesor (A14) |
@@ -87,7 +87,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); formato de la tienda para el instalador (P4: el instalador de un solo archivo con Python incluido ya está hecho, E-087 y E-095); términos de la licencia de uso (P5: el mecanismo de licencia y prueba ya está hecho, E-096); protección del código (P8: evaluada en E-099; falta la decisión del autor, A16); varias versiones de Inventor (P6: el instalador y la plantilla ya no dependen de la versión ni del idioma, E-097; falta probarlo con otra versión o idioma).
 2. **V3:** hecho el lado de las series en bridas, casquillos y escuadras desde el perfil (E-098). Queda:
-   - **E-100**, que el extractor de estilo lea las cotas de las vistas en corte (hoy no lee ninguna en bridas ni casquillos). Probado y no adoptado (`experiments/estilo/E-100_vistas_en_corte.md`): el aprendizaje mejora, pero el revisor da 13 falsas desviaciones en 60 planos limpios, porque los planos del generador no tienen una única primera fila ni un único paso. Antes hay que unificarlos o comparar cada serie con las de su tipo de vista;
+   - hecho en E-105 que el extractor de estilo lea las cotas de las vistas en corte (E-100), sin las series encajadas entre dos vistas: 0 falsas desviaciones y todos los defectos de estilo inyectados detectados. Queda la primera fila «corta» en series de dos filas, que rebaja la confianza de la primera fila aprendida;
    - el lado de las series con una vista vecina o anotaciones al otro lado.
 3. **Colocación y control** (`experiments/pendiente/LEEME.md`):
    - **E-091**, símbolos con directriz atravesados: adoptado el 2026-10-15 (3 bridas mejor, 0 peor; control 99,5).
@@ -161,8 +161,8 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 - Hechos: **E-096** (licencia firmada y prueba de 30 días, P5) y **E-099** (evaluación de la protección del código, P8).
 - Probado y no adoptado: **E-100** (evidencias de estilo de las vistas en corte).
 - El control de E-094 es el instrumento desde ahora. La referencia del próximo A/B es `output/ab/e094c` (las bridas, `output/ab/e101`), con sus revisiones en `output/ab/rev/e094c_e094c` y `rev/e101_e101`.
-- `dist/producto` está recompilado con todo lo anterior y con E-102, y los cuatro botones pasan `Probar-Producto.ps1` (el complemento anota «Periodo de prueba hasta el 17/11/2026»). `dist/PlanosTFG-Instalador.exe` está rehecho y pasa la simulación.
+- `dist/producto` está recompilado con todo lo anterior y con E-102 y E-105, y los cuatro botones pasan `Probar-Producto.ps1` (el complemento anota «Periodo de prueba hasta el 17/11/2026»). `dist/PlanosTFG-Instalador.exe` está rehecho y pasa la simulación.
 
 1. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-2. **Hechos E-097 (P6), E-098 (V3) y E-101; E-100 probado y no adoptado.** Siguiente: recompilar el producto y pasar `Probar-Producto.ps1`. La referencia del próximo A/B de bridas es `output/ab/e101` (las demás familias, `output/ab/e094c`).
+2. **Hechos E-097 (P6), E-098 (V3), E-101, E-102 y E-105 (E-100 adoptado con las series encajadas fuera).** Siguiente: recompilar el producto y pasar `Probar-Producto.ps1`. La referencia del próximo A/B de bridas es `output/ab/e101` (las demás familias, `output/ab/e094c`).
 3. Seguir el orden de §3: formato de la tienda (P4, P6), protección del código (P8)…

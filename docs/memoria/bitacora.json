@@ -5813,6 +5813,10 @@
         {
           "decision": "No adoptarlo por ahora.",
           "justificacion": "El aprendizaje mejora, pero el revisor da falsas desviaciones de estilo en planos limpios, y eso es peor para el producto que perder evidencias."
+        },
+        {
+          "decision": "Adoptado después, en E-105, junto con la exclusión de las series encajadas.",
+          "justificacion": "Con esa exclusión desaparecen las falsas desviaciones (E-105)."
         }
       ],
       "problemas": [
@@ -6037,6 +6041,66 @@
       "referencias": [
         "scripts/ml/equilibrio_chapas.py",
         "experiments/ml_v9/equilibrio_chapas.md"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-105",
+      "fecha": "2026-10-18",
+      "titulo": "Evidencias de estilo de los cortes, sin las series encajadas entre dos vistas",
+      "fase": "Estilo de empresa",
+      "contexto": "E-100 hizo que el extractor de estilo leyera las cotas de las vistas en corte, pero el revisor daba 13 falsas desviaciones en 60 planos limpios. El diagnóstico: las falsas desviaciones salían de series encajadas entre su vista y otra vista vecina (los Ø del corte de la brida, la serie de debajo del eje junto al corte, la del casquillo con engrase), cuyas filas impone el hueco y no el estilo. Además, la evaluación inyectaba el defecto de «primera fila» en las horizontales de debajo de la primera vista, que en los ejes es justo esa serie encajada y en bridas y casquillos no existe.",
+      "pasos": [
+        "aprender.evidencias: una serie encajada entre su vista y otra vista vecina de ese lado no cuenta para las filas, como ya no contaba para el lado. Lo usan el aprendizaje y las desviaciones del revisor.",
+        "Defectos.cs («primera_fila»): el defecto se inyecta en una serie de estilo, de dos filas o más en un lado sin vista vecina, recorriendo las vistas en orden. Hay 45 copias, frente a 21 (output/v8/defectos_pf).",
+        "El parche de E-100 se aplica al código (LectorHoja.Anclajes en EstiloPlano).",
+        "Evaluación sin generar planos nuevos: las revisiones guardadas, más las 45 copias revisadas con los dos extractores; validación del aprendizaje con los conjuntos de E-100; planos humanos de Autodesk.",
+        "Prueba nueva en tests/test_estilo_aprender.py."
+      ],
+      "decisiones": [
+        {
+          "decision": "Excluir las series encajadas también de las filas.",
+          "justificacion": "Sus filas las impone el hueco entre las dos vistas, igual que su lado, que ya se excluía (§10). No dicen nada del estilo de la empresa."
+        },
+        {
+          "decision": "Cambiar la inyección de la «primera fila».",
+          "justificacion": "El defecto que se quiere detectar es una desviación de estilo, y solo tiene sentido en una serie de estilo. La cifra del revisor cambia y no se compara con la de antes."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Una primera prueba de la exclusión, con la inyección vieja, bajaba la detección de «primera fila» de 12 a 6 de 21.",
+          "solucion": "La inyección vieja movía en los ejes la serie encajada, que la exclusión deja fuera; se cambió la inyección."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Revisor con los 7 tipos de E-078 y la «primera fila» nueva (377 copias).",
+          "resultado": "Extractor de antes: 350 de 377 («primera fila» 18 de 45: se escapan los ejes, cuya serie de arriba no lee, las bridas, los casquillos y 5 más), 0 falsas desviaciones, con exclusión o sin ella. Extractor nuevo sin exclusión: 377 de 377, pero 13 falsas desviaciones. Extractor nuevo con exclusión: 377 de 377 y 0 falsas desviaciones."
+        },
+        {
+          "prueba": "Validación del aprendizaje (tres perfiles conocidos con el lado en todas las familias).",
+          "resultado": "Lado horizontal del perfil de ejemplo con 3 / 10 / 20 planos: del 10 / 27 / 33 % al 60 / 90 / 100 %. Perfil de los lados de la norma: del 100 % al 87 / 97 / 100 %. Primera fila y paso, exactos con todos los planos; confianza de la primera fila media."
+        },
+        {
+          "prueba": "Planos humanos: 37 de las muestras de Autodesk (solo investigación).",
+          "resultado": "171 cotas lineales leídas, frente a 169. Perfil aprendido casi igual: primera fila de 12,6 frente a 12,7 mm, con confianza baja como en E-050."
+        },
+        {
+          "prueba": "Generación.",
+          "resultado": "Sin cambios: el extractor no interviene al generar (las 280 piezas iguales con él, output/ab/e098e)."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Python 71/71; C# 43/43."
+        }
+      ],
+      "referencias": [
+        "experiments/estilo/E-105_estilo_de_cortes_y_series_encajadas.md",
+        "experiments/revision/evaluacion_v8_e105.md",
+        "src/drawing_ai/estilo/aprender.py",
+        "cad/tools/SyntheticGen/Defectos.cs",
+        "cad/tools/SyntheticGen/EstiloPlano.cs"
       ],
       "imagenes": []
     }

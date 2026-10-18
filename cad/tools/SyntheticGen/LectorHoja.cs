@@ -120,6 +120,15 @@ public static class LectorHoja
     }
 
     /// <summary>
+    /// Anclajes de una cota lineal en la geometría: de las auxiliares que Inventor dibuja (E-068) y, si no se pueden leer,
+    /// del punto de su intención (PointOnSheet), que falla en las cotas a una arista sin punto, como las de una vista en
+    /// corte. Sin ninguno de los dos, null. Los usan las líneas de la cota y el extractor de estilo (E-100).
+    /// </summary>
+    public static ((double X, double Y)? A1, (double X, double Y)? A2) Anclajes(LinearGeneralDimension lin, Segmento linea) =>
+        ((Segmento(() => lin.ExtensionLineOne) is Segmento e1 ? FormaCota.AnclajeDeAuxiliar(e1, linea) : null) ?? Punto(() => lin.IntentOne.PointOnSheet),
+         (Segmento(() => lin.ExtensionLineTwo) is Segmento e2 ? FormaCota.AnclajeDeAuxiliar(e2, linea) : null) ?? Punto(() => lin.IntentTwo.PointOnSheet));
+
+    /// <summary>
     /// Líneas que dibuja la cota (línea de cota, auxiliares y directriz), leídas de la geometría que Inventor dibuja de
     /// verdad. En las lineales, los anclajes salen de las auxiliares dibujadas: el punto de la intención de la cota
     /// (PointOnSheet) no es fiable, porque falla en las cotas a una arista sin punto y da un punto equivocado con
@@ -144,10 +153,9 @@ public static class LectorHoja
                 case LinearGeneralDimension lin:
                 {
                     if (Segmento(() => lin.DimensionLine) is not Segmento linea || linea.Largo < 1e-9) return (nada, nada);
-                    var a1 = (Segmento(() => lin.ExtensionLineOne) is Segmento e1 ? FormaCota.AnclajeDeAuxiliar(e1, linea) : null)
-                             ?? Punto(() => lin.IntentOne.PointOnSheet) ?? (linea.X1, linea.Y1);
-                    var a2 = (Segmento(() => lin.ExtensionLineTwo) is Segmento e2 ? FormaCota.AnclajeDeAuxiliar(e2, linea) : null)
-                             ?? Punto(() => lin.IntentTwo.PointOnSheet) ?? (linea.X2, linea.Y2);
+                    var (p1, p2) = Anclajes(lin, linea);
+                    var a1 = p1 ?? (linea.X1, linea.Y1);
+                    var a2 = p2 ?? (linea.X2, linea.Y2);
                     return (FormaCota.Lineal(a1, a2, linea), FormaCota.Lineal(a1, a2, linea, Texto(d), FormaCota.ProlongacionAuxiliarCm));
                 }
                 case RadiusGeneralDimension rad:

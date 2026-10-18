@@ -19,17 +19,6 @@ Herramientas (`herramientas/`):
 - La referencia «antes» del próximo cambio es `output/ab/e094c`, fuera de git: las 280 piezas con el código de E-094, que sigue igual salvo en las bridas (E-101: `output/ab/e101`). Sus revisiones con el control actual están en `output/ab/rev/e094c_e094c` y `output/ab/rev/e101_e101`.
 - Si el cambio toca el control, hay que medir los dos lotes con el MISMO control: `--revisar` + `comparar_revisiones.py`.
 
-## E-100: evidencias de estilo de las vistas en corte (`E-100_estilo_vistas_en_corte.patch`, no adoptado)
-
-El extractor de estilo no lee ninguna cota lineal de una vista en corte: toma su vista de `PointOnSheet`, que falla en ellas. El parche toma los anclajes de las auxiliares dibujadas, como el `Medidor`. Resultados en `experiments/estilo/E-100_vistas_en_corte.md`:
-- lee 2,3 veces más cotas;
-- aprende bien el lado horizontal del perfil de ejemplo, que antes salía mal;
-- pero el revisor pasa de 0 a 13 falsas desviaciones de estilo en los 60 planos limpios, y de 12 a 9 defectos de «primera fila» detectados.
-
-La causa está en los planos del generador: no tienen un único estilo. La serie de longitudes de un eje empieza más lejos que las demás, y los espesores de una brida, más cerca. Para adoptarlo:
-- unificar la primera fila y el paso del generador, o comparar cada serie con las de su mismo tipo de vista;
-- probarlo con planos humanos.
-
 ## E-103: rebaje de centrado del agujero en las bridas leídas (`E-103_rebaje_agujero_brida.patch`, sin validar)
 
 La brida del husillo de Precious Plastic tiene el agujero Ø55 y un rebaje de centrado Ø80 × 2 mm en la cara de apoyo. El parche añade:
@@ -53,3 +42,4 @@ El lector reconoce el rebaje, pero esa brida tampoco encaja por otra razón: tie
 - **E-098, V3: el lado de las series del perfil en bridas, casquillos y escuadras:** adoptado el 2026-10-18 (por defecto, 280 iguales; con el perfil de los lados, 4 mejor y 0 peor en 110; `experiments/perfil_estilo/AB_lados_todas_familias.md`). Tres intentos descartados, en bridas y casquillos.
 - **E-101, la serie de espesores de la brida sobre el borde real del corte:** adoptado el 2026-10-18 (29 bridas arregladas, 0 peor; `experiments/colocacion/AB_espesores_brida.md`).
 - **E-102, chaflán de la boca del agujero en las bridas leídas:** adoptado el 2026-10-18 (las 50 bridas sintéticas iguales y con lectura exacta; 3 bridas reales más reconocidas por completo; `experiments/lectura/chaflan_agujero_bridas.md`).
+- **E-105, evidencias de estilo de los cortes sin las series encajadas (con E-100):** adoptado el 2026-10-18 (revisor, 377 de 377 con la «primera fila» inyectada en una serie de estilo, 0 falsas desviaciones; `experiments/estilo/E-105_estilo_de_cortes_y_series_encajadas.md`).

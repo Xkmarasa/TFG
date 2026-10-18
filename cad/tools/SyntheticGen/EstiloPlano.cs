@@ -145,9 +145,10 @@ public static class EstiloPlano
                 var hor = Math.Abs(y2 - y1) <= Math.Abs(x2 - x1) * 0.27;
                 var ver = Math.Abs(x2 - x1) <= Math.Abs(y2 - y1) * 0.27;
                 if (!hor && !ver) continue;
-                var pts = new List<(double X, double Y)>();
-                foreach (var gi in new[] { lin.IntentOne, lin.IntentTwo })
-                    try { var q = gi.PointOnSheet; pts.Add((q.X, q.Y)); } catch { }
+                // Anclajes de las auxiliares dibujadas (E-100): el punto de la intención (PointOnSheet) falla en las cotas de una
+                // vista en corte, y sin ellos no se leía ninguna cota de las bridas ni de los casquillos.
+                var (p1, p2) = LectorHoja.Anclajes(lin, new Planos.Geometria.Segmento(x1, y1, x2, y2));
+                var pts = new[] { p1, p2 }.Where(q => q != null).Select(q => q!.Value).ToList();
                 if (pts.Count == 0) continue;
                 var cx = pts.Average(p => p.X); var cy = pts.Average(p => p.Y);
                 double Dist(Vista v) => Math.Max(Math.Max(v.Caja.X0 - cx, cx - v.Caja.X1), 0) + Math.Max(Math.Max(v.Caja.Y0 - cy, cy - v.Caja.Y1), 0);

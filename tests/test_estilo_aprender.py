@@ -41,6 +41,16 @@ def test_el_lado_impuesto_por_una_vista_vecina_no_cuenta():
     assert r["perfil"]["Norma"]["LadoHorizontales"] == "Abajo" and r["confianza"]["LadoHorizontales"]["nivel"] == "baja"
 
 
+def test_una_serie_encajada_entre_dos_vistas_no_es_evidencia_de_filas():
+    # E-105: la serie de debajo con otra vista debajo (como la del eje, junto al corte A-A) no cuenta para las filas; la de
+    # arriba, sin vista vecina, sí. Ninguna vota el lado: con un lado ocupado, ir al otro no es preferencia (§10).
+    lineales = [{"orientacion": "H", "vista": 0, "lado": "abajo", "distancia_cm": 1.6 + 0.8 * i, "vecinas": ["abajo"]} for i in range(3)]
+    lineales += [{"orientacion": "H", "vista": 0, "lado": "arriba", "distancia_cm": 1.2 + 0.8 * i, "vecinas": ["abajo"]} for i in range(3)]
+    ev = evidencias([{"estilo": {"lineales": lineales, "notas": [], "rugosidades": []}}])
+    assert ev["primera_fila_cm"] == [1.2] and all(abs(p - 0.8) < 1e-9 for p in ev["paso_fila_cm"])
+    assert ev["lado_horizontales"] == []
+
+
 def test_el_lado_aprendido_se_aplica_a_todas_las_familias_solo_con_confianza():
     # V3 (E-098): con 5 planos, los dos lados se aprenden con confianza alta y se aplican también a bridas, casquillos y
     # escuadras; con el lado impuesto por una vista vecina no hay evidencia y cada familia sigue con su composición.

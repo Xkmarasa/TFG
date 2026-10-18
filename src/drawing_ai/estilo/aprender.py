@@ -114,6 +114,11 @@ def evidencias(huellas: list[dict]) -> dict:
             filas = _filas(ds)
             if len(filas) < 2:
                 continue
+            # Una serie encajada entre su vista y otra vista vecina de ese lado no es evidencia de estilo: sus filas las
+            # impone el hueco entre las dos, igual que su lado (§10). Con las cotas de los cortes (E-100) quedan fuera así
+            # los Ø del corte de la brida, la serie de debajo del eje y la del casquillo con engrase (E-105).
+            if lado in vecinas[(vista, orient, lado)]:
+                continue
             # Una serie (dos filas o más): su primera fila y sus pasos son estilo.
             primeras.append(filas[0])
             pasos += [b - a for a, b in zip(filas, filas[1:]) if b - a <= PASO_MAX_CM]

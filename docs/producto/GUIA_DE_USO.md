@@ -71,7 +71,7 @@ Con un dibujo abierto, **Revisar plano** lo revisa; **Revisar carpeta** revisa t
 
 Cada problema aparece numerado sobre un esquema de la hoja. La nota del plano es «Revisar» si hay errores o posibles cotas que faltan, «Revisar el estilo», «Completar el cajetín», «Con avisos» o «Sin incidencias».
 
-**Cómo leerlo:** es una lista de lo que conviene mirar, no un veredicto. La decisión es de quien firma el plano. En las pruebas con planos propios con defectos inyectados detectó el 97 % sin falsas alarmas en los planos limpios; con planos de la empresa hay que comprobarlo en el piloto.
+**Cómo leerlo:** es una lista de lo que conviene mirar, no un veredicto. La decisión es de quien firma el plano. En las pruebas con planos propios con defectos inyectados los detectó todos (377 de 377) sin falsas alarmas en los planos limpios; con planos de la empresa hay que comprobarlo en el piloto.
 
 **Medir el revisor con sus planos.** Después de «Revisar carpeta», desde la carpeta `python` del producto y con el Python incluido:
 

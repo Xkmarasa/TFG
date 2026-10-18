@@ -159,7 +159,7 @@ La reorientación está integrada en la documentación del TFG desde la entrada 
 
 Precios, clientes y estrategia siguen solo en este documento.
 
-**Presentación comercial** (privada, en inglés): https://claude.ai/artifact/UAf5mudm58iKaA1zUEBSsn. Solo usa resultados con datos propios. La versión 12 (2026-10-09) añade el revisor de planos (V8) y su posición frente a los revisores comerciales; la 14 (2026-10-09), la escala y el cajetín en el revisor (97 % de 8 tipos de defecto), la revisión de carpetas, la isométrica del perfil y la plantilla de familia.
+**Presentación comercial** (privada, en inglés): https://claude.ai/artifact/UAf5mudm58iKaA1zUEBSsn. Solo usa resultados con datos propios. La versión 12 (2026-10-09) añade el revisor de planos (V8) y su posición frente a los revisores comerciales; la 14 (2026-10-09), la escala y el cajetín en el revisor (97 % de 8 tipos de defecto), la revisión de carpetas, la isométrica del perfil y la plantilla de familia. Desde E-105 la cifra del revisor es 377 de 377 con otra inyección de la «primera fila»: si se actualiza la presentación, hay que decir que es sobre defectos inyectados y que no se compara con la de antes.
 
 **Material para el piloto:** el paquete `dist/producto` (se compila con `cad/tools/Construir-Producto.ps1`) se puede copiar al equipo de la empresa e instalar con su `Instalar-Producto.ps1`; lleva la guía de uso para el cliente (`docs/producto/GUIA_DE_USO.md`). Para la prueba con sus planos: «Aprender estilo» con 5–20 planos suyos y «Revisar carpeta» con el resto, anotando qué avisos son correctos (es la medida que falta, A10/A11).
 
