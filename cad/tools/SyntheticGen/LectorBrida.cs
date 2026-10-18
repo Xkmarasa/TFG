@@ -82,7 +82,12 @@ public static class LectorBrida
         }
         var radiosExt = Distintos(ext.Select(c => c.R));
         var radiosInt = Distintos(inte.Select(c => c.R));
-        if (radiosInt.Count != 1) return new(null, eje, no.Append(radiosInt.Count == 0 ? "sin agujero central" : $"{radiosInt.Count} diámetros interiores (la brida tiene uno)").ToList(), av);
+        if (radiosInt.Count != 1)
+        {
+            // Qué diámetros y dónde (E-102): la brida tiene un solo agujero; uno escalonado se informa tramo a tramo.
+            string Tramos() => string.Join(", ", radiosInt.Select(r => $"Ø{Mm(2 * r)} en {string.Join(" y ", inte.Where(c => Math.Abs(c.R - r) < Tol).Select(c => $"{Mm(c.A - zMin)}–{Mm(c.B - zMin)} mm"))}"));
+            return new(null, eje, no.Append(radiosInt.Count == 0 ? "sin agujero central" : $"{radiosInt.Count} diámetros interiores ({Tramos()}; la brida tiene uno)").ToList(), av);
+        }
         if (radiosExt.Count is 0 or > 2) return new(null, eje, no.Append($"{radiosExt.Count} diámetros exteriores (disco y, como mucho, cubo)").ToList(), av);
         var rD = radiosExt[^1];
 

@@ -1,6 +1,6 @@
 # Conclusiones
 
-[PENDIENTE: redactar las conclusiones finales cuando terminen los modelos de aprendizaje automático y la evaluación frente a planos de referencia. Estas son las **conclusiones parciales** a 2026-10-09.]
+[PENDIENTE: redactar las conclusiones finales cuando terminen los modelos de aprendizaje automático y la evaluación frente a planos de referencia. Estas son las **conclusiones parciales** a 2026-10-18.]
 
 ## Conclusiones parciales
 
@@ -43,17 +43,27 @@ Lo que falta en las reglas es concreto y abordable: entrecaras, chaveteros inter
     - El perfil de estilo separa lo que una empresa elige de lo que exigen la pieza y la norma.
     - Cambiarlo no empeora la calidad medida: la regla de legibilidad se mantiene, gracias a la reparación en dos fases.
     - Con perfiles conocidos, unos 10 planos de una familia que sigue el perfil bastan para recuperarlo exactamente (E-046 a E-050).
+    - El lado preferente se aplica también en bridas, casquillos y escuadras si el perfil lo pide (E-098). Así, un perfil aprendido de los planos de una empresa cambia sus planos en todas las familias, y el revisor no marca como desviación un plano del propio producto.
+    - Leer también las cotas de las vistas en corte da 2,3 veces más evidencias, pero destapa que los planos del propio generador no siguen un único estilo, y el revisor da falsas desviaciones (E-100). Para aprender el estilo de una empresa habrá que comparar cada serie con las de su mismo tipo de vista.
 
 12. **Para reconocer elementos en piezas nuevas, los datos sintéticos tienen que variar la forma, no solo los elementos.**
     - Un clasificador de caras entrenado con las cinco familias reaprende el generador: es casi perfecto por piezas y generaliza poco a una familia que no ha visto.
     - Añadir a las familias elementos de otras no lo arregla.
     - Las piezas genéricas sí: sin ver ninguna familia, el modelo reconoce los elementos de las cinco con un F1 medio de 0,86, frente a 0,71 (E-053 a E-055).
 
-13. **Leer la pieza del cliente es tan necesario como acotarla.** El generador solo sirve fuera del laboratorio si obtiene los parámetros de la familia de la geometría de una pieza ajena. Con lectores por reglas para las cinco familias y la detección de la familia por el volumen, en las piezas sintéticas el plano hecho a partir de la lectura sale igual que el de la pieza generada, y en piezas reales de Precious Plastic se reconocen por completo 20 de 119 (E-051 a E-062). Lo que no encaja se informa, en lugar de inventarse.
+13. **Leer la pieza del cliente es tan necesario como acotarla.** El generador solo sirve fuera del laboratorio si obtiene los parámetros de la familia de la geometría de una pieza ajena. Con lectores por reglas para las cinco familias y la detección de la familia por el volumen, en las piezas sintéticas el plano hecho a partir de la lectura sale igual que el de la pieza generada, y en piezas reales de Precious Plastic se reconocen por completo 23 de 119 (E-051 a E-062, E-102). Lo que no encaja se informa, en lugar de inventarse.
 
 14. **Un revisor de planos se puede evaluar con una verdad exacta.** Inyectando defectos conocidos en planos propios, el revisor detecta 344 de 353 de ocho tipos (97 %), sin falsas alarmas en 60 planos limpios (E-073 a E-078). Lo decisivo fue unir cada cota al elemento del modelo que mide: la comprobación por valores no veía la falta de un Ø si otro elemento tenía el mismo valor. Con planos de otras empresas aparecen recursos que un generador propio no usa (tablas de taladros, cotas por coordenadas, pulgadas) y que hay que leer antes de juzgar (E-080). Falta medirlo con planos de una empresa.
 
 15. **Sustituir código reutilizado exige el mismo rigor que cualquier mejora.** La colocación, el control de calidad y la geometría de la hoja se reescribieron con código propio y se compararon con el reutilizado con las mismas semillas y el mismo instrumento: la colocación propia sube la media de 97,2 a 99,3 sin empeorar ningún plano (E-067 a E-069). Al hacerlo aparecieron dos fallos de medida que también tenía el código reutilizado: anclajes de las cotas mal leídos y circunferencias que no se veían como obstáculo (E-068, E-072).
+
+16. **Un control que no empeora no basta: hay que mirar los planos.** Cuatro veces, un cambio daba «ninguno peor» según el control y la revisión a ojo encontró lo contrario o algo que el control no ve:
+    - un casquillo con el símbolo sobre la etiqueta «A-A» (E-091);
+    - siete ejes con el texto del Ø h6 sobre la silueta en lugar de su línea sobre el símbolo, con la misma puntuación (E-094);
+    - una auxiliar que cruzaba el corte de una brida (E-098);
+    - 29 de 50 bridas con la serie de espesores dentro del agujero desde la primera versión, que el control puntuaba con 100 (E-101).
+
+    Por eso cada A/B de colocación se completa con la verdad del PDF, medida con herramientas propias, y con la revisión a ojo de los planos que cambian.
 
 ## Relación con los estudios cursados
 
@@ -64,5 +74,6 @@ Lo que falta en las reglas es concreto y abordable: entrecaras, chaveteros inter
 - Medir antes de cambiar. Cada mejora se adoptó tras una comparación A/B con las mismas semillas.
 - Registrar cada paso en la bitácora desde el primer día. Esta memoria se ha podido redactar a partir de ella.
 - Desconfiar de una mejora demasiado buena. La de las piezas aleatorias (E-054) era una fuga entre el entrenamiento y la prueba.
+- Mirar los planos que cambian aunque el control diga que ninguno empeora: el control solo ve lo que se le ha enseñado a ver (conclusión 16).
 - En la automatización de CAD, muchos errores son de estado: documentos que no han terminado de cargar, bocetos sobreacotados o documentos huérfanos tras un fallo. Conviene comprobar el estado antes de actuar y cerrar siempre lo que se abre.
 - Con datos de terceros hay que leer dos cosas antes de descargar nada: la licencia del archivo y las condiciones de la web. Las de Autodesk prohíben la descarga automática, y la copia obtenida así se sustituyó por una descarga manual.
