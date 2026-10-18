@@ -11,9 +11,11 @@
 #   -PythonEmbebido o la más reciente de cad\terceros), la descomprime en python\runtime y comprueba que importa los módulos
 #   de los informes. El cliente no tiene que instalar Python. Su licencia (PSF) permite redistribuirla; el zip lleva el
 #   texto de la licencia (LICENSE.txt), que queda en python\runtime.
+# - Licencia (tarea P5, E-096): con -ConLicencia, el complemento exige una licencia firmada por el autor o el periodo de
+#   prueba (cad/tools/Licencias). Sin ella, como en los pilotos, solo anota el estado de la licencia en el resultado.
 #
-# Uso: powershell -ExecutionPolicy Bypass -File cad\tools\Construir-Producto.ps1 [-Salida <carpeta>] [-PythonEmbebido <zip>]
-param([string]$Salida = (Join-Path $PSScriptRoot "..\..\dist\producto"), [string]$PythonEmbebido)
+# Uso: powershell -ExecutionPolicy Bypass -File cad\tools\Construir-Producto.ps1 [-Salida <carpeta>] [-PythonEmbebido <zip>] [-ConLicencia]
+param([string]$Salida = (Join-Path $PSScriptRoot "..\..\dist\producto"), [string]$PythonEmbebido, [switch]$ConLicencia)
 
 $ErrorActionPreference = "Stop"
 $proyecto = Join-Path $PSScriptRoot "SyntheticGen.AddIn\SyntheticGen.AddIn.csproj"
@@ -22,7 +24,8 @@ $Salida = [System.IO.Path]::GetFullPath($Salida)
 # Copias de la interop de Autodesk de compilaciones anteriores: el producto ya no la distribuye (P2, E-088).
 Remove-Item (Join-Path $Salida "Autodesk.Inventor.Interop.*") -ErrorAction SilentlyContinue
 
-dotnet build $proyecto -c Release -p:Producto=true -o $Salida
+$licencia = if ($ConLicencia) { "-p:Licencia=true" } else { "-p:Licencia=false" }
+dotnet build $proyecto -c Release -p:Producto=true $licencia -o $Salida
 if ($LASTEXITCODE -ne 0) { Write-Error "La compilación del producto ha fallado." }
 
 $ajenas = Get-ChildItem $Salida -Filter "InventorDrawingAutomation*.dll"

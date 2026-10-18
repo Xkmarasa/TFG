@@ -377,6 +377,25 @@ Caso("Símbolo de rugosidad (E-093): la caja del texto sale de la posición con 
     Check(!Planos.Geometria.SimboloRugosidad.Girado(new List<(double X, double Y)> { (30.874, 21.8), (30.875, 21.8) }, silueta), "sobre la silueta superior: normal");
     Check(!Planos.Geometria.SimboloRugosidad.Girado(new List<(double X, double Y)> { (30.6, 19.45), (29.2, 18.25) }, silueta), "con directriz de verdad: normal");
 });
+Caso("Licencia (P5, E-096): firmada vale; tocada, de otro producto o caducada, no; sin licencia, prueba de 30 días", () =>
+{
+    using var clave = System.Security.Cryptography.ECDsa.Create(System.Security.Cryptography.ECCurve.NamedCurves.nistP256);
+    var publica = clave.ExportSubjectPublicKeyInfoPem();
+    var hoy = new DateOnly(2026, 10, 18);
+    var l = new Licencia(Licencia.ProductoActual, "Taller Ejemplo, S.L.", hoy, hoy.AddYears(1));
+    var json = LicenciaFirmada.Firmar(l, clave).Escribir();
+    Check(Licencias.Comprobar(json, publica, hoy, null).Estado == Licencias.Estado.Licencia, "licencia firmada y vigente");
+    Check(Licencias.Comprobar(json.Replace("Taller Ejemplo", "Otro Taller"), publica, hoy, null).Estado == Licencias.Estado.Invalida, "licencia tocada: inválida");
+    using var otra = System.Security.Cryptography.ECDsa.Create(System.Security.Cryptography.ECCurve.NamedCurves.nistP256);
+    Check(Licencias.Comprobar(json, otra.ExportSubjectPublicKeyInfoPem(), hoy, null).Estado == Licencias.Estado.Invalida, "firmada con otra clave: inválida");
+    var ajena = LicenciaFirmada.Firmar(l with { Producto = "Otro producto" }, clave).Escribir();
+    Check(Licencias.Comprobar(ajena, publica, hoy, null).Estado == Licencias.Estado.Invalida, "de otro producto: inválida");
+    Check(Licencias.Comprobar(json, publica, hoy.AddYears(1).AddDays(1), null).Estado == Licencias.Estado.Caducada, "caducada");
+    Check(Licencias.Comprobar("{ no es json", publica, hoy, null).Estado == Licencias.Estado.Invalida, "archivo roto: inválida");
+    var prueba = Licencias.Comprobar(null, publica, hoy, null);
+    Check(prueba.Estado == Licencias.Estado.Prueba && prueba.Hasta == hoy.AddDays(30) && prueba.Permitido, "sin licencia: prueba de 30 días");
+    Check(!Licencias.Comprobar(null, publica, hoy, hoy.AddDays(-31)).Permitido, "prueba terminada: no se permite");
+});
 Caso("Valores escritos en el plano (E-080): Ø con coma, sin cero, en fracciones de pulgada y en la fuente de símbolos", () =>
 {
     bool Igual(IEnumerable<double> a, params double[] b) => a.Count() == b.Length && a.Zip(b).All(p => Math.Abs(p.First - p.Second) < 1e-9);

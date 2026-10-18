@@ -38,6 +38,10 @@ Para desinstalarlo, con Inventor cerrado: `powershell -ExecutionPolicy Bypass -F
 
 Para desinstalarlo: `Instalar-Producto.ps1 -Desinstalar`, con Inventor cerrado.
 
+## Licencia
+
+Si el producto se entrega con licencia, el proveedor da un archivo `licencia.json`. Se deja en la carpeta del producto, junto a `SyntheticGen.AddIn.dll`, o en `%APPDATA%\PlanosTFG`. Sin licencia hay un periodo de prueba de 30 días desde el primer uso. Cuando la licencia caduca o termina la prueba, los botones avisan y no hacen nada; los planos ya hechos no se tocan.
+
 ## Configuración
 
 `SyntheticGen.AddIn.json`, en la carpeta del producto:

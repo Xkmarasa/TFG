@@ -61,3 +61,7 @@ dist/
 # Binarios de terceros para montar el producto (p. ej., la distribución embebible de Python, tarea P4): no se versionan
 cad/terceros/*
 !cad/terceros/README.md
+
+# Claves de las licencias del producto (P5): la privada no se sube nunca (vive en %USERPROFILE%\.planos-tfg)
+*clave_privada*
+*.pfx

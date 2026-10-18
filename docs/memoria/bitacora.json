@@ -5478,6 +5478,60 @@
         "docs/producto/GUIA_DE_USO.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-096",
+      "fecha": "2026-10-18",
+      "titulo": "Licencia de uso firmada y periodo de prueba en el complemento (P5)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Antes de la primera venta hace falta poder conceder el uso del producto a un cliente y retirarlo al caducar (tarea P5). La tienda de Autodesk tiene su propio servicio de derechos de uso, pero las ventas directas y los pilotos necesitan algo propio que no dependa de un servidor ni de servicios de pago.",
+      "pasos": [
+        "SyntheticGen.Intenciones/Licencia.cs: la licencia (producto, cliente, fechas de emisión y de caducidad, notas), su firma ECDSA P-256 sobre un texto canónico y la decisión: licencia vigente, prueba de 30 días desde el primer uso, caducada, prueba terminada o inválida.",
+        "cad/tools/Licencias: herramienta del autor, que no va en el producto, para crear sus claves, emitir licencias y verificarlas. Claves creadas en %USERPROFILE%\\.planos-tfg; la pública va en el complemento (ClavePublica.cs) y la privada queda fuera del repositorio (.gitignore).",
+        "Complemento: cada botón comprueba la licencia (licencia.json junto a la DLL o en %APPDATA%\\PlanosTFG) y anota su estado en el resultado. Solo bloquea si se compila con -p:Licencia=true (Construir-Producto.ps1 -ConLicencia).",
+        "Guía de uso, LEEME del complemento, plan comercial (P5), ESTADO y memoria."
+      ],
+      "decisiones": [
+        {
+          "decision": "Licencia firmada sin servidor, con criptografía de .NET.",
+          "justificacion": "No tiene coste ni dependencias y funciona sin conexión; la firma impide fabricar o modificar una licencia sin la clave privada del autor."
+        },
+        {
+          "decision": "Sin bloquear en la compilación por defecto.",
+          "justificacion": "Los pilotos no deben pararse por una licencia, y los términos de la licencia aún los tiene que fijar el autor con su asesor."
+        },
+        {
+          "decision": "Prueba contada desde un archivo en %APPDATA%.",
+          "justificacion": "Es sencillo y basta para un cliente de buena fe. Quien borre el archivo vuelve a empezar la prueba; si eso importa, se ligará la prueba al equipo o a la tienda más adelante."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "En el complemento, «Environment» era ambiguo entre el de Inventor y el de .NET.",
+          "solucion": "Nombre completo System.Environment."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Caso nuevo en SyntheticGen.Tests.",
+          "resultado": "Licencia firmada y vigente: vale. Tocada, firmada con otra clave, de otro producto, caducada o con el archivo roto: no. Sin licencia: prueba de 30 días; terminada: no."
+        },
+        {
+          "prueba": "Herramienta: crear claves, emitir una licencia de prueba hasta el 31/12/2026 y verificarla.",
+          "resultado": "Válida; el JSON lleva cliente, fechas, notas y firma."
+        },
+        {
+          "prueba": "Compilar el complemento del producto con la licencia obligatoria y sin ella.",
+          "resultado": "Las dos variantes compilan sin advertencias."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen.Intenciones/Licencia.cs",
+        "cad/tools/Licencias/Program.cs",
+        "cad/tools/SyntheticGen.AddIn/Complemento.cs",
+        "cad/tools/SyntheticGen.AddIn/ClavePublica.cs"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

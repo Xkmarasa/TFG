@@ -19,6 +19,11 @@
   <ItemGroup>
     <ProjectReference Include="..\SyntheticGen\SyntheticGen.csproj" />
   </ItemGroup>
+  <!-- Licencia obligatoria (P5, E-096): dotnet build -p:Licencia=true (Construir-Producto.ps1 -ConLicencia). Sin ella, el
+       complemento solo anota el estado de la licencia en el resultado y no bloquea nada (pilotos). -->
+  <PropertyGroup Condition="'$(Licencia)' == 'true'">
+    <DefineConstants>$(DefineConstants);LICENCIA</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
     <None Update="Autodesk.SyntheticGen.AddIn.addin" CopyToOutputDirectory="PreserveNewest" />
     <None Update="SyntheticGen.AddIn.json" CopyToOutputDirectory="PreserveNewest" />

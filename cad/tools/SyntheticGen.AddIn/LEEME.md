@@ -41,6 +41,15 @@ powershell -ExecutionPolicy Bypass -File Instalar-Producto.ps1
 
 Escribe la ruta real de la DLL en el manifiesto que copia a `%APPDATA%\Autodesk\Inventor 2027\Addins\` (guarda el que hubiera como `.anterior`) y, en `SyntheticGen.AddIn.json`, la carpeta `python\` y el intérprete: el de `-Python`, el incluido en el paquete o el primer Python 3.10+ que encuentre.
 
+Licencia (E-096, tarea P5): cada botón comprueba antes una licencia firmada por el autor (`licencia.json`, junto a la DLL o en `%APPDATA%\PlanosTFG`) o el periodo de prueba de 30 días, que se cuenta desde el primer uso (`%APPDATA%\PlanosTFG\primer_uso.txt`). Solo bloquea si el producto se compila con `Construir-Producto.ps1 -ConLicencia`; sin esa opción, como en los pilotos, solo anota el estado de la licencia en `_ultimo_resultado.json`.
+
+Las licencias se emiten con `cad/tools/Licencias`, una herramienta del autor que no va en el producto:
+- `dotnet run --project cad/tools/Licencias -- claves <carpeta>` crea las claves (ya creadas el 2026-10-18 en `%USERPROFILE%\.planos-tfg`);
+- `... -- emitir <clave_privada.pem> "<cliente>" AAAA-MM-DD licencia.json` emite una licencia;
+- `... -- verificar licencia.json <clave_publica.pem>` la comprueba.
+
+La clave pública va en `ClavePublica.cs`. La privada no se sube nunca: está ignorada en `.gitignore` y conviene guardar una copia, porque sin ella no se pueden emitir licencias.
+
 Instalador de un solo archivo (E-095): `powershell -ExecutionPolicy Bypass -File cad\tools\Empaquetar-Producto.ps1` crea `dist\PlanosTFG-Instalador.exe` con IExpress, que viene con Windows. Lleva el paquete comprimido, que al ejecutarlo se descomprime en `%LOCALAPPDATA%\Programs\PlanosTFG` y se instala con `Instalar-Producto.ps1`. Para probarlo sin instalar: `PlanosTFG-Instalador.exe /C /T:<carpeta>` lo extrae, y `instalar.cmd simular` en esa carpeta hace la simulación.
 
 Python incluido (E-087): si en `cad\terceros` está la distribución embebible de python.org (`python-3.x.y-embed-amd64.zip`, ver su README) o se pasa con `-PythonEmbebido`, `Construir-Producto.ps1` la descomprime en `python\runtime` y comprueba que ejecuta los informes. Con `-Simular` solo dice qué escribiría; con `-Desinstalar` quita el complemento y restaura el anterior.

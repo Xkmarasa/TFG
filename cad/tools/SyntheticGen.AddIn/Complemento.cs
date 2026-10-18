@@ -137,6 +137,7 @@ public class Complemento : ApplicationAddInServer
         void Avisar(string msg) { resultado["mensaje"] = msg; if (interactivo) MessageBox.Show(msg, "Planos TFG"); }
         try
         {
+            if (!LicenciaPermite(resultado, Avisar)) return;   // P5, E-096
             if (ElegirCarpeta(interactivo, cfg, "Carpeta con los planos (.idw) que se van a revisar") is not { } carpeta) { resultado["estado"] = "sin_carpeta"; return; }
             resultado["carpeta"] = carpeta;
             var salida = Path.Combine(cfg.Salida, "_revisiones", "_" + Path.GetFileName(carpeta.TrimEnd('\\', '/')));
@@ -171,6 +172,7 @@ public class Complemento : ApplicationAddInServer
         void Avisar(string msg) { resultado["mensaje"] = msg; if (interactivo) MessageBox.Show(msg, "Planos TFG"); }
         try
         {
+            if (!LicenciaPermite(resultado, Avisar)) return;   // P5, E-096
             if (ElegirCarpeta(interactivo, cfg, "Carpeta con 5–20 planos (.idw) de la empresa") is not { } carpeta) { resultado["estado"] = "sin_carpeta"; return; }
             var nombre = Path.GetFileName(carpeta.TrimEnd('\\', '/'));
             var dir = Path.Combine(cfg.Salida, "_estilo", nombre);
@@ -203,6 +205,42 @@ public class Complemento : ApplicationAddInServer
 
     public object Automation => null!;
 
+    /// <summary>
+    /// Licencia de uso (P5, E-096). Deja siempre su estado en el resultado. Solo bloquea si el producto se compiló con la
+    /// licencia obligatoria (Construir-Producto.ps1 -ConLicencia); sin ella, como en los pilotos, no cambia nada.
+    /// </summary>
+    static bool LicenciaPermite(Dictionary<string, object?> resultado, Action<string> avisar)
+    {
+        var r = ComprobarLicencia();
+        resultado["licencia"] = r.Mensaje;
+#if LICENCIA
+        if (!r.Permitido) { resultado["estado"] = "sin_licencia"; avisar(r.Mensaje); return false; }
+#endif
+        return true;
+    }
+
+    /// <summary>
+    /// La licencia está en licencia.json, junto a la DLL o en %APPDATA%\PlanosTFG. Sin licencia, el periodo de prueba se
+    /// cuenta desde el primer uso, que se anota en %APPDATA%\PlanosTFG\primer_uso.txt.
+    /// </summary>
+    static Licencias.Resultado ComprobarLicencia()
+    {
+        var carpeta = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData), "PlanosTFG");
+        string? json = null;
+        foreach (var c in new[] { Path.Combine(Path.GetDirectoryName(typeof(Complemento).Assembly.Location)!, "licencia.json"), Path.Combine(carpeta, "licencia.json") })
+            try { if (File.Exists(c)) { json = File.ReadAllText(c); break; } } catch { }
+        var hoy = DateOnly.FromDateTime(DateTime.Today);
+        DateOnly? primerUso = null;
+        var anotado = Path.Combine(carpeta, "primer_uso.txt");
+        try
+        {
+            if (File.Exists(anotado) && DateOnly.TryParse(File.ReadAllText(anotado).Trim(), out var d)) primerUso = d;
+            else { Directory.CreateDirectory(carpeta); File.WriteAllText(anotado, hoy.ToString("yyyy-MM-dd")); }
+        }
+        catch { }
+        return Licencias.Comprobar(json, ClavePublica.Pem, hoy, primerUso);
+    }
+
     static Config Cargar()
     {
         var ruta = RutaConfig;
@@ -226,6 +264,7 @@ public class Complemento : ApplicationAddInServer
         void Avisar(string msg) { resultado["mensaje"] = msg; if (interactivo) MessageBox.Show(msg, "Planos TFG"); }
         try
         {
+            if (!LicenciaPermite(resultado, Avisar)) return;   // P5, E-096
             if (app.ActiveDocument is not DrawingDocument dibujo) { resultado["estado"] = "sin_dibujo"; Avisar("Abre un dibujo (.idw) antes de revisarlo."); return; }
             var archivo = string.IsNullOrEmpty(dibujo.FullFileName) ? dibujo.DisplayName : dibujo.FullFileName;
             var plano = Path.GetFileNameWithoutExtension(archivo);
@@ -277,6 +316,7 @@ public class Complemento : ApplicationAddInServer
         }
         try
         {
+            if (!LicenciaPermite(resultado, Avisar)) return;   // P5, E-096
             if (app.ActiveDocument is not PartDocument pieza) { resultado["estado"] = "sin_pieza"; Avisar("Abre una pieza (.ipt) antes de generar su plano."); return; }
             if (string.IsNullOrEmpty(pieza.FullFileName)) { resultado["estado"] = "sin_guardar"; Avisar("Guarda la pieza antes de generar su plano."); return; }
             resultado["pieza"] = pieza.FullFileName;
