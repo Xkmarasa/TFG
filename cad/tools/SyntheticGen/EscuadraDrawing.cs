@@ -18,8 +18,11 @@ public static class EscuadraDrawing
     {
         var k = new DrawingKit(app, log);
         // D1 (E-047): filas desde el perfil de estilo; el lado de cada serie lo fija la composición de las tres vistas
-        // (planta debajo del perfil, lateral a su derecha: §10, «salvo vista vecina»).
+        // (planta debajo del perfil, lateral a su derecha: §10, «salvo vista vecina»). La única serie con los dos lados
+        // libres es la de situaciones Z de la planta (a su izquierda o a su derecha): esa puede pedirla el perfil (V3,
+        // E-098). Las demás tienen al otro lado una vista vecina o el borde de la hoja.
         var n = Opciones.Perfil.Norma;
+        var ladoZ = Opciones.Perfil.LadoSerie(false, Lado.Izquierda);
         k.Preparar(IntencionesFamilias.Escuadra(p), "perfil");
         var sheet = k.Sheet; var tg = app.TransientGeometry;
         var zs = p.Zs.Distinct().OrderBy(z => z).ToList();
@@ -106,16 +109,18 @@ public static class EscuadraDrawing
         var zRef = zUp ? tEdgeZ0 : tEdgeZ0; // referencia: canto z=0
         if (zRef != null)
         {
-            var xLeft = Math.Min(tO.X, tFar.X);
+            var xLeft = Math.Min(tO.X, tFar.X); var xRight = Math.Max(tO.X, tFar.X);
+            double FilaZ(int j) => ladoZ == Lado.Derecha ? xRight + n.PrimeraFilaCm + n.PasoFilaCm * j : xLeft - n.PrimeraFilaCm - n.PasoFilaCm * j;
             for (var j = 0; j < zs.Count; j++)
             {
-                var c = CircleAt(ct, M(top, xsH[0], p.T, zs[j]), p.DTaladro);
+                // Del taladro de la columna más cercana a la serie, para que las auxiliares no crucen los demás.
+                var c = CircleAt(ct, M(top, ladoZ == Lado.Derecha ? xsH[^1] : xsH[0], p.T, zs[j]), p.DTaladro);
                 if (c == null) continue;
-                k.Linear($"Z{j + 1}", "planta", k.P(xLeft - n.PrimeraFilaCm - n.PasoFilaCm * j, (M(top, 0, p.T, 0).Y + c.Cy) / 2), k.Intent(zRef), k.Intent(c, PointIntentEnum.kCenterPointIntent),
+                k.Linear($"Z{j + 1}", "planta", k.P(FilaZ(j), (M(top, 0, p.T, 0).Y + c.Cy) / 2), k.Intent(zRef), k.Intent(c, PointIntentEnum.kCenterPointIntent),
                     DimensionTypeEnum.kVerticalDimensionType, zs[j], "taladros (situación Z)", "R-L3 situación desde el canto de referencia", N129);
             }
             if (tEdgeZB != null)
-                k.Linear("B1", "planta", k.P(xLeft - n.PrimeraFilaCm - n.PasoFilaCm * zs.Count, (tO.Y + tFar.Y) / 2), k.Intent(zRef), k.Intent(tEdgeZB),
+                k.Linear("B1", "planta", k.P(FilaZ(zs.Count), (tO.Y + tFar.Y) / 2), k.Intent(zRef), k.Intent(tEdgeZB),
                     DimensionTypeEnum.kVerticalDimensionType, p.B, "anchura de la escuadra", "R-L4 anchura una sola vez", N129);
         }
         else log("    ✗ planta: canto z=0 no encontrado");

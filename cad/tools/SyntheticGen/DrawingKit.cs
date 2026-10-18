@@ -243,6 +243,24 @@ public sealed class DrawingKit
 
     /// <summary>Nota general del plano (esquina inferior izquierda, fuera del cajetín). La clase de tolerancia general sale
     /// del perfil de estilo.</summary>
+    /// <summary>
+    /// Baja la etiqueta de la vista («A-A») hasta que su borde superior quede por debajo de <paramref name="yMin"/> (V3,
+    /// E-098). Cuando el perfil pide las series horizontales debajo de una vista que lleva su etiqueta debajo, la etiqueta
+    /// pasa por debajo de la última fila, como la pondría un delineante; si no, la pisan las líneas de cota.
+    /// </summary>
+    public void BajarEtiqueta(DrawingView v, double yMin)
+    {
+        try
+        {
+            var et = v.Label; var rb = et.RangeBox;
+            var dy = yMin - 0.3 - rb.MaxPoint.Y;
+            if (dy >= 0) return;
+            var p = et.Position;
+            et.Position = App.TransientGeometry.CreatePoint2d(p.X, p.Y + dy);
+        }
+        catch (Exception ex) { _log($"    ✗ etiqueta de la vista {v.Name}: {ex.Message}"); }
+    }
+
     public void NotaGeneral(double escala, string id) =>
         Note(2.5, 4.2, $"Cotas en mm. Escala {EscalaTexto(escala)}. Tolerancias generales {Opciones.Perfil.ToleranciaGeneral}.\n" +
                        $"Plano SINTÉTICO generado automáticamente ({id}) — pendiente de verificación.");

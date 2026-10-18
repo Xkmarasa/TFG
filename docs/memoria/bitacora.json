@@ -5676,6 +5676,89 @@
       "imagenes": []
     },
     {
+      "id": "E-098",
+      "fecha": "2026-10-18",
+      "titulo": "El lado de las series del perfil de estilo en bridas, casquillos y escuadras (V3)",
+      "fase": "Estilo de empresa",
+      "contexto": "El lado preferente del perfil de estilo solo lo seguían las placas; en bridas, casquillos y escuadras lo fijaba la composición de cada familia (E-047). Con un perfil aprendido de los planos de una empresa, sus bridas salían con el lado de siempre, y el revisor, con ese mismo perfil, marcaba la serie como desviación de estilo de un plano generado por el propio producto.",
+      "pasos": [
+        "PerfilEstilo: opciones LadoHorizontalesEnTodas y LadoVerticalesEnTodas (por defecto false, v1.0) y LadoSerie, que da el lado de una serie: el del perfil si lo pide, o el de la composición.",
+        "Brida: los espesores del corte, arriba o debajo. Debajo, las auxiliares salen del trozo de cara de abajo, la nota del chaflán va al chaflán de arriba y la etiqueta «A-A» baja por debajo de la serie (DrawingKit.BajarEtiqueta, con DrawingViewLabel.Position).",
+        "Casquillo sin engrase: la serie de longitudes, arriba o debajo. Debajo, las auxiliares salen de la pared de abajo, el símbolo del agujero pasa arriba y la etiqueta baja.",
+        "Escuadra: la serie de situaciones Z de la planta, a la izquierda o a la derecha. A la derecha, las auxiliares salen de la columna de taladros más cercana.",
+        "aprender.py: las dos opciones quedan a true cuando el lado se aprende con confianza media o alta.",
+        "Perfil de prueba cad/perfiles/prueba_lados_todas.json y A/B en experiments/perfil_estilo/AB_lados_todas_familias.md."
+      ],
+      "decisiones": [
+        {
+          "decision": "Una opción del perfil, desactivada por defecto, en lugar de aplicar siempre el lado del perfil.",
+          "justificacion": "El perfil por defecto tiene que reproducir v1.0, y en v1.0 esas familias no siguen el lado de la norma, sino su composición."
+        },
+        {
+          "decision": "Solo las series que pueden ir a los dos lados de su vista.",
+          "justificacion": "Al otro lado de las demás hay una vista vecina, el borde de la hoja o anotaciones que la serie pisaría. Son las mismas que el aprendizaje del estilo cuenta como evidencia del lado (§10, «salvo vista vecina»)."
+        },
+        {
+          "decision": "Los Ø del corte de la brida y la serie del casquillo con engrase se quedan en su lado.",
+          "justificacion": "A la derecha del corte de la brida están el símbolo del agujero y la nota del chaflán, y la reparación metía los Ø dentro del corte. En el casquillo con engrase, la situación del taladro se acota desde su eje, en la pared de arriba, y encima está la vista superior."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Brida, primera versión: los espesores debajo pisaban la etiqueta «A-A», y los Ø a la derecha acababan dentro del corte. En 13 de las primeras 40 bridas el control bajaba.",
+          "solucion": "La etiqueta baja por debajo de la serie, y los Ø del corte se quedan a la izquierda."
+        },
+        {
+          "problema": "Casquillo, primera versión: las auxiliares salían de la pared de arriba y cruzaban la pieza, y el símbolo del agujero quedaba debajo, entre las líneas de la serie. Empeoraban 6 de 20.",
+          "solucion": "Con la serie debajo, las caras de la pared de abajo y el símbolo arriba; con engrase, la serie se queda arriba."
+        },
+        {
+          "problema": "Brida, segunda versión: el control no veía nada, pero la auxiliar del espesor salía del trozo de cara de arriba y cruzaba todo el corte.",
+          "solucion": "Visto en la revisión a ojo. Con la serie debajo, las auxiliares salen del trozo de cara de abajo."
+        },
+        {
+          "problema": "Brida, tercera versión: en BRI-S-0016 el corte pasa por dos taladros y parte las caras; el borde de abajo se tomaba del trozo más largo de cada cara y la serie caía dentro de la pieza.",
+          "solucion": "Debajo se toma el borde real. Arriba pasa lo mismo desde v1.0 y se deja así, para no cambiar el perfil por defecto; queda en ESTADO como pendiente."
+        },
+        {
+          "problema": "El lote con el perfil no se hizo la primera vez.",
+          "solucion": "--perfil iba antes del modo (--lote), que el generador lee del primer argumento. Va detrás."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Perfil por defecto: las 280 piezas del A/B con las mismas semillas, con cada versión y otra vez con la definitiva.",
+          "resultado": "Iguales a la referencia de E-094: mismas posiciones de todas las cotas y misma puntuación del control."
+        },
+        {
+          "prueba": "Perfil con los lados de la norma en todas las familias (cad/perfiles/prueba_lados_todas.json): bridas, casquillos y escuadras, medidos con el mismo control que la referencia.",
+          "resultado": "El lado cambia en 103 de 110 planos. 4 mejor, 0 peor (bridas 0 / 50 / 0, casquillos 0 / 20 / 0, escuadras 4 / 36 / 0; legibilidad media de 99,7 a 99,8). Revisados a ojo BRI-S-0001, BRI-S-0002, BRI-S-0016, CAS-S-0001 y ESC-S-0003."
+        },
+        {
+          "prueba": "Aprender el estilo de esos planos (SyntheticGen --estilo y aprender_perfil.py), por familia y con los dos perfiles.",
+          "resultado": "Escuadras: se recupera el lado usado (a la izquierda en v1.0, a la derecha con el perfil) con confianza alta y 19 evidencias, y la opción queda a true. Bridas y casquillos: sin evidencias, porque el extractor no lee ninguna cota lineal de una vista en corte (se corrige en E-100)."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 42/42 (caso nuevo: el lado de una serie y la lectura del perfil). Python 70/70 (caso nuevo: la opción solo con confianza media o alta)."
+        }
+      ],
+      "referencias": [
+        "experiments/perfil_estilo/AB_lados_todas_familias.md",
+        "cad/tools/SyntheticGen.Intenciones/Perfil.cs",
+        "cad/tools/SyntheticGen/BridaDrawing.cs",
+        "cad/tools/SyntheticGen/CasquilloDrawing.cs",
+        "cad/tools/SyntheticGen/EscuadraDrawing.cs",
+        "src/drawing_ai/estilo/aprender.py"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-18_e098_lados_brida.png",
+          "pie": "Corte A-A de BRI-S-0002 con el perfil por defecto (espesores arriba) y con el de los lados de la norma (espesores debajo y etiqueta por debajo de la serie)."
+        }
+      ]
+    },
+    {
       "id": "E-099",
       "fecha": "2026-10-18",
       "titulo": "Evaluación de la protección del código del producto (P8)",

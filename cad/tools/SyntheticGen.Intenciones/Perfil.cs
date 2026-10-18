@@ -13,7 +13,8 @@ namespace SyntheticGen;
 /// de legibilidad (R-G3). Tampoco puede bajar de los mínimos de la norma: primera línea de cota a ≥ 10 mm y separación
 /// entre líneas paralelas ≥ 7 mm (§12, UNE-EN ISO 129-1). <see cref="Validar"/> lo comprueba al cargarlo.
 ///
-/// Hoy aplican al plano: filas y lados de las series de las placas (las únicas migradas al <see cref="Colocador"/>, D1),
+/// Hoy aplican al plano: filas y lados de las series de las placas (las únicas migradas al <see cref="Colocador"/>, D1) y,
+/// si el perfil lo pide, el lado de las series de bridas, casquillos y escuadras (V3, E-098),
 /// los parámetros del optimizador global, la orientación del texto de Ø y radios, la plantilla con el cajetín, la clase de
 /// tolerancia general de la nota, la rugosidad general y la vista isométrica (E-077).
 /// </summary>
@@ -23,6 +24,24 @@ public sealed record PerfilEstilo
     public string? Descripcion { get; init; }
     /// <summary>Filas, lados preferentes y separaciones (cm de papel).</summary>
     public NormaDibujo Norma { get; init; } = NormaDibujo.Defecto;
+    /// <summary>
+    /// Si el lado preferente de las series horizontales (<see cref="NormaDibujo.LadoHorizontales"/>) se aplica también en
+    /// bridas, casquillos y escuadras (V3, E-098). false = el lado lo fija la composición de cada familia, como en
+    /// SyntheticGen 1.0. Las placas lo siguen siempre. Solo cambia las series que pueden ir a los dos lados de su vista sin
+    /// pisar otra vista ni salirse de la hoja.
+    /// </summary>
+    public bool LadoHorizontalesEnTodas { get; init; }
+    /// <summary>Lo mismo para las series verticales (<see cref="NormaDibujo.LadoVerticales"/>).</summary>
+    public bool LadoVerticalesEnTodas { get; init; }
+
+    /// <summary>
+    /// Lado de una serie de bridas, casquillos o escuadras que puede ir a los dos lados de su vista (V3, E-098): el del
+    /// perfil si así lo pide (<see cref="LadoHorizontalesEnTodas"/>, <see cref="LadoVerticalesEnTodas"/>); si no, el de la
+    /// composición de la familia.
+    /// </summary>
+    public Lado LadoSerie(bool horizontal, Lado composicion) =>
+        horizontal ? (LadoHorizontalesEnTodas ? Norma.LadoHorizontales : composicion)
+                   : (LadoVerticalesEnTodas ? Norma.LadoVerticales : composicion);
     /// <summary>Texto de Ø y radios horizontal (v1.0) o alineado con la directriz.</summary>
     public bool TextoRadialHorizontal { get; init; } = true;
     /// <summary>Lo que dice la nota general tras «Tolerancias generales».</summary>

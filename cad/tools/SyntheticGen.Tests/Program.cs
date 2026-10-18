@@ -446,6 +446,15 @@ Caso("Perfil con isométrica (E-077): por defecto no hay; se lee del JSON y se v
     Check(PerfilEstilo.Leer(p.Escribir()) == p, "escribir y leer debe devolver el mismo perfil");
     Check((PerfilEstilo.Defecto with { Isometrica = new VistaIsometricaPerfil { EscalaRelativa = 2 } }).Errores().Count == 1, "escala relativa > 1: error");
 });
+Caso("Lado de las series en todas las familias (V3, E-098): por defecto, el de la composición; si el perfil lo pide, el suyo", () =>
+{
+    var d = PerfilEstilo.Defecto;
+    Check(d.LadoSerie(true, Lado.Arriba) == Lado.Arriba && d.LadoSerie(false, Lado.Izquierda) == Lado.Izquierda, "v1.0: la composición de la familia");
+    var p = PerfilEstilo.Leer("""{ "Norma": { "LadoHorizontales": "Abajo", "LadoVerticales": "Derecha" }, "LadoHorizontalesEnTodas": true }""");
+    Check(p.LadoSerie(true, Lado.Arriba) == Lado.Abajo, "horizontales: las del perfil");
+    Check(p.LadoSerie(false, Lado.Izquierda) == Lado.Izquierda, "verticales sin pedirlo: la composición");
+    Check(PerfilEstilo.Leer(p.Escribir()) == p, "escribir y leer devuelve el mismo perfil");
+});
 
 Console.WriteLine($"{total - fallos}/{total} casos correctos");
 return fallos == 0 ? 0 : 1;

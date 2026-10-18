@@ -186,7 +186,7 @@ Cuando se usa en la investigación, el optimizador reutilizado **no** usa su con
 
 **Perfil de estilo de empresa (V3, E-046).** La `NormaDibujo` forma parte de un perfil de estilo (`PerfilEstilo`, en `SyntheticGen.Intenciones/Perfil.cs`). Reúne las decisiones de nivel C:
 
-- filas y lados;
+- filas y lados (desde E-098, si el perfil lo pide, el lado también en bridas, casquillos y escuadras: `LadoHorizontalesEnTodas`, `LadoVerticalesEnTodas`);
 - texto de Ø y radios horizontal o alineado con la directriz;
 - clase de tolerancia general de la nota;
 - rugosidad general;
@@ -197,7 +197,8 @@ Cuando se usa en la investigación, el optimizador reutilizado **no** usa su con
 Se carga con `SyntheticGen --lote … --perfil <archivo.json>`. Hay dos perfiles en `cad/perfiles/`:
 
 - `une_tfg.json`, que reproduce exactamente la v1.0 (es el perfil por defecto);
-- `ejemplo_empresa.json` y `ejemplo_isometrica.json`, para demostraciones.
+- `ejemplo_empresa.json` y `ejemplo_isometrica.json`, para demostraciones;
+- `prueba_lados_todas.json`, el de v1.0 con el lado de la norma en todas las familias (prueba de E-098).
 
 El perfil de una empresa se aprende de 5–20 de sus planos (`SyntheticGen --estilo` y `scripts/estilo/aprender_perfil.py`, o «Aprender estilo» en el complemento), con la confianza de cada parámetro.
 

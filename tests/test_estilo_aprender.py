@@ -41,6 +41,17 @@ def test_el_lado_impuesto_por_una_vista_vecina_no_cuenta():
     assert r["perfil"]["Norma"]["LadoHorizontales"] == "Abajo" and r["confianza"]["LadoHorizontales"]["nivel"] == "baja"
 
 
+def test_el_lado_aprendido_se_aplica_a_todas_las_familias_solo_con_confianza():
+    # V3 (E-098): con 5 planos, los dos lados se aprenden con confianza alta y se aplican también a bridas, casquillos y
+    # escuadras; con el lado impuesto por una vista vecina no hay evidencia y cada familia sigue con su composición.
+    r = aprender([_huella() for _ in range(5)])["perfil"]
+    assert r["LadoHorizontalesEnTodas"] and r["LadoVerticalesEnTodas"]
+    r = aprender([_huella(lado="arriba", vecinas=["abajo"])])["perfil"]
+    assert not r["LadoHorizontalesEnTodas"]
+    r = aprender([_huella()])["perfil"]            # un solo plano: un voto por lado, confianza baja
+    assert not r["LadoHorizontalesEnTodas"] and not r["LadoVerticalesEnTodas"]
+
+
 def test_sin_evidencias_queda_la_base_con_confianza_baja():
     r = aprender([{"estilo": {"lineales": [], "notas": [], "rugosidades": []}}])
     assert r["perfil"]["Norma"]["PrimeraFilaCm"] == 1.2 and r["confianza"]["PrimeraFilaCm"]["nivel"] == "baja"

@@ -19,7 +19,7 @@ Herramientas (`herramientas/`):
 - La referencia «antes» del próximo cambio es `output/ab/e094c`, fuera de git: las 280 piezas con el código actual (E-094). Sus revisiones con el control actual están en `output/ab/rev/e094c_e094c`.
 - Si el cambio toca el control, hay que medir los dos lotes con el MISMO control: `--revisar` + `comparar_revisiones.py`.
 
-Ningún cambio pendiente de validar como parche. En prueba en el árbol de trabajo: E-097 (plantilla e instalación en otras versiones de Inventor) y E-098 (V3, el lado de las series del perfil en bridas, casquillos y escuadras), con su A/B en `output/ab/cola_e098.sh`.
+Ningún cambio pendiente de validar como parche. Siguiente: E-100, que el extractor de estilo lea las cotas de las vistas en corte (ESTADO §3, punto 2).
 
 ## Hechos
 
@@ -30,3 +30,5 @@ Ningún cambio pendiente de validar como parche. En prueba en el árbol de traba
 - **E-092, zonas de las etiquetas de corte medidas en los PDF:** adoptado el 2026-10-15 (`experiments/colocacion/AB_etiquetas_de_corte.md`). Su primer modelo, que reservaba los dos lados, se descartó por dar muchas falsas alarmas.
 - **E-093, caja medida de los símbolos de rugosidad y etiquetas de vista:** adoptado el 2026-10-18 (`experiments/colocacion/AB_simbolos_y_etiquetas_de_vista.md`). Sus intentos descartados: una primera verdad que cruzaba las cajas de las líneas, en lugar de las líneas; una caja estimada del símbolo entero, y la recolocación de notas, que no tenía casos reales.
 - **E-094, prolongación de las auxiliares y de la línea de cota hasta su texto:** adoptado el 2026-10-18 (12 ejes mejor, 268 igual, 0 peor; `experiments/colocacion/AB_prolongacion_de_lineas.md`). Se descartaron dos intentos: usar las líneas largas también entre cotas, que daba falsas alarmas, y la primera generación, que dejaba el texto del Ø h6 sobre la silueta en 7 ejes.
+- **E-097, plantilla de la instalación y varias versiones de Inventor:** adoptado el 2026-10-18 (280 iguales con las mismas semillas).
+- **E-098, V3: el lado de las series del perfil en bridas, casquillos y escuadras:** adoptado el 2026-10-18 (por defecto, 280 iguales; con el perfil de los lados, 4 mejor y 0 peor en 110; `experiments/perfil_estilo/AB_lados_todas_familias.md`). Tres intentos descartados, en bridas y casquillos.

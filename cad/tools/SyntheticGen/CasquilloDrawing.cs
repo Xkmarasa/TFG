@@ -18,8 +18,14 @@ public static class CasquilloDrawing
     public static DrawingKit Build(Application app, PartDocument part, CasquilloParams p, string id, Action<string> log)
     {
         var k = new DrawingKit(app, log);
-        // D1 (E-047): filas desde el perfil de estilo; el lado de cada cota lo fija la composición de la familia.
+        // D1 (E-047): filas desde el perfil de estilo; el lado de cada cota lo fija la composición de la familia, salvo
+        // el de la serie de longitudes del corte (arriba o debajo), que puede pedirlo el perfil (V3, E-098). Debajo, sus
+        // auxiliares salen de la pared de abajo, el símbolo del agujero pasa arriba y la etiqueta «A-A» baja por debajo
+        // de la serie. Con taladro de engrase se queda arriba: su situación se acota desde el eje del taladro, que está en
+        // la pared de arriba, y encima del corte está la vista superior.
         var n = Opciones.Perfil.Norma;
+        var ladoL = p.DEngrase != null ? Lado.Arriba : Opciones.Perfil.LadoSerie(true, Lado.Arriba);
+        var lado = ladoL == Lado.Abajo ? -1 : 1;   // pared de la que salen las auxiliares de la serie (modelo: +r arriba)
         var intents = IntencionesFamilias.Casquillo(p);
         k.Preparar(intents, intents.Any(i => i.VistasPermitidas[0] == "superior") ? "superior" : "frontal");
         var sheet = k.Sheet; var tg = app.TransientGeometry;
@@ -78,16 +84,20 @@ public static class CasquilloDrawing
 
         var lUp = LineThrough(M(xMid, ro), M(xMid + 0.5, ro)); var lDn = LineThrough(M(xMid, -ro), M(xMid + 0.5, -ro));
         var iUp = LineThrough(M(xMid, ri), M(xMid + 0.5, ri)); var iDn = LineThrough(M(xMid, -ri), M(xMid + 0.5, -ri));
-        var f0 = LineThrough(M(0, (ri + rv) / 2), M(0, (ri + rv) / 2 + 0.3));
-        var fL = LineThrough(M(p.L, (ri + ro) / 2), M(p.L, (ri + ro) / 2 + 0.3));
+        var f0 = LineThrough(M(0, lado * (ri + rv) / 2), M(0, lado * ((ri + rv) / 2 + 0.3)));
+        var fL = LineThrough(M(p.L, lado * (ri + ro) / 2), M(p.L, lado * ((ri + ro) / 2 + 0.3)));
         var o = M(0, 0); var far = M(p.L, rv);
         var yTop = Math.Max(M(0, rv).Y, M(0, -rv).Y); var yBot = Math.Min(M(0, rv).Y, M(0, -rv).Y);
         var dirX = Math.Sign(M(p.L, 0).X - o.X);
+        double Fila(double d) => ladoL == Lado.Abajo ? yBot - d : yTop + d;   // serie de longitudes
 
         if (f0 != null && fL != null)
-            k.Linear("C1", "corte A-A", k.P((o.X + M(p.L, 0).X) / 2, yTop + n.PrimeraFilaCortaCm + n.PasoFilaCm + (p.DEngrase != null ? n.PasoFilaCm : 0)), k.Intent(f0), k.Intent(fL), DimensionTypeEnum.kHorizontalDimensionType,
+            k.Linear("C1", "corte A-A", k.P((o.X + M(p.L, 0).X) / 2, Fila(n.PrimeraFilaCortaCm + n.PasoFilaCm + (p.DEngrase != null ? n.PasoFilaCm : 0))), k.Intent(f0), k.Intent(fL), DimensionTypeEnum.kHorizontalDimensionType,
                 p.L, "longitud total", "R-C3 longitud desde la cara de la valona", N129);
         else log($"    ✗ C1: caras extremas no encontradas ({f0 != null}/{fL != null})");
+        // Serie debajo (V3, E-098): la etiqueta «A-A» baja por debajo de su última fila y de la prolongación de las auxiliares.
+        if (ladoL == Lado.Abajo)
+            k.BajarEtiqueta(sec, Fila(n.PrimeraFilaCortaCm + n.PasoFilaCm + (p.DEngrase != null ? n.PasoFilaCm : 0)) - Planos.Geometria.FormaCota.ProlongacionAuxiliarCm);
         if (lUp != null && lDn != null)
             k.Linear("C2", "corte A-A", k.P(M(tv + (p.L - tv) * 0.2, 0).X, o.Y), k.Intent(lUp), k.Intent(lDn), DimensionTypeEnum.kVerticalDimensionType,
                 p.De, "diámetro exterior", "R-C2 Ø exterior en el corte", N129, "Ø");
@@ -99,19 +109,21 @@ public static class CasquilloDrawing
                 p.SinAjuste ? N129 : "UNE-EN ISO 286-1", "Ø");
             // El ajuste y su rugosidad solo si se conocen (un casquillo leído de un modelo no los trae, E-052).
             if (dimI != null && !p.SinAjuste) { try { dimI.Tolerance.SetToFits(ToleranceTypeEnum.kLimitsFitsShowTolerance, "H7", ""); dimI.TolerancePrecision = 3; } catch (Exception e) { log($"    ✗ H7: {e.Message}"); } }
-            if (!p.SinAjuste) k.Rugosidad("S1", "corte A-A", iDn, M(tv + (p.L - tv) * 0.55, 0).X, (M(0, -ri).Y + M(0, -ro).Y) / 2 - 1.6 * Math.Sign(M(0, ri).Y - M(0, -ri).Y), 0.8,
+            // Del lado contrario a la serie de longitudes (debajo en v1.0).
+            if (!p.SinAjuste) k.Rugosidad("S1", "corte A-A", lado > 0 ? iDn : iUp, M(tv + (p.L - tv) * 0.55, 0).X,
+                (M(0, -lado * ri).Y + M(0, -lado * ro).Y) / 2 - lado * 1.6 * Math.Sign(M(0, ri).Y - M(0, -ri).Y), 0.8,
                 "agujero H7 (superficie de deslizamiento)", "R-G2 Ra 0,8 en el agujero de un casquillo");
         }
         else log("    ✗ C3: generatrices interiores no encontradas");
         if (p.Dv is double && p.Tv is double)
         {
             var vUp = LineThrough(M(tv / 2, rv), M(tv / 2 + 0.1, rv)); var vDn = LineThrough(M(tv / 2, -rv), M(tv / 2 + 0.1, -rv));
-            var fv = LineThrough(M(tv, (ro + rv) / 2), M(tv, (ro + rv) / 2 + 0.2));
+            var fv = LineThrough(M(tv, lado * (ro + rv) / 2), M(tv, lado * ((ro + rv) / 2 + 0.2)));
             if (vUp != null && vDn != null)
                 k.Linear("C4", "corte A-A", k.P(o.X - dirX * n.PrimeraFilaCm, o.Y), k.Intent(vUp), k.Intent(vDn), DimensionTypeEnum.kVerticalDimensionType,
                     rv * 2, "diámetro de la valona", "R-C2 Ø de valona en el corte", N129, "Ø");
             if (f0 != null && fv != null)
-                k.Linear("C5", "corte A-A", k.P((o.X + M(tv, 0).X) / 2, yTop + n.PrimeraFilaCortaCm), k.Intent(f0), k.Intent(fv), DimensionTypeEnum.kHorizontalDimensionType,
+                k.Linear("C5", "corte A-A", k.P((o.X + M(tv, 0).X) / 2, Fila(n.PrimeraFilaCortaCm)), k.Intent(f0), k.Intent(fv), DimensionTypeEnum.kHorizontalDimensionType,
                     tv, "espesor de la valona", "R-C3 espesor de valona desde la cara de referencia", N129);
             else log("    ✗ C5: caras de la valona no encontradas");
         }
@@ -148,7 +160,7 @@ public static class CasquilloDrawing
                     var eje = sheet.Centerlines.AddBisector(k.Intent(w1), k.Intent(w2));
                     if (f0 != null && k.Acepta("C8"))
                     {
-                        var dimX = (GeneralDimension)sheet.DrawingDimensions.GeneralDimensions.AddLinear(k.P((o.X + M(xE, 0).X) / 2, yTop + 1.8), k.Intent(f0),
+                        var dimX = (GeneralDimension)sheet.DrawingDimensions.GeneralDimensions.AddLinear(k.P((o.X + M(xE, 0).X) / 2, Fila(1.8)), k.Intent(f0),
                             sheet.CreateGeometryIntent(eje, Type.Missing), DimensionTypeEnum.kHorizontalDimensionType);
                         k.Register(dimX, "C8", "lineal", "corte A-A", xE, "taladro de engrase (situación del eje)",
                             "R-C5 situación del eje del taladro desde la cara de referencia", N129);

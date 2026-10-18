@@ -22,7 +22,7 @@ Foto del estado actual: qué hay, con cifras; qué falta, repartido entre el **a
 
 ### 1.2 Estilo de empresa (V3, V6, V11)
 
-- **Perfil de estilo** como configuración (E-046, E-047, E-077): filas, lados, texto de Ø, tolerancia y rugosidad generales, plantilla, isométrica y campos obligatorios del cajetín.
+- **Perfil de estilo** como configuración (E-046, E-047, E-077, E-098): filas, lados (desde E-098 también en bridas, casquillos y escuadras), texto de Ø, tolerancia y rugosidad generales, plantilla, isométrica y campos obligatorios del cajetín.
 - **Aprendido de los planos** (E-050): con ~10 planos de una familia se recupera exactamente un perfil conocido. La confianza vale (E-065): alta 99,9 % de aciertos, media 96,2 %, baja 75 %.
 
 ### 1.3 Piezas de clientes (V4)
@@ -55,7 +55,7 @@ Leister, Precious Plastic, NIST y muestras de Autodesk (`dataset/externo/`, fuer
 
 ### 1.8 Pruebas
 
-C# 41 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 69 (`.venv\Scripts\python -m pytest tests`).
+C# 42 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 70 (`.venv\Scripts\python -m pytest tests`).
 
 ---
 
@@ -86,7 +86,10 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 ## 3. Desarrollo pendiente (por orden)
 
 1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); formato de la tienda para el instalador (P4: el instalador de un solo archivo con Python incluido ya está hecho, E-087 y E-095); términos de la licencia de uso (P5: el mecanismo de licencia y prueba ya está hecho, E-096); protección del código (P8: evaluada en E-099; falta la decisión del autor, A16); varias versiones de Inventor (P6: el instalador y la plantilla ya no dependen de la versión ni del idioma, E-097; falta probarlo con otra versión o idioma).
-2. **V3:** el lado de las series en bridas, casquillos y escuadras desde el perfil (hoy lo fija la composición de cada familia).
+2. **V3:** hecho el lado de las series en bridas, casquillos y escuadras desde el perfil (E-098). Queda:
+   - en las bridas con el corte por dos taladros, la serie de espesores de arriba cae dentro de la pieza desde v1.0 (el borde de arriba se toma del trozo más largo de cada cara); el control no lo ve;
+   - **E-100**, que el extractor de estilo lea las cotas de las vistas en corte (hoy no lee ninguna en bridas ni casquillos). Hay que validarlo regenerando los conjuntos de validación de V6 con los lados en todas las familias, para que la verdad del perfil coincida con lo que muestran los planos;
+   - el lado de las series con una vista vecina o anotaciones al otro lado.
 3. **Colocación y control** (`experiments/pendiente/LEEME.md`):
    - **E-091**, símbolos con directriz atravesados: adoptado el 2026-10-15 (3 bridas mejor, 0 peor; control 99,5).
    - **E-092**, zonas de las etiquetas de corte medidas en los PDF: adoptado el 2026-10-15. El control ve 9 de los 16 planos con algo sobre una etiqueta real, sin falsas alarmas (antes, 0 y 3), y al generar desaparecen los textos sobre etiquetas.
@@ -156,5 +159,5 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 **Última sesión:** 2026-10-18. Adoptados **E-093** (caja medida de los símbolos y etiquetas de vista) y **E-094** (prolongación de las líneas en el `Medidor` y símbolo apartado), y hecho **E-096** (licencia firmada y prueba de 30 días, P5). El control de E-094 es el instrumento desde ahora. La referencia del próximo A/B es `output/ab/e094c`, con sus revisiones en `output/ab/rev/e094c_e094c`. `dist/producto` está compilado con E-093: hay que recompilarlo y pasar `Probar-Producto.ps1`.
 
 1. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-2. **E-097 y E-098 en prueba** (en el árbol de trabajo): la plantilla y la instalación en otras versiones e idiomas de Inventor (P6), y el lado de las series del perfil en bridas, casquillos y escuadras (V3). Su A/B es `output/ab/cola_e098.sh`.
+2. **Hechos E-097 (P6) y E-098 (V3).** Siguiente: E-100, las cotas de las vistas en corte en el extractor de estilo (§3, punto 2); recompilar el producto y pasar `Probar-Producto.ps1`.
 3. Seguir el orden de §3: formato de la tienda (P4, P6), protección del código (P8)…

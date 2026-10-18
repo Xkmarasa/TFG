@@ -183,6 +183,10 @@ def aprender(huellas: list[dict], nombre: str = "Perfil aprendido", base: dict |
         "Nombre": nombre,
         "Descripcion": f"Aprendido de {len(huellas)} planos (drawing_ai.estilo.aprender).",
         "Norma": norma,
+        # V3 (E-098): el lado aprendido se aplica también en bridas, casquillos y escuadras si se aprendió con confianza
+        # media o alta; si no, cada familia sigue con su composición.
+        "LadoHorizontalesEnTodas": lh is not None and conf["LadoHorizontales"]["nivel"] != "baja",
+        "LadoVerticalesEnTodas": lv is not None and conf["LadoVerticales"]["nivel"] != "baja",
         "TextoRadialHorizontal": base["TextoRadialHorizontal"] if tr is None else bool(tr),
         "ToleranciaGeneral": tg or base["ToleranciaGeneral"],
         "RugosidadGeneralRa": rg if rg is not None else base["RugosidadGeneralRa"],
