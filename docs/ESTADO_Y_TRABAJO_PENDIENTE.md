@@ -98,7 +98,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
    - Después:
      - un margen para los textos junto a las etiquetas de corte;
      - las 6 placas y los 4 ejes con una auxiliar sobre la etiqueta (habría que mover la línea de corte o su etiqueta);
-     - en el control: la interrupción de la línea de cota que hace Inventor alrededor de un texto (falsa alarma en EJE-S-0048); la directriz de un Ø sobre un símbolo (PLG-S-0021, no la ve); dos auxiliares que salen de la misma esquina, que cuenta como cruce (brida real del motor); y una cota dentro de la pieza en un hueco blanco, que tampoco ve (E-101 lo arregló en las bridas, pero no hay regla general);
+     - en el control: la interrupción de la línea de cota que hace Inventor alrededor de un texto (falsa alarma en EJE-S-0048); la directriz de un Ø sobre un símbolo (PLG-S-0021, no la ve); y una cota dentro de la pieza en un hueco blanco, que tampoco ve (E-101 lo arregló en las bridas, pero no hay regla general);
      - EJE-S-0047, el Ø sobre la vista de EJE-S-0031, las notas atravesadas (PLG-S-0011) y los cruces que quedan en algunos ejes.
 4. **V5 y modo chapa** (tras las dudas 4, 5 y 19 del tutor): Ø de conos, entrecaras, chaveteros interiores, patrón cuadrado, rosca por designación; placas simétricas desde el eje de simetría.
 5. **V4:** contorno con pestañas de las placas de chapa; agujeros escalonados en bridas y casquillos (p. ej., el rebaje de centrado Ø80 × 2 de la brida del husillo de Precious Plastic; el chaflán de la boca del agujero de las bridas ya está, E-102); agujeros interiores y entrecaras en ejes; roscas de un STEP. Medir el tiempo de alta con la familia de un piloto.

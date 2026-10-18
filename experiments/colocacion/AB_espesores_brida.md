@@ -15,7 +15,7 @@ Evaluado el 2026-10-18 (Inventor 2027.1, modo producto, mismas semillas, las 50 
 
 - De las 34, 29 son las de la serie dentro del corte. En otras 3 (BRI-S-0003, 0015 y 0049) el espesor estaba apenas 1 mm por encima del corte y ahora queda a su distancia de fila. En las 2 restantes (BRI-S-0001 y BRI-S-0009) se mueve el Ø exterior, que la reparación ya llevaba dentro del agujero desde v1.0: queda como pendiente.
 - Revisados a ojo BRI-S-0001, BRI-S-0003, BRI-S-0005 y BRI-S-0021.
-- Brida real del motor de Precious Plastic (solo investigación). Antes, el espesor quedaba dentro del corte, con QA 100. Ahora queda encima, con QA 96: el control cuenta como cruce que sus auxiliares y la del Ø139,7 salgan de la misma esquina.
+- Brida real del motor de Precious Plastic (solo investigación). Antes, el espesor quedaba dentro del corte, con QA 100. Ahora queda encima, con QA 96: la auxiliar de la altura total, que sale del extremo del cubo (Ø132,5), cruza la del Ø139,7. Es un cruce real, el mismo que avisa el control en 10 bridas sintéticas con cubo.
 
 ![BRI-S-0021 antes y después](../../docs/memoria/img/2026-10-18_e101_espesor_brida.png)
 

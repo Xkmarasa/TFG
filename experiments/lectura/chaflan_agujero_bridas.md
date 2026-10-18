@@ -11,6 +11,6 @@ Piezas reales de Precious Plastic (`dataset/externo`, solo investigación). Lect
 | EXTPRO-V1 1110.01-A Flange spacer | sin familia (no tiene taladros) | igual |
 | EXTPRO-V1 1110.02-A Screw side flange | sin familia (dos diámetros interiores) | igual |
 
-En las dos con QA 96 hay dos avisos de cruce de líneas, no errores. En la brida del motor vienen de E-101: la serie de espesores estaba dentro del corte, y el control no lo veía; ahora está encima. Sus auxiliares salen de la misma esquina que la del Ø139,7, y el control lo cuenta como cruce. En la detección de las 119 piezas, las reconocidas por completo pasan de 20 a 23.
+En las dos con QA 96 hay dos avisos de cruce de líneas, no errores. En la brida del motor vienen de E-101: la serie de espesores estaba dentro del corte, y el control no lo veía; ahora está encima. La auxiliar de la altura total sale del extremo del cubo, de Ø132,5, y cruza la del Ø139,7 del disco. Es un cruce real, el mismo de las bridas sintéticas con cubo. En la detección de las 119 piezas, las reconocidas por completo pasan de 20 a 23.
 
 **Sintéticas.** Las 50 bridas no llevan este chaflán: sus planos salen iguales a los de E-101 y su lectura sigue siendo exacta en las 50 (`scripts/lectura/comparar_lectura.py`).

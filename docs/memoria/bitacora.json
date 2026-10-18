@@ -5893,7 +5893,7 @@
         },
         {
           "prueba": "Brida real del motor de Precious Plastic (--plano-brida), antes y después.",
-          "resultado": "Antes, el «5» y el «8» quedaban dentro del corte con QA 100, porque el control no lo ve. Ahora quedan encima, con QA 96 por dos avisos de cruce: sus auxiliares salen de la misma esquina que la del Ø139,7, y el control lo cuenta como cruce."
+          "resultado": "Antes, el «5» y el «8» quedaban dentro del corte con QA 100, porque el control no lo ve. Ahora quedan encima, con QA 96 por dos avisos de cruce reales: la auxiliar de la altura total sale del extremo del cubo (Ø132,5) y cruza la del Ø139,7, como en las bridas sintéticas con cubo."
         }
       ],
       "referencias": [
@@ -5938,7 +5938,7 @@
         },
         {
           "prueba": "Planos de esas bridas (--plano-brida).",
-          "resultado": "«ok» en las cuatro reconocidas, con QA de 96 a 100; la nota «3×45°» se coloca y se comprueba. Los dos avisos de la brida del motor vienen de E-101 (auxiliares que salen de una misma esquina)."
+          "resultado": "«ok» en las cuatro reconocidas, con QA de 96 a 100; la nota «3×45°» se coloca y se comprueba. Los dos avisos de la brida del motor vienen de E-101: un cruce real de la auxiliar del cubo con la del Ø exterior."
         },
         {
           "prueba": "Las 50 bridas sintéticas: generación y lectura.",
