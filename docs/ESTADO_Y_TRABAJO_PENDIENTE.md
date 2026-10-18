@@ -153,5 +153,5 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 **Última sesión:** 2026-10-18. Adoptado **E-093**: caja medida de los símbolos de rugosidad y etiquetas de vista como obstáculo, con la regla nueva del control `sobre-etiqueta`. El control nuevo es el instrumento desde ahora. La referencia del próximo A/B es `output/ab/e093`, con sus revisiones en `output/ab/rev/e093_e093`. `dist/producto` está recompilado con E-093 y los cuatro botones pasan `Probar-Producto.ps1`.
 
 1. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-2. **E-094:** la prolongación de las auxiliares y de la línea de cota hasta su texto exterior, en `FormaCota` y el `Medidor`. Afecta a 4 ejes con la auxiliar sobre la etiqueta de corte y a 14 ejes con la línea del Ø h6 sobre el texto del símbolo. Comprobarlo con `evaluar_modelo_simbolos.py` y `evaluar_modelo_etiquetas.py`.
+2. **E-094 en prueba:** la prolongación de las auxiliares y de la línea de cota hasta su texto, en el `Medidor` (`experiments/pendiente/LEEME.md`). Su evaluación corre en `output/ab/cola_e094.sh` desde el 2026-10-18.
 3. Seguir el orden de §3: instalador empaquetado (P4), activación (P5)…

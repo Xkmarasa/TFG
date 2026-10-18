@@ -17,7 +17,25 @@ Herramientas (`herramientas/`):
 - La referencia «antes» del próximo cambio es `output/ab/e093`, fuera de git: las 280 piezas con el código actual (E-093). Sus revisiones con el control actual están en `output/ab/rev/e093_e093`.
 - Si el cambio toca el control, hay que medir los dos lotes con el MISMO control: `--revisar` + `comparar_revisiones.py`.
 
-No hay cambios pendientes. La referencia para el próximo A/B es `output/ab/e093` (280 piezas con E-093; sus revisiones con el control actual, en `output/ab/rev/e093_e093`; posiciones de sus símbolos, en `output/ab/simbolos_e093.csv`).
+## E-094: prolongación de las auxiliares y de la línea de cota hasta su texto (`E-094_prolongacion_de_lineas.patch`)
+
+**Problema.** El `Medidor` dibuja cada cota lineal con sus auxiliares solo hasta la línea de cota, y la línea de cota solo entre las auxiliares. En el PDF de Inventor hay dos cosas más:
+- las auxiliares pasan la línea de cota 0,30–0,32 cm, la mediana en los 280 planos;
+- con el texto fuera de las auxiliares, la línea de cota llega hasta el extremo del texto.
+
+Por eso el control no veía dos tipos de defecto, comprobados con la verdad del PDF de la referencia `output/ab/e093`:
+- 4 ejes (EJE-S-0010, 0024, 0030 y 0043) con la prolongación de una auxiliar sobre la etiqueta de corte (`evaluar_modelo_etiquetas.py`);
+- 14 ejes con la línea del Ø h6, que llega a su texto bajo la pieza, sobre el texto del símbolo girado (`evaluar_modelo_simbolos.py`).
+
+**Cambio.**
+- `FormaCota.Lineal` admite la caja del texto y la prolongación (`FormaCota.ProlongacionAuxiliarCm` = 0,30), y `LectorHoja.Lineas` se las pasa.
+- Prueba nueva en `SyntheticGen.Tests` (39/39).
+
+**Evaluación en marcha** (`output/ab/cola_e094.sh`, desde el 2026-10-18 a las 15:28; registro en `output/ab/cola_e094.log`). Es un cambio del instrumento y de la generación, como E-092 y E-093:
+1. **Instrumento:** `comparar_revisiones.py output/ab/rev/e093_e093 output/ab/rev/e093_e094`, frente a la verdad del PDF de `output/ab/e093`. Los cruces de una línea con un texto (`toca_seg`) se pueden contar con las herramientas de E-092 y E-093; vigilar que no aparezcan falsas alarmas por la prolongación.
+2. **Revisor:** `evaluar_revisor.py` con `output/ab/rev/v8_*_e094` frente a `v8_*_e093`.
+3. **Generación:** `comparar_revisiones.py output/ab/rev/e093_e094 output/ab/rev/e094_e094`, más la verdad del PDF de `output/ab/e094` (para los símbolos, sus posiciones con `posiciones_simbolos.ps1`).
+4. Revisar a ojo los planos que cambian, y adoptarlo o descartarlo.
 
 ## Hechos
 
