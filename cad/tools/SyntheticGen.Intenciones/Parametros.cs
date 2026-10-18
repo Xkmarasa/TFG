@@ -28,8 +28,11 @@ public sealed record EjeParams(IReadOnlyList<Tramo> Tramos, double Chaflan, doub
 
 /// <summary>Brida/disco: diámetro exterior D, espesor e, agujero central d (H7), cubo opcional (Dh × h) y
 /// N agujeros pasantes Øa equidistantes sobre una circunferencia de taladros Øp.</summary>
+/// <param name="ChaflanInterior">chaflán a 45° de la boca del agujero en un extremo (mm; 0 = sin él). Las bridas sintéticas no
+/// lo llevan; lo trae la lectura de bridas reales (E-102).</param>
 public sealed record BridaParams(double D, double E, double DAgujero, double? DCubo, double? HCubo,
-    int N, double DTaladro, double DPrimitivo, double AnguloInicial, double Chaflan, double? DCajeado = null, double? ProfCajeado = null)
+    int N, double DTaladro, double DPrimitivo, double AnguloInicial, double Chaflan, double? DCajeado = null, double? ProfCajeado = null,
+    double ChaflanInterior = 0)
 {
     public double Altura => E + (HCubo ?? 0);
 }

@@ -176,6 +176,25 @@ public static class BridaDrawing
             if (chaf != null)
                 k.Leader("C1", "corte A-A", chaf, chaf.MinX + (f0.X < fE.X ? -1.2 : 1.2), abajo ? chaf.MinY - 1.2 : chaf.MaxY + 1.2, $"{p.Chaflan:0.#}×45°", p.Chaflan,
                     "chaflán exterior", "R-B6 chaflán por nota c×45°", N129);
+
+            // R-B6 chaflán de la boca del agujero (E-102, bridas leídas): línea inclinada junto a la pared del agujero. La nota
+            // sale hacia fuera del corte, por el lado de la cara donde está, a la altura de la pared de arriba.
+            if (p.ChaflanInterior > 0)
+            {
+                var ejeY = (sc.Max(c => Math.Max(c.Y1, c.Y2)) + sc.Min(c => Math.Min(c.Y1, c.Y2))) / 2;
+                var rMedio = Cm(p.DAgujero / 2 + p.ChaflanInterior / 2) * s;
+                var xMedio = (sc.Min(c => Math.Min(c.X1, c.X2)) + sc.Max(c => Math.Max(c.X1, c.X2))) / 2;
+                var boca = sc.Where(c => c.Kind == "line" && !c.IsVertical() && !c.IsHorizontal()
+                                         && Math.Abs(Math.Abs((c.Y1 + c.Y2) / 2 - ejeY) - rMedio) < Cm(p.ChaflanInterior / 2) * s + 2e-3)
+                             .OrderByDescending(c => c.MaxY).FirstOrDefault();
+                if (boca == null) log("    ✗ C2: línea del chaflán del agujero no encontrada en el corte");
+                else
+                {
+                    var fuera = (boca.MinX + boca.MaxX) / 2 > xMedio ? 1.4 : -1.4;
+                    k.Leader("C2", "corte A-A", boca, (fuera > 0 ? boca.MaxX : boca.MinX) + fuera, boca.MaxY + 0.9, $"{p.ChaflanInterior:0.#}×45°", p.ChaflanInterior,
+                        "chaflán del agujero", "R-B6 chaflán por nota c×45°", N129);
+                }
+            }
         }
         else log($"    ✗ vista lateral: caras del disco no encontradas ({faceD.Count})");
 

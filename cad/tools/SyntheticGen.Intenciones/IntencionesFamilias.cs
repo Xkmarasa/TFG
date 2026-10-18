@@ -112,6 +112,8 @@ public static class IntencionesFamilias
         l.Add(I("S1", TipoCota.Rugosidad, 1.6, "agujero central H7", "R-G2 Ra 1,6 en agujeros con ajuste", "UNE-EN ISO 1302", "corte A-A", ra: 1.6));
         if (p.Chaflan > 0)   // las bridas leídas pueden no tener chaflán (E-059)
             l.Add(I("C1", TipoCota.Nota, p.Chaflan, "chaflán exterior", "R-B6 chaflán por nota c×45°", N129, "corte A-A"));
+        if (p.ChaflanInterior > 0)
+            l.Add(I("C2", TipoCota.Nota, p.ChaflanInterior, "chaflán del agujero", "R-B6 chaflán por nota c×45°", N129, "corte A-A"));
         l.Add(RugosidadGeneral());
         return l;
     }

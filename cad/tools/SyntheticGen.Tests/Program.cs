@@ -446,6 +446,14 @@ Caso("Perfil con isométrica (E-077): por defecto no hay; se lee del JSON y se v
     Check(PerfilEstilo.Leer(p.Escribir()) == p, "escribir y leer debe devolver el mismo perfil");
     Check((PerfilEstilo.Defecto with { Isometrica = new VistaIsometricaPerfil { EscalaRelativa = 2 } }).Errores().Count == 1, "escala relativa > 1: error");
 });
+Caso("Brida con chaflán en la boca del agujero (E-102): nota C2 solo si lo tiene; sin él, las intenciones de siempre", () =>
+{
+    var b = new BridaParams(80, 12, 40, 62, 12, 12, 6.5, 71, 30, 0);
+    Check(!IntencionesFamilias.Brida(b).Any(i => i.Id == "C2"), "sin chaflán del agujero no hay C2");
+    var ci = IntencionesFamilias.Brida(b with { ChaflanInterior = 3 }).SingleOrDefault(i => i.Id == "C2");
+    Check(ci is { Tipo: TipoCota.Nota } && Math.Abs(ci.ValorMm - 3) < 1e-9, "con él, una nota de 3 mm");
+    Check(IntencionesFamilias.Brida(b).Count + 1 == IntencionesFamilias.Brida(b with { ChaflanInterior = 3 }).Count, "y nada más cambia");
+});
 Caso("Lado de las series en todas las familias (V3, E-098): por defecto, el de la composición; si el perfil lo pide, el suyo", () =>
 {
     var d = PerfilEstilo.Defecto;

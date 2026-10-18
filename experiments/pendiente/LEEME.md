@@ -42,3 +42,4 @@ La causa está en los planos del generador: no tienen un único estilo. La serie
 - **E-097, plantilla de la instalación y varias versiones de Inventor:** adoptado el 2026-10-18 (280 iguales con las mismas semillas).
 - **E-098, V3: el lado de las series del perfil en bridas, casquillos y escuadras:** adoptado el 2026-10-18 (por defecto, 280 iguales; con el perfil de los lados, 4 mejor y 0 peor en 110; `experiments/perfil_estilo/AB_lados_todas_familias.md`). Tres intentos descartados, en bridas y casquillos.
 - **E-101, la serie de espesores de la brida sobre el borde real del corte:** adoptado el 2026-10-18 (29 bridas arregladas, 0 peor; `experiments/colocacion/AB_espesores_brida.md`).
+- **E-102, chaflán de la boca del agujero en las bridas leídas:** adoptado el 2026-10-18 (las 50 bridas sintéticas iguales y con lectura exacta; 3 bridas reales más reconocidas por completo; `experiments/lectura/chaflan_agujero_bridas.md`).

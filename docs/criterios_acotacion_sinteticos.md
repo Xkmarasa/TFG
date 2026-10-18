@@ -115,7 +115,7 @@ Resultado: 18 placas pasan de 1:2 a 1:1.
 | R-B3 | Agujero central con Ø y ajuste **H7**, acotado en el corte |
 | R-B4 | Circunferencia de taladros como línea de centros con su Ø; nota «N× Ø… pasante, equidistantes» |
 | R-B5 | En el corte: espesor del disco y altura total desde la misma cara (la altura del cubo se deduce). Fuera del corte, sobre su borde real, aunque el agujero o los taladros partan las caras (E-101) |
-| R-B6 | Chaflán exterior por nota |
+| R-B6 | Chaflán exterior por nota; el de la boca del agujero, con su propia nota en el corte (E-102, bridas leídas) |
 | R-B7 | Taladros cajeados: nota con Ø de paso, Ø y profundidad del cajeado; el corte A-A pasa por dos taladros opuestos para mostrarlo |
 
 ### Placas con taladros (PLA)

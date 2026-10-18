@@ -402,6 +402,7 @@ El informe de justificación marca «Revisar» cuando falta una cota prevista o 
   - Las tres bridas del cilindro de Precious Plastic tienen un chaflán en el agujero o en el cubo, que la familia no cubre: sus planos salen «incompletos».
   - Los adaptadores de boquilla de Leister, con agujeros escalonados, quedan sin familia.
   - En total, 11 de las 119 piezas reales de Precious Plastic se reconocen ya por completo.
+- **Chaflán de la boca del agujero (E-102).** Las tres bridas del cilindro se leen ya por completo (chaflán de 3 mm) y sus planos salen «ok», con QA de 96 a 100 y la nota del chaflán comprobada. Las 50 bridas sintéticas, que no lo llevan, se leen igual de exactas y sus planos no cambian. Las piezas reales de Precious Plastic reconocidas por completo pasan de 20 a 23 de 119.
 
 **Placa general (E-060).** Con las mismas semillas, las 80 placas en rejilla salen iguales que antes. Las 40 placas generales sintéticas salen «ok», con todas sus cotas comprobadas en el modelo. La lectura acierta la posición y la rosca de todos los taladros, y sus planos son iguales a los originales. La calidad depende del número de coordenadas distintas:
 

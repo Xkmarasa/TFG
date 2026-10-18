@@ -9,7 +9,8 @@ namespace SyntheticGen;
 ///  · agujero central: un único cilindro interior coaxial;
 ///  · N taladros iguales y equidistantes en una circunferencia primitiva, pasantes y, opcionalmente, cajeados desde la
 ///    cara plana (Ø y profundidad del cajeado);
-///  · chaflán exterior: cono coaxial en el borde del disco.
+///  · chaflán exterior: cono coaxial en el borde del disco;
+///  · chaflán de la boca del agujero (E-102): cono coaxial a 45° que arranca en el radio del agujero, en un extremo.
 /// Devuelve también la orientación para que la copia quede como espera el builder: eje en Z, cara plana en z = 0, cubo
 /// hacia +Z y, con cajeado y N par, un taladro a 90° (así el corte A-A pasa por dos taladros y muestra el cajeado).
 /// Lo que no encaja en la familia se informa; nunca se inventa un parámetro.
@@ -50,7 +51,7 @@ public static class LectorBrida
         var ext = new List<(double R, double A, double B)>();
         var inte = new List<(double R, double A, double B)>();
         var huecos = new List<(double R, double U, double V, double A, double B)>();
-        var conos = new List<(double A, double B, double RMax)>();
+        var conos = new List<(double A, double B, double RMax, double RMin, double Semi)>();
         foreach (Face f in body.Faces)
         {
             var (a, b) = Rango(f);
@@ -70,7 +71,9 @@ public static class LectorBrida
                     // de un anillo completo están a R·√2).
                     var fr = f.Evaluator.RangeBox; var pa = P(fr.MinPoint); var pb = P(fr.MaxPoint);
                     var rmax = Enumerable.Range(0, 3).Where(j => j != k).Select(j => Math.Max(Math.Abs(pa[j] - o[j]), Math.Abs(pb[j] - o[j]))).Max();
-                    conos.Add((a, b, rmax)); break;
+                    // Radio menor: el mayor menos lo que se cierra el cono a lo largo de su longitud.
+                    var semi = cn.HalfAngle * 180 / Math.PI;
+                    conos.Add((a, b, rmax, rmax - (b - a) * Math.Tan(cn.HalfAngle), semi)); break;
                 }
                 case Plane pl when Paralelo(V(pl.Normal)): break;      // caras del disco, del cubo y fondos de los cajeados
                 default:
@@ -142,11 +145,17 @@ public static class LectorBrida
 
         // Chaflán exterior: cono que llega al radio exterior.
         var chafl = conos.Where(c => Math.Abs(c.RMax - rD) < 0.02).Select(c => Mm(c.B - c.A)).Distinct().ToList();
-        foreach (var c in conos.Where(c => Math.Abs(c.RMax - rD) >= 0.02)) no.Add($"cono en {Mm(c.A - zMin)}–{Mm(c.B - zMin)} mm (no es el chaflán exterior)");
+        // Chaflán de la boca del agujero (E-102): a 45°, desde el radio del agujero y en un extremo de la pieza.
+        bool BocaAgujero((double A, double B, double RMax, double RMin, double Semi) c) =>
+            Math.Abs(c.RMin - radiosInt[0]) < 0.02 && Math.Abs(c.Semi - 45) < 1 && (Math.Abs(c.A - zMin) < Tol || Math.Abs(c.B - zMax) < Tol);
+        var chaflInt = conos.Where(c => Math.Abs(c.RMax - rD) >= 0.02 && BocaAgujero(c)).Select(c => Mm(c.B - c.A)).Distinct().ToList();
+        foreach (var c in conos.Where(c => Math.Abs(c.RMax - rD) >= 0.02 && !BocaAgujero(c)))
+            no.Add($"cono en {Mm(c.A - zMin)}–{Mm(c.B - zMin)} mm, de Ø{Mm(2 * c.RMin)} a Ø{Mm(2 * c.RMax)} y {Math.Round(c.Semi, 1)}° (no es ningún chaflán reconocido)");
+        if (chaflInt.Count > 1) av.Add("chaflanes del agujero de tamaños distintos: se toma el mayor");
         if (chafl.Count > 1) av.Add("chaflanes exteriores de tamaños distintos: se toma el mayor");
         av.Add("el ajuste del agujero central (H7) no está en la geometría: se indica al revisar el plano");
         var p = new BridaParams(Mm(2 * rD), Mm(e), Mm(2 * radiosInt[0]), dCubo, hCubo, n, Mm(2 * rt[0]), Mm(2 * rp[0]),
-            Math.Round(angIni, 2), chafl.Count > 0 ? chafl.Max() : 0, dCaj, pCaj);
+            Math.Round(angIni, 2), chafl.Count > 0 ? chafl.Max() : 0, dCaj, pCaj, chaflInt.Count > 0 ? chaflInt.Max() : 0);
         return new(p, eje, no, av, voltear, giro, o, z0);
     }
 

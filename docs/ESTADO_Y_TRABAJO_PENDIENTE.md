@@ -27,7 +27,7 @@ Foto del estado actual: qué hay, con cifras; qué falta, repartido entre el **a
 
 ### 1.3 Piezas de clientes (V4)
 
-- **Lectores** de las cinco familias desde IPT o STEP y **detección de la familia** (E-051 a E-062): exactos en las sintéticas; 20 de 119 piezas reales de Precious Plastic reconocidas por completo (las demás, «incompletas» con lo no reconocido explicado).
+- **Lectores** de las cinco familias desde IPT o STEP y **detección de la familia** (E-051 a E-062): exactos en las sintéticas; 23 de 119 piezas reales de Precious Plastic reconocidas por completo (20 hasta el chaflán de la boca del agujero de las bridas, E-102) (las demás, «incompletas» con lo no reconocido explicado).
 - **Placa general** con taladros por coordenadas y **tabla de taladros** (E-060, E-061).
 - **Plantilla para dar de alta una familia** (E-076): procedimiento y esqueleto que compila.
 
@@ -55,7 +55,7 @@ Leister, Precious Plastic, NIST y muestras de Autodesk (`dataset/externo/`, fuer
 
 ### 1.8 Pruebas
 
-C# 42 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 70 (`.venv\Scripts\python -m pytest tests`).
+C# 43 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 70 (`.venv\Scripts\python -m pytest tests`).
 
 ---
 
@@ -98,10 +98,10 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
    - Después:
      - un margen para los textos junto a las etiquetas de corte;
      - las 6 placas y los 4 ejes con una auxiliar sobre la etiqueta (habría que mover la línea de corte o su etiqueta);
-     - en el control, la interrupción de la línea de cota que hace Inventor alrededor de un texto (falsa alarma en EJE-S-0048) y la directriz de un Ø sobre un símbolo (PLG-S-0021, no la ve);
+     - en el control: la interrupción de la línea de cota que hace Inventor alrededor de un texto (falsa alarma en EJE-S-0048); la directriz de un Ø sobre un símbolo (PLG-S-0021, no la ve); dos auxiliares que salen de la misma esquina, que cuenta como cruce (brida real del motor); y una cota dentro de la pieza en un hueco blanco, que tampoco ve (E-101 lo arregló en las bridas, pero no hay regla general);
      - EJE-S-0047, el Ø sobre la vista de EJE-S-0031, las notas atravesadas (PLG-S-0011) y los cruces que quedan en algunos ejes.
 4. **V5 y modo chapa** (tras las dudas 4, 5 y 19 del tutor): Ø de conos, entrecaras, chaveteros interiores, patrón cuadrado, rosca por designación; placas simétricas desde el eje de simetría.
-5. **V4:** contorno con pestañas de las placas de chapa; chaflanes interiores y agujeros escalonados en bridas y casquillos; agujeros interiores y entrecaras en ejes; roscas de un STEP. Medir el tiempo de alta con la familia de un piloto.
+5. **V4:** contorno con pestañas de las placas de chapa; agujeros escalonados en bridas y casquillos (el chaflán de la boca del agujero de las bridas ya está, E-102); agujeros interiores y entrecaras en ejes; roscas de un STEP. Medir el tiempo de alta con la familia de un piloto.
 6. **V9:** equilibrar las formas de partida de las piezas genéricas; casos que fallan (ranuras estrechas, radios interiores a lo largo de una arista). El etiquetado a mano de piezas complejas necesita al autor o a un evaluador.
 7. **Con los planos de los evaluadores:** medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6). Si traen `.dwg` de Inventor: admitirlos en el revisor y en «Aprender estilo», probándolo antes con Inventor visible y un DWG real (E-089: crear o guardar DWG desde la API en modo silencioso colgó Inventor).
 

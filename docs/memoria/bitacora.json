@@ -5890,6 +5890,10 @@
         {
           "prueba": "Revisión a ojo.",
           "resultado": "BRI-S-0001, BRI-S-0003, BRI-S-0005 y BRI-S-0021: el espesor queda encima del corte, a su distancia de fila."
+        },
+        {
+          "prueba": "Brida real del motor de Precious Plastic (--plano-brida), antes y después.",
+          "resultado": "Antes, el «5» y el «8» quedaban dentro del corte con QA 100, porque el control no lo ve. Ahora quedan encima, con QA 96 por dos avisos de cruce: sus auxiliares salen de la misma esquina que la del Ø139,7, y el control lo cuenta como cruce."
         }
       ],
       "referencias": [
@@ -5902,6 +5906,59 @@
           "pie": "Corte A-A de BRI-S-0021: antes, el espesor «16» entre el agujero y un taladro; después, encima del corte."
         }
       ]
+    },
+    {
+      "id": "E-102",
+      "fecha": "2026-10-18",
+      "titulo": "Chaflán de la boca del agujero en las bridas leídas (V4)",
+      "fase": "Piezas de clientes",
+      "contexto": "Las tres bridas del cilindro de Precious Plastic se leían enteras salvo un cono de 3 mm en un extremo, que la familia no cubría, y sus planos salían «incompletos» (E-059). Con los radios del cono en el mensaje se vio que es el chaflán a 45° de la boca del agujero.",
+      "pasos": [
+        "LectorBrida: de cada cono coaxial se guardan también su radio menor y su semiángulo. Un cono a 45° que arranca en el radio del agujero, en un extremo de la pieza, es el chaflán de la boca del agujero. Los demás conos se siguen informando, ahora con sus Ø y su ángulo.",
+        "BridaParams.ChaflanInterior (0 por defecto: las sintéticas no lo llevan) e intención C2, «chaflán del agujero» (R-B6).",
+        "BridaDrawing: nota C2 «c×45°» en la línea del chaflán del agujero en el corte, hacia fuera por el lado de su cara.",
+        "Prueba nueva en SyntheticGen.Tests."
+      ],
+      "decisiones": [
+        {
+          "decision": "Una nota propia para el chaflán del agujero y no «(ext. e int.)» en la del exterior.",
+          "justificacion": "En las bridas leídas los dos chaflanes pueden tener tamaños distintos o faltar uno, y cada nota se comprueba contra su propio elemento."
+        },
+        {
+          "decision": "Reconocer solo el cono a 45° en un extremo del agujero.",
+          "justificacion": "Es lo que indica la nota c×45°. Un avellanado de otro ángulo o un cono en otro sitio no es un chaflán y se sigue informando como no reconocido."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Lectura de las 6 bridas de Precious Plastic.",
+          "resultado": "Las tres del cilindro se reconocen por completo, con un chaflán de 3 mm. Las otras tres no cambian: la del motor ya se reconocía, el separador no tiene taladros y la del husillo tiene dos diámetros interiores."
+        },
+        {
+          "prueba": "Planos de esas bridas (--plano-brida).",
+          "resultado": "«ok» en las cuatro reconocidas, con QA de 96 a 100; la nota «3×45°» se coloca y se comprueba. Los dos avisos de la brida del motor vienen de E-101 (auxiliares que salen de una misma esquina)."
+        },
+        {
+          "prueba": "Las 50 bridas sintéticas: generación y lectura.",
+          "resultado": "Planos iguales a los de E-101 (mismas posiciones y control) y lectura exacta en las 50."
+        },
+        {
+          "prueba": "Detección en las 119 piezas de Precious Plastic.",
+          "resultado": "Reconocidas por completo: de 20 a 23 (10 placas, 7 casquillos, 4 bridas y 2 varillas)."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 43/43."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/LectorBrida.cs",
+        "cad/tools/SyntheticGen/BridaDrawing.cs",
+        "cad/tools/SyntheticGen.Intenciones/IntencionesFamilias.cs",
+        "experiments/lectura/chaflan_agujero_bridas.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
