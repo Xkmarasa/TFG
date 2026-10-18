@@ -48,7 +48,8 @@ Aplicación en el generador (`Medidor.cs`), con las cajas y las líneas **reales
 | **Texto de cota sobre la línea de cota, las auxiliares o la directriz de otra cota** | **Sí** | v1.0 (R-G3) |
 | **Texto de cota sobre una línea de centros** | **Sí** | v1.0 (R-G3) |
 | **Líneas de una cota sobre el texto de otra** | **Sí** | v1.0 (R-G3) |
-| **Líneas de una cota sobre el texto de una nota o de un símbolo de rugosidad** | **Sí** | v1.0 (R-G3) |
+| **Líneas de una cota sobre el texto de una nota o de un símbolo de rugosidad** | **Sí** | v1.0 (R-G3). Desde E-093 la caja del símbolo es la medida en 447 símbolos (`Planos.Geometria.SimboloRugosidad`): la aproximada de antes dejaba fuera buena parte de su texto |
+| **Nota o símbolo de rugosidad, o su directriz, sobre la etiqueta de una vista** («A-A») | **Sí** | E-093 (error `sobre-etiqueta`). La caja de la etiqueta la da la API; las cotas tampoco pueden pisarla |
 | Símbolo de rugosidad en un hueco sin cotas, líneas ni geometría | Se coloca buscando hueco libre (placas) | v1.0 |
 | **Texto de cota sobre líneas de centros CIRCULARES** (circunferencia de taladros) | **Sí** | v1.0 (2026-10-06) |
 | **Texto de cota sobre la directriz de una nota o de un símbolo de rugosidad** | **Sí** | v1.0 (2026-10-06) |

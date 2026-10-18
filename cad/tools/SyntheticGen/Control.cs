@@ -41,6 +41,7 @@ public static class Control
             if (System.Environment.GetEnvironmentVariable("SG_DEBUG") == "1")
                 foreach (var x in med.DetalleAnotaciones(d)) log($"      [debug] {Etiqueta(d)}: {x}");
         }
+        foreach (var m in Pipeline.AnotacionesSobreEtiquetas(sheet)) Error("sobre-etiqueta", m);   // E-093
         foreach (var r in records.Where(r => !r.Ok))
             Error("cota-no-comprobada", r.ValorMedidoMm is double m
                 ? $"La cota {r.Id} ({r.Feature}) mide {m:0.###} mm en el modelo y debía medir {r.ValorEsperadoMm:0.###} mm."

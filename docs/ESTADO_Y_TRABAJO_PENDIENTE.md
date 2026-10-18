@@ -88,9 +88,9 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 3. **Colocación y control** (`experiments/pendiente/LEEME.md`):
    - **E-091**, símbolos con directriz atravesados: adoptado el 2026-10-15 (3 bridas mejor, 0 peor; control 99,5).
    - **E-092**, zonas de las etiquetas de corte medidas en los PDF: adoptado el 2026-10-15. El control ve 9 de los 16 planos con algo sobre una etiqueta real, sin falsas alarmas (antes, 0 y 3), y al generar desaparecen los textos sobre etiquetas.
+   - **E-093**, caja medida de los símbolos de rugosidad y etiquetas de vista como obstáculo: adoptado el 2026-10-18. El control ve 23 de los 26 planos con un símbolo o una etiqueta pisados (antes, ninguno) y, al generar, mejoran 26 planos y ninguno empeora (errores 39 → 7).
    - Después:
-     - las etiquetas de vista como obstáculo (E-093; la API da su caja);
-     - la prolongación de las auxiliares en el `Medidor` (E-094);
+     - la prolongación de las auxiliares y de la línea de cota hasta un texto exterior en el `Medidor` (E-094; en 14 ejes la del Ø h6 roza el texto del símbolo bajo el eje);
      - un margen para los textos junto a las etiquetas de corte;
      - las 6 placas con una auxiliar sobre la etiqueta (habría que mover la línea de corte o su etiqueta);
      - EJE-S-0047, el Ø sobre la vista de EJE-S-0031, las notas atravesadas (PLG-S-0011) y los cruces que quedan en algunos ejes.
@@ -150,15 +150,9 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 6. Punto de reanudación
 
-**Última sesión:** 2026-10-16, parada a las 13:15 por el autor. Todo está subido, el código está en `HEAD` (E-092) y no queda nada en marcha; Inventor está cerrado.
+**Última sesión:** 2026-10-18. Adoptado **E-093**: caja medida de los símbolos de rugosidad y etiquetas de vista como obstáculo, con la regla nueva del control `sobre-etiqueta`. El control nuevo es el instrumento desde ahora. La referencia del próximo A/B es `output/ab/e093`, con sus revisiones en `output/ab/rev/e093_e093`.
 
-**En prueba: E-093** (`experiments/pendiente/E-093_simbolos_y_etiquetas_de_vista.patch`). Mide la caja de los símbolos de rugosidad en 447 símbolos (la aproximada no cubría su texto) y añade las etiquetas de vista («A-A») como obstáculo y una regla nueva del control.
-- **Hecho:**
-  - el instrumento: 23 de sus 25 marcas son reales, y el control actual no veía ninguno de los 26 casos;
-  - el revisor: misma detección (97 %) y ninguna falsa alarma.
-- **Falta:** la generación y su medida. Los pasos están en `experiments/pendiente/LEEME.md` (E-093, «Paso 3»); son unos 50 minutos con Inventor.
-
-1. Terminar E-093 y adoptarlo o descartarlo.
+1. **Producto:** recompilarlo con Inventor cerrado y pasar `cad/tools/Probar-Producto.ps1`, si el último commit no dice que ya está hecho.
 2. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-3. E-094, la prolongación de las auxiliares en el `Medidor` (§3, punto 3).
+3. **E-094:** la prolongación de las auxiliares y de la línea de cota hasta su texto exterior, en `FormaCota` y el `Medidor`. Afecta a 4 ejes con la auxiliar sobre la etiqueta de corte y a 14 ejes con la línea del Ø h6 sobre el texto del símbolo. Comprobarlo con `evaluar_modelo_simbolos.py` y `evaluar_modelo_etiquetas.py`.
 4. Seguir el orden de §3: instalador empaquetado (P4), activación (P5)…

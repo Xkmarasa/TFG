@@ -30,11 +30,13 @@ public static class Pipeline
         void Caja(Func<Box2d> f) { try { obs.Add(Obstaculo.Macizo(LectorHoja.Caja(f()))); } catch { } }
         foreach (LeaderNote n in sheet.DrawingNotes.LeaderNotes) Caja(() => n.RangeBox);
         foreach (GeneralNote n in sheet.DrawingNotes.GeneralNotes) Caja(() => n.RangeBox);
-        // El símbolo de rugosidad no expone RangeBox: caja aproximada de 1,2 × 1,0 cm sobre su posición.
+        // El símbolo de rugosidad no expone RangeBox: su caja sale de la posición, con el modelo medido (E-093).
+        var tramos = new Lazy<IReadOnlyList<Segmento>>(() => obs.Where(o => o.Tramos.Count > 0).SelectMany(o => o.Tramos).ToList());
         foreach (SurfaceTextureSymbol s in sheet.SurfaceTextureSymbols)
-            try { var q = s.Position; obs.Add(Obstaculo.Macizo(new Caja(q.X - 0.6, q.X + 0.6, q.Y - 0.2, q.Y + 0.8))); } catch { }
+            try { obs.Add(Obstaculo.Macizo(CajasSimbolo(s, () => tramos.Value).Entera)); } catch { }
         Caja(() => sheet.TitleBlock.RangeBox);
         foreach (var e in EtiquetasDeCorte(sheet)) obs.Add(Obstaculo.Macizo(e));
+        foreach (var (e, _) in EtiquetasDeVista(sheet)) obs.Add(Obstaculo.Macizo(e));
         foreach (var t in Tablas(sheet)) obs.Add(Obstaculo.Macizo(t));
         return obs;
     }
@@ -85,15 +87,105 @@ public static class Pipeline
     static List<Caja> CajasAnotacion(Sheet sheet)
     {
         var l = EtiquetasDeCorte(sheet);
+        l.AddRange(EtiquetasDeVista(sheet).Select(e => e.Caja));   // ni la etiqueta de una vista («A-A», E-093)
         l.AddRange(Tablas(sheet));   // una línea de cota tampoco debe cruzar una tabla (E-081)
         foreach (LeaderNote n in sheet.DrawingNotes.LeaderNotes) try { l.Add(LectorHoja.Caja(n.RangeBox)); } catch { }
+        var tramos = new Lazy<IReadOnlyList<Segmento>>(() => TramosDeVistas(sheet));
         foreach (SurfaceTextureSymbol s in sheet.SurfaceTextureSymbols)
-            try { l.Add(CajaSimbolo(s.Position)); } catch { }
+            try { l.Add(CajasSimbolo(s, () => tramos.Value).Texto); } catch { }
         return l;
     }
 
-    /// <summary>Caja del texto de un símbolo de rugosidad a partir de su posición (aproximada: la API no la da).</summary>
-    static Caja CajaSimbolo(Point2d q) => new(q.X - 0.1, q.X + 1.6, q.Y - 0.1, q.Y + 0.7);
+    /// <summary>
+    /// Cajas del texto y del símbolo entero de un símbolo de rugosidad (la API no las da). Modelo medido en 447 símbolos
+    /// (<see cref="SimboloRugosidad"/>, E-093); la caja de antes, aproximada, se dejaba fuera buena parte del texto.
+    /// </summary>
+    internal static (Caja Texto, Caja Entera) CajasSimbolo(SurfaceTextureSymbol s, Func<IReadOnlyList<Segmento>> tramosVistas)
+    {
+        var q = s.Position;
+        List<(double X, double Y)> nodos = Nodos(s.Leader);
+        var apoyado = nodos.Count >= 2 && Math.Abs(nodos[0].X - nodos[^1].X) < 0.05 && Math.Abs(nodos[0].Y - nodos[^1].Y) < 0.05;
+        var girado = apoyado && SimboloRugosidad.Girado(nodos, tramosVistas());
+        var n = 6; try { n = ((string)s.MaximumRoughness).Length; } catch { }
+        return (SimboloRugosidad.CajaTexto(q.X, q.Y, girado, n), SimboloRugosidad.CajaEntera(q.X, q.Y, girado, n));
+    }
+
+    static List<Segmento> TramosDeVistas(Sheet sheet)
+    {
+        var l = new List<Segmento>();
+        foreach (DrawingView v in sheet.DrawingViews)
+            if (LectorHoja.Vista(v) is { } o) l.AddRange(o.Tramos);
+        return l;
+    }
+
+    /// <summary>
+    /// Etiquetas de las vistas que se ven («A-A», «DETALLE B»…), con su texto (E-093). A diferencia de las de las líneas de
+    /// corte, la API sí da su caja (<c>DrawingView.Label.RangeBox</c>): no hace falta estimarla.
+    /// </summary>
+    internal static List<(Caja Caja, string Texto)> EtiquetasDeVista(Sheet sheet)
+    {
+        var l = new List<(Caja, string)>();
+        foreach (DrawingView v in sheet.DrawingViews)
+            try
+            {
+                if (!v.ShowLabel) continue;
+                string t; try { t = v.Label.Text; } catch { t = v.Name; }
+                l.Add((LectorHoja.Caja(v.Label.RangeBox), t));
+            }
+            catch { }
+        return l;
+    }
+
+    /// <summary>Nodos de la directriz de una nota o de un símbolo; vacío si no tiene.</summary>
+    internal static List<(double X, double Y)> Nodos(dynamic? leader)
+    {
+        var pts = new List<(double X, double Y)>();
+        try { foreach (dynamic nd in leader!.AllNodes) pts.Add(((double)nd.Position.X, (double)nd.Position.Y)); } catch { }
+        return pts;
+    }
+
+    /// <summary>Tramos de la directriz de una nota o de un símbolo (por sus nodos); vacío si no tiene.</summary>
+    internal static List<Segmento> Directriz(dynamic? leader)
+    {
+        List<(double X, double Y)> pts = Nodos(leader);   // tipo explícito: con «dynamic» se pierden los nombres X e Y
+        var l = new List<Segmento>();
+        for (var i = 0; i + 1 < pts.Count; i++) l.Add(new Segmento(pts[i].X, pts[i].Y, pts[i + 1].X, pts[i + 1].Y));
+        return l;
+    }
+
+    static bool Pisa(Caja etiqueta, IEnumerable<Segmento> tramos, Caja? texto = null)
+    {
+        var e = etiqueta.Ampliar(-0.03);   // un simple contacto de borde no cuenta
+        return Geometria.Toca(tramos, e) || texto is Caja t && t.Toca(e);
+    }
+
+    /// <summary>
+    /// Notas y símbolos de rugosidad que pisan la etiqueta de una vista (E-093): su directriz la cruza o, en un símbolo, su
+    /// caja la toca. Lo cuenta el control (también al revisar planos ajenos); antes no se veía: en los 280 planos de
+    /// referencia, la directriz de la nota del chaflán cruzaba «A-A» en 8 bridas y el símbolo del agujero en 9 casquillos.
+    /// </summary>
+    internal static List<string> AnotacionesSobreEtiquetas(Sheet sheet)
+    {
+        var l = new List<string>();
+        var etiquetas = EtiquetasDeVista(sheet);
+        if (etiquetas.Count == 0) return l;
+        foreach (LeaderNote n in sheet.DrawingNotes.LeaderNotes)
+        {
+            List<Segmento> tramos; try { tramos = Directriz(n.Leader); } catch { continue; }
+            string t; try { t = n.Text.Split('\n')[0]; } catch { t = "(nota)"; }
+            foreach (var (e, nombre) in etiquetas)
+                if (Pisa(e, tramos)) l.Add($"La directriz de la nota '{t}' pasa sobre la etiqueta de la vista '{nombre}'.");
+        }
+        var vistas = new Lazy<IReadOnlyList<Segmento>>(() => TramosDeVistas(sheet));
+        foreach (SurfaceTextureSymbol s in sheet.SurfaceTextureSymbols)
+        {
+            List<Segmento> tramos; try { tramos = Directriz(s.Leader); } catch { continue; }
+            Caja? texto = null; try { texto = CajasSimbolo(s, () => vistas.Value).Texto; } catch { }
+            foreach (var (e, nombre) in etiquetas)
+                if (Pisa(e, tramos, texto)) l.Add($"Un símbolo de rugosidad o su directriz pasa sobre la etiqueta de la vista '{nombre}'.");
+        }
+        return l;
+    }
 
     /// <summary>
     /// Símbolos de rugosidad que, tras colocar las cotas, quedan atravesados por una línea de cota (E-090, E-091): la
@@ -106,16 +198,21 @@ public static class Pipeline
     {
         var movidos = 0;
         var vistas = Obstaculos(k.Sheet).Where(o => o.Tramos.Count > 0).ToList();
+        var etiquetas = EtiquetasDeVista(k.Sheet).Select(e => e.Caja).ToList();
         for (var i = 0; i < k.Simbolos.Count; i++)
         {
             var s = k.Simbolos[i];
             if (s.SobreSuperficie && !s.Arista.IsHorizontal()) continue;
             Point2d q0; try { q0 = s.Simbolo.Position; } catch { continue; }
             // Solo si lo atraviesa una línea de cota (el error que cuenta el control): si solo lo roza un texto, la caja aproximada
-            // del símbolo no basta para saber si moverlo lo mejora (en CAS-S-0015 lo llevaba sobre la etiqueta «A-A»).
-            if (!medidor.LineaSobre(CajaSimbolo(q0))) continue;
-            var otras = CajasAnotacion(k.Sheet).Where(c => !c.Equals(CajaSimbolo(q0))).ToList();
+            // del símbolo no basta para saber si moverlo lo mejora (en CAS-S-0015 lo llevaba sobre la etiqueta «A-A»). O si su
+            // directriz pisa la etiqueta de una vista, cuya caja da la API (E-093).
+            var sobreEtiqueta = !s.SobreSuperficie && etiquetas.Any(e => Pisa(e, Directriz(s.Simbolo.Leader)));
+            var (texto0, entera0) = CajasSimbolo(s.Simbolo, () => vistas.SelectMany(o => o.Tramos).ToList());
+            if (!medidor.LineaSobre(texto0) && !sobreEtiqueta) continue;
+            var otras = CajasAnotacion(k.Sheet).Where(c => !c.Equals(texto0)).ToList();
             bool Libre(Caja c) => !medidor.Ocupada(c) && !otras.Any(o => o.Toca(c)) && (s.SobreSuperficie || !vistas.Any(o => o.Pisa(c)));
+            bool DirectrizLibre(SurfaceTextureSymbol sim) => s.SobreSuperficie || !etiquetas.Any(e => Pisa(e, Directriz(sim.Leader)));
             var cands = new List<(double X, double Y)>();
             if (s.SobreSuperficie)
                 for (var x = s.Arista.MinX + 0.3; x <= s.Arista.MaxX - 1.9; x += 0.2) cands.Add((x, s.Ty));
@@ -126,19 +223,19 @@ public static class Pipeline
             var probadas = 0;
             foreach (var c in cands.Where(c => Dist(c) > 0.1).OrderBy(Dist))
             {
-                if (!Libre(CajaSimbolo(q0).Mover(c.X - s.Tx, c.Y - s.Ty))) continue;   // predicción
+                if (!Libre(entera0.Mover(c.X - s.Tx, c.Y - s.Ty))) continue;   // predicción
                 if (++probadas > 6) break;
-                if (Rehacer(c.X, c.Y) is { } nuevo && Libre(CajaSimbolo(nuevo.Simbolo.Position)))   // medida real
+                if (Rehacer(c.X, c.Y) is { } nuevo && Libre(CajasSimbolo(nuevo.Simbolo, () => vistas.SelectMany(o => o.Tramos).ToList()).Entera) && DirectrizLibre(nuevo.Simbolo))   // medida real
                 {
                     var r = k.Records.FindIndex(x => x.Id == s.Id);
                     if (r >= 0) k.Records[r] = k.Records[r] with { TextoX = c.X, TextoY = s.SobreSuperficie ? nuevo.My : c.Y };
-                    log($"    símbolo {s.Id} movido {Math.Round(Mm(Dist(c)))} mm{(s.SobreSuperficie ? " por su arista" : "")}: lo atravesaba una línea de cota");
+                    log($"    símbolo {s.Id} movido {Math.Round(Mm(Dist(c)))} mm{(s.SobreSuperficie ? " por su arista" : "")}: {(sobreEtiqueta ? "su directriz pisaba la etiqueta de una vista" : "lo atravesaba una línea de cota")}");
                     movidos++;
                     goto siguiente;
                 }
             }
             Rehacer(s.Tx, s.Ty);   // sin hueco: a su sitio
-            log($"    símbolo {s.Id}: lo atraviesa una línea de cota y no hay hueco libre cerca");
+            log($"    símbolo {s.Id}: {(sobreEtiqueta ? "su directriz pisa la etiqueta de una vista" : "lo atraviesa una línea de cota")} y no hay hueco libre cerca");
             siguiente:;
 
             (SurfaceTextureSymbol Simbolo, double My)? Rehacer(double tx, double ty)

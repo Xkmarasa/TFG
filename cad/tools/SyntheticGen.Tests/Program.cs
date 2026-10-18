@@ -363,6 +363,20 @@ Caso("Etiquetas de corte (E-092): las cajas cubren las etiquetas medidas en los 
     var eje = Planos.Geometria.EtiquetaCorte.Cajas((17.5, 27.0), (17.5, 19.0), (17.6, 14.0));
     Check(eje.All(c => c.X0 > 17.5), "eje: a la derecha");
 });
+Caso("Símbolo de rugosidad (E-093): la caja del texto sale de la posición con el modelo medido; girado bajo una arista inferior", () =>
+{
+    bool Cerca(Planos.Geometria.Caja a, Planos.Geometria.Caja b) => Math.Abs(a.X0 - b.X0) < 0.05 && Math.Abs(a.X1 - b.X1) < 0.05 && Math.Abs(a.Y0 - b.Y0) < 0.05 && Math.Abs(a.Y1 - b.Y1) < 0.05;
+    // CAS-S-0015: posición de la API (9,74; 11,10); texto «Ra 0,8» medido en el PDF, sin márgenes
+    Check(Cerca(Planos.Geometria.SimboloRugosidad.CajaTexto(9.74, 11.10, false), new(10.81, 12.09, 11.90, 12.16)), "normal: texto arriba a la derecha");
+    // EJE-S-0004: apoyado bajo la silueta inferior, posición (31,033; 20,200); texto medido x 28,51–29,81, y 19,13–19,39
+    Check(Cerca(Planos.Geometria.SimboloRugosidad.CajaTexto(31.033, 20.200, true), new(28.51, 29.81, 19.13, 19.39)), "girado: texto abajo a la izquierda");
+    // Girado solo si está apoyado (directriz nula) y hay contorno encima y no debajo
+    var silueta = new[] { new Planos.Geometria.Segmento(25, 20.2, 35, 20.2), new Planos.Geometria.Segmento(25, 21.8, 35, 21.8) };
+    var apoyado = new List<(double X, double Y)> { (30.874, 20.2), (30.875, 20.2) };
+    Check(Planos.Geometria.SimboloRugosidad.Girado(apoyado, silueta), "bajo la silueta inferior: girado");
+    Check(!Planos.Geometria.SimboloRugosidad.Girado(new List<(double X, double Y)> { (30.874, 21.8), (30.875, 21.8) }, silueta), "sobre la silueta superior: normal");
+    Check(!Planos.Geometria.SimboloRugosidad.Girado(new List<(double X, double Y)> { (30.6, 19.45), (29.2, 18.25) }, silueta), "con directriz de verdad: normal");
+});
 Caso("Valores escritos en el plano (E-080): Ø con coma, sin cero, en fracciones de pulgada y en la fuente de símbolos", () =>
 {
     bool Igual(IEnumerable<double> a, params double[] b) => a.Count() == b.Length && a.Zip(b).All(p => Math.Abs(p.First - p.Second) < 1e-9);
