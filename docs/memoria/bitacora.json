@@ -5989,6 +5989,52 @@
         "experiments/pendiente/E-103_rebaje_agujero_brida.patch"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-104",
+      "fecha": "2026-10-18",
+      "titulo": "Cuántas chapas en el entrenamiento del reconocimiento de elementos (V9)",
+      "fase": "Reconocimiento de elementos",
+      "contexto": "Las chapas genéricas (E-064) suben la exactitud en piezas reales de 0,72 a 0,94, pero el F1 medio en las familias sintéticas que el modelo no ha visto baja de 0,86 a 0,82. Quedaba pendiente equilibrar las formas de partida.",
+      "pasos": [
+        "scripts/ml/equilibrio_chapas.py: entrenamiento con las genéricas más el 0, 25, 50, 75 o 100 % de las chapas (por piezas, semilla fija), o con todas pesando 0,25 o 0,5. Se mide en las 202 caras reales con etiquetas de la lectura y en cada familia sintética fuera del entrenamiento.",
+        "Análisis por clase de casquillos y placas, con y sin chapas.",
+        "Prueba de diagnóstico: los colisos de las chapas como clase propia («coliso») en lugar de «chavetero»."
+      ],
+      "decisiones": [
+        {
+          "decision": "No cambiar el entrenamiento ni las etiquetas.",
+          "justificacion": "Ninguna variante mejora a la vez las piezas reales y las familias. Con los colisos como clase propia, las placas se recuperan, pero las piezas reales bajan 2 puntos. Para el producto importan las reales."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Referencias.",
+          "resultado": "Se reproduce E-064: sin chapas, 0,723 en reales y 0,86 en familias; con todas, 0,936 y 0,82."
+        },
+        {
+          "prueba": "Proporción de chapas.",
+          "resultado": "Con el 25 %, 0,941 en reales y 0,82 en familias; con el 50 %, el 75 % o el 100 %, igual (0,936; 0,81–0,82)."
+        },
+        {
+          "prueba": "Peso de las chapas (sin calibrar).",
+          "resultado": "Peso 0,25: 0,896 en reales y 0,84 en familias; peso 0,5: 0,896 y 0,82; peso 1: 0,891 y 0,82."
+        },
+        {
+          "prueba": "Por clase.",
+          "resultado": "Placas: con chapas, 65 caras de cajera se predicen como «chavetero» (sin ellas, 11) y el F1 de la cajera baja de 0,89 a 0,54. Casquillos: el F1 del taladro baja de 0,93 a 0,70."
+        },
+        {
+          "prueba": "Colisos como clase propia.",
+          "resultado": "Placas, 0,96 (cajera, 0,87); media de las familias, 0,83; reales, 0,916 (ECE 0,060)."
+        }
+      ],
+      "referencias": [
+        "scripts/ml/equilibrio_chapas.py",
+        "experiments/ml_v9/equilibrio_chapas.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

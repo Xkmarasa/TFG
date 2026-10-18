@@ -1,0 +1,146 @@
+[
+ {
+  "caso": "0 % de las chapas (0 piezas)",
+  "exactitud_reales": 0.723,
+  "f1_reales": 0.903,
+  "ece_reales": 0.1167,
+  "revisadas_08": 0.495,
+  "errores_cazados_08": 1.0,
+  "familias": {
+   "bridas": 0.943,
+   "casquillos": 0.929,
+   "ejes": 0.778,
+   "escuadras": 0.687,
+   "placas": 0.969,
+   "media": 0.861
+  }
+ },
+ {
+  "caso": "25 % de las chapas (50 piezas)",
+  "exactitud_reales": 0.941,
+  "f1_reales": 0.963,
+  "ece_reales": 0.0683,
+  "revisadas_08": 0.129,
+  "errores_cazados_08": 1.0,
+  "familias": {
+   "bridas": 0.942,
+   "casquillos": 0.843,
+   "ejes": 0.762,
+   "escuadras": 0.687,
+   "placas": 0.858,
+   "media": 0.818
+  }
+ },
+ {
+  "caso": "50 % de las chapas (100 piezas)",
+  "exactitud_reales": 0.936,
+  "f1_reales": 0.955,
+  "ece_reales": 0.057,
+  "revisadas_08": 0.124,
+  "errores_cazados_08": 1.0,
+  "familias": {
+   "bridas": 0.941,
+   "casquillos": 0.867,
+   "ejes": 0.741,
+   "escuadras": 0.687,
+   "placas": 0.883,
+   "media": 0.824
+  }
+ },
+ {
+  "caso": "75 % de las chapas (150 piezas)",
+  "exactitud_reales": 0.936,
+  "f1_reales": 0.948,
+  "ece_reales": 0.0363,
+  "revisadas_08": 0.139,
+  "errores_cazados_08": 1.0,
+  "familias": {
+   "bridas": 0.941,
+   "casquillos": 0.8,
+   "ejes": 0.761,
+   "escuadras": 0.687,
+   "placas": 0.864,
+   "media": 0.811
+  }
+ },
+ {
+  "caso": "100 % de las chapas (200 piezas)",
+  "exactitud_reales": 0.936,
+  "f1_reales": 0.948,
+  "ece_reales": 0.0427,
+  "revisadas_08": 0.144,
+  "errores_cazados_08": 1.0,
+  "familias": {
+   "bridas": 0.941,
+   "casquillos": 0.83,
+   "ejes": 0.756,
+   "escuadras": 0.688,
+   "placas": 0.88,
+   "media": 0.819
+  }
+ },
+ {
+  "caso": "todas las chapas con peso 0.25 (sin calibrar)",
+  "exactitud_reales": 0.896,
+  "f1_reales": 0.939,
+  "ece_reales": 0.1123,
+  "revisadas_08": 0.475,
+  "errores_cazados_08": 1.0,
+  "familias": {
+   "bridas": 0.945,
+   "casquillos": 0.931,
+   "ejes": 0.78,
+   "escuadras": 0.687,
+   "placas": 0.874,
+   "media": 0.843
+  }
+ },
+ {
+  "caso": "todas las chapas con peso 0.5 (sin calibrar)",
+  "exactitud_reales": 0.896,
+  "f1_reales": 0.926,
+  "ece_reales": 0.1116,
+  "revisadas_08": 0.272,
+  "errores_cazados_08": 1.0,
+  "familias": {
+   "bridas": 0.942,
+   "casquillos": 0.863,
+   "ejes": 0.753,
+   "escuadras": 0.688,
+   "placas": 0.866,
+   "media": 0.822
+  }
+ },
+ {
+  "caso": "todas las chapas con peso 1 (sin calibrar)",
+  "exactitud_reales": 0.891,
+  "f1_reales": 0.919,
+  "ece_reales": 0.1033,
+  "revisadas_08": 0.287,
+  "errores_cazados_08": 0.955,
+  "familias": {
+   "bridas": 0.941,
+   "casquillos": 0.83,
+   "ejes": 0.756,
+   "escuadras": 0.688,
+   "placas": 0.88,
+   "media": 0.819
+  }
+ },
+ {
+  "caso": "todas las chapas, con los colisos como clase propia",
+  "exactitud_reales": 0.916,
+  "f1_reales": 0.944,
+  "ece_reales": 0.0601,
+  "revisadas_08": 0.144,
+  "errores_cazados_08": 1.0,
+  "familias": {
+   "bridas": 0.941,
+   "casquillos": 0.813,
+   "ejes": 0.758,
+   "escuadras": 0.687,
+   "placas": 0.961,
+   "media": 0.832
+  }
+ }
+]

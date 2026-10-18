@@ -505,7 +505,11 @@ Los chaflanes y los taladros se reconocen bien (F1 de 1,00 y 0,91). Los errores 
 | Genéricas + chapas | 0,94 | 0,043 | 14 % |
 | Genéricas + chapas + cinco familias | 0,955 | 0,025 | 10 % |
 
-En los tres casos, con umbral 0,8 todos los errores van a revisión. El precio es una pequeña pérdida con las familias sintéticas dejadas fuera: el F1 medio baja de 0,86 a 0,82, sobre todo en placas y casquillos, porque las placas sintéticas son gruesas. Para el producto importan las piezas reales. Las piezas que se pueden medir así son las sencillas; las complejas, que son las que más necesitan el clasificador, siguen sin verdad. [PENDIENTE: etiquetar a mano algunas piezas complejas.]
+En los tres casos, con umbral 0,8 todos los errores van a revisión. El precio es una pequeña pérdida con las familias sintéticas dejadas fuera: el F1 medio baja de 0,86 a 0,82, sobre todo en placas y casquillos. Un análisis posterior (E-104, `experiments/ml_v9/equilibrio_chapas.md`) dio dos resultados:
+- **La cantidad no importa.** Con el 25 % de las chapas se gana ya todo en las piezas reales (0,94) y se pierde lo mismo en las familias; pesarlas menos solo cambia una cosa por otra.
+- **La pérdida tiene dos causas.** En las placas, la etiqueta: los colisos de las chapas son de la clase «chavetero», y las caras de las cajeras se confunden con ellos (65 errores frente a 11). Con los colisos como clase propia, las placas vuelven a 0,96, pero las piezas reales bajan de 0,94 a 0,92. En los casquillos, los taladros de las chapas finas, que no se arreglan con la etiqueta.
+
+No se cambió nada: harían falta rasgos que distingan un elemento pasante de uno ciego. Para el producto importan las piezas reales. Las piezas que se pueden medir así son las sencillas; las complejas, que son las que más necesitan el clasificador, siguen sin verdad. [PENDIENTE: etiquetar a mano algunas piezas complejas.]
 
 **Interpretación.** Con datos sintéticos los modelos **reaprenden las reglas del generador**. El árbol del Modelo 1 reencuentra por sí solo «se acota desde el canto de origen», con su excepción en la cajera. El circuito de datos, entrenamiento y evaluación queda **verificado**, pero estas cifras no miden calidad profesional. El lado de colocación es la decisión más difícil, porque depende de la composición de la hoja, que no está entre los rasgos. Es precisamente una decisión de estilo (nivel C), que solo podrán enseñar los planos de referencia.
 
