@@ -21,15 +21,22 @@ public sealed class Medidor
     readonly Caja _util;
     readonly Dictionary<GeneralDimension, Caja?> _caja = new();
     readonly Dictionary<GeneralDimension, Segmento[]> _lineas = new();
+    /// <summary>Las líneas como las dibuja Inventor, con sus prolongaciones (E-094): solo contra las anotaciones.</summary>
+    readonly Dictionary<GeneralDimension, Segmento[]> _lineasLargas = new();
     public readonly List<Segmento> LineasFijas = new();
     const double Holgura = 0.03;   // 0,3 mm: evita contar como «encima» un simple contacto de borde
 
     readonly IReadOnlyList<Caja> _anotaciones;
+    readonly HashSet<Caja> _movibles;
 
     /// <param name="anotaciones">Cajas de texto de notas y símbolos (rugosidad): ninguna línea de cota debe pasar sobre ellas.</param>
-    public Medidor(Sheet sheet, List<GeneralDimension> dims, IReadOnlyList<Obstaculo> obs, Caja util, IReadOnlyList<Caja>? anotaciones = null)
+    /// <param name="movibles">Las de <paramref name="anotaciones"/> que la colocación puede apartar después (los textos de los
+    /// símbolos de rugosidad, <c>Pipeline.RecolocarSimbolos</c>): al reparar, la prolongación de una línea sobre ellas no
+    /// cuenta (E-094).</param>
+    public Medidor(Sheet sheet, List<GeneralDimension> dims, IReadOnlyList<Obstaculo> obs, Caja util, IReadOnlyList<Caja>? anotaciones = null,
+        IEnumerable<Caja>? movibles = null)
     {
-        _dims = dims; _obs = obs; _util = util; _anotaciones = anotaciones ?? Array.Empty<Caja>();
+        _dims = dims; _obs = obs; _util = util; _anotaciones = anotaciones ?? Array.Empty<Caja>(); _movibles = new(movibles ?? Array.Empty<Caja>());
         foreach (var d in dims) Refrescar(d);
         // Líneas de centros y marcas de centro: también son líneas sobre las que no debe caer un número.
         // Líneas sobre las que no puede caer un número aunque no sean de cotas (R-G3):
@@ -86,7 +93,7 @@ public sealed class Medidor
     public void Refrescar(GeneralDimension d)
     {
         _caja[d] = LectorHoja.Texto(d);
-        _lineas[d] = LectorHoja.Lineas(d);
+        (_lineas[d], _lineasLargas[d]) = LectorHoja.LineasDe(d);
         if (_caja[d] is not Caja b) { _orientada.Remove(d); return; }
         double ang = 0, w = b.Ancho, h = b.Alto;
         if (d is DiameterGeneralDimension or RadiusGeneralDimension && _lineas[d].Length > 0)
@@ -168,7 +175,11 @@ public sealed class Medidor
         v += real ? (InvadeObstaculo(d) ? 2 : 0) : 2 * _obs.Count(o => o.Pisa(b, 0));
         if (LineasFijas.Count > 0 && (real ? TocaTexto(d, LineasFijas) : Toca(LineasFijas.ToArray(), b))) v += 2;
         if (conLineasPropias)
-            foreach (var a in _anotaciones) if (Toca(_lineas[d], a)) v += 2;                 // mis líneas sobre el texto de una nota o símbolo
+            // Mis líneas sobre el texto de una nota o símbolo. La prolongación (E-094) sobre el texto de un símbolo que se puede
+            // apartar no cuenta al reparar: el símbolo se aparta después por su arista (RecolocarSimbolos). Si contara, el Ø h6 de
+            // un eje, que nace dentro de la pieza, empataba ahí (sobre la silueta) con su sitio de fuera (la línea hasta el texto
+            // pasa por «Ra 0,8») y se quedaba dentro.
+            foreach (var a in _anotaciones) if (Toca(_lineas[d], a) || !_movibles.Contains(a) && Toca(_lineasLargas[d], a)) v += 2;
         foreach (var otra in _dims)
         {
             if (ReferenceEquals(otra, d)) continue;
@@ -215,7 +226,7 @@ public sealed class Medidor
         caja.Dentro(_util)
         && !_obs.Any(o => o.Pisa(caja, 0))
         && !(LineasFijas.Count > 0 && Toca(LineasFijas.ToArray(), caja))
-        && !_dims.Any(d => (_caja.GetValueOrDefault(d) is Caja b && caja.Toca(b, 0)) || Toca(_lineas[d], caja));
+        && !_dims.Any(d => (_caja.GetValueOrDefault(d) is Caja b && caja.Toca(b, 0)) || Toca(_lineasLargas[d], caja));
 
     static bool Cruzan(Segmento[] a, Segmento[] b)
     {
@@ -339,19 +350,19 @@ public sealed class Medidor
 
     /// <summary>Cotas cuyas líneas (línea de cota, auxiliares o directriz) pasan sobre el texto de una nota o símbolo.</summary>
     public List<GeneralDimension> LineasSobreAnotaciones() =>
-        _dims.Where(d => _anotaciones.Any(a => Toca(_lineas[d], a))).ToList();
+        _dims.Where(d => _anotaciones.Any(a => Toca(_lineasLargas[d], a))).ToList();
 
     /// <summary>Diagnóstico: qué cajas de anotación toca cada línea de la cota (SG_DEBUG).</summary>
     public IEnumerable<string> DetalleAnotaciones(GeneralDimension d) =>
-        _anotaciones.Where(a => Toca(_lineas[d], a))
+        _anotaciones.Where(a => Toca(_lineasLargas[d], a))
             .Select(a => $"caja [{a.X0:0.00}, {a.X1:0.00}] × [{a.Y0:0.00}, {a.Y1:0.00}]; líneas: " +
-                         string.Join(" ", _lineas[d].Where(s => Geometria.Toca(s, a.Ampliar(-Holgura))).Select(s => $"({s.X1:0.00},{s.Y1:0.00})-({s.X2:0.00},{s.Y2:0.00})")));
+                         string.Join(" ", _lineasLargas[d].Where(s => Geometria.Toca(s, a.Ampliar(-Holgura))).Select(s => $"({s.X1:0.00},{s.Y1:0.00})-({s.X2:0.00},{s.Y2:0.00})")));
 
     /// <summary>¿Pasa alguna línea de cota por la caja? Es el error que cuenta el control (E-091).</summary>
     public bool LineaSobre(in Caja c)
     {
         foreach (var d in _dims)
-            if (_lineas.TryGetValue(d, out var segs) && Toca(segs, c)) return true;
+            if (_lineasLargas.TryGetValue(d, out var segs) && Toca(segs, c)) return true;
         return false;
     }
 
@@ -360,7 +371,7 @@ public sealed class Medidor
     {
         foreach (var d in _dims)
         {
-            if (_lineas.TryGetValue(d, out var segs) && Toca(segs, c)) return true;
+            if (_lineasLargas.TryGetValue(d, out var segs) && Toca(segs, c)) return true;
             if (_caja.GetValueOrDefault(d) is Caja t && t.Toca(c.Ampliar(-Holgura))) return true;
         }
         return false;

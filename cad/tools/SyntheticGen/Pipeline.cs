@@ -90,6 +90,14 @@ public static class Pipeline
         l.AddRange(EtiquetasDeVista(sheet).Select(e => e.Caja));   // ni la etiqueta de una vista («A-A», E-093)
         l.AddRange(Tablas(sheet));   // una línea de cota tampoco debe cruzar una tabla (E-081)
         foreach (LeaderNote n in sheet.DrawingNotes.LeaderNotes) try { l.Add(LectorHoja.Caja(n.RangeBox)); } catch { }
+        l.AddRange(TextosDeSimbolos(sheet));
+        return l;
+    }
+
+    /// <summary>Cajas del texto de los símbolos de rugosidad de la hoja (modelo medido, E-093).</summary>
+    static List<Caja> TextosDeSimbolos(Sheet sheet)
+    {
+        var l = new List<Caja>();
         var tramos = new Lazy<IReadOnlyList<Segmento>>(() => TramosDeVistas(sheet));
         foreach (SurfaceTextureSymbol s in sheet.SurfaceTextureSymbols)
             try { l.Add(CajasSimbolo(s, () => tramos.Value).Texto); } catch { }
@@ -211,7 +219,8 @@ public static class Pipeline
             var (texto0, entera0) = CajasSimbolo(s.Simbolo, () => vistas.SelectMany(o => o.Tramos).ToList());
             if (!medidor.LineaSobre(texto0) && !sobreEtiqueta) continue;
             var otras = CajasAnotacion(k.Sheet).Where(c => !c.Equals(texto0)).ToList();
-            bool Libre(Caja c) => !medidor.Ocupada(c) && !otras.Any(o => o.Toca(c)) && (s.SobreSuperficie || !vistas.Any(o => o.Pisa(c)));
+            // 1 mm de holgura a los lados (E-094): sin ella, el símbolo apartado quedaba con la esquina sobre la línea de cota.
+            bool Libre(Caja c) => !medidor.Ocupada(new Caja(c.X0 - 0.1, c.X1 + 0.1, c.Y0, c.Y1)) && !otras.Any(o => o.Toca(c)) && (s.SobreSuperficie || !vistas.Any(o => o.Pisa(c)));
             bool DirectrizLibre(SurfaceTextureSymbol sim) => s.SobreSuperficie || !etiquetas.Any(e => Pisa(e, Directriz(sim.Leader)));
             var cands = new List<(double X, double Y)>();
             if (s.SobreSuperficie)
@@ -279,7 +288,7 @@ public static class Pipeline
         var orden = dims.Where(d => LectorHoja.Texto(d) != null).ToList();
         // Sin cotas que colocar (p. ej. una pieza leída cuyo builder no encontró su geometría) no hay nada que hacer.
         if (orden.Count == 0) return new ResumenColocacion(0, 0, 0, 0, 0, 0);
-        var medidor = new Medidor(k.Sheet, orden, Obstaculos(k.Sheet), LectorHoja.BordeUtil(k.Sheet), CajasAnotacion(k.Sheet));
+        var medidor = new Medidor(k.Sheet, orden, Obstaculos(k.Sheet), LectorHoja.BordeUtil(k.Sheet), CajasAnotacion(k.Sheet), TextosDeSimbolos(k.Sheet));
         // Optimizador reutilizado de 3DDescomposer: solo para reproducir v1.0 (investigación). El producto no lo usa (E-068).
 #if PRODUCTO
         ResultadoOptimizador? res = null;
@@ -303,7 +312,7 @@ public static class Pipeline
         if (simbolos > 0)
         {
             try { k.Sheet.Update(); } catch { }
-            medidor = new Medidor(k.Sheet, orden, Obstaculos(k.Sheet), LectorHoja.BordeUtil(k.Sheet), CajasAnotacion(k.Sheet));
+            medidor = new Medidor(k.Sheet, orden, Obstaculos(k.Sheet), LectorHoja.BordeUtil(k.Sheet), CajasAnotacion(k.Sheet), TextosDeSimbolos(k.Sheet));
         }
         var pendientes = orden.Count(d => medidor.Violaciones(d) > 0);
 

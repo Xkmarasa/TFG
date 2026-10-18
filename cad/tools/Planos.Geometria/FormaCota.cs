@@ -12,20 +12,39 @@ public static class FormaCota
     /// Cota lineal: una auxiliar desde cada anclaje (el extremo de la auxiliar dibujada del lado de la geometría) hasta su
     /// pie en la recta de la línea de cota, y la línea de cota entre los dos pies.
     /// </summary>
-    public static Segmento[] Lineal((double X, double Y) anclaje1, (double X, double Y) anclaje2, in Segmento lineaCota)
+    /// <summary>Prolongación de las auxiliares más allá de la línea de cota en los planos de Inventor 2027 (cm, E-094).</summary>
+    public const double ProlongacionAuxiliarCm = 0.30;
+
+    /// <param name="texto">Caja del texto: si queda fuera de las auxiliares, Inventor prolonga la línea de cota hasta su
+    /// extremo más alejado (E-094; el Ø h6 de los ejes con el texto bajo la pieza).</param>
+    /// <param name="prolongacion">Cuánto pasan las auxiliares de la línea de cota (cm). Medido en los PDF de los planos de
+    /// referencia: 0,30–0,32 cm (E-094). Sin ella, el control no veía la auxiliar que entra así en una etiqueta.</param>
+    public static Segmento[] Lineal((double X, double Y) anclaje1, (double X, double Y) anclaje2, in Segmento lineaCota,
+        Caja? texto = null, double prolongacion = 0)
     {
         var largo = lineaCota.Largo;
         if (largo < 1e-9) return Array.Empty<Segmento>();
         double ux = (lineaCota.X2 - lineaCota.X1) / largo, uy = (lineaCota.Y2 - lineaCota.Y1) / largo;
         double mx = (lineaCota.X1 + lineaCota.X2) / 2, my = (lineaCota.Y1 + lineaCota.Y2) / 2;
-        (double X, double Y) Pie((double X, double Y) p)
+        double T((double X, double Y) p) => (p.X - mx) * ux + (p.Y - my) * uy;
+        (double X, double Y) Punto(double t) => (mx + t * ux, my + t * uy);
+        var p1 = Punto(T(anclaje1)); var p2 = Punto(T(anclaje2));
+        // La auxiliar va del anclaje a la línea de cota y la pasa «prolongacion».
+        (double X, double Y) Pasada((double X, double Y) a, (double X, double Y) pie)
         {
-            var t = (p.X - mx) * ux + (p.Y - my) * uy;
-            return (mx + t * ux, my + t * uy);
+            double dx = pie.X - a.X, dy = pie.Y - a.Y, d = Math.Sqrt(dx * dx + dy * dy);
+            return d < 1e-9 || prolongacion <= 0 ? pie : (pie.X + dx / d * prolongacion, pie.Y + dy / d * prolongacion);
         }
-        var p1 = Pie(anclaje1); var p2 = Pie(anclaje2);
-        var l = new List<Segmento>(3);
-        Añadir(l, anclaje1, p1); Añadir(l, anclaje2, p2); Añadir(l, p1, p2);
+        var l = new List<Segmento>(4);
+        Añadir(l, anclaje1, Pasada(anclaje1, p1)); Añadir(l, anclaje2, Pasada(anclaje2, p2)); Añadir(l, p1, p2);
+        if (texto is Caja c)
+        {
+            double t1 = Math.Min(T(p1), T(p2)), t2 = Math.Max(T(p1), T(p2));
+            var ts = new[] { T((c.X0, c.Y0)), T((c.X1, c.Y0)), T((c.X0, c.Y1)), T((c.X1, c.Y1)) };
+            var centro = T((c.Cx, c.Cy));
+            if (centro > t2) Añadir(l, Punto(t2), Punto(ts.Max()));
+            else if (centro < t1) Añadir(l, Punto(t1), Punto(ts.Min()));
+        }
         return l.ToArray();
     }
 

@@ -5440,6 +5440,88 @@
       "imagenes": []
     },
     {
+      "id": "E-094",
+      "fecha": "2026-10-18",
+      "titulo": "Prolongación de las auxiliares y de la línea de cota hasta su texto en el modelo de cotas",
+      "fase": "Colocación y control de calidad",
+      "contexto": "El Medidor, que comparten la reparación y el control, dibuja cada cota lineal con sus auxiliares hasta la línea de cota y la línea de cota entre las auxiliares. En el PDF de Inventor hay dos tramos más: las auxiliares pasan la línea de cota, y con el texto fuera de las auxiliares la línea de cota llega hasta él. Con la verdad del PDF de la referencia de E-093 se vio que el control no veía 18 defectos por eso: 4 auxiliares sobre una etiqueta de corte y 14 líneas del Ø h6 de los ejes que, bajando hasta su texto bajo la pieza, pasan por el texto del símbolo de rugosidad.",
+      "pasos": [
+        "Medida de la prolongación de las auxiliares en los PDF de los 280 planos: 0,30–0,32 cm, mediana 0,30 (FormaCota.ProlongacionAuxiliarCm).",
+        "FormaCota.Lineal admite la caja del texto y la prolongación; LectorHoja.LineasDe da las líneas cortas (como antes) y las largas (como las dibuja Inventor).",
+        "Medidor: las largas solo contra las anotaciones (etiquetas, símbolos, notas y tablas); entre cotas, las cortas.",
+        "Reparación: la prolongación sobre el texto de un símbolo de rugosidad no cuenta, porque RecolocarSimbolos aparta después el símbolo por su arista; al apartarlo se exige 1 mm de holgura a los lados.",
+        "Evaluación en tres partes, con las herramientas de experiments/pendiente: instrumento sobre la referencia, revisor con los defectos inyectados y generación con las mismas semillas, más la verdad del PDF y la revisión a ojo.",
+        "Herramientas nuevas: evaluar_modelo_simbolos.py --lista y exportar_pdf.ps1, que exporta el PDF de planos que no lo traen."
+      ],
+      "decisiones": [
+        {
+          "decision": "Las líneas largas solo contra las anotaciones.",
+          "justificacion": "Usadas en todas las comprobaciones, añadían 15 «texto sobre una línea» entre cotas, 14 de ellos falsos según el PDF. La caja del texto de una cota que da Inventor incluye los márgenes de la fuente, y con los 3 mm de prolongación tocaba textos que en el dibujo quedan separados."
+        },
+        {
+          "decision": "Al reparar, no contar la prolongación sobre el texto de un símbolo y apartar el símbolo.",
+          "justificacion": "El texto del Ø h6 nace dentro de la pieza y la reparación lo saca debajo. Contando la prolongación, ese sitio costaba lo mismo que quedarse dentro, porque su línea pasa por «Ra 0,8», y el texto se quedaba sobre la silueta. El símbolo, en cambio, se puede mover por su arista sin cambiar lo que indica (E-090)."
+        },
+        {
+          "decision": "1 mm de holgura al apartar el símbolo.",
+          "justificacion": "Sin ella, el símbolo apartado quedaba con la esquina sobre la línea de cota: la caja del símbolo entero llega justo a su borde."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Primera generación: el control daba 6 ejes mejor y ninguno peor, pero en 7 el error solo cambiaba de tipo, con el texto del Ø h6 sobre la silueta.",
+          "solucion": "Visto en la revisión a ojo. Se descartó y se cambió la reparación (decisión 2)."
+        },
+        {
+          "problema": "Segundo intento: apartar los símbolos antes de reparar no cambió nada.",
+          "solucion": "El cruce solo aparece cuando la reparación saca el texto, así que el símbolo no estaba atravesado todavía. Se descartó."
+        },
+        {
+          "problema": "En los planos limpios de la evaluación del revisor apareció un error nuevo (CAS-S-0003), y esa carpeta no tiene PDF.",
+          "solucion": "exportar_pdf.ps1 exporta su PDF. La verdad confirma que es real: una línea de cota y el «)» de la tolerancia pisan «Ra 0,8»."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Instrumento: la referencia (output/ab/e093) revisada con el control de E-093 y con el de E-094.",
+          "resultado": "17 errores nuevos, todos en ejes y todos reales (la verdad del PDF da 18; se escapa EJE-S-0046). Ningún otro cambio."
+        },
+        {
+          "prueba": "Revisor: evaluación con los defectos inyectados de E-078.",
+          "resultado": "Igual: 344 de 353 (97 %), sin falsas alarmas. En los 60 planos limpios, errores reales en 10 frente a 9 (CAS-S-0003, confirmado en su PDF)."
+        },
+        {
+          "prueba": "Generación: 280 piezas en modo producto con las mismas semillas, los dos lotes medidos con el control de E-094.",
+          "resultado": "12 ejes mejor, 268 igual, 0 peor; errores de 24 a 12; legibilidad media de 98,9 a 99,3. Solo cambian de sitio los 12 símbolos apartados: todas las cotas quedan donde estaban en E-093."
+        },
+        {
+          "prueba": "Verdad del PDF de la generación.",
+          "resultado": "Símbolos con algo sobre su texto: de 16 a 3 (EJE-S-0046, PLG-S-0015 y PLG-S-0021, que ya estaban). Textos sobre un símbolo: 2 y 2. Planos con algo sobre una etiqueta de corte: 13 y 13."
+        },
+        {
+          "prueba": "Revisión a ojo de EJE-S-0004, 0007 y 0036, y de los 5 errores que quedan en ejes.",
+          "resultado": "Texto del Ø h6 vertical bajo la pieza, como en E-093, y símbolo apartado unos 2 cm por su arista sin tocar la línea. De los 5 errores, 4 son auxiliares sobre una etiqueta de corte (reales). El quinto, EJE-S-0048, es una falsa alarma: al rehacer el símbolo en su sitio, Inventor interrumpe la línea de cota alrededor de «Ra 0,8»."
+        },
+        {
+          "prueba": "Caso nuevo en SyntheticGen.Tests (forma de una cota lineal con la prolongación).",
+          "resultado": "Correcto."
+        }
+      ],
+      "referencias": [
+        "experiments/colocacion/AB_prolongacion_de_lineas.md",
+        "cad/tools/Planos.Geometria/FormaCota.cs",
+        "cad/tools/SyntheticGen/LectorHoja.cs",
+        "cad/tools/SyntheticGen/Medidor.cs",
+        "cad/tools/SyntheticGen/Pipeline.cs"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-18_e094_simbolo_apartado.png",
+          "pie": "EJE-S-0007 antes (E-093), con la línea del Ø15 h6 sobre «Ra 0,8», y después (E-094), con el símbolo apartado por su arista."
+        }
+      ]
+    },
+    {
       "id": "E-095",
       "fecha": "2026-10-18",
       "titulo": "Instalador del producto en un solo archivo, con IExpress (P4)",

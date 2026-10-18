@@ -89,6 +89,8 @@ for plano, x, y, pts, texto in filas:
     def pisado(c):
         return any(toca_seg(c, s) for s in lineas if s not in propias) or any(toca(c, o) for t, o in textos if o != real)
     verdad = pisado(real)
+    if verdad and '--lista' in sys.argv:
+        print('   pisado:', plano, texto)
     for nombre, f in (('antes', antes), ('medida', medida)):
         m = pisado(f(x, y, pts))
         if m and verdad:

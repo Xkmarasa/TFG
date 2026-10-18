@@ -125,45 +125,58 @@ public static class LectorHoja
     /// (PointOnSheet) no es fiable, porque falla en las cotas a una arista sin punto y da un punto equivocado con
     /// kCircularBottom/TopPointIntent (E-068). Si una cota no se puede leer, no tiene líneas.
     /// </summary>
-    public static Segmento[] Lineas(GeneralDimension d)
+    public static Segmento[] Lineas(GeneralDimension d) => LineasDe(d).Cortas;
+
+    /// <summary>
+    /// Las líneas de la cota de dos formas (E-094): las «cortas», como siempre (auxiliares hasta la línea de cota y línea
+    /// entre las auxiliares), y las «largas», como las dibuja Inventor (auxiliares 0,30 cm más allá de la línea de cota y, si
+    /// el texto queda fuera, la línea de cota hasta él). Las largas solo se usan contra las anotaciones (etiquetas, símbolos,
+    /// notas): entre cotas, la caja del texto con los márgenes de la fuente las hacía tocar textos que no tocan (14 de 15
+    /// falsas alarmas en la referencia).
+    /// </summary>
+    public static (Segmento[] Cortas, Segmento[] Largas) LineasDe(GeneralDimension d)
     {
+        var nada = Array.Empty<Segmento>();
         try
         {
             switch (d)
             {
                 case LinearGeneralDimension lin:
                 {
-                    if (Segmento(() => lin.DimensionLine) is not Segmento linea || linea.Largo < 1e-9) return Array.Empty<Segmento>();
+                    if (Segmento(() => lin.DimensionLine) is not Segmento linea || linea.Largo < 1e-9) return (nada, nada);
                     var a1 = (Segmento(() => lin.ExtensionLineOne) is Segmento e1 ? FormaCota.AnclajeDeAuxiliar(e1, linea) : null)
                              ?? Punto(() => lin.IntentOne.PointOnSheet) ?? (linea.X1, linea.Y1);
                     var a2 = (Segmento(() => lin.ExtensionLineTwo) is Segmento e2 ? FormaCota.AnclajeDeAuxiliar(e2, linea) : null)
                              ?? Punto(() => lin.IntentTwo.PointOnSheet) ?? (linea.X2, linea.Y2);
-                    return FormaCota.Lineal(a1, a2, linea);
+                    return (FormaCota.Lineal(a1, a2, linea), FormaCota.Lineal(a1, a2, linea, Texto(d), FormaCota.ProlongacionAuxiliarCm));
                 }
                 case RadiusGeneralDimension rad:
                 {
                     var t = rad.Text.Origin;
                     var anclaje = Punto(() => rad.Intent.PointOnSheet)
                                   ?? (Segmento(() => rad.DimensionLine) is Segmento l ? FormaCota.ExtremoLejano(l, t.X, t.Y) : null);
-                    return anclaje is { } a ? FormaCota.Directriz(a, (t.X, t.Y)) : Array.Empty<Segmento>();
+                    var r = anclaje is { } a ? FormaCota.Directriz(a, (t.X, t.Y)) : nada;
+                    return (r, r);
                 }
                 case DiameterGeneralDimension dia:
                 {
                     var t = dia.Text.Origin;
-                    return Punto(() => dia.Intent.PointOnSheet) is { } a
+                    var r = Punto(() => dia.Intent.PointOnSheet) is { } a
                         ? FormaCota.Directriz(a, (t.X, t.Y), Segmento(() => dia.DimensionLine))
-                        : Array.Empty<Segmento>();
+                        : nada;
+                    return (r, r);
                 }
                 case AngularGeneralDimension ang:
                 {
-                    if (ang.DimensionLine is not Arc2d arco) return Array.Empty<Segmento>();
+                    if (ang.DimensionLine is not Arc2d arco) return (nada, nada);
                     var t = ang.Text.Origin;
-                    return FormaCota.Angular((arco.Center.X, arco.Center.Y), arco.StartAngle, arco.SweepAngle, (t.X, t.Y),
+                    var r = FormaCota.Angular((arco.Center.X, arco.Center.Y), arco.StartAngle, arco.SweepAngle, (t.X, t.Y),
                         Segmento(() => ang.ExtensionLineOne), Segmento(() => ang.ExtensionLineTwo));
+                    return (r, r);
                 }
             }
         }
         catch { }
-        return Array.Empty<Segmento>();
+        return (nada, nada);
     }
 }

@@ -55,7 +55,7 @@ Leister, Precious Plastic, NIST y muestras de Autodesk (`dataset/externo/`, fuer
 
 ### 1.8 Pruebas
 
-C# 36 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 69 (`.venv\Scripts\python -m pytest tests`).
+C# 40 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 69 (`.venv\Scripts\python -m pytest tests`).
 
 ---
 
@@ -90,10 +90,11 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
    - **E-091**, símbolos con directriz atravesados: adoptado el 2026-10-15 (3 bridas mejor, 0 peor; control 99,5).
    - **E-092**, zonas de las etiquetas de corte medidas en los PDF: adoptado el 2026-10-15. El control ve 9 de los 16 planos con algo sobre una etiqueta real, sin falsas alarmas (antes, 0 y 3), y al generar desaparecen los textos sobre etiquetas.
    - **E-093**, caja medida de los símbolos de rugosidad y etiquetas de vista como obstáculo: adoptado el 2026-10-18. El control ve 23 de los 26 planos con un símbolo o una etiqueta pisados (antes, ninguno) y, al generar, mejoran 26 planos y ninguno empeora (errores 39 → 7).
+   - **E-094**, prolongación de las auxiliares y de la línea de cota hasta su texto: adoptado el 2026-10-18 (`experiments/colocacion/AB_prolongacion_de_lineas.md`). El control ve 17 errores reales más en la referencia y, al generar, mejoran 12 ejes y ninguno empeora (errores 24 → 12): se aparta el símbolo que la línea del Ø h6 atravesaba.
    - Después:
-     - la prolongación de las auxiliares y de la línea de cota hasta un texto exterior en el `Medidor` (E-094; en 14 ejes la del Ø h6 roza el texto del símbolo bajo el eje);
      - un margen para los textos junto a las etiquetas de corte;
-     - las 6 placas con una auxiliar sobre la etiqueta (habría que mover la línea de corte o su etiqueta);
+     - las 6 placas y los 4 ejes con una auxiliar sobre la etiqueta (habría que mover la línea de corte o su etiqueta);
+     - en el control, la interrupción de la línea de cota que hace Inventor alrededor de un texto (falsa alarma en EJE-S-0048) y la directriz de un Ø sobre un símbolo (PLG-S-0021, no la ve);
      - EJE-S-0047, el Ø sobre la vista de EJE-S-0031, las notas atravesadas (PLG-S-0011) y los cruces que quedan en algunos ejes.
 4. **V5 y modo chapa** (tras las dudas 4, 5 y 19 del tutor): Ø de conos, entrecaras, chaveteros interiores, patrón cuadrado, rosca por designación; placas simétricas desde el eje de simetría.
 5. **V4:** contorno con pestañas de las placas de chapa; chaflanes interiores y agujeros escalonados en bridas y casquillos; agujeros interiores y entrecaras en ejes; roscas de un STEP. Medir el tiempo de alta con la familia de un piloto.
@@ -151,8 +152,8 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 6. Punto de reanudación
 
-**Última sesión:** 2026-10-18. Adoptado **E-093**: caja medida de los símbolos de rugosidad y etiquetas de vista como obstáculo, con la regla nueva del control `sobre-etiqueta`. El control nuevo es el instrumento desde ahora. La referencia del próximo A/B es `output/ab/e093`, con sus revisiones en `output/ab/rev/e093_e093`. `dist/producto` está recompilado con E-093 y los cuatro botones pasan `Probar-Producto.ps1`.
+**Última sesión:** 2026-10-18. Adoptados **E-093** (caja medida de los símbolos y etiquetas de vista) y **E-094** (prolongación de las líneas en el `Medidor` y símbolo apartado), y hecho **E-096** (licencia firmada y prueba de 30 días, P5). El control de E-094 es el instrumento desde ahora. La referencia del próximo A/B es `output/ab/e094c`, con sus revisiones en `output/ab/rev/e094c_e094c`. `dist/producto` está compilado con E-093: hay que recompilarlo y pasar `Probar-Producto.ps1`.
 
 1. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-2. **E-094 en prueba:** la prolongación de las auxiliares y de la línea de cota hasta su texto, en el `Medidor` (`experiments/pendiente/LEEME.md`). Su evaluación corre en `output/ab/cola_e094.sh` desde el 2026-10-18.
+2. **E-097 y E-098 en prueba** (en el árbol de trabajo): la plantilla y la instalación en otras versiones e idiomas de Inventor (P6), y el lado de las series del perfil en bridas, casquillos y escuadras (V3). Su A/B es `output/ab/cola_e098.sh`.
 3. Seguir el orden de §3: formato de la tienda (P4, P6), protección del código (P8)…

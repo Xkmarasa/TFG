@@ -322,6 +322,18 @@ Caso("Forma de una cota lineal: auxiliares desde la geometría hasta la línea d
     Check(f.Length == 3 && f[0] == new Planos.Geometria.Segmento(10, 0, 10, 5) && f[2] == new Planos.Geometria.Segmento(10, 5, 30, 5), "dos auxiliares y la línea de cota");
     Check(Planos.Geometria.FormaCota.AnclajeDeAuxiliar(new(12, 5, 20, 5), linea) == null, "una «auxiliar» sobre la propia línea no da anclaje");
 });
+Caso("Forma de una cota lineal (E-094): las auxiliares pasan 0,3 cm la línea de cota; con el texto fuera, la línea llega hasta él", () =>
+{
+    var linea = new Planos.Geometria.Segmento(10, 5, 30, 5);
+    var f = Planos.Geometria.FormaCota.Lineal((10, 0), (30, 0), linea, null, 0.30);
+    Check(f[0] == new Planos.Geometria.Segmento(10, 0, 10, 5.3) && f[1] == new Planos.Geometria.Segmento(30, 0, 30, 5.3), "auxiliares hasta y = 5,3");
+    Check(f.Length == 3, "con el texto entre las auxiliares no hay prolongación de la línea");
+    // Ø h6 de un eje: cota vertical entre las siluetas (y = 20,2 y 22,7) con el texto vertical debajo de la pieza
+    var diam = new Planos.Geometria.Segmento(29.5, 20.2, 29.5, 22.7);
+    var g = Planos.Geometria.FormaCota.Lineal((29.5, 20.2), (29.5, 22.7), diam, new Planos.Geometria.Caja(29.0, 29.4, 14.6, 19.6), 0.30);
+    Check(g.Any(s => Math.Abs(s.X1 - 29.5) < 1e-9 && Math.Abs(Math.Min(s.Y1, s.Y2) - 14.6) < 1e-9 && Math.Abs(Math.Max(s.Y1, s.Y2) - 20.2) < 1e-9),
+        "la línea de cota sigue de y = 20,2 hasta el final del texto (14,6)");
+});
 Caso("Obstáculo: un texto en un hueco interior de la vista no la pisa; uno sobre una línea, sí", () =>
 {
     var curvas = new List<Planos.Geometria.Segmento>();
