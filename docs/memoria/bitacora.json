@@ -5917,7 +5917,8 @@
         "LectorBrida: de cada cono coaxial se guardan también su radio menor y su semiángulo. Un cono a 45° que arranca en el radio del agujero, en un extremo de la pieza, es el chaflán de la boca del agujero. Los demás conos se siguen informando, ahora con sus Ø y su ángulo.",
         "BridaParams.ChaflanInterior (0 por defecto: las sintéticas no lo llevan) e intención C2, «chaflán del agujero» (R-B6).",
         "BridaDrawing: nota C2 «c×45°» en la línea del chaflán del agujero en el corte, hacia fuera por el lado de su cara.",
-        "Prueba nueva en SyntheticGen.Tests."
+        "Prueba nueva en SyntheticGen.Tests.",
+        "Con un agujero de varios diámetros, el lector dice ahora cuáles y en qué tramos. La brida del husillo de Precious Plastic tiene el agujero Ø55 y un rebaje de centrado Ø80 de 2 mm de profundidad en una cara. Es un elemento nuevo para la familia, que queda para V4."
       ],
       "decisiones": [
         {
