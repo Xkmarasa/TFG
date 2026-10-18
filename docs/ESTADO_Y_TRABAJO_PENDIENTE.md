@@ -50,7 +50,7 @@ Leister, Precious Plastic, NIST y muestras de Autodesk (`dataset/externo/`, fuer
 ### 1.7 Producto y material comercial
 
 - **Complemento de Inventor** con cuatro botones: «Generar plano», «Revisar plano», «Revisar carpeta» y «Aprender estilo» (E-057, E-066, E-079).
-- **Paquete del producto** (`cad/tools/Construir-Producto.ps1` → `dist/producto`), trasladable, con instalador (`-Simular`), guía de uso para el cliente (E-071, E-083) y Python incluido (`python\runtime`, E-087): el cliente no instala nada más que el complemento. Sin ningún archivo de Autodesk (E-088). El paquete instalado está al día (2026-10-14) y sus cuatro botones funcionan en modo silencioso con el Python incluido. **Instalado por el autor** (comprobado el 2026-10-14: el manifiesto apunta a `dist\producto` y la configuración tiene Python).
+- **Paquete del producto** (`cad/tools/Construir-Producto.ps1` → `dist/producto`), trasladable, con instalador (`-Simular`), guía de uso para el cliente (E-071, E-083) Python incluido (`python\runtime`, E-087) e instalador de un solo archivo (`dist/PlanosTFG-Instalador.exe`, E-095): el cliente no instala nada más que el complemento. Sin ningún archivo de Autodesk (E-088). El paquete instalado está al día (2026-10-14) y sus cuatro botones funcionan en modo silencioso con el Python incluido. **Instalado por el autor** (comprobado el 2026-10-14: el manifiesto apunta a `dist\producto` y la configuración tiene Python).
 - **Presentación comercial** (versión 16, en inglés, solo con datos propios) y condiciones para vender el complemento (`docs/PLAN_COMERCIAL.md`, tareas P1 a P8).
 
 ### 1.8 Pruebas
@@ -69,7 +69,7 @@ C# 36 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 69 (`.
 | A10 | **Entrevistar a 10 oficinas técnicas o talleres** | Comprobar la demanda antes de invertir más | Preguntas en `docs/PLAN_COMERCIAL.md`, fase 0 |
 | A11 | **Buscar una empresa para un piloto** (Inventor, familias repetitivas) | Validación real y primer cliente | Tras hablarlo con el tutor (duda 18); acuerdo de confidencialidad. Material: paquete, guía y presentación |
 | A12 | **Medir tiempos:** delinear a mano frente a revisar un plano generado (≥ 5 piezas por familia y modo, grupos cruzados) | Primer dato de tiempo ahorrado | `docs/PROTOCOLO_MEDIDA_TIEMPO.md`; registros en `benchmark/tiempos/registros/`; `python scripts/validacion/tiempos.py` |
-| A15 | **Usar el producto instalado como un cliente:** los cuatro botones a mano, con sus diálogos (elegir carpeta, aceptar el perfil), con piezas y planos propios | Es la versión que se vende | Instalación ✅. Prueba automática ✅ (2026-10-14): los cuatro botones en modo silencioso, con el Python incluido y sin la DLL de Autodesk (E-087, E-088). Falta el uso a mano. Si el instalador dice que Inventor sigue abierto, puede quedar una instancia sin ventana: cerrarla desde el Administrador de tareas |
+| A15 | **Usar el producto instalado como un cliente:** los cuatro botones a mano, con sus diálogos (elegir carpeta, aceptar el perfil), con piezas y planos propios | Es la versión que se vende | Instalación ✅. Prueba automática ✅ (2026-10-14): los cuatro botones en modo silencioso, con el Python incluido y sin la DLL de Autodesk (E-087, E-088). Falta el uso a mano, y probar el instalador de un solo archivo (`dist/PlanosTFG-Instalador.exe`, E-095), que cambia la instalación a `%LOCALAPPDATA%\Programs\PlanosTFG`. Si el instalador dice que Inventor sigue abierto, puede quedar una instancia sin ventana: cerrarla desde el Administrador de tareas |
 | A14 | **Titularidad y revisión legal:** confirmar por escrito que 3DDescomposer no se hizo por encargo ni bajo contrato; que un asesor revise `docs/AUDITORIA_PROPIEDAD.md`, las condiciones de Autodesk (tienda, API, marca) y la licencia de uso del producto | Para vender, todo tiene que ser del autor | Auditoría §6 y tareas P1 a P8 del plan comercial |
 | P1 | **Licencia comercial de Inventor** | La educativa no admite demostraciones comerciales | Antes de la primera demostración comercial; regenerar con ella el material de demostración |
 | P3 | **Nombre comercial** | El complemento se llama aún «Planos TFG» | Elegirlo y comprobar que está libre (OEPM, EUIPO); el cambio en el código lo hace el desarrollo |
@@ -83,7 +83,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 3. Desarrollo pendiente (por orden)
 
-1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); instalador empaquetado (P4; Python ya va incluido, E-087); licencia de uso y activación (P5); varias versiones de Inventor (P6).
+1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); formato de la tienda para el instalador (P4: el instalador de un solo archivo con Python incluido ya está hecho, E-087 y E-095); licencia de uso y activación (P5); varias versiones de Inventor (P6).
 2. **V3:** el lado de las series en bridas, casquillos y escuadras desde el perfil (hoy lo fija la composición de cada familia).
 3. **Colocación y control** (`experiments/pendiente/LEEME.md`):
    - **E-091**, símbolos con directriz atravesados: adoptado el 2026-10-15 (3 bridas mejor, 0 peor; control 99,5).
@@ -154,4 +154,4 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 1. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
 2. **E-094 en prueba:** la prolongación de las auxiliares y de la línea de cota hasta su texto, en el `Medidor` (`experiments/pendiente/LEEME.md`). Su evaluación corre en `output/ab/cola_e094.sh` desde el 2026-10-18.
-3. Seguir el orden de §3: instalador empaquetado (P4), activación (P5)…
+3. Seguir el orden de §3: activación (P5), formato de la tienda (P4, P6)…

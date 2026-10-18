@@ -41,6 +41,8 @@ powershell -ExecutionPolicy Bypass -File Instalar-Producto.ps1
 
 Escribe la ruta real de la DLL en el manifiesto que copia a `%APPDATA%\Autodesk\Inventor 2027\Addins\` (guarda el que hubiera como `.anterior`) y, en `SyntheticGen.AddIn.json`, la carpeta `python\` y el intérprete: el de `-Python`, el incluido en el paquete o el primer Python 3.10+ que encuentre.
 
+Instalador de un solo archivo (E-095): `powershell -ExecutionPolicy Bypass -File cad\tools\Empaquetar-Producto.ps1` crea `dist\PlanosTFG-Instalador.exe` con IExpress, que viene con Windows. Lleva el paquete comprimido, que al ejecutarlo se descomprime en `%LOCALAPPDATA%\Programs\PlanosTFG` y se instala con `Instalar-Producto.ps1`. Para probarlo sin instalar: `PlanosTFG-Instalador.exe /C /T:<carpeta>` lo extrae, y `instalar.cmd simular` en esa carpeta hace la simulación.
+
 Python incluido (E-087): si en `cad\terceros` está la distribución embebible de python.org (`python-3.x.y-embed-amd64.zip`, ver su README) o se pasa con `-PythonEmbebido`, `Construir-Producto.ps1` la descomprime en `python\runtime` y comprueba que ejecuta los informes. Con `-Simular` solo dice qué escribiría; con `-Desinstalar` quita el complemento y restaura el anterior.
 
 ## Instalación (la hace el autor: cambia la configuración de Inventor)

@@ -15,6 +15,16 @@ Todo se ejecuta en el equipo: no se envía ningún plano, modelo ni dato a ning�
 
 ## Instalación
 
+**Con el instalador** (`PlanosTFG-Instalador.exe`):
+1. Cierra Inventor.
+2. Ejecuta el instalador. No necesita permisos de administrador. Deja el producto en `%LOCALAPPDATA%\Programs\PlanosTFG` y lo instala en Inventor; si ya había una versión, la sustituye.
+3. Abre Inventor.
+
+Como el instalador aún no va firmado, Windows puede avisar de que es de un editor desconocido («Más información» → «Ejecutar de todas formas»).
+
+Para desinstalarlo, con Inventor cerrado: `powershell -ExecutionPolicy Bypass -File "%LOCALAPPDATA%\Programs\PlanosTFG\Instalar-Producto.ps1" -Desinstalar`.
+
+**Con la carpeta del producto:**
 1. Copia la carpeta del producto donde quieras dejarla (por ejemplo, `C:\Planos TFG`).
 2. Cierra Inventor.
 3. En esa carpeta, ejecuta:

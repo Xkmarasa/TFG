@@ -5438,6 +5438,46 @@
         "experiments/pendiente/herramientas/medir_simbolos.py"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-095",
+      "fecha": "2026-10-18",
+      "titulo": "Instalador del producto en un solo archivo, con IExpress (P4)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Para instalar el producto había que copiar la carpeta dist/producto y ejecutar Instalar-Producto.ps1 desde PowerShell. Para vender sin el autor delante, la instalación no puede tener pasos manuales (tarea P4). Se quería resolver sin herramientas de pago ni descargas.",
+      "pasos": [
+        "cad/tools/Empaquetar-Producto.ps1 crea dist/PlanosTFG-Instalador.exe con IExpress, que viene con Windows. Comprime el paquete (sin los .pdb de depuración) en producto.zip, porque IExpress no admite carpetas, y le añade instalar.cmd.",
+        "Al ejecutarlo, instalar.cmd descomprime el producto en %LOCALAPPDATA%\\Programs\\PlanosTFG (sin permisos de administrador; si ya existe, lo sustituye) y ejecuta desde ahí Instalar-Producto.ps1, que escribe las rutas reales y usa el Python incluido.",
+        "Modo de prueba: el .exe con /C /T:<carpeta> extrae sin ejecutar, e «instalar.cmd simular» descomprime en una carpeta temporal y lanza la instalación en simulación.",
+        "Guía de uso, LEEME del complemento, plan comercial (P4) y ESTADO."
+      ],
+      "decisiones": [
+        {
+          "decision": "IExpress en lugar de un instalador MSI o de Inno Setup.",
+          "justificacion": "Viene con Windows: ni coste ni descargas, y reutiliza el instalador que ya está probado. El formato de la tienda de Autodesk queda para cuando haga falta (P4, P6)."
+        },
+        {
+          "decision": "Instalar en %LOCALAPPDATA%\\Programs\\PlanosTFG.",
+          "justificacion": "No pide permisos de administrador y el complemento de Inventor se carga por usuario."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "IExpress no admite carpetas.",
+          "solucion": "El paquete va comprimido en un zip y lo descomprime instalar.cmd."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Crear el instalador desde dist/producto y probarlo en modo simulación (extraer con /C /T y «instalar.cmd simular»).",
+          "resultado": "Instalador de 12,3 MB. Descomprime el producto completo con el Python incluido, y la simulación apunta el manifiesto y la configuración a la carpeta de destino. El complemento instalado no cambia. La instalación real queda para el autor (A15), porque cambia la configuración de Inventor."
+        }
+      ],
+      "referencias": [
+        "cad/tools/Empaquetar-Producto.ps1",
+        "docs/producto/GUIA_DE_USO.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
