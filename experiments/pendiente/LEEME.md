@@ -27,15 +27,22 @@ Por eso el control no veía dos tipos de defecto, comprobados con la verdad del 
 - 4 ejes (EJE-S-0010, 0024, 0030 y 0043) con la prolongación de una auxiliar sobre la etiqueta de corte (`evaluar_modelo_etiquetas.py`);
 - 14 ejes con la línea del Ø h6, que llega a su texto bajo la pieza, sobre el texto del símbolo girado (`evaluar_modelo_simbolos.py`).
 
-**Cambio.**
-- `FormaCota.Lineal` admite la caja del texto y la prolongación (`FormaCota.ProlongacionAuxiliarCm` = 0,30), y `LectorHoja.Lineas` se las pasa.
+**Primer intento, descartado.** Las líneas largas se usaban en todas las comprobaciones. Revisando la referencia, el control añadía 32 errores, incluidos 15 «el texto de una cota queda sobre una línea de otra», sobre todo en placas, y avisos de cruce en 10 bridas. Contra el PDF, 14 de esos 15 textos no los cruza ninguna línea: el `Medidor` mide los textos de cota con la caja de Inventor, que incluye los márgenes de la fuente, y con los 3 mm de prolongación toca textos que en el dibujo quedan separados.
+
+**Cambio adoptado en el parche.**
+- `FormaCota.Lineal` admite la caja del texto y la prolongación (`FormaCota.ProlongacionAuxiliarCm` = 0,30).
+- `LectorHoja.LineasDe` da las líneas «cortas» (como antes) y las «largas» (como las dibuja Inventor).
+- El `Medidor` usa las largas solo contra las anotaciones (etiquetas, símbolos y notas) y las cortas entre cotas.
 - Prueba nueva en `SyntheticGen.Tests` (39/39).
 
-**Evaluación en marcha** (`output/ab/cola_e094.sh`, desde el 2026-10-18 a las 15:28; registro en `output/ab/cola_e094.log`). Es un cambio del instrumento y de la generación, como E-092 y E-093:
-1. **Instrumento:** `comparar_revisiones.py output/ab/rev/e093_e093 output/ab/rev/e093_e094`, frente a la verdad del PDF de `output/ab/e093`. Los cruces de una línea con un texto (`toca_seg`) se pueden contar con las herramientas de E-092 y E-093; vigilar que no aparezcan falsas alarmas por la prolongación.
-2. **Revisor:** `evaluar_revisor.py` con `output/ab/rev/v8_*_e094` frente a `v8_*_e093`.
-3. **Generación:** `comparar_revisiones.py output/ab/rev/e093_e094 output/ab/rev/e094_e094`, más la verdad del PDF de `output/ab/e094` (para los símbolos, sus posiciones con `posiciones_simbolos.ps1`).
-4. Revisar a ojo los planos que cambian, y adoptarlo o descartarlo.
+**Paso 1, instrumento: hecho** (`output/ab/instrumento_e094.md`). Revisando la referencia `output/ab/e093`, el control añade 17 errores, todos en ejes y del tipo «línea de cota sobre una etiqueta o un símbolo». No cambia nada más: ni las placas, ni las bridas, ni los avisos de cruce.
+- Los 17 son reales: la verdad del PDF da 18 ejes, 4 con la prolongación sobre la etiqueta de corte y 14 con la línea del Ø h6 sobre el símbolo.
+- Se escapa EJE-S-0046.
+
+**Evaluación en marcha, pasos 2 y 3** (`output/ab/cola_e094.sh`, desde el 2026-10-18 a las 16:10; registro en `output/ab/cola_e094.log`):
+1. **Revisor:** `evaluar_revisor.py` con `output/ab/rev/v8_*_e094` frente a `v8_*_e093`.
+2. **Generación:** `comparar_revisiones.py output/ab/rev/e093_e094 output/ab/rev/e094_e094`, más la verdad del PDF de `output/ab/e094` (para los símbolos, sus posiciones con `posiciones_simbolos.ps1`).
+3. Revisar a ojo los planos que cambian, y adoptarlo o descartarlo.
 
 ## Hechos
 

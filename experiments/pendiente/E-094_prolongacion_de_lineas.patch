@@ -73,16 +73,147 @@ index 62c0fa1..e58d433 100644
  {
      var curvas = new List<Planos.Geometria.Segmento>();
 diff --git a/cad/tools/SyntheticGen/LectorHoja.cs b/cad/tools/SyntheticGen/LectorHoja.cs
-index b4ce070..b343951 100644
+index b4ce070..fe7c5c0 100644
 --- a/cad/tools/SyntheticGen/LectorHoja.cs
 +++ b/cad/tools/SyntheticGen/LectorHoja.cs
-@@ -138,7 +138,8 @@ public static class LectorHoja
+@@ -125,45 +125,58 @@ public static class LectorHoja
+     /// (PointOnSheet) no es fiable, porque falla en las cotas a una arista sin punto y da un punto equivocado con
+     /// kCircularBottom/TopPointIntent (E-068). Si una cota no se puede leer, no tiene líneas.
+     /// </summary>
+-    public static Segmento[] Lineas(GeneralDimension d)
++    public static Segmento[] Lineas(GeneralDimension d) => LineasDe(d).Cortas;
++
++    /// <summary>
++    /// Las líneas de la cota de dos formas (E-094): las «cortas», como siempre (auxiliares hasta la línea de cota y línea
++    /// entre las auxiliares), y las «largas», como las dibuja Inventor (auxiliares 0,30 cm más allá de la línea de cota y, si
++    /// el texto queda fuera, la línea de cota hasta él). Las largas solo se usan contra las anotaciones (etiquetas, símbolos,
++    /// notas): entre cotas, la caja del texto con los márgenes de la fuente las hacía tocar textos que no tocan (14 de 15
++    /// falsas alarmas en la referencia).
++    /// </summary>
++    public static (Segmento[] Cortas, Segmento[] Largas) LineasDe(GeneralDimension d)
+     {
++        var nada = Array.Empty<Segmento>();
+         try
+         {
+             switch (d)
+             {
+                 case LinearGeneralDimension lin:
+                 {
+-                    if (Segmento(() => lin.DimensionLine) is not Segmento linea || linea.Largo < 1e-9) return Array.Empty<Segmento>();
++                    if (Segmento(() => lin.DimensionLine) is not Segmento linea || linea.Largo < 1e-9) return (nada, nada);
+                     var a1 = (Segmento(() => lin.ExtensionLineOne) is Segmento e1 ? FormaCota.AnclajeDeAuxiliar(e1, linea) : null)
                               ?? Punto(() => lin.IntentOne.PointOnSheet) ?? (linea.X1, linea.Y1);
                      var a2 = (Segmento(() => lin.ExtensionLineTwo) is Segmento e2 ? FormaCota.AnclajeDeAuxiliar(e2, linea) : null)
                               ?? Punto(() => lin.IntentTwo.PointOnSheet) ?? (linea.X2, linea.Y2);
 -                    return FormaCota.Lineal(a1, a2, linea);
-+                    // Con la prolongación de las auxiliares y, si el texto queda fuera, la de la línea de cota hasta él (E-094).
-+                    return FormaCota.Lineal(a1, a2, linea, Texto(d), FormaCota.ProlongacionAuxiliarCm);
++                    return (FormaCota.Lineal(a1, a2, linea), FormaCota.Lineal(a1, a2, linea, Texto(d), FormaCota.ProlongacionAuxiliarCm));
                  }
                  case RadiusGeneralDimension rad:
                  {
+                     var t = rad.Text.Origin;
+                     var anclaje = Punto(() => rad.Intent.PointOnSheet)
+                                   ?? (Segmento(() => rad.DimensionLine) is Segmento l ? FormaCota.ExtremoLejano(l, t.X, t.Y) : null);
+-                    return anclaje is { } a ? FormaCota.Directriz(a, (t.X, t.Y)) : Array.Empty<Segmento>();
++                    var r = anclaje is { } a ? FormaCota.Directriz(a, (t.X, t.Y)) : nada;
++                    return (r, r);
+                 }
+                 case DiameterGeneralDimension dia:
+                 {
+                     var t = dia.Text.Origin;
+-                    return Punto(() => dia.Intent.PointOnSheet) is { } a
++                    var r = Punto(() => dia.Intent.PointOnSheet) is { } a
+                         ? FormaCota.Directriz(a, (t.X, t.Y), Segmento(() => dia.DimensionLine))
+-                        : Array.Empty<Segmento>();
++                        : nada;
++                    return (r, r);
+                 }
+                 case AngularGeneralDimension ang:
+                 {
+-                    if (ang.DimensionLine is not Arc2d arco) return Array.Empty<Segmento>();
++                    if (ang.DimensionLine is not Arc2d arco) return (nada, nada);
+                     var t = ang.Text.Origin;
+-                    return FormaCota.Angular((arco.Center.X, arco.Center.Y), arco.StartAngle, arco.SweepAngle, (t.X, t.Y),
++                    var r = FormaCota.Angular((arco.Center.X, arco.Center.Y), arco.StartAngle, arco.SweepAngle, (t.X, t.Y),
+                         Segmento(() => ang.ExtensionLineOne), Segmento(() => ang.ExtensionLineTwo));
++                    return (r, r);
+                 }
+             }
+         }
+         catch { }
+-        return Array.Empty<Segmento>();
++        return (nada, nada);
+     }
+ }
+diff --git a/cad/tools/SyntheticGen/Medidor.cs b/cad/tools/SyntheticGen/Medidor.cs
+index 02a0f50..a026b28 100644
+--- a/cad/tools/SyntheticGen/Medidor.cs
++++ b/cad/tools/SyntheticGen/Medidor.cs
+@@ -21,6 +21,8 @@ public sealed class Medidor
+     readonly Caja _util;
+     readonly Dictionary<GeneralDimension, Caja?> _caja = new();
+     readonly Dictionary<GeneralDimension, Segmento[]> _lineas = new();
++    /// <summary>Las líneas como las dibuja Inventor, con sus prolongaciones (E-094): solo contra las anotaciones.</summary>
++    readonly Dictionary<GeneralDimension, Segmento[]> _lineasLargas = new();
+     public readonly List<Segmento> LineasFijas = new();
+     const double Holgura = 0.03;   // 0,3 mm: evita contar como «encima» un simple contacto de borde
+ 
+@@ -86,7 +88,7 @@ public sealed class Medidor
+     public void Refrescar(GeneralDimension d)
+     {
+         _caja[d] = LectorHoja.Texto(d);
+-        _lineas[d] = LectorHoja.Lineas(d);
++        (_lineas[d], _lineasLargas[d]) = LectorHoja.LineasDe(d);
+         if (_caja[d] is not Caja b) { _orientada.Remove(d); return; }
+         double ang = 0, w = b.Ancho, h = b.Alto;
+         if (d is DiameterGeneralDimension or RadiusGeneralDimension && _lineas[d].Length > 0)
+@@ -168,7 +170,7 @@ public sealed class Medidor
+         v += real ? (InvadeObstaculo(d) ? 2 : 0) : 2 * _obs.Count(o => o.Pisa(b, 0));
+         if (LineasFijas.Count > 0 && (real ? TocaTexto(d, LineasFijas) : Toca(LineasFijas.ToArray(), b))) v += 2;
+         if (conLineasPropias)
+-            foreach (var a in _anotaciones) if (Toca(_lineas[d], a)) v += 2;                 // mis líneas sobre el texto de una nota o símbolo
++            foreach (var a in _anotaciones) if (Toca(_lineasLargas[d], a)) v += 2;           // mis líneas sobre el texto de una nota o símbolo
+         foreach (var otra in _dims)
+         {
+             if (ReferenceEquals(otra, d)) continue;
+@@ -215,7 +217,7 @@ public sealed class Medidor
+         caja.Dentro(_util)
+         && !_obs.Any(o => o.Pisa(caja, 0))
+         && !(LineasFijas.Count > 0 && Toca(LineasFijas.ToArray(), caja))
+-        && !_dims.Any(d => (_caja.GetValueOrDefault(d) is Caja b && caja.Toca(b, 0)) || Toca(_lineas[d], caja));
++        && !_dims.Any(d => (_caja.GetValueOrDefault(d) is Caja b && caja.Toca(b, 0)) || Toca(_lineasLargas[d], caja));
+ 
+     static bool Cruzan(Segmento[] a, Segmento[] b)
+     {
+@@ -339,19 +341,19 @@ public sealed class Medidor
+ 
+     /// <summary>Cotas cuyas líneas (línea de cota, auxiliares o directriz) pasan sobre el texto de una nota o símbolo.</summary>
+     public List<GeneralDimension> LineasSobreAnotaciones() =>
+-        _dims.Where(d => _anotaciones.Any(a => Toca(_lineas[d], a))).ToList();
++        _dims.Where(d => _anotaciones.Any(a => Toca(_lineasLargas[d], a))).ToList();
+ 
+     /// <summary>Diagnóstico: qué cajas de anotación toca cada línea de la cota (SG_DEBUG).</summary>
+     public IEnumerable<string> DetalleAnotaciones(GeneralDimension d) =>
+-        _anotaciones.Where(a => Toca(_lineas[d], a))
++        _anotaciones.Where(a => Toca(_lineasLargas[d], a))
+             .Select(a => $"caja [{a.X0:0.00}, {a.X1:0.00}] × [{a.Y0:0.00}, {a.Y1:0.00}]; líneas: " +
+-                         string.Join(" ", _lineas[d].Where(s => Geometria.Toca(s, a.Ampliar(-Holgura))).Select(s => $"({s.X1:0.00},{s.Y1:0.00})-({s.X2:0.00},{s.Y2:0.00})")));
++                         string.Join(" ", _lineasLargas[d].Where(s => Geometria.Toca(s, a.Ampliar(-Holgura))).Select(s => $"({s.X1:0.00},{s.Y1:0.00})-({s.X2:0.00},{s.Y2:0.00})")));
+ 
+     /// <summary>¿Pasa alguna línea de cota por la caja? Es el error que cuenta el control (E-091).</summary>
+     public bool LineaSobre(in Caja c)
+     {
+         foreach (var d in _dims)
+-            if (_lineas.TryGetValue(d, out var segs) && Toca(segs, c)) return true;
++            if (_lineasLargas.TryGetValue(d, out var segs) && Toca(segs, c)) return true;
+         return false;
+     }
+ 
+@@ -360,7 +362,7 @@ public sealed class Medidor
+     {
+         foreach (var d in _dims)
+         {
+-            if (_lineas.TryGetValue(d, out var segs) && Toca(segs, c)) return true;
++            if (_lineasLargas.TryGetValue(d, out var segs) && Toca(segs, c)) return true;
+             if (_caja.GetValueOrDefault(d) is Caja t && t.Toca(c.Ampliar(-Holgura))) return true;
+         }
+         return false;
