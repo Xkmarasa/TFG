@@ -13,7 +13,7 @@ Hasta la fecha se ha construido:
 - dos usos del **aprendizaje automático**: aprender el estilo de una empresa a partir de pocos planos, como un perfil legible con la confianza de cada parámetro, y reconocer los elementos de una pieza con un modelo entrenado solo con datos sintéticos propios;
 - un **método de validación en tres niveles de evidencia**: normativo, comparativo frente a planos de referencia verificados y humano.
 
-La comparación controlada entre versiones muestra mejoras medibles en la legibilidad de los planos y también que los propios validadores deben validarse, porque producen falsos positivos. El revisor detecta el 97 % de ocho tipos de defectos inyectados en planos propios, sin falsas alarmas en los planos limpios; es una validación técnica.
+La comparación controlada entre versiones muestra mejoras medibles en la legibilidad de los planos y también que los propios validadores deben validarse, porque producen falsos positivos. El revisor detecta los 377 defectos de ocho tipos inyectados en planos propios, sin falsas alarmas en los planos limpios. Es una validación técnica: no mide los errores que comete un delineante. Varias veces, la revisión a ojo encontró defectos que el control automático no veía, y por eso cada cambio se comprueba también así.
 
 [PENDIENTE: completar con la evaluación de planos reales por profesionales y la medida del tiempo ahorrado cuando existan.]
 
@@ -40,7 +40,7 @@ So far it has produced:
 - two uses of **machine learning**: learning a company's style from a few drawings, as a readable profile with a confidence for each parameter, and recognising part features with a model trained only on the project's own synthetic data;
 - a **three-level validation method**: normative, comparative against verified reference drawings, and human.
 
-Controlled comparisons between versions show measurable improvements in drawing readability, and also that the validators themselves must be validated, because they produce false positives. The reviewer detects 97 % of eight kinds of defects injected into the project's own drawings, with no false alarms on clean drawings; this is a technical validation.
+Controlled comparisons between versions show measurable improvements in drawing readability, and also that the validators themselves must be validated, because they produce false positives. The reviewer detects all 377 defects of eight kinds injected into the project's own drawings, with no false alarms on clean drawings. This is a technical validation: it does not measure the mistakes a draughtsperson makes. Visual review repeatedly found defects that the automatic check missed, so every change is also checked by eye.
 
 [PENDING: complete with the evaluation of real drawings by professionals and the measured time savings.]
 
