@@ -49,8 +49,8 @@ Series de dos filas o más en los 50 planos del perfil de los lados de la norma 
 | Bridas | corte | espesores | 1,0 | 0,8 | primera fila «corta» (`PrimeraFilaCortaCm`), aunque sean dos filas |
 | Casquillos | corte | longitudes | 1,0 | 0,8 | ídem |
 | Escuadras | perfil y lateral | horizontales de abajo | 1,0 | 0,8 | ídem |
-| Ejes | alzado | debajo (ranura, chavetero) | 1,6 | 0,8 | composición: debajo va también el corte A-A |
-| Bridas | corte | Ø, a la izquierda | 0,8 | 1,2 | la reparación aparta algunas filas de los Ø |
+| Ejes | alzado | debajo (ranura, chavetero) | 1,6 | 0,8 | composición: el constructor del eje pone esas cotas a 1,6 cm (debajo van también la ranura, el chavetero y el corte A-A) |
+| Bridas | corte | Ø, a la izquierda | 0,8 | 1,2 | sin explicar todavía: puede ser la caja de la vista que se toma como referencia o la reparación |
 
 **Siguiente paso.** La primera fila «corta» es una regla del generador para las cotas sueltas junto a una vista, y se aplica también a series de dos filas. Hay dos caminos:
 - aplicar la primera fila del perfil a esas series, lo que cambia v1.0 y pide un A/B de esas familias;
