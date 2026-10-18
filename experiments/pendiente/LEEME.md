@@ -30,6 +30,16 @@ La causa está en los planos del generador: no tienen un único estilo. La serie
 - unificar la primera fila y el paso del generador, o comparar cada serie con las de su mismo tipo de vista;
 - probarlo con planos humanos.
 
+## E-103: rebaje de centrado del agujero en las bridas leídas (`E-103_rebaje_agujero_brida.patch`, sin validar)
+
+La brida del husillo de Precious Plastic tiene el agujero Ø55 y un rebaje de centrado Ø80 × 2 mm en la cara de apoyo. El parche añade:
+- la lectura del rebaje (dos Ø interiores, el mayor solo en la cara de apoyo);
+- el volumen del rebaje en la detección;
+- las intenciones R1 (Ø) y R2 (profundidad, primera fila de la serie de espesores), regla R-B8;
+- su dibujo en el corte.
+
+El lector reconoce el rebaje, pero esa brida tampoco encaja por otra razón: tiene 14 taladros en dos circunferencias, y la familia admite una. Sin ninguna pieza real ni sintética con rebaje, el dibujo queda sin probar. Se retomará cuando lo pida la pieza de un piloto, añadiendo el rebaje a las bridas sintéticas para validarlo con la verdad exacta.
+
 ## Hechos
 
 - **E-085, hoja de validación del revisor con planos reales:** adoptada el 2026-10-14 (`src/drawing_ai/revision/validacion.py`, `scripts/revision/validar_revisor.py`).

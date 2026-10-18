@@ -1,0 +1,149 @@
+diff --git a/cad/tools/SyntheticGen.Intenciones/IntencionesFamilias.cs b/cad/tools/SyntheticGen.Intenciones/IntencionesFamilias.cs
+index 5f899d2..0a03d98 100644
+--- a/cad/tools/SyntheticGen.Intenciones/IntencionesFamilias.cs
++++ b/cad/tools/SyntheticGen.Intenciones/IntencionesFamilias.cs
+@@ -102,6 +102,11 @@ public static class IntencionesFamilias
+         };
+         if (p.DCubo is double dh)
+             l.Add(I("D3", TipoCota.Lineal, dh, "diámetro del cubo", "R-B2b Ø concéntrico en el corte (en la vista circular se cruzarían)", N129, "corte A-A", o: Orientacion.Vertical, vistaAlt: "frontal"));
++        if (p.DRebaje is double dr && p.ProfRebaje is double pr)   // bridas leídas (E-103)
++        {
++            l.Add(I("R1", TipoCota.Lineal, dr, "rebaje del agujero (Ø)", "R-B8 rebaje del agujero: Ø y profundidad en el corte, desde la cara de apoyo", N129, "corte A-A", o: Orientacion.Vertical));
++            l.Add(I("R2", TipoCota.Lineal, pr, "rebaje del agujero (profundidad)", "R-B8 rebaje del agujero: Ø y profundidad en el corte, desde la cara de apoyo", N129, "corte A-A", "serie-espesor", Orientacion.Horizontal));
++        }
+         l.Add(I("P1", TipoCota.Diametro, p.DPrimitivo, "circunferencia primitiva de taladros", "R-B4 Ø primitivo sobre línea de centros", N129, "frontal"));
+         l.Add(p.DCajeado != null
+             ? I("T1", TipoCota.Nota, p.DTaladro, $"taladros cajeados {p.N}×Ø{p.DTaladro}/Ø{p.DCajeado}", "R-B7 taladros cajeados por nota (Ø paso, Ø y profundidad de cajeado)", "DIN 974-1 / ISO 4762", "frontal")
+diff --git a/cad/tools/SyntheticGen.Intenciones/Parametros.cs b/cad/tools/SyntheticGen.Intenciones/Parametros.cs
+index 68d31be..5819ba7 100644
+--- a/cad/tools/SyntheticGen.Intenciones/Parametros.cs
++++ b/cad/tools/SyntheticGen.Intenciones/Parametros.cs
+@@ -30,9 +30,11 @@ public sealed record EjeParams(IReadOnlyList<Tramo> Tramos, double Chaflan, doub
+ /// N agujeros pasantes Øa equidistantes sobre una circunferencia de taladros Øp.</summary>
+ /// <param name="ChaflanInterior">chaflán a 45° de la boca del agujero en un extremo (mm; 0 = sin él). Las bridas sintéticas no
+ /// lo llevan; lo trae la lectura de bridas reales (E-102).</param>
++/// <param name="DRebaje">rebaje de centrado del agujero en la cara plana de apoyo: Ø y profundidad (mm; null = sin él). Lo
++/// trae la lectura de bridas reales (E-103).</param>
+ public sealed record BridaParams(double D, double E, double DAgujero, double? DCubo, double? HCubo,
+     int N, double DTaladro, double DPrimitivo, double AnguloInicial, double Chaflan, double? DCajeado = null, double? ProfCajeado = null,
+-    double ChaflanInterior = 0)
++    double ChaflanInterior = 0, double? DRebaje = null, double? ProfRebaje = null)
+ {
+     public double Altura => E + (HCubo ?? 0);
+ }
+diff --git a/cad/tools/SyntheticGen/BridaDrawing.cs b/cad/tools/SyntheticGen/BridaDrawing.cs
+index a942bea..689fddb 100644
+--- a/cad/tools/SyntheticGen/BridaDrawing.cs
++++ b/cad/tools/SyntheticGen/BridaDrawing.cs
+@@ -126,13 +126,28 @@ public static class BridaDrawing
+             double FilaE(double d) => ladoE == Lado.Abajo ? bottom - d : top + d;
+             // Las auxiliares salen del trozo de cara del lado de la serie: si no, cruzarían el corte.
+             Seg Cara(dynamic g) => ladoE == Lado.Abajo ? g.Bajo : g.Alto;
+-            k.Linear("E1", "corte A-A", k.P((f0.X + fE.X) / 2, FilaE(n.PrimeraFilaCortaCm)), k.Intent(Cara(f0)), k.Intent(Cara(fE)), DimensionTypeEnum.kHorizontalDimensionType,
++            // R-B8 profundidad del rebaje del agujero (E-103, bridas leídas): desde la cara de apoyo, como primera fila de la
++            // serie de espesores (la menor, más cerca); las demás filas se apartan una.
++            var extra = 0.0;
++            if (p.DRebaje != null && p.ProfRebaje is double pr)
++            {
++                var xFondo = f0.X + Math.Sign(fE.X - f0.X) * Cm(pr) * s;
++                var fondo = groups.Where(g => Math.Abs(g.X - xFondo) < 2e-3).OrderBy(g => Math.Abs(g.X - xFondo)).FirstOrDefault();
++                if (fondo == null) log("    ✗ R2: fondo del rebaje no encontrado en el corte");
++                else
++                {
++                    k.Linear("R2", "corte A-A", k.P((f0.X + fondo.X) / 2, FilaE(n.PrimeraFilaCortaCm)), k.Intent(Cara(f0)), k.Intent(Cara(fondo)), DimensionTypeEnum.kHorizontalDimensionType,
++                        pr, "rebaje del agujero (profundidad)", "R-B8 rebaje del agujero: Ø y profundidad en el corte, desde la cara de apoyo", N129);
++                    extra = n.PasoFilaCm;
++                }
++            }
++            k.Linear("E1", "corte A-A", k.P((f0.X + fE.X) / 2, FilaE(n.PrimeraFilaCortaCm + extra)), k.Intent(Cara(f0)), k.Intent(Cara(fE)), DimensionTypeEnum.kHorizontalDimensionType,
+                 p.E, "espesor del disco", "R-B5 espesor en vista lateral", N129);
+             if (hubEnd != null)
+-                k.Linear("E2", "corte A-A", k.P((f0.X + hubEnd.X) / 2, FilaE(1.8)), k.Intent(Cara(f0)), k.Intent(Cara(hubEnd)), DimensionTypeEnum.kHorizontalDimensionType,
++                k.Linear("E2", "corte A-A", k.P((f0.X + hubEnd.X) / 2, FilaE(1.8 + extra)), k.Intent(Cara(f0)), k.Intent(Cara(hubEnd)), DimensionTypeEnum.kHorizontalDimensionType,
+                     p.Altura, "altura total (disco + cubo)", "R-B5 altura total desde la misma cara de referencia", N129);
+             // La auxiliar pasa 0,3 cm la línea de cota (E-094): la etiqueta va por debajo de eso.
+-            if (ladoE == Lado.Abajo) k.BajarEtiqueta(side, FilaE(hubEnd != null ? 1.8 : n.PrimeraFilaCortaCm) - Planos.Geometria.FormaCota.ProlongacionAuxiliarCm);
++            if (ladoE == Lado.Abajo) k.BajarEtiqueta(side, FilaE((hubEnd != null ? 1.8 : n.PrimeraFilaCortaCm) + extra) - Planos.Geometria.FormaCota.ProlongacionAuxiliarCm);
+ 
+             // R-B3 en el corte: Ø del agujero central (paredes del agujero = horizontales a ±d/2) con H7.
+             if (enCorte)
+@@ -157,13 +172,17 @@ public static class BridaDrawing
+                                                      .OrderByDescending(c => c.Length).FirstOrDefault();
+                 // Si el agujero (Ø H7) se acotó en este mismo lado (cubo a la izquierda), ocupa la primera fila: el menor, más cerca.
+                 var fila = (hubEnd != null ? hubEnd.X : fE.X) < f0.X ? 1 : 0;
+-                foreach (var (idD, dmm, feat) in new[] { ("D3", p.DCubo ?? 0, "diámetro del cubo"), ("D1", p.D, "diámetro exterior") })
++                // El Ø del rebaje (R1, E-103) entra en la misma serie, en su fila por magnitud.
++                var diametros = new[] { ("D3", p.DCubo ?? 0, "diámetro del cubo", "R-B2b Ø concéntrico en el corte (en la vista circular se cruzarían)"),
++                                        ("D1", p.D, "diámetro exterior", "R-B2b Ø concéntrico en el corte (en la vista circular se cruzarían)"),
++                                        ("R1", p.DRebaje ?? 0, "rebaje del agujero (Ø)", "R-B8 rebaje del agujero: Ø y profundidad en el corte, desde la cara de apoyo") }
++                                .Where(t => t.Item2 > 0).OrderBy(t => t.Item2);
++                foreach (var (idD, dmm, feat, regla) in diametros)
+                 {
+-                    if (dmm <= 0) continue;
+                     var gUp = Gen(dmm, true); var gDn = Gen(dmm, false);
+                     if (gUp == null || gDn == null) { log($"    ✗ {idD}: generatrices de Ø{dmm} no encontradas en el corte"); continue; }
+                     k.Linear(idD, "corte A-A", k.P(xMin - n.PrimeraFilaCm - n.PasoFilaCm * fila++, cyS), k.Intent(gUp), k.Intent(gDn), DimensionTypeEnum.kVerticalDimensionType,
+-                        dmm, feat, "R-B2b Ø concéntrico en el corte (en la vista circular se cruzarían)", N129, "Ø");
++                        dmm, feat, regla, N129, "Ø");
+                 }
+             }
+ 
+diff --git a/cad/tools/SyntheticGen/LectorBrida.cs b/cad/tools/SyntheticGen/LectorBrida.cs
+index 8d12342..ff21eb9 100644
+--- a/cad/tools/SyntheticGen/LectorBrida.cs
++++ b/cad/tools/SyntheticGen/LectorBrida.cs
+@@ -10,7 +10,8 @@ namespace SyntheticGen;
+ ///  · N taladros iguales y equidistantes en una circunferencia primitiva, pasantes y, opcionalmente, cajeados desde la
+ ///    cara plana (Ø y profundidad del cajeado);
+ ///  · chaflán exterior: cono coaxial en el borde del disco;
+-///  · chaflán de la boca del agujero (E-102): cono coaxial a 45° que arranca en el radio del agujero, en un extremo.
++///  · chaflán de la boca del agujero (E-102): cono coaxial a 45° que arranca en el radio del agujero, en un extremo;
++///  · rebaje de centrado del agujero en la cara plana de apoyo (E-103): un segundo Ø interior, mayor, solo en ese extremo.
+ /// Devuelve también la orientación para que la copia quede como espera el builder: eje en Z, cara plana en z = 0, cubo
+ /// hacia +Z y, con cajeado y N par, un taladro a 90° (así el corte A-A pasa por dos taladros y muestra el cajeado).
+ /// Lo que no encaja en la familia se informa; nunca se inventa un parámetro.
+@@ -82,7 +83,16 @@ public static class LectorBrida
+         }
+         var radiosExt = Distintos(ext.Select(c => c.R));
+         var radiosInt = Distintos(inte.Select(c => c.R));
+-        if (radiosInt.Count != 1)
++        // Rebaje del agujero (E-103): dos Ø interiores, el mayor solo en un extremo de la pieza; el agujero es el menor.
++        double? rReb = null, pReb = null, zReb = null;
++        if (radiosInt.Count == 2)
++        {
++            var mayor = inte.Where(c => Math.Abs(c.R - radiosInt[1]) < Tol).ToList();
++            var ra = mayor.Min(c => c.A); var rb = mayor.Max(c => c.B);
++            if (Math.Abs(ra - zMin) < Tol && rb < zMax - Tol) { rReb = radiosInt[1]; pReb = rb - ra; zReb = zMin; }
++            else if (Math.Abs(rb - zMax) < Tol && ra > zMin + Tol) { rReb = radiosInt[1]; pReb = rb - ra; zReb = zMax; }
++        }
++        if (radiosInt.Count != 1 && rReb == null)
+         {
+             // Qué diámetros y dónde (E-102): la brida tiene un solo agujero; uno escalonado se informa tramo a tramo.
+             string Tramos() => string.Join(", ", radiosInt.Select(r => $"Ø{Mm(2 * r)} en {string.Join(" y ", inte.Where(c => Math.Abs(c.R - r) < Tol).Select(c => $"{Mm(c.A - zMin)}–{Mm(c.B - zMin)} mm"))}"));
+@@ -159,8 +169,11 @@ public static class LectorBrida
+         if (chaflInt.Count > 1) av.Add("chaflanes del agujero de tamaños distintos: se toma el mayor");
+         if (chafl.Count > 1) av.Add("chaflanes exteriores de tamaños distintos: se toma el mayor");
+         av.Add("el ajuste del agujero central (H7) no está en la geometría: se indica al revisar el plano");
++        // El rebaje solo se acota en la cara plana de apoyo, que es la referencia de la serie de espesores.
++        if (rReb != null && Math.Abs(zReb!.Value - z0) > Tol) { no.Add($"rebaje del agujero (Ø{Mm(2 * rReb.Value)} × {Mm(pReb!.Value)}) en la cara opuesta a la de apoyo"); rReb = null; }
+         var p = new BridaParams(Mm(2 * rD), Mm(e), Mm(2 * radiosInt[0]), dCubo, hCubo, n, Mm(2 * rt[0]), Mm(2 * rp[0]),
+-            Math.Round(angIni, 2), chafl.Count > 0 ? chafl.Max() : 0, dCaj, pCaj, chaflInt.Count > 0 ? chaflInt.Max() : 0);
++            Math.Round(angIni, 2), chafl.Count > 0 ? chafl.Max() : 0, dCaj, pCaj, chaflInt.Count > 0 ? chaflInt.Max() : 0,
++            rReb is double rr ? Mm(2 * rr) : null, rReb != null ? Mm(pReb!.Value) : null);
+         return new(p, eje, no, av, voltear, giro, o, z0);
+     }
+ 
+diff --git a/cad/tools/SyntheticGen/PlanoPieza.cs b/cad/tools/SyntheticGen/PlanoPieza.cs
+index 59086d2..db224ea 100644
+--- a/cad/tools/SyntheticGen/PlanoPieza.cs
++++ b/cad/tools/SyntheticGen/PlanoPieza.cs
+@@ -74,7 +74,8 @@ public static class PlanoPieza
+         BridaParams b => Math.PI / 4 * ((b.D * b.D - b.DAgujero * b.DAgujero) * b.E
+                          + (b.DCubo is double dc && b.HCubo is double hc ? (dc * dc - b.DAgujero * b.DAgujero) * hc : 0)
+                          - b.N * b.DTaladro * b.DTaladro * b.E
+-                         - (b.DCajeado is double dk && b.ProfCajeado is double pk ? b.N * (dk * dk - b.DTaladro * b.DTaladro) * pk : 0)),
++                         - (b.DCajeado is double dk && b.ProfCajeado is double pk ? b.N * (dk * dk - b.DTaladro * b.DTaladro) * pk : 0)
++                         - (b.DRebaje is double dr && b.ProfRebaje is double pr ? (dr * dr - b.DAgujero * b.DAgujero) * pr : 0)),
+         EscuadraParams e => e.B * (e.Lh * e.T + (e.Lv - e.T) * e.T + e.Ri * e.Ri * (1 - Math.PI / 4))
+                             - Math.PI * e.DTaladro * e.DTaladro / 4 * e.T * e.Zs.Length * (e.XsHorizontal.Length + e.YsVertical.Length),
+         PlacaParams p => p.L * p.W * p.T - p.Agujeros.Sum(h => Math.PI * h.D * h.D / 4) * p.T

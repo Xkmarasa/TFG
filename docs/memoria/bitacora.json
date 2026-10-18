@@ -5960,6 +5960,35 @@
         "experiments/lectura/chaflan_agujero_bridas.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-103",
+      "fecha": "2026-10-18",
+      "titulo": "Rebaje de centrado del agujero en las bridas leídas (escrito, sin validar)",
+      "fase": "Piezas de clientes",
+      "contexto": "La brida del husillo de Precious Plastic no se leía porque tiene dos diámetros interiores: el agujero Ø55 y un rebaje de centrado Ø80 de 2 mm de profundidad en la cara de apoyo. Es un elemento habitual en las bridas.",
+      "pasos": [
+        "Lectura del rebaje: dos Ø interiores, con el mayor solo en un extremo, que tiene que ser la cara de apoyo. Si está en la otra cara, se informa.",
+        "Volumen del rebaje en la comprobación de la detección.",
+        "Intenciones R1 (Ø del rebaje, en la serie de Ø del corte, por magnitud) y R2 (profundidad, primera fila de la serie de espesores desde la misma cara), regla R-B8, y su dibujo en el corte."
+      ],
+      "decisiones": [
+        {
+          "decision": "No adoptarlo: queda como parche en experiments/pendiente.",
+          "justificacion": "La única pieza con rebaje tampoco encaja en la familia (14 taladros en dos circunferencias), así que el dibujo del rebaje no se pudo probar ni con una pieza real ni con una sintética. Se retomará cuando lo pida la pieza de un piloto, añadiendo el rebaje a las bridas sintéticas para validarlo con la verdad exacta."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Lectura de la brida del husillo con el parche.",
+          "resultado": "El rebaje se reconoce (Ø80 × 2). La pieza se rechaza en el paso siguiente: 14 taladros con 2 diámetros y 2 circunferencias."
+        }
+      ],
+      "referencias": [
+        "experiments/pendiente/E-103_rebaje_agujero_brida.patch"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
