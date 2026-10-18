@@ -1,0 +1,52 @@
+diff --git a/cad/tools/SyntheticGen/EstiloPlano.cs b/cad/tools/SyntheticGen/EstiloPlano.cs
+index 86e5380..25eb0c6 100644
+--- a/cad/tools/SyntheticGen/EstiloPlano.cs
++++ b/cad/tools/SyntheticGen/EstiloPlano.cs
+@@ -145,9 +145,10 @@ public static class EstiloPlano
+                 var hor = Math.Abs(y2 - y1) <= Math.Abs(x2 - x1) * 0.27;
+                 var ver = Math.Abs(x2 - x1) <= Math.Abs(y2 - y1) * 0.27;
+                 if (!hor && !ver) continue;
+-                var pts = new List<(double X, double Y)>();
+-                foreach (var gi in new[] { lin.IntentOne, lin.IntentTwo })
+-                    try { var q = gi.PointOnSheet; pts.Add((q.X, q.Y)); } catch { }
++                // Anclajes de las auxiliares dibujadas (E-100): el punto de la intención (PointOnSheet) falla en las cotas de una
++                // vista en corte, y sin ellos no se leía ninguna cota de las bridas ni de los casquillos.
++                var (p1, p2) = LectorHoja.Anclajes(lin, new Planos.Geometria.Segmento(x1, y1, x2, y2));
++                var pts = new[] { p1, p2 }.Where(q => q != null).Select(q => q!.Value).ToList();
+                 if (pts.Count == 0) continue;
+                 var cx = pts.Average(p => p.X); var cy = pts.Average(p => p.Y);
+                 double Dist(Vista v) => Math.Max(Math.Max(v.Caja.X0 - cx, cx - v.Caja.X1), 0) + Math.Max(Math.Max(v.Caja.Y0 - cy, cy - v.Caja.Y1), 0);
+diff --git a/cad/tools/SyntheticGen/LectorHoja.cs b/cad/tools/SyntheticGen/LectorHoja.cs
+index fe7c5c0..f8dec3b 100644
+--- a/cad/tools/SyntheticGen/LectorHoja.cs
++++ b/cad/tools/SyntheticGen/LectorHoja.cs
+@@ -119,6 +119,15 @@ public static class LectorHoja
+         try { return leer() is LineSegment2d s ? new Segmento(s.StartPoint.X, s.StartPoint.Y, s.EndPoint.X, s.EndPoint.Y) : null; } catch { return null; }
+     }
+ 
++    /// <summary>
++    /// Anclajes de una cota lineal en la geometría: de las auxiliares que Inventor dibuja (E-068) y, si no se pueden leer,
++    /// del punto de su intención (PointOnSheet), que falla en las cotas a una arista sin punto, como las de una vista en
++    /// corte. Sin ninguno de los dos, null. Los usan las líneas de la cota y el extractor de estilo (E-100).
++    /// </summary>
++    public static ((double X, double Y)? A1, (double X, double Y)? A2) Anclajes(LinearGeneralDimension lin, Segmento linea) =>
++        ((Segmento(() => lin.ExtensionLineOne) is Segmento e1 ? FormaCota.AnclajeDeAuxiliar(e1, linea) : null) ?? Punto(() => lin.IntentOne.PointOnSheet),
++         (Segmento(() => lin.ExtensionLineTwo) is Segmento e2 ? FormaCota.AnclajeDeAuxiliar(e2, linea) : null) ?? Punto(() => lin.IntentTwo.PointOnSheet));
++
+     /// <summary>
+     /// Líneas que dibuja la cota (línea de cota, auxiliares y directriz), leídas de la geometría que Inventor dibuja de
+     /// verdad. En las lineales, los anclajes salen de las auxiliares dibujadas: el punto de la intención de la cota
+@@ -144,10 +153,9 @@ public static class LectorHoja
+                 case LinearGeneralDimension lin:
+                 {
+                     if (Segmento(() => lin.DimensionLine) is not Segmento linea || linea.Largo < 1e-9) return (nada, nada);
+-                    var a1 = (Segmento(() => lin.ExtensionLineOne) is Segmento e1 ? FormaCota.AnclajeDeAuxiliar(e1, linea) : null)
+-                             ?? Punto(() => lin.IntentOne.PointOnSheet) ?? (linea.X1, linea.Y1);
+-                    var a2 = (Segmento(() => lin.ExtensionLineTwo) is Segmento e2 ? FormaCota.AnclajeDeAuxiliar(e2, linea) : null)
+-                             ?? Punto(() => lin.IntentTwo.PointOnSheet) ?? (linea.X2, linea.Y2);
++                    var (p1, p2) = Anclajes(lin, linea);
++                    var a1 = p1 ?? (linea.X1, linea.Y1);
++                    var a2 = p2 ?? (linea.X2, linea.Y2);
+                     return (FormaCota.Lineal(a1, a2, linea), FormaCota.Lineal(a1, a2, linea, Texto(d), FormaCota.ProlongacionAuxiliarCm));
+                 }
+                 case RadiusGeneralDimension rad:

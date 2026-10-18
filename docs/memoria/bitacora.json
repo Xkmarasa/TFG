@@ -5792,6 +5792,60 @@
         "https://github.com/mkaring/ConfuserEx"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-100",
+      "fecha": "2026-10-18",
+      "titulo": "Evidencias de estilo de las vistas en corte (probado, no adoptado)",
+      "fase": "Estilo de empresa",
+      "contexto": "Al validar E-098 se vio que el extractor de estilo (EstiloPlano, el de «Aprender estilo» y el revisor) no leía ninguna cota lineal de las bridas ni de los casquillos: toma la vista de cada cota de los puntos de su intención (PointOnSheet), que fallan en las cotas de una vista en corte, y las descarta. Los planos de los clientes tienen cortes, así que se pierden evidencias.",
+      "pasos": [
+        "Parche: los anclajes de una cota lineal salen de las auxiliares que Inventor dibuja (LectorHoja.Anclajes, la misma lectura que usa el Medidor desde E-068) y, si no, de PointOnSheet.",
+        "Validación del aprendizaje con una verdad coherente: tres perfiles conocidos con el lado en todas las familias, 10 piezas de cada familia, evidencias con el extractor de antes y con el nuevo (validar_aprendizaje.py --salida e100_antes / e100_despues).",
+        "Evaluación del revisor con los defectos inyectados de E-078, con el extractor nuevo.",
+        "Informe en experiments/estilo/E-100_vistas_en_corte.md; el cambio queda como parche en experiments/pendiente."
+      ],
+      "decisiones": [
+        {
+          "decision": "No adoptarlo por ahora.",
+          "justificacion": "El aprendizaje mejora, pero el revisor da falsas desviaciones de estilo en planos limpios, y eso es peor para el producto que perder evidencias."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Con las cotas de los cortes, el revisor marcaba desviaciones de estilo en 13 de los 60 planos limpios.",
+          "solucion": "Diagnóstico: cambia el perfil que se aprende de cada familia. En los ejes, la primera fila pasa de 16 a 12 mm, y en las bridas el paso, de 8 a 12 mm. Los planos del generador no tienen un único estilo, porque cada familia compone algunas series a otra distancia. Queda para unificar el generador o para comparar cada serie con las de su tipo de vista."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Generación con el extractor nuevo en el árbol.",
+          "resultado": "Las 280 piezas, iguales a la referencia: el extractor no interviene al generar."
+        },
+        {
+          "prueba": "Cotas lineales leídas en los 50 planos de cada perfil.",
+          "resultado": "De 148 a 345."
+        },
+        {
+          "prueba": "Aprendizaje del lado horizontal.",
+          "resultado": "Perfil de ejemplo (arriba): con 20 planos, del 33 % al 100 %; con los 50, del 0 % al 100 %. Perfil de los lados de la norma: del 100 % al 87–97 % con 3–10 planos, por los ejes, que ponen siempre su serie arriba; el 100 % con 20."
+        },
+        {
+          "prueba": "Primera fila con todos los planos.",
+          "resultado": "Exacta antes y después; la confianza baja de media a baja, porque la serie de espesores de bridas y casquillos empieza 2 mm más cerca."
+        },
+        {
+          "prueba": "Revisor con los defectos inyectados.",
+          "resultado": "De 344 a 341 de 353; «primera_fila», de 12 a 9 de 21 (ahora ve los de los casquillos y deja de ver los de los ejes); desviaciones de estilo en los 60 planos limpios, de 0 a 13."
+        }
+      ],
+      "referencias": [
+        "experiments/estilo/E-100_vistas_en_corte.md",
+        "experiments/estilo/validacion_v6_e100_antes.md",
+        "experiments/estilo/validacion_v6_e100_despues.md",
+        "experiments/pendiente/E-100_estilo_vistas_en_corte.patch"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

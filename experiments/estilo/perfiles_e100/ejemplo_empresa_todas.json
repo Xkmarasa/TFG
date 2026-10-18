@@ -1,0 +1,18 @@
+{
+  "Nombre": "Empresa de ejemplo (demostración) — lados en todas las familias (E-100)",
+  "Descripcion": "Perfil inventado para demostrar la configuración del estilo: filas más juntas (en el mínimo de la norma), series horizontales arriba, texto de Ø y radios alineado con la directriz, tolerancia general fina y rugosidad general Ra 6,3. No corresponde a ninguna empresa real.",
+  "Norma": {
+    "PrimeraFilaCm": 1.0,
+    "PasoFilaCm": 0.7,
+    "LadoHorizontales": "Arriba",
+    "LadoVerticales": "Derecha",
+    "SeparacionMinTextoCm": 0.2,
+    "MargenRadialCm": 1.3
+  },
+  "TextoRadialHorizontal": false,
+  "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-f)",
+  "RugosidadGeneralRa": 6.3,
+  "Plantilla": null,
+  "LadoHorizontalesEnTodas": true,
+  "LadoVerticalesEnTodas": true
+}

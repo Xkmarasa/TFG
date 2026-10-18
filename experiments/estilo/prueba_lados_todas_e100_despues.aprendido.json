@@ -1,0 +1,25 @@
+{
+  "Nombre": "Aprendido de «Lados de la norma en todas las familias (prueba de V3, E-098)»",
+  "Descripcion": "Aprendido de 50 planos (drawing_ai.estilo.aprender).",
+  "Norma": {
+    "PrimeraFilaCm": 1.2,
+    "PasoFilaCm": 0.8,
+    "LadoHorizontales": "Abajo",
+    "LadoVerticales": "Derecha",
+    "SeparacionMinTextoCm": 0.2,
+    "MargenRadialCm": 1.3
+  },
+  "LadoHorizontalesEnTodas": true,
+  "LadoVerticalesEnTodas": true,
+  "TextoRadialHorizontal": true,
+  "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-m)",
+  "RugosidadGeneralRa": 3.2,
+  "Plantilla": null,
+  "Isometrica": null,
+  "CamposCajetin": [
+    "Author",
+    "Creation Time",
+    "Part Number",
+    "Title"
+  ]
+}

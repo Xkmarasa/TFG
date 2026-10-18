@@ -1,0 +1,18 @@
+{
+  "Nombre": "Perfil de prueba holgado (validación V6) — lados en todas las familias (E-100)",
+  "Descripcion": "Perfil inventado para validar el aprendizaje del estilo: filas más separadas que la v1.0, verticales a la izquierda, texto horizontal, tolerancia general gruesa y Ra 1,6. No corresponde a ninguna empresa real.",
+  "Norma": {
+    "PrimeraFilaCm": 1.4,
+    "PasoFilaCm": 1.0,
+    "LadoHorizontales": "Abajo",
+    "LadoVerticales": "Izquierda",
+    "SeparacionMinTextoCm": 0.2,
+    "MargenRadialCm": 1.3
+  },
+  "TextoRadialHorizontal": true,
+  "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-c)",
+  "RugosidadGeneralRa": 1.6,
+  "Plantilla": null,
+  "LadoHorizontalesEnTodas": true,
+  "LadoVerticalesEnTodas": true
+}

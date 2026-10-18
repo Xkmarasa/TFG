@@ -19,7 +19,16 @@ Herramientas (`herramientas/`):
 - La referencia «antes» del próximo cambio es `output/ab/e094c`, fuera de git: las 280 piezas con el código actual (E-094). Sus revisiones con el control actual están en `output/ab/rev/e094c_e094c`.
 - Si el cambio toca el control, hay que medir los dos lotes con el MISMO control: `--revisar` + `comparar_revisiones.py`.
 
-Ningún cambio pendiente de validar como parche. Siguiente: E-100, que el extractor de estilo lea las cotas de las vistas en corte (ESTADO §3, punto 2).
+## E-100: evidencias de estilo de las vistas en corte (`E-100_estilo_vistas_en_corte.patch`, no adoptado)
+
+El extractor de estilo no lee ninguna cota lineal de una vista en corte: toma su vista de `PointOnSheet`, que falla en ellas. El parche toma los anclajes de las auxiliares dibujadas, como el `Medidor`. Resultados en `experiments/estilo/E-100_vistas_en_corte.md`:
+- lee 2,3 veces más cotas;
+- aprende bien el lado horizontal del perfil de ejemplo, que antes salía mal;
+- pero el revisor pasa de 0 a 13 falsas desviaciones de estilo en los 60 planos limpios, y de 12 a 9 defectos de «primera fila» detectados.
+
+La causa está en los planos del generador: no tienen un único estilo. La serie de longitudes de un eje empieza más lejos que las demás, y los espesores de una brida, más cerca. Para adoptarlo:
+- unificar la primera fila y el paso del generador, o comparar cada serie con las de su mismo tipo de vista;
+- probarlo con planos humanos.
 
 ## Hechos
 
