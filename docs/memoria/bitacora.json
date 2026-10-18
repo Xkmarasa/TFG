@@ -5605,6 +5605,10 @@
         {
           "prueba": "Compilar el complemento del producto con la licencia obligatoria y sin ella.",
           "resultado": "Las dos variantes compilan sin advertencias."
+        },
+        {
+          "prueba": "En Inventor, con el producto recompilado el 2026-10-18 (sin licencia obligatoria) y la prueba de los cuatro botones.",
+          "resultado": "Los cuatro botones funcionan; el resultado anota «Periodo de prueba hasta el 17/11/2026» y el primer uso queda en %APPDATA%\\PlanosTFG\\primer_uso.txt (2026-10-18)."
         }
       ],
       "referencias": [
