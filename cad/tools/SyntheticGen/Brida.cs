@@ -42,7 +42,7 @@ public static class Brida
 
     public static PartDocument BuildPart(Application app, BridaParams p, string path, Action<string> log)
     {
-        var doc = (PartDocument)app.Documents.Add(DocumentTypeEnum.kPartDocumentObject, PartTemplate, false);
+        var doc = (PartDocument)app.Documents.Add(DocumentTypeEnum.kPartDocumentObject, Plantilla(app, DocumentTypeEnum.kPartDocumentObject), false);
         try
         {
         var cd = doc.ComponentDefinition; var tg = app.TransientGeometry;

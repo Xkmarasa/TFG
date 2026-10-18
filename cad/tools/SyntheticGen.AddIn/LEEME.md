@@ -39,7 +39,7 @@ El paquete es trasladable (E-083): la carpeta `dist\producto` lleva el instalado
 powershell -ExecutionPolicy Bypass -File Instalar-Producto.ps1
 ```
 
-Escribe la ruta real de la DLL en el manifiesto que copia a `%APPDATA%\Autodesk\Inventor 2027\Addins\` (guarda el que hubiera como `.anterior`) y, en `SyntheticGen.AddIn.json`, la carpeta `python\` y el intérprete: el de `-Python`, el incluido en el paquete o el primer Python 3.10+ que encuentre.
+Escribe la ruta real de la DLL en el manifiesto que copia a `%APPDATA%\Autodesk\Inventor 20xx\Addins\` de cada versión instalada desde la 2027 (E-097; guarda el que hubiera como `.anterior`) y, en `SyntheticGen.AddIn.json`, la carpeta `python\` y el intérprete: el de `-Python`, el incluido en el paquete o el primer Python 3.10+ que encuentre.
 
 Licencia (E-096, tarea P5): cada botón comprueba antes una licencia firmada por el autor (`licencia.json`, junto a la DLL o en `%APPDATA%\PlanosTFG`) o el periodo de prueba de 30 días, que se cuenta desde el primer uso (`%APPDATA%\PlanosTFG\primer_uso.txt`). Solo bloquea si el producto se compila con `Construir-Producto.ps1 -ConLicencia`; sin esa opción, como en los pilotos, solo anota el estado de la licencia en `_ultimo_resultado.json`.
 

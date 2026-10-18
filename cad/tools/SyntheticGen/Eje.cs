@@ -87,7 +87,7 @@ public static class Eje
     /// <summary>Modela el eje por revolución del medio perfil sobre el eje X. Devuelve el documento guardado.</summary>
     public static PartDocument BuildPart(Application app, EjeParams p, string path, Action<string> log)
     {
-        var doc = (PartDocument)app.Documents.Add(DocumentTypeEnum.kPartDocumentObject, PartTemplate, false);
+        var doc = (PartDocument)app.Documents.Add(DocumentTypeEnum.kPartDocumentObject, Plantilla(app, DocumentTypeEnum.kPartDocumentObject), false);
         try
         {
         var cd = doc.ComponentDefinition; var tg = app.TransientGeometry;

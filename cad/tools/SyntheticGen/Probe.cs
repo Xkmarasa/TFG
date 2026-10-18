@@ -9,7 +9,7 @@ public static class Probe
     public static void Run(Application app, string iptPath, string outIdw, Action<string> log)
     {
         var part = (PartDocument)app.Documents.Open(iptPath, false);
-        var dd = (DrawingDocument)app.Documents.Add(DocumentTypeEnum.kDrawingDocumentObject, DrawingTemplate, false);
+        var dd = (DrawingDocument)app.Documents.Add(DocumentTypeEnum.kDrawingDocumentObject, Plantilla(app, DocumentTypeEnum.kDrawingDocumentObject), false);
         var sheet = dd.Sheets[1]; var tg = app.TransientGeometry;
         var view = sheet.DrawingViews.AddBaseView((_Document)part, tg.CreatePoint2d(18, 17), 1.0,
             ViewOrientationTypeEnum.kFrontViewOrientation, DrawingViewStyleEnum.kHiddenLineRemovedDrawingViewStyle);
@@ -61,7 +61,7 @@ public static class ProbeHole
 {
     public static void Run(Application app, Action<string> log)
     {
-        var doc = (PartDocument)app.Documents.Add(DocumentTypeEnum.kPartDocumentObject, Inv.PartTemplate, false);
+        var doc = (PartDocument)app.Documents.Add(DocumentTypeEnum.kPartDocumentObject, Inv.Plantilla(app, DocumentTypeEnum.kPartDocumentObject), false);
         var cd = doc.ComponentDefinition; var tg = app.TransientGeometry;
         try
         {

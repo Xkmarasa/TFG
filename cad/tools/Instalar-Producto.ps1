@@ -1,5 +1,5 @@
-﻿# Instala (o desinstala) el complemento del PRODUCTO en Inventor 2027 (E-076, E-083). Lo ejecuta el autor o el cliente:
-# cambia la configuración de Inventor.
+﻿# Instala (o desinstala) el complemento del PRODUCTO en Inventor 2027 y posteriores (E-076, E-083, E-097). Lo ejecuta el
+# autor o el cliente: cambia la configuración de Inventor.
 #
 # - Comprueba que Inventor está cerrado (si no, no puede cargar la DLL nueva).
 # - El paquete es trasladable: se puede copiar la carpeta dist\producto a cualquier sitio del equipo del cliente. Al
@@ -7,9 +7,11 @@
 #   python\ y el intérprete de Python: el de -Python; si no, el incluido en el paquete (python\runtime, tarea P4); si no,
 #   el primero que se encuentre en el equipo. Sin Python, los planos y las revisiones se hacen igual, pero sin los
 #   informes HTML.
-# - Copia el manifiesto a %APPDATA%\Autodesk\Inventor 2027\Addins, guardando antes una copia del que hubiera (p. ej., el
-#   de la versión de investigación) con la extensión .anterior.
-# - Con -Desinstalar, quita el manifiesto y, si existe, restaura el anterior.
+# - Copia el manifiesto a %APPDATA%\Autodesk\Inventor 20xx\Addins de cada versión instalada desde la 2027 (tarea P6,
+#   E-097; si no encuentra ninguna, a la de 2027), guardando antes una copia del que hubiera (p. ej., el de la versión de
+#   investigación) con la extensión .anterior. Las versiones anteriores a la 2027 no se admiten: el complemento usa .NET 8
+#   y la API de Inventor 2027.
+# - Con -Desinstalar, quita el manifiesto de cada versión y, si existe, restaura el anterior.
 # - Con -Simular, solo dice qué rutas escribiría: no cambia nada ni hace falta cerrar Inventor.
 #
 # Uso (desde la carpeta del producto o desde el repositorio):
@@ -18,16 +20,31 @@ param([string]$Producto, [string]$Python, [switch]$Simular, [switch]$Desinstalar
 
 $ErrorActionPreference = "Stop"
 $nombre = "Autodesk.SyntheticGen.AddIn.addin"
-$addins = Join-Path $env:APPDATA "Autodesk\Inventor 2027\Addins"
-$destino = Join-Path $addins $nombre
-$anterior = "$destino.anterior"
+
+# Versiones de Inventor instaladas desde la 2027 (P6): carpetas «Inventor 20xx» con Inventor.exe en Archivos de programa y
+# la que registra Inventor.Application. Sin ninguna, la 2027.
+$versiones = @(Get-ChildItem (Join-Path $env:ProgramFiles "Autodesk") -Directory -Filter "Inventor 20??" -ErrorAction SilentlyContinue |
+    Where-Object { Test-Path (Join-Path $_.FullName "Bin\Inventor.exe") } | ForEach-Object { [int]$_.Name.Substring(9) })
+try {
+    $com = (Get-ItemProperty "Registry::HKEY_CLASSES_ROOT\CLSID\{B6B5DC40-96E3-11D2-B774-0060B0F159EF}\LocalServer32" -ErrorAction Stop).'(default)'
+    if ($com -match 'Inventor (20\d\d)\\') { $versiones += [int]$Matches[1] }
+} catch { }
+$antiguas = @($versiones | Where-Object { $_ -lt 2027 } | Sort-Object -Unique)
+$versiones = @($versiones | Where-Object { $_ -ge 2027 } | Sort-Object -Unique)
+if ($antiguas) { Write-Warning "Inventor $($antiguas -join ', '): versiones anteriores a la 2027, que el complemento no admite." }
+if (-not $versiones) { $versiones = @(2027) }
+$destinos = @($versiones | ForEach-Object { Join-Path $env:APPDATA "Autodesk\Inventor $_\Addins\$nombre" })
 
 if (-not $Simular -and (Get-Process Inventor -ErrorAction SilentlyContinue)) { Write-Error "Cierra Inventor antes de instalar o desinstalar el complemento." }
 
 if ($Desinstalar) {
-    if (Test-Path $destino) { Remove-Item $destino }
-    if (Test-Path $anterior) { Move-Item $anterior $destino; Write-Host "Restaurado el complemento anterior." }
-    Write-Host "Complemento del producto desinstalado."
+    foreach ($destino in $destinos) {
+        $anterior = "$destino.anterior"
+        if ($Simular) { Write-Host "Simulación: quitaría $destino$(if (Test-Path $anterior) { ' y restauraría el anterior' })"; continue }
+        if (Test-Path $destino) { Remove-Item $destino }
+        if (Test-Path $anterior) { Move-Item $anterior $destino; Write-Host "Restaurado el complemento anterior en $(Split-Path $destino)." }
+    }
+    if (-not $Simular) { Write-Host "Complemento del producto desinstalado de Inventor $($versiones -join ', ')." }
     return
 }
 
@@ -67,7 +84,7 @@ if (-not $Python) { Write-Warning "No se ha encontrado Python 3: los planos y la
 
 if ($Simular) {
     Write-Host "Simulación (no se cambia nada):"
-    Write-Host "  manifiesto: $destino → <Assembly>$dll</Assembly>"
+    foreach ($destino in $destinos) { Write-Host "  manifiesto: $destino → <Assembly>$dll</Assembly>" }
     Write-Host "  configuración: $config → Repositorio $(Join-Path $Producto 'python'), Python $(if ($Python) { $Python } else { '(ninguno)' })"
     return
 }
@@ -79,12 +96,15 @@ $c | Add-Member -NotePropertyName Python -NotePropertyValue $Python -Force
 [System.IO.File]::WriteAllText($config, ($c | ConvertTo-Json), (New-Object System.Text.UTF8Encoding($false)))
 
 # Manifiesto con la ruta de la DLL de esta carpeta (el del paquete no se toca).
-New-Item -ItemType Directory -Force $addins | Out-Null
-if ((Test-Path $destino) -and -not (Test-Path $anterior)) { Copy-Item $destino $anterior; Write-Host "Copia del complemento anterior: $anterior" }
 $m = [System.IO.File]::ReadAllText($manifiesto)
 $m = [regex]::Replace($m, "<Assembly>[^<]*</Assembly>", "<Assembly>$dll</Assembly>")
-[System.IO.File]::WriteAllText($destino, $m, (New-Object System.Text.UTF8Encoding($false)))
-Write-Host "Complemento del producto instalado: $destino"
+foreach ($destino in $destinos) {
+    $anterior = "$destino.anterior"
+    New-Item -ItemType Directory -Force (Split-Path $destino) | Out-Null
+    if ((Test-Path $destino) -and -not (Test-Path $anterior)) { Copy-Item $destino $anterior; Write-Host "Copia del complemento anterior: $anterior" }
+    [System.IO.File]::WriteAllText($destino, $m, (New-Object System.Text.UTF8Encoding($false)))
+    Write-Host "Complemento del producto instalado: $destino"
+}
 Write-Host "  DLL: $dll"
 Write-Host "  Python para los informes: $(if ($Python) { $Python } else { '(ninguno)' })"
 Write-Host "Abre Inventor: «Generar plano» (piezas) y «Revisar plano», «Revisar carpeta» y «Aprender estilo» (dibujos) están en Herramientas > Planos TFG."

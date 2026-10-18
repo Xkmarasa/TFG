@@ -35,7 +35,7 @@ public static class PiezasGenericas
             PartDocument? doc = null;
             try
             {
-                doc = (PartDocument)app.Documents.Add(DocumentTypeEnum.kPartDocumentObject, PartTemplate, false);
+                doc = (PartDocument)app.Documents.Add(DocumentTypeEnum.kPartDocumentObject, Plantilla(app, DocumentTypeEnum.kPartDocumentObject), false);
                 var b = tipo switch { 0 => Prisma(doc, r), 1 => Perfil(doc, r), 2 => Revolucion(doc, r), _ => Chapa(doc, r, hechos, fallos) };
                 var menu = b.Tipo == "chapa"
                     ? new List<(string Nombre, double Peso, Action<PartDocument, Random, Base> F)>

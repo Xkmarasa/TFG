@@ -12,6 +12,16 @@ public static class Inv
     public const string PartTemplate = @"C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Metric\Standard (mm).ipt";
     public const string DrawingTemplate = @"C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Metric\ISO.idw";
 
+    /// <summary>
+    /// Plantilla métrica ISO de pieza o de dibujo (P6, E-097). La de Inventor 2027 en inglés, si está: con ella se generó y
+    /// midió todo. Si no (otra versión de Inventor o una instalación en otro idioma), una del mismo tipo junto a la que da
+    /// la propia instalación para el sistema métrico y la norma ISO (<see cref="Plantillas.Elegir"/>): Inventor 2027 da
+    /// «ISO.dwg» para los dibujos y se usa la «ISO.idw» de su carpeta.
+    /// </summary>
+    public static string Plantilla(Application app, DocumentTypeEnum tipo) =>
+        Plantillas.Elegir(tipo == DocumentTypeEnum.kDrawingDocumentObject ? DrawingTemplate : PartTemplate, System.IO.File.Exists,
+            () => app.FileManager.GetTemplateFile(tipo, SystemOfMeasureEnum.kMetricSystemOfMeasure, DraftingStandardEnum.kISO_DraftingStandard));
+
     /// <summary>Se engancha a Inventor si ya está abierto; si no, lo arranca (visible, sin diálogos).</summary>
     public static Application Connect(Action<string> log)
     {

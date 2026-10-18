@@ -408,6 +408,22 @@ Caso("Licencia (P5, E-096): firmada vale; tocada, de otro producto o caducada, n
     Check(prueba.Estado == Licencias.Estado.Prueba && prueba.Hasta == hoy.AddDays(30) && prueba.Permitido, "sin licencia: prueba de 30 días");
     Check(!Licencias.Comprobar(null, publica, hoy, hoy.AddDays(-31)).Permitido, "prueba terminada: no se permite");
 });
+Caso("Plantilla (P6, E-097): la fija si está; si no, la del mismo nombre o el mismo tipo de la instalación; nunca una DWG", () =>
+{
+    const string fija = @"C:\Inventor 2027\en-US\Metric\ISO.idw";
+    const string dwg = @"C:\Inventor 2028\es-ES\Metric\ISO.dwg", idw = @"C:\Inventor 2028\es-ES\Metric\ISO.idw";
+    Check(Plantillas.Elegir(fija, r => true, () => dwg) == fija, "la fija, si existe");
+    // Inventor da la plantilla de dibujo en DWG (así lo hace Inventor 2027): se usa la IDW de la misma carpeta
+    Check(Plantillas.Elegir(fija, r => r == idw, () => dwg) == idw, "la IDW junto a la DWG de la instalación");
+    const string din = @"C:\Inventor 2028\es-ES\Metric\Standard (DIN).ipt", mm = @"C:\Inventor 2028\es-ES\Metric\Standard (mm).ipt";
+    Check(Plantillas.Elegir(@"C:\Inventor 2027\en-US\Metric\Standard (mm).ipt", r => r == mm || r == din, () => din) == mm, "la del mismo nombre antes que la que da la instalación");
+    Check(Plantillas.Elegir(@"C:\Inventor 2027\en-US\Metric\Standard (mm).ipt", r => r == din, () => din) == din, "si no hay otra, la que da la instalación");
+    bool falla(Func<string?> instalacion) { try { Plantillas.Elegir(fija, r => r == dwg, instalacion); return false; } catch (InvalidOperationException) { return true; } }
+    Check(falla(() => dwg), "solo una DWG: error, no se usa");
+    Check(falla(() => null) && falla(() => throw new System.Runtime.InteropServices.COMException()) && falla(() => @"C:
+o\existe.idw"),
+        "sin plantilla (la instalación no da ninguna, falla o da una que no existe): error");
+});
 Caso("Valores escritos en el plano (E-080): Ø con coma, sin cero, en fracciones de pulgada y en la fuente de símbolos", () =>
 {
     bool Igual(IEnumerable<double> a, params double[] b) => a.Count() == b.Length && a.Zip(b).All(p => Math.Abs(p.First - p.Second) < 1e-9);

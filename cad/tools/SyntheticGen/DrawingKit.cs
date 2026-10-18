@@ -64,7 +64,7 @@ public sealed class DrawingKit
     public DrawingKit(Application app, Action<string> log)
     {
         App = app; _log = log;
-        Doc = (DrawingDocument)app.Documents.Add(DocumentTypeEnum.kDrawingDocumentObject, Opciones.Perfil.Plantilla ?? DrawingTemplate, false);
+        Doc = (DrawingDocument)app.Documents.Add(DocumentTypeEnum.kDrawingDocumentObject, Opciones.Perfil.Plantilla ?? Plantilla(app, DocumentTypeEnum.kDrawingDocumentObject), false);
         Sheet = Doc.Sheets[1];
         ConfigureStyles();
     }

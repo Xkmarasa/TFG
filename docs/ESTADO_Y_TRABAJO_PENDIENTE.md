@@ -55,7 +55,7 @@ Leister, Precious Plastic, NIST y muestras de Autodesk (`dataset/externo/`, fuer
 
 ### 1.8 Pruebas
 
-C# 40 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 69 (`.venv\Scripts\python -m pytest tests`).
+C# 41 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 69 (`.venv\Scripts\python -m pytest tests`).
 
 ---
 
@@ -85,7 +85,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 3. Desarrollo pendiente (por orden)
 
-1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); formato de la tienda para el instalador (P4: el instalador de un solo archivo con Python incluido ya está hecho, E-087 y E-095); términos de la licencia de uso (P5: el mecanismo de licencia y prueba ya está hecho, E-096); protección del código (P8: evaluada en E-099; falta la decisión del autor, A16); varias versiones de Inventor (P6).
+1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); formato de la tienda para el instalador (P4: el instalador de un solo archivo con Python incluido ya está hecho, E-087 y E-095); términos de la licencia de uso (P5: el mecanismo de licencia y prueba ya está hecho, E-096); protección del código (P8: evaluada en E-099; falta la decisión del autor, A16); varias versiones de Inventor (P6: el instalador y la plantilla ya no dependen de la versión ni del idioma, E-097; falta probarlo con otra versión o idioma).
 2. **V3:** el lado de las series en bridas, casquillos y escuadras desde el perfil (hoy lo fija la composición de cada familia).
 3. **Colocación y control** (`experiments/pendiente/LEEME.md`):
    - **E-091**, símbolos con directriz atravesados: adoptado el 2026-10-15 (3 bridas mejor, 0 peor; control 99,5).

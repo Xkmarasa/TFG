@@ -10,7 +10,7 @@ Todo se ejecuta en el equipo: no se envía ningún plano, modelo ni dato a ning�
 
 ## Requisitos
 
-- Windows y Autodesk Inventor 2027.
+- Windows y Autodesk Inventor 2027 o posterior. El instalador lo instala en todas las versiones desde la 2027 que encuentre. Las versiones anteriores no se admiten: el complemento usa .NET 8 y la API de Inventor 2027. Probado solo con Inventor 2027 en inglés; con Inventor en otro idioma o en otra versión, toma la plantilla métrica ISO de la propia instalación.
 - Nada más: los informes HTML y el aprendizaje del estilo usan el Python que va dentro del paquete (`python\runtime`). Si un paquete no lo lleva, hace falta Python 3.10 o posterior en el equipo; sin ninguno, los planos y las revisiones se hacen igual, pero sin informes.
 
 ## Instalación

@@ -5616,6 +5616,66 @@
       "imagenes": []
     },
     {
+      "id": "E-097",
+      "fecha": "2026-10-18",
+      "titulo": "Instalación en varias versiones de Inventor y plantilla de la instalación (P6)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "El producto solo funcionaba en una instalación igual a la del desarrollo: el instalador copiaba el manifiesto a la carpeta de Inventor 2027, y el generador creaba piezas y dibujos con las plantillas de Inventor 2027 en inglés, con su ruta escrita en el código. Con Inventor en español o con la versión 2028, esa ruta no existe y «Generar plano» fallaría. Para vender a varios clientes y en la tienda (P6) hace falta que no dependa ni de la versión ni del idioma.",
+      "pasos": [
+        "Inv.Plantilla: la plantilla métrica ISO de pieza o de dibujo es la de Inventor 2027 en inglés si existe, con la que se generó y midió todo; si no, en la carpeta de la que da la instalación (FileManager.GetTemplateFile con el sistema métrico y la norma ISO), la del mismo nombre o, si no, la del mismo tipo de archivo; si tampoco, un error claro. Nunca se usa una plantilla DWG. La elección está en Plantillas.Elegir (SyntheticGen.Intenciones), sin Inventor, para poder probarla. Todos los constructores de piezas y de dibujos la usan.",
+        "Instalar-Producto.ps1: busca las versiones de Inventor instaladas (carpetas «Inventor 20xx» con Inventor.exe y la que registra Inventor.Application) y copia el manifiesto a %APPDATA%\\Autodesk\\Inventor 20xx\\Addins de cada una desde la 2027. Avisa de las anteriores, que no se admiten. Sin ninguna, instala en la 2027, como antes. La desinstalación hace lo mismo en cada versión.",
+        "Guía de uso, LEEME del complemento, plan comercial (P6), ESTADO y memoria."
+      ],
+      "decisiones": [
+        {
+          "decision": "Primero la plantilla fija y, si falta, una de la instalación del mismo tipo de archivo.",
+          "justificacion": "En el equipo del desarrollo da exactamente la misma plantilla que antes, así que los planos y los A/B no cambian; en otra instalación evita que falle."
+        },
+        {
+          "decision": "Instalar en la carpeta de cada versión y no en la carpeta común a todas.",
+          "justificacion": "Es la ubicación que ya estaba probada. En las carpetas de una versión Inventor no mira las versiones admitidas del manifiesto, así que solo se instala en versiones desde la 2027, que usan .NET 8 como el complemento."
+        },
+        {
+          "decision": "No admitir versiones anteriores a la 2027.",
+          "justificacion": "Hasta la 2024 Inventor usa .NET Framework, y la 2025 y la 2026 traen una biblioteca de la API más antigua que la 2027 con la que se compila el complemento. Admitirlas pide otra compilación y probarla en esas versiones."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "La plantilla de dibujo que da la instalación de Inventor 2027 es «ISO.dwg», en formato DWG, y la de pieza «Standard (DIN).ipt», no la «Standard (mm).ipt» con la que se generó todo. Crear un DWG desde la API llegó a colgar Inventor (E-089).",
+          "solucion": "El selector busca primero, en la carpeta de la plantilla de la instalación, la del mismo nombre que la fija y, después, la del mismo tipo (para los dibujos, «ISO.idw» junto a «ISO.dwg»). Una plantilla DWG no se usa nunca."
+        },
+        {
+          "problema": "Al revisar el script apareció que «Instalar-Producto.ps1 -Desinstalar -Simular» habría desinstalado de verdad: la desinstalación no miraba la simulación.",
+          "solucion": "Con -Simular, la desinstalación ahora solo dice qué quitaría y qué restauraría."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Caso nuevo en SyntheticGen.Tests: la plantilla fija si existe; si no, la del mismo nombre en la carpeta de la instalación, la IDW junto a la DWG que da la instalación o la que da la instalación si es del mismo tipo; con solo una DWG o sin ninguna, error.",
+          "resultado": "Correcto."
+        },
+        {
+          "prueba": "Plantillas que da esta instalación (Inventor 2027 en inglés) con FileManager.GetTemplateFile.",
+          "resultado": "Pieza: «Standard (DIN).ipt», no la «Standard (mm).ipt» de siempre; dibujo: «ISO.dwg», en DWG. Las dos están en la misma carpeta que las fijas, que también existen, así que en este equipo se siguen usando las fijas."
+        },
+        {
+          "prueba": "Instalar-Producto.ps1 -Simular y -Desinstalar -Simular en este equipo; y la búsqueda de versiones con carpetas falsas de Inventor 2026 y 2028.",
+          "resultado": "En este equipo instalaría en Inventor 2027, como antes. Con las carpetas falsas, en la 2027 y la 2028, con un aviso para la 2026."
+        },
+        {
+          "prueba": "Las 280 piezas del A/B con las mismas semillas (junto con E-098, con el perfil por defecto).",
+          "resultado": "Las 280 iguales a la referencia de E-094 (output/ab/e094c): mismas posiciones de todas las cotas y la misma puntuación del control. En este equipo se usan las mismas plantillas que antes."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Inv.cs",
+        "cad/tools/SyntheticGen.Intenciones/Plantillas.cs",
+        "cad/tools/Instalar-Producto.ps1"
+      ],
+      "imagenes": []
+    },
+    {
       "id": "E-099",
       "fecha": "2026-10-18",
       "titulo": "Evaluación de la protección del código del producto (P8)",
