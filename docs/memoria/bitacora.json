@@ -5846,6 +5846,58 @@
         "experiments/pendiente/E-100_estilo_vistas_en_corte.patch"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-101",
+      "fecha": "2026-10-18",
+      "titulo": "La serie de espesores de la brida sobre el borde real del corte",
+      "fase": "Colocación y control de calidad",
+      "contexto": "Al revisar a ojo las bridas de E-098 se vio que, en el corte A-A, la serie de espesores (E1, E2) de muchas bridas caía dentro del agujero o entre los taladros. El agujero, y los taladros si el corte pasa por ellos, parten en trozos cada cara del disco. El borde de arriba de la serie se tomaba del trozo más largo de cada cara, y las auxiliares salían de él, aunque ese trozo no fuera el de arriba. El control no lo veía: el texto queda en el hueco blanco y no toca ninguna línea.",
+      "pasos": [
+        "BridaDrawing: el borde de arriba es el máximo de todos los trozos de las caras (el borde real de la pieza), y las auxiliares salen del trozo de cara de arriba, como E-098 hace abajo con el de abajo.",
+        "Comprobación propia del defecto: la serie por debajo del borde de arriba de la vista en corte, con las posiciones de pieza.json.",
+        "A/B de las 50 bridas con las mismas semillas y el mismo control, con el perfil por defecto y con el de los lados de la norma."
+      ],
+      "decisiones": [
+        {
+          "decision": "Corregirlo también en el perfil por defecto, aunque cambie planos de v1.0.",
+          "justificacion": "Es un defecto del plano, no una decisión de estilo: una cota dentro de la pieza, en el hueco de un agujero, cuando hay sitio fuera."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El control no ve el defecto.",
+          "solucion": "Comprobación propia con las cajas de las vistas y la revisión a ojo. Una regla general del control (cota dentro de la vista) daría falsas alarmas, porque hay cotas que van dentro a propósito, como los Ø del corte de un casquillo."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Bridas con la serie de espesores por debajo del borde de arriba del corte.",
+          "resultado": "De 29 a 0 de 50."
+        },
+        {
+          "prueba": "Control con el perfil por defecto (mismo control).",
+          "resultado": "0 mejor, 50 igual, 0 peor. Cambian de posición cotas en 34 bridas: las 29, 3 con el espesor que estaba apenas por encima del corte y 2 en las que se mueve el Ø exterior, que la reparación lleva dentro del agujero desde v1.0 (pendiente)."
+        },
+        {
+          "prueba": "Perfil de los lados de la norma.",
+          "resultado": "Las 50 bridas iguales a las de E-098."
+        },
+        {
+          "prueba": "Revisión a ojo.",
+          "resultado": "BRI-S-0001, BRI-S-0003, BRI-S-0005 y BRI-S-0021: el espesor queda encima del corte, a su distancia de fila."
+        }
+      ],
+      "referencias": [
+        "experiments/colocacion/AB_espesores_brida.md",
+        "cad/tools/SyntheticGen/BridaDrawing.cs"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-18_e101_espesor_brida.png",
+          "pie": "Corte A-A de BRI-S-0021: antes, el espesor «16» entre el agujero y un taladro; después, encima del corte."
+        }
+      ]
     }
   ],
   "pendientes": [

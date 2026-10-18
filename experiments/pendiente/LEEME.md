@@ -16,7 +16,7 @@ Herramientas (`herramientas/`):
 **Cómo lanzar un A/B:**
 - Con Inventor abierto y libre, desde la raíz del repositorio y con el bash de **Git**. Desde PowerShell, `bash` es el de WSL y no sirve; hay que usar `& "C:\Program Files\Git\bin\bash.exe" <script>`.
 - Copiar antes la compilación a `output/ab/bin_<nombre>`.
-- La referencia «antes» del próximo cambio es `output/ab/e094c`, fuera de git: las 280 piezas con el código actual (E-094). Sus revisiones con el control actual están en `output/ab/rev/e094c_e094c`.
+- La referencia «antes» del próximo cambio es `output/ab/e094c`, fuera de git: las 280 piezas con el código de E-094, que sigue igual salvo en las bridas (E-101: `output/ab/e101`). Sus revisiones con el control actual están en `output/ab/rev/e094c_e094c` y `output/ab/rev/e101_e101`.
 - Si el cambio toca el control, hay que medir los dos lotes con el MISMO control: `--revisar` + `comparar_revisiones.py`.
 
 ## E-100: evidencias de estilo de las vistas en corte (`E-100_estilo_vistas_en_corte.patch`, no adoptado)
@@ -41,3 +41,4 @@ La causa está en los planos del generador: no tienen un único estilo. La serie
 - **E-094, prolongación de las auxiliares y de la línea de cota hasta su texto:** adoptado el 2026-10-18 (12 ejes mejor, 268 igual, 0 peor; `experiments/colocacion/AB_prolongacion_de_lineas.md`). Se descartaron dos intentos: usar las líneas largas también entre cotas, que daba falsas alarmas, y la primera generación, que dejaba el texto del Ø h6 sobre la silueta en 7 ejes.
 - **E-097, plantilla de la instalación y varias versiones de Inventor:** adoptado el 2026-10-18 (280 iguales con las mismas semillas).
 - **E-098, V3: el lado de las series del perfil en bridas, casquillos y escuadras:** adoptado el 2026-10-18 (por defecto, 280 iguales; con el perfil de los lados, 4 mejor y 0 peor en 110; `experiments/perfil_estilo/AB_lados_todas_familias.md`). Tres intentos descartados, en bridas y casquillos.
+- **E-101, la serie de espesores de la brida sobre el borde real del corte:** adoptado el 2026-10-18 (29 bridas arregladas, 0 peor; `experiments/colocacion/AB_espesores_brida.md`).

@@ -87,7 +87,6 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); formato de la tienda para el instalador (P4: el instalador de un solo archivo con Python incluido ya está hecho, E-087 y E-095); términos de la licencia de uso (P5: el mecanismo de licencia y prueba ya está hecho, E-096); protección del código (P8: evaluada en E-099; falta la decisión del autor, A16); varias versiones de Inventor (P6: el instalador y la plantilla ya no dependen de la versión ni del idioma, E-097; falta probarlo con otra versión o idioma).
 2. **V3:** hecho el lado de las series en bridas, casquillos y escuadras desde el perfil (E-098). Queda:
-   - en las bridas con el corte por dos taladros, la serie de espesores de arriba cae dentro de la pieza desde v1.0 (el borde de arriba se toma del trozo más largo de cada cara); el control no lo ve;
    - **E-100**, que el extractor de estilo lea las cotas de las vistas en corte (hoy no lee ninguna en bridas ni casquillos). Probado y no adoptado (`experiments/estilo/E-100_vistas_en_corte.md`): el aprendizaje mejora, pero el revisor da 13 falsas desviaciones en 60 planos limpios, porque los planos del generador no tienen una única primera fila ni un único paso. Antes hay que unificarlos o comparar cada serie con las de su tipo de vista;
    - el lado de las series con una vista vecina o anotaciones al otro lado.
 3. **Colocación y control** (`experiments/pendiente/LEEME.md`):
@@ -95,6 +94,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
    - **E-092**, zonas de las etiquetas de corte medidas en los PDF: adoptado el 2026-10-15. El control ve 9 de los 16 planos con algo sobre una etiqueta real, sin falsas alarmas (antes, 0 y 3), y al generar desaparecen los textos sobre etiquetas.
    - **E-093**, caja medida de los símbolos de rugosidad y etiquetas de vista como obstáculo: adoptado el 2026-10-18. El control ve 23 de los 26 planos con un símbolo o una etiqueta pisados (antes, ninguno) y, al generar, mejoran 26 planos y ninguno empeora (errores 39 → 7).
    - **E-094**, prolongación de las auxiliares y de la línea de cota hasta su texto: adoptado el 2026-10-18 (`experiments/colocacion/AB_prolongacion_de_lineas.md`). El control ve 17 errores reales más en la referencia y, al generar, mejoran 12 ejes y ninguno empeora (errores 24 → 12): se aparta el símbolo que la línea del Ø h6 atravesaba.
+   - **E-101**, la serie de espesores de la brida sobre el borde real del corte: adoptado el 2026-10-18 (`experiments/colocacion/AB_espesores_brida.md`). En 29 de las 50 bridas la serie caía dentro del agujero o entre los taladros, sin que el control lo viera; ahora en ninguna. Queda el Ø exterior de algunas bridas, que la reparación deja dentro del agujero desde v1.0.
    - Después:
      - un margen para los textos junto a las etiquetas de corte;
      - las 6 placas y los 4 ejes con una auxiliar sobre la etiqueta (habría que mover la línea de corte o su etiqueta);
@@ -159,5 +159,5 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 **Última sesión:** 2026-10-18. Adoptados **E-093** (caja medida de los símbolos y etiquetas de vista) y **E-094** (prolongación de las líneas en el `Medidor` y símbolo apartado), y hecho **E-096** (licencia firmada y prueba de 30 días, P5). El control de E-094 es el instrumento desde ahora. La referencia del próximo A/B es `output/ab/e094c`, con sus revisiones en `output/ab/rev/e094c_e094c`. `dist/producto` está compilado con E-093: hay que recompilarlo y pasar `Probar-Producto.ps1`.
 
 1. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-2. **Hechos E-097 (P6) y E-098 (V3); E-100 probado y no adoptado.** Siguiente: E-101, la serie de espesores de las bridas sobre el borde real del corte (en prueba); recompilar el producto y pasar `Probar-Producto.ps1`.
+2. **Hechos E-097 (P6), E-098 (V3) y E-101; E-100 probado y no adoptado.** Siguiente: recompilar el producto y pasar `Probar-Producto.ps1`. La referencia del próximo A/B de bridas es `output/ab/e101` (las demás familias, `output/ab/e094c`).
 3. Seguir el orden de §3: formato de la tienda (P4, P6), protección del código (P8)…

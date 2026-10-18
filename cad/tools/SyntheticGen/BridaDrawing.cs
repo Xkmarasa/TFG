@@ -108,7 +108,7 @@ public static class BridaDrawing
         // R-B5 vista lateral: espesor del disco y altura total.
         var sc = k.Curves(side);
         var groups = sc.Where(c => c.IsVertical()).GroupBy(c => Math.Round(c.X1, 3))
-            .Select(g => new { X = g.Key, Ext = g.Max(c => c.MaxY) - g.Min(c => c.MinY), Line = g.OrderByDescending(c => c.Length).First(), Bajo = g.OrderBy(c => c.MinY).First(), MinY = g.Min(c => c.MinY) })
+            .Select(g => new { X = g.Key, Ext = g.Max(c => c.MaxY) - g.Min(c => c.MinY), Bajo = g.OrderBy(c => c.MinY).First(), Alto = g.OrderByDescending(c => c.MaxY).First(), MinY = g.Min(c => c.MinY), MaxY = g.Max(c => c.MaxY) })
             .OrderBy(g => g.X).ToList();
         var faceD = groups.Where(g => g.Ext > Cm(p.D - 2 * p.Chaflan - 0.5) * s).ToList();   // caras del disco
         if (faceD.Count >= 2)
@@ -119,12 +119,13 @@ public static class BridaDrawing
             var xZ0 = side.ModelToSheetSpace(tg.CreatePoint(0, Cm((p.DAgujero / 2 + p.D / 2) / 2), 0)).X;
             var f0 = faceD.OrderBy(f => Math.Abs(f.X - xZ0)).First();
             var fE = faceD.Where(f => f != f0).OrderByDescending(f => Math.Abs(f.X - f0.X)).First(); // cara z=e (no la línea del chaflán)
-            // Debajo, el borde real de la pieza: con el corte por dos taladros, las caras quedan partidas y el trozo más largo no
-            // llega abajo. Arriba se mantiene como en v1.0, aunque con esos cortes la serie cae dentro de la pieza (pendiente).
-            var top = groups.Max(g => g.Line.MaxY); var bottom = groups.Min(g => g.MinY);
+            // El borde real de la pieza, arriba y abajo (E-101): el agujero, y los taladros si el corte pasa por ellos, parten
+            // las caras, y el trozo más largo de cada una no siempre llega al borde. Con él, la serie caía dentro del agujero
+            // o entre los taladros (en 29 de las 50 bridas del lote de referencia).
+            var top = groups.Max(g => g.MaxY); var bottom = groups.Min(g => g.MinY);
             double FilaE(double d) => ladoE == Lado.Abajo ? bottom - d : top + d;
-            // Con la serie debajo, las auxiliares salen del trozo de cara de abajo: si salieran del de arriba, cruzarían el corte.
-            Seg Cara(dynamic g) => ladoE == Lado.Abajo ? g.Bajo : g.Line;
+            // Las auxiliares salen del trozo de cara del lado de la serie: si no, cruzarían el corte.
+            Seg Cara(dynamic g) => ladoE == Lado.Abajo ? g.Bajo : g.Alto;
             k.Linear("E1", "corte A-A", k.P((f0.X + fE.X) / 2, FilaE(n.PrimeraFilaCortaCm)), k.Intent(Cara(f0)), k.Intent(Cara(fE)), DimensionTypeEnum.kHorizontalDimensionType,
                 p.E, "espesor del disco", "R-B5 espesor en vista lateral", N129);
             if (hubEnd != null)
