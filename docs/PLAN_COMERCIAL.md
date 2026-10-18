@@ -121,7 +121,7 @@ V10 queda para después del TFG. V8 se adelantó (E-073) porque se montaba con p
 | P5 | Licencia de uso del software (qué puede hacer el cliente, sin ceder la propiedad) y activación o periodo de prueba. **Mecanismo hecho (E-096):** licencia firmada por el autor (ECDSA, sin servidor) y prueba de 30 días, activable al compilar (`-ConLicencia`). Faltan los términos de la licencia (autor con su asesor) y, para la tienda, su servicio de derechos de uso | Autor (con el asesor) y desarrollo | Antes de la primera venta |
 | P6 | Compatibilidad con más de una versión de Inventor (p. ej., 2026 y 2028) y plan de actualización anual | Desarrollo | Antes de la tienda |
 | P7 | Firma del código con un certificado, para que Windows no lo trate como software desconocido | Autor | Antes de la tienda (tiene coste) |
-| P8 | Protección del código: el .NET se puede descompilar; valorar ofuscarlo antes de distribuirlo fuera de un contrato | Desarrollo | Antes de la tienda |
+| P8 | Protección del código: el .NET se puede descompilar; valorar ofuscarlo antes de distribuirlo fuera de un contrato. **Evaluado (E-099, `docs/producto/PROTECCION_CODIGO.md`):** la única opción gratuita para .NET 8 es Obfuscar (MIT), que solo renombra; descargarla lo decide el autor (A16). La protección real es la licencia de uso (P5) y el contrato | Desarrollo y autor | Antes de la tienda |
 
 ## Cómo encaja el plan de desarrollo de antes (ESTADO §3 y §6, a 2026-10-07)
 

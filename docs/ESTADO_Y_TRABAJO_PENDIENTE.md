@@ -73,6 +73,7 @@ C# 40 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 69 (`.
 | A14 | **Titularidad y revisión legal:** confirmar por escrito que 3DDescomposer no se hizo por encargo ni bajo contrato; que un asesor revise `docs/AUDITORIA_PROPIEDAD.md`, las condiciones de Autodesk (tienda, API, marca) y la licencia de uso del producto | Para vender, todo tiene que ser del autor | Auditoría §6 y tareas P1 a P8 del plan comercial |
 | P1 | **Licencia comercial de Inventor** | La educativa no admite demostraciones comerciales | Antes de la primera demostración comercial; regenerar con ella el material de demostración |
 | P5 | **Clave de las licencias** | Sin la clave privada no se pueden emitir licencias | Está en `%USERPROFILE%\.planos-tfg\clave_privada.pem` (creada el 2026-10-18, fuera del repositorio): guardar una copia en un sitio seguro. Términos de la licencia con el asesor (A14) |
+| A16 | **Protección del código (P8)** | Antes de la tienda, el .NET del producto se puede descompilar | Decidir si se descarga Obfuscar (gratis, licencia MIT) para pasarlo al compilar el producto; ver `docs/producto/PROTECCION_CODIGO.md` |
 | P3 | **Nombre comercial** | El complemento se llama aún «Planos TFG» | Elegirlo y comprobar que está libre (OEPM, EUIPO); el cambio en el código lo hace el desarrollo |
 | A4 | **Contrastar las reglas con las normas UNE** en AENORmás | Pasar las reglas de «heurística» a «norma contrastada» | Anotar el apartado en `docs/normativa/catalogo_reglas.json` (`apartado`, `contrastada`, `nota_contraste`) y regenerar los informes de justificación |
 | A3 | **Acotar a mano eje_001.idw** | Experimento R6 y primer caso de referencia (`EJE-R-001`) | `dataset/raw/propias/eje_001/eje_001.idw`; crear `benchmark/references/ejes/EJE-R-001/metadata.json` |
@@ -84,7 +85,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 3. Desarrollo pendiente (por orden)
 
-1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); formato de la tienda para el instalador (P4: el instalador de un solo archivo con Python incluido ya está hecho, E-087 y E-095); términos de la licencia de uso (P5: el mecanismo de licencia y prueba ya está hecho, E-096); varias versiones de Inventor (P6).
+1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); formato de la tienda para el instalador (P4: el instalador de un solo archivo con Python incluido ya está hecho, E-087 y E-095); términos de la licencia de uso (P5: el mecanismo de licencia y prueba ya está hecho, E-096); protección del código (P8: evaluada en E-099; falta la decisión del autor, A16); varias versiones de Inventor (P6).
 2. **V3:** el lado de las series en bridas, casquillos y escuadras desde el perfil (hoy lo fija la composición de cada familia).
 3. **Colocación y control** (`experiments/pendiente/LEEME.md`):
    - **E-091**, símbolos con directriz atravesados: adoptado el 2026-10-15 (3 bridas mejor, 0 peor; control 99,5).

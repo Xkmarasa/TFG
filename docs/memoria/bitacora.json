@@ -5614,6 +5614,41 @@
         "cad/tools/SyntheticGen.AddIn/ClavePublica.cs"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-099",
+      "fecha": "2026-10-18",
+      "titulo": "Evaluación de la protección del código del producto (P8)",
+      "fase": "Orientación a la aplicación industrial",
+      "contexto": "Las bibliotecas .NET del producto se descompilan casi como el código fuente, y la parte Python va en código fuente. Antes de distribuirlo fuera de un contrato (P8) hacía falta saber qué protección hay a coste cero.",
+      "pasos": [
+        "Inventario de lo que se distribuye: las cuatro DLL propias, la parte Python en .py, sin .pdb, sin código de 3DDescomposer, sin bibliotecas de Autodesk y sin la clave privada de las licencias.",
+        "Comparación de opciones: Obfuscar, ConfuserEx y sus derivados, ofuscadores comerciales y Python compilado (.pyc).",
+        "Conclusiones y recomendación en docs/producto/PROTECCION_CODIGO.md; plan comercial (P8) y ESTADO (tarea del autor A16)."
+      ],
+      "decisiones": [
+        {
+          "decision": "No ofuscar todavía; proponer Obfuscar antes de la tienda.",
+          "justificacion": "Es la única gratuita que admite .NET 8 (licencia MIT). Hay que descargarla, y eso lo decide el autor. En los pilotos con contrato la protección es el contrato de confidencialidad."
+        },
+        {
+          "decision": "No compilar la parte Python a .pyc.",
+          "justificacion": "Un .pyc se descompila, así que protege poco, y empeora los mensajes de error para el cliente."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Consulta de los listados de Obfuscar.GlobalTool en NuGet y de los repositorios de ConfuserEx y ConfuserEx2 (2026-10-18).",
+          "resultado": "Obfuscar: licencia MIT, compatible con net8.0, solo renombrado. ConfuserEx y sus derivados: solo .NET Framework (hasta la 4.8) y sin actividad."
+        }
+      ],
+      "referencias": [
+        "docs/producto/PROTECCION_CODIGO.md",
+        "https://www.nuget.org/packages/Obfuscar.GlobalTool",
+        "https://github.com/mkaring/ConfuserEx"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
