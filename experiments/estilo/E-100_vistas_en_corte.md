@@ -36,3 +36,24 @@ Las series que no coinciden se marcan como desviación. El problema no es el ext
 - que el aprendizaje y el revisor comparen cada serie con las de su mismo tipo de vista (alzado, corte).
 
 Se probará también con planos humanos, que es para lo que sirve: los de Autodesk, solo en investigación.
+
+## 3. De dónde viene la falta de un único estilo
+
+Series de dos filas o más en los 50 planos del perfil de los lados de la norma (primera fila 1,2 cm, paso 0,8), medidas con el extractor nuevo. Las cifras son la primera fila y el paso más frecuentes:
+
+| Familia | Vista | Serie | Primera fila (cm) | Paso (cm) | Por qué |
+|---|---|---|---|---|---|
+| Ejes | alzado | longitudes, arriba | 1,2 | 0,8 | sigue el perfil |
+| Placas | planta | todas | 1,2 | 0,8 | sigue el perfil |
+| Escuadras | lateral y planta | serie Z, a la derecha | 1,2 | 0,8 | sigue el perfil |
+| Bridas | corte | espesores | 1,0 | 0,8 | primera fila «corta» (`PrimeraFilaCortaCm`), aunque sean dos filas |
+| Casquillos | corte | longitudes | 1,0 | 0,8 | ídem |
+| Escuadras | perfil y lateral | horizontales de abajo | 1,0 | 0,8 | ídem |
+| Ejes | alzado | debajo (ranura, chavetero) | 1,6 | 0,8 | composición: debajo va también el corte A-A |
+| Bridas | corte | Ø, a la izquierda | 0,8 | 1,2 | la reparación aparta algunas filas de los Ø |
+
+**Siguiente paso.** La primera fila «corta» es una regla del generador para las cotas sueltas junto a una vista, y se aplica también a series de dos filas. Hay dos caminos:
+- aplicar la primera fila del perfil a esas series, lo que cambia v1.0 y pide un A/B de esas familias;
+- que el aprendizaje y el revisor cuenten la primera fila «corta» (la del perfil menos 2 mm) como parte del mismo estilo.
+
+Las series compuestas por la familia, como la de debajo del eje o los Ø de la brida, habría que excluirlas como evidencia de la primera fila, igual que ya se hace con el lado cuando hay una vista vecina.
