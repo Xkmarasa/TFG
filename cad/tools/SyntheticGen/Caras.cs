@@ -74,6 +74,24 @@ public static class Caras
         Plane => "plano", Cylinder => "cilindro", Cone => "cono", Torus => "toro", Sphere => "esfera", _ => "libre",
     };
 
+    /// <summary>¿Es convexo el cilindro de la cara (la normal hacia fuera se aleja del eje)?</summary>
+    static bool Convexa(Face f, Cylinder c)
+    {
+        try
+        {
+            var pr = f.Evaluator.ParamRangeRect;
+            double[] prm = { (pr.MinPoint.X + pr.MaxPoint.X) / 2, (pr.MinPoint.Y + pr.MaxPoint.Y) / 2 };
+            double[] pt = new double[3], nr = new double[3];
+            f.Evaluator.GetPointAtParam(ref prm, ref pt);
+            f.Evaluator.GetNormal(ref prm, ref nr);
+            double[] bp = { c.BasePoint.X, c.BasePoint.Y, c.BasePoint.Z }, ax = { c.AxisVector.X, c.AxisVector.Y, c.AxisVector.Z };
+            var v = Enumerable.Range(0, 3).Select(i => pt[i] - bp[i]).ToArray();
+            var t = Enumerable.Range(0, 3).Sum(i => v[i] * ax[i]);
+            return Enumerable.Range(0, 3).Sum(i => (v[i] - t * ax[i]) * nr[i]) > 0;
+        }
+        catch { return false; }
+    }
+
     /// <summary>Normal hacia fuera del sólido en el centro paramétrico de la cara (null si no se puede evaluar).</summary>
     static double[]? NormalFuera(Face f)
     {
@@ -99,10 +117,12 @@ public static class Caras
         var diag = Math.Sqrt(ext.Sum(e => e * e));
         double areaTotal = 0;
         foreach (Face f in body.Faces) areaTotal += f.Evaluator.Area;
-        // cilindro mayor (eje de revolución de las piezas torneadas)
+        // Cilindro mayor CONVEXO: la superficie exterior de una pieza torneada, cuyo eje es el de revolución (E-108). Sin
+        // exigir que sea convexo, en una chapa el cilindro mayor era un taladro, y «coaxial» marcaba sus caras como el
+        // agujero de un casquillo.
         Cylinder? mayor = null; double aMayor = -1;
         foreach (Face f in body.Faces)
-            if (f.Geometry is Cylinder c && f.Evaluator.Area > aMayor) { mayor = c; aMayor = f.Evaluator.Area; }
+            if (f.Geometry is Cylinder c && f.Evaluator.Area > aMayor && Convexa(f, c)) { mayor = c; aMayor = f.Evaluator.Area; }
 
         var res = new List<Dictionary<string, object?>>();
         var indice = new Dictionary<Face, int>();

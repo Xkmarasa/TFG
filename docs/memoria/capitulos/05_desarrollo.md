@@ -250,7 +250,7 @@ La posición de cada fila se mide en la propia vista y se compara con la esperad
 El reconocimiento de elementos (V9) se entrena solo con piezas propias, así que no hay problemas de licencia. Cada cara de la B-rep se describe con rasgos que no dependen de dónde esté la pieza ni de cómo esté girada (`SyntheticGen --caras`):
 
 - tipo de superficie, área, radios y orientación respecto a la caja de la pieza;
-- convexidad, coaxialidad con el cilindro mayor, aristas, bucles, vecinas por tipo y posición relativa;
+- convexidad, coaxialidad con el cilindro mayor convexo (la superficie exterior de una pieza torneada; antes de E-108, el cilindro mayor, que en una chapa es un taladro), aristas, bucles, vecinas por tipo y posición relativa;
 - desde E-107, si queda entre dos caras planas opuestas en la dirección más corta de la pieza (pasante o ciego) y el barrido de sus aristas en arco: 90° en la esquina de una cajera, 180° en el extremo de un chavetero y 360° en un taladro.
 
 La etiqueta es la función de Inventor que creó la cara: base, chaflán, redondeo, taladro, chavetero, ranura o cajera. Se probaron tres fuentes de piezas:

@@ -6185,6 +6185,44 @@
         "experiments/ml_v9/rasgos_cajera.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-108",
+      "fecha": "2026-10-19",
+      "titulo": "El cilindro exterior como referencia de «coaxial» en los rasgos de cara (V9)",
+      "fase": "Reconocimiento de elementos",
+      "contexto": "Con las chapas en el entrenamiento, los casquillos seguían siendo la familia que más perdía (0,79). Nueve de sus errores eran el agujero, que es «base», predicho como taladro. En una chapa no hay superficie exterior cilíndrica: el cilindro mayor era un taladro, y 187 de los 470 taladros de las chapas salían «coaxiales», como el agujero de un casquillo.",
+      "pasos": [
+        "Caras.cs: el cilindro de referencia de «coaxial» es el mayor cilindro convexo, la superficie exterior de una pieza torneada. Si no hay ninguno, ninguna cara es coaxial.",
+        "Extracción de nuevo de todas las caras (output/caras_e108), que pasan a ser las de referencia (output/caras).",
+        "Misma evaluación que E-107, con las dos extracciones."
+      ],
+      "decisiones": [
+        {
+          "decision": "Adoptarlo.",
+          "justificacion": "Mejora a la vez las familias (0,87 → 0,93) y las piezas reales (0,937 → 0,941), y corrige un rasgo que en las chapas medía otra cosa."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Taladros de las chapas marcados como coaxiales.",
+          "resultado": "De 187 a 0 de 470."
+        },
+        {
+          "prueba": "Genéricas + chapas, extracción de E-107 frente a la de E-108.",
+          "resultado": "Familias: de 0,87 a 0,93 (bridas, de 0,94 a 1,00; casquillos, de 0,79 a 0,93; ejes, de 0,75 a 0,79; escuadras, de 0,91 a 0,95; placas, 0,96). Reales: de 0,937 a 0,941, ECE de 0,043 a 0,039; con umbral 0,8 se revisa el 11 % de las caras y van a revisión todos los errores."
+        },
+        {
+          "prueba": "Solo genéricas.",
+          "resultado": "Familias: de 0,88 a 0,90. Reales: 0,780 y 0,780."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Caras.cs",
+        "experiments/ml_v9/cilindro_convexo.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
