@@ -251,7 +251,8 @@ El reconocimiento de elementos (V9) se entrena solo con piezas propias, así que
 
 - tipo de superficie, área, radios y orientación respecto a la caja de la pieza;
 - convexidad, coaxialidad con el cilindro mayor convexo (la superficie exterior de una pieza torneada; antes de E-108, el cilindro mayor, que en una chapa es un taladro), aristas, bucles, vecinas por tipo y posición relativa;
-- desde E-107, si queda entre dos caras planas opuestas en la dirección más corta de la pieza (pasante o ciego) y el barrido de sus aristas en arco: 90° en la esquina de una cajera, 180° en el extremo de un chavetero y 360° en un taladro.
+- desde E-107, si queda entre dos caras planas opuestas en la dirección más corta de la pieza (pasante o ciego) y el barrido de sus aristas en arco: 90° en la esquina de una cajera, 180° en el extremo de un chavetero y 360° en un taladro;
+- desde E-109, cuántas de sus vecinas cilíndricas son convexas y cuántas cóncavas: el resalte de un eje está entre cilindros exteriores, y el fondo de un taladro, junto a uno interior.
 
 La etiqueta es la función de Inventor que creó la cara: base, chaflán, redondeo, taladro, chavetero, ranura o cajera. Se probaron tres fuentes de piezas:
 

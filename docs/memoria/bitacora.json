@@ -6223,6 +6223,45 @@
         "experiments/ml_v9/cilindro_convexo.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-109",
+      "fecha": "2026-10-19",
+      "titulo": "Vecinas cilíndricas convexas y cóncavas como rasgo de cara (V9)",
+      "fase": "Reconocimiento de elementos",
+      "contexto": "Tras E-108 la familia más floja era la de los ejes (0,79). 150 de sus caras planas de «base», los resaltes entre diámetros, se predecían como taladro: son planos con aristas circulares completas, como el fondo o el escalón de un taladro de las piezas genéricas (228 caras planas de taladro, 191 con un círculo completo).",
+      "pasos": [
+        "Prueba sin Inventor: el barrido de E-107 solo en caras curvas. No ayuda (ejes, de 0,79 a 0,77).",
+        "Caras.cs: «vec_cil_convexo» y «vec_cil_concavo», cuántas vecinas cilíndricas de la cara son convexas y cuántas cóncavas. El resalte de un eje está entre cilindros exteriores, y el fondo de un taladro, junto a uno interior.",
+        "Extracción de nuevo de todas las caras (output/caras_e109), que pasan a ser las de referencia (output/caras); los dos rasgos entran en el modelo por defecto."
+      ],
+      "decisiones": [
+        {
+          "decision": "Adoptarlo.",
+          "justificacion": "Mejora las piezas reales (0,941 → 0,957, ECE 0,039 → 0,025) y la media de las familias (0,926 → 0,934)."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Genéricas + chapas, rasgos de E-108 frente a los de E-109.",
+          "resultado": "Reales: de 0,941 a 0,957, ECE de 0,039 a 0,025; con umbral 0,8 se revisa el 11 % de las caras y van a revisión todos los errores. Familias: de 0,926 a 0,934 (ejes 0,80, casquillos 0,95, placas 0,97, escuadras 0,95, bridas 1,00)."
+        },
+        {
+          "prueba": "Solo genéricas.",
+          "resultado": "Familias: de 0,904 a 0,916 (ejes, de 0,73 a 0,81). Reales: de 0,780 a 0,784."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Python 71/71."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Caras.cs",
+        "src/drawing_ai/ml/reconocimiento.py",
+        "experiments/ml_v9/cilindro_convexo.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

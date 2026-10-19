@@ -14,7 +14,8 @@ namespace SyntheticGen;
 ///    del eje o de la normal respecto a los ejes de la caja de la pieza ordenados por extensión, convexidad, número de
 ///    aristas, bucles y vecinas (por tipo), posición relativa en la caja y si es coaxial con el cilindro mayor; y si queda
 ///    entre dos caras planas opuestas en la dirección más corta de la pieza (E-106: pasante o ciego) y el barrido de sus
-///    aristas en arco (E-107: 90° la esquina de una cajera, 180° el extremo de un chavetero, 360° un taladro);
+///    aristas en arco (E-107: 90° la esquina de una cajera, 180° el extremo de un chavetero, 360° un taladro); y cuántas vecinas
+///    cilíndricas son convexas y cuántas cóncavas (E-109: el resalte de un eje frente al fondo de un taladro);
 ///  · etiqueta (solo en las piezas del generador): el elemento que creó la cara, según la función de Inventor que la
 ///    generó (chaflán, redondeo, taladro, chavetero, ranura, cajera o base). En un STEP no hay funciones: sin etiqueta.
 /// </summary>
@@ -173,12 +174,17 @@ public static class Caras
             }
             var vecinas = new Dictionary<string, int> { ["plano"] = 0, ["cilindro"] = 0, ["cono"] = 0, ["toro"] = 0, ["esfera"] = 0, ["libre"] = 0 };
             var vistas = new HashSet<int>();
-            int aristas = 0;
+            int aristas = 0, cilConvexos = 0, cilConcavos = 0;
             foreach (Edge e in f.Edges)
             {
                 aristas++;
                 foreach (Face o in e.Faces)
-                    if (o != f && indice.TryGetValue(o, out var io) && vistas.Add(io)) vecinas[Tipo(o.Geometry)]++;
+                    if (o != f && indice.TryGetValue(o, out var io) && vistas.Add(io))
+                    {
+                        vecinas[Tipo(o.Geometry)]++;
+                        // E-109: el resalte de un eje está entre cilindros convexos; el fondo o el escalón de un taladro, junto a uno cóncavo.
+                        if (o.Geometry is Cylinder co) { if (Convexa(o, co)) cilConvexos++; else cilConcavos++; }
+                    }
             }
             int bucles = 0;
             try { bucles = f.EdgeLoops.Count; } catch { }
@@ -226,6 +232,7 @@ public static class Caras
                 ["extension_rel"] = Math.Round(Enumerable.Range(0, 3).Max(i => cmax[i] - cmin[i]) / diag, 5),
                 ["entre_opuestas"] = entreOpuestas ? 1 : 0,
                 ["barrido_deg"] = Math.Round(barrido, 2),
+                ["vec_cil_convexo"] = cilConvexos, ["vec_cil_concavo"] = cilConcavos,
                 ["etiqueta"] = Etiqueta(f),
             };
             res.Add(d);

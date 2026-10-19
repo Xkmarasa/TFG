@@ -23,7 +23,9 @@ NUMERICOS = ["area_rel", "area_mm2", "radio_mm", "radio2_mm", "radio_rel", "dir_
              "vec_otras", "pos_larga", "pos_media", "pos_corta", "extension_rel",
              # E-106 y E-107: entre dos caras planas opuestas en la dirección más corta (pasante o ciego) y barrido de las
              # aristas en arco (90° la esquina de una cajera, 180° el extremo de un chavetero, 360° un taladro).
-             "entre_opuestas", "barrido_deg"]
+             "entre_opuestas", "barrido_deg",
+             # E-109: vecinas cilíndricas convexas y cóncavas (el resalte de un eje frente al fondo de un taladro).
+             "vec_cil_convexo", "vec_cil_concavo"]
 TIPOS = ["plano", "cilindro", "cono", "toro", "esfera", "libre"]
 CLASES = ["base", "chaflan", "redondeo", "taladro", "chavetero", "ranura", "cajera"]
 
@@ -37,7 +39,7 @@ def cargar(rutas) -> pd.DataFrame:
 
 
 def matriz(df: pd.DataFrame) -> pd.DataFrame:
-    # Los rasgos que traiga la tabla: las caras extraídas antes de E-107 no traen «entre_opuestas» ni «barrido_deg». Entrenar y
+    # Los rasgos que traiga la tabla: las caras extraídas antes de E-107 y E-109 no traen todos los rasgos. Entrenar y
     # predecir con extracciones distintas no vale (tienen columnas distintas); hay que extraer de nuevo.
     X = df[[c for c in NUMERICOS if c in df.columns]].astype(float).copy()
     for t in TIPOS:

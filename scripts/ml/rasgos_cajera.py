@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.join(RAIZ, "src"))
 import drawing_ai.ml.reconocimiento as R  # noqa: E402
 
 OUT = os.path.join(RAIZ, "experiments", "ml_v9")
-BASE = [c for c in R.NUMERICOS if c not in ("entre_opuestas", "barrido_deg")]   # los de antes de E-106
+BASE = [c for c in R.NUMERICOS if c not in ("entre_opuestas", "barrido_deg", "vec_cil_convexo", "vec_cil_concavo")]   # los de antes de E-106
 CASOS = (("ninguno", []), ("pasante o ciego", ["entre_opuestas"]), ("barrido", ["barrido_deg"]),
          ("los dos", ["entre_opuestas", "barrido_deg"]))
 
