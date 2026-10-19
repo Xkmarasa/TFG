@@ -20,7 +20,10 @@ from sklearn.model_selection import GroupKFold
 
 NUMERICOS = ["area_rel", "area_mm2", "radio_mm", "radio2_mm", "radio_rel", "dir_larga", "dir_media", "dir_corta",
              "convexidad", "coaxial", "aristas", "bucles", "vecinas", "vec_plano", "vec_cilindro", "vec_cono", "vec_toro",
-             "vec_otras", "pos_larga", "pos_media", "pos_corta", "extension_rel"]
+             "vec_otras", "pos_larga", "pos_media", "pos_corta", "extension_rel",
+             # E-106 y E-107: entre dos caras planas opuestas en la dirección más corta (pasante o ciego) y barrido de las
+             # aristas en arco (90° la esquina de una cajera, 180° el extremo de un chavetero, 360° un taladro).
+             "entre_opuestas", "barrido_deg"]
 TIPOS = ["plano", "cilindro", "cono", "toro", "esfera", "libre"]
 CLASES = ["base", "chaflan", "redondeo", "taladro", "chavetero", "ranura", "cajera"]
 
@@ -34,7 +37,9 @@ def cargar(rutas) -> pd.DataFrame:
 
 
 def matriz(df: pd.DataFrame) -> pd.DataFrame:
-    X = df[NUMERICOS].astype(float).copy()
+    # Los rasgos que traiga la tabla: las caras extraídas antes de E-107 no traen «entre_opuestas» ni «barrido_deg». Entrenar y
+    # predecir con extracciones distintas no vale (tienen columnas distintas); hay que extraer de nuevo.
+    X = df[[c for c in NUMERICOS if c in df.columns]].astype(float).copy()
     for t in TIPOS:
         X[f"tipo_{t}"] = (df["tipo"] == t).astype(float)
     return X

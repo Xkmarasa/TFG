@@ -12,7 +12,9 @@ namespace SyntheticGen;
 /// <c>--caras &lt;carpeta|pieza&gt; &lt;salida.jsonl&gt;</c>, una línea por cara.
 ///  · descriptores invariantes a la posición: tipo de superficie, área relativa, radio (absoluto y relativo), orientación
 ///    del eje o de la normal respecto a los ejes de la caja de la pieza ordenados por extensión, convexidad, número de
-///    aristas, bucles y vecinas (por tipo), posición relativa en la caja y si es coaxial con el cilindro mayor;
+///    aristas, bucles y vecinas (por tipo), posición relativa en la caja y si es coaxial con el cilindro mayor; y si queda
+///    entre dos caras planas opuestas en la dirección más corta de la pieza (E-106: pasante o ciego) y el barrido de sus
+///    aristas en arco (E-107: 90° la esquina de una cajera, 180° el extremo de un chavetero, 360° un taladro);
 ///  · etiqueta (solo en las piezas del generador): el elemento que creó la cara, según la función de Inventor que la
 ///    generó (chaflán, redondeo, taladro, chavetero, ranura, cajera o base). En un STEP no hay funciones: sin etiqueta.
 /// </summary>
@@ -71,6 +73,20 @@ public static class Caras
     {
         Plane => "plano", Cylinder => "cilindro", Cone => "cono", Torus => "toro", Sphere => "esfera", _ => "libre",
     };
+
+    /// <summary>Normal hacia fuera del sólido en el centro paramétrico de la cara (null si no se puede evaluar).</summary>
+    static double[]? NormalFuera(Face f)
+    {
+        try
+        {
+            var pr = f.Evaluator.ParamRangeRect;
+            double[] prm = { (pr.MinPoint.X + pr.MaxPoint.X) / 2, (pr.MinPoint.Y + pr.MaxPoint.Y) / 2 };
+            double[] nr = new double[3];
+            f.Evaluator.GetNormal(ref prm, ref nr);
+            return nr;
+        }
+        catch { return null; }
+    }
 
     public static List<Dictionary<string, object?>> Describir(PartDocument part)
     {
@@ -146,6 +162,25 @@ public static class Caras
             }
             int bucles = 0;
             try { bucles = f.EdgeLoops.Count; } catch { }
+            // ¿Queda entre dos caras planas vecinas con las normales hacia fuera opuestas en la dirección más corta de la pieza
+            // (E-106)? Es lo que separa un elemento pasante (taladro, coliso de una chapa) de uno ciego (cajera, taladro ciego),
+            // cuyo fondo mira hacia el mismo lado que la cara por la que se entra.
+            var normalesVecinas = new List<double[]>();
+            foreach (Edge e in f.Edges)
+                foreach (Face o in e.Faces)
+                    if (o != f && o.Geometry is Plane && NormalFuera(o) is { } nv) normalesVecinas.Add(nv);
+            // Barrido mayor de las aristas en arco de la cara, en grados (E-107): una circunferencia completa son 360°.
+            double barrido = 0;
+            foreach (Edge e in f.Edges)
+                try
+                {
+                    var ge = e.Geometry;
+                    if (ge is Arc3d arco) barrido = Math.Max(barrido, arco.SweepAngle * 180 / Math.PI);
+                    else if (ge is Circle) barrido = 360;
+                }
+                catch { }
+            var corta = orden[2];
+            var entreOpuestas = normalesVecinas.Any(a => Math.Abs(a[corta]) > 0.99 && normalesVecinas.Any(b => Math.Abs(b[corta]) > 0.99 && a[corta] * b[corta] < 0));
             var d = new Dictionary<string, object?>
             {
                 ["cara"] = indice[f],
@@ -169,6 +204,8 @@ public static class Caras
                 ["pos_media"] = ext[orden[1]] > 0 ? Math.Round((centro[orden[1]] - min[orden[1]]) / ext[orden[1]], 4) : 0.5,
                 ["pos_corta"] = ext[orden[2]] > 0 ? Math.Round((centro[orden[2]] - min[orden[2]]) / ext[orden[2]], 4) : 0.5,
                 ["extension_rel"] = Math.Round(Enumerable.Range(0, 3).Max(i => cmax[i] - cmin[i]) / diag, 5),
+                ["entre_opuestas"] = entreOpuestas ? 1 : 0,
+                ["barrido_deg"] = Math.Round(barrido, 2),
                 ["etiqueta"] = Etiqueta(f),
             };
             res.Add(d);

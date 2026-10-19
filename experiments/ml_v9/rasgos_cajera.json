@@ -1,0 +1,138 @@
+[
+ {
+  "caso": "genéricas; rasgos nuevos: ninguno",
+  "exactitud_reales": 0.78,
+  "f1_reales": 0.928,
+  "ece_reales": 0.0929,
+  "revisadas_08": 0.4,
+  "errores_cazados_08": 1.0,
+  "cajera_placas": 0.886,
+  "familias": {
+   "bridas": 0.943,
+   "casquillos": 0.929,
+   "ejes": 0.778,
+   "escuadras": 0.687,
+   "placas": 0.969,
+   "media": 0.861
+  }
+ },
+ {
+  "caso": "genéricas; rasgos nuevos: pasante o ciego",
+  "exactitud_reales": 0.8,
+  "f1_reales": 0.94,
+  "ece_reales": 0.0597,
+  "revisadas_08": 0.388,
+  "errores_cazados_08": 0.961,
+  "cajera_placas": 0.822,
+  "familias": {
+   "bridas": 0.942,
+   "casquillos": 0.869,
+   "ejes": 0.77,
+   "escuadras": 0.686,
+   "placas": 0.954,
+   "media": 0.844
+  }
+ },
+ {
+  "caso": "genéricas; rasgos nuevos: barrido",
+  "exactitud_reales": 0.796,
+  "f1_reales": 0.936,
+  "ece_reales": 0.0925,
+  "revisadas_08": 0.369,
+  "errores_cazados_08": 0.885,
+  "cajera_placas": 0.882,
+  "familias": {
+   "bridas": 0.943,
+   "casquillos": 0.912,
+   "ejes": 0.763,
+   "escuadras": 0.927,
+   "placas": 0.967,
+   "media": 0.902
+  }
+ },
+ {
+  "caso": "genéricas; rasgos nuevos: los dos",
+  "exactitud_reales": 0.78,
+  "f1_reales": 0.931,
+  "ece_reales": 0.08,
+  "revisadas_08": 0.341,
+  "errores_cazados_08": 0.839,
+  "cajera_placas": 0.86,
+  "familias": {
+   "bridas": 0.943,
+   "casquillos": 0.927,
+   "ejes": 0.747,
+   "escuadras": 0.819,
+   "placas": 0.958,
+   "media": 0.879
+  }
+ },
+ {
+  "caso": "genéricas + chapas; rasgos nuevos: ninguno",
+  "exactitud_reales": 0.949,
+  "f1_reales": 0.973,
+  "ece_reales": 0.0298,
+  "revisadas_08": 0.125,
+  "errores_cazados_08": 1.0,
+  "cajera_placas": 0.543,
+  "familias": {
+   "bridas": 0.941,
+   "casquillos": 0.83,
+   "ejes": 0.756,
+   "escuadras": 0.688,
+   "placas": 0.88,
+   "media": 0.819
+  }
+ },
+ {
+  "caso": "genéricas + chapas; rasgos nuevos: pasante o ciego",
+  "exactitud_reales": 0.945,
+  "f1_reales": 0.972,
+  "ece_reales": 0.0412,
+  "revisadas_08": 0.125,
+  "errores_cazados_08": 1.0,
+  "cajera_placas": 0.518,
+  "familias": {
+   "bridas": 0.941,
+   "casquillos": 0.824,
+   "ejes": 0.761,
+   "escuadras": 0.686,
+   "placas": 0.878,
+   "media": 0.818
+  }
+ },
+ {
+  "caso": "genéricas + chapas; rasgos nuevos: barrido",
+  "exactitud_reales": 0.933,
+  "f1_reales": 0.972,
+  "ece_reales": 0.052,
+  "revisadas_08": 0.125,
+  "errores_cazados_08": 1.0,
+  "cajera_placas": 0.763,
+  "familias": {
+   "bridas": 0.941,
+   "casquillos": 0.798,
+   "ejes": 0.754,
+   "escuadras": 0.895,
+   "placas": 0.922,
+   "media": 0.862
+  }
+ },
+ {
+  "caso": "genéricas + chapas; rasgos nuevos: los dos",
+  "exactitud_reales": 0.937,
+  "f1_reales": 0.97,
+  "ece_reales": 0.0428,
+  "revisadas_08": 0.129,
+  "errores_cazados_08": 1.0,
+  "cajera_placas": 0.87,
+  "familias": {
+   "bridas": 0.941,
+   "casquillos": 0.793,
+   "ejes": 0.752,
+   "escuadras": 0.911,
+   "placas": 0.961,
+   "media": 0.872
+  }
+ }
+]

@@ -6103,6 +6103,88 @@
         "cad/tools/SyntheticGen/EstiloPlano.cs"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-106",
+      "fecha": "2026-10-19",
+      "titulo": "Rasgo «pasante o ciego» para el reconocimiento de elementos (resultado negativo)",
+      "fase": "Reconocimiento de elementos",
+      "contexto": "E-104 vio que, con las chapas en el entrenamiento, las caras de las cajeras de las placas se predicen como «chavetero», y apuntó a un rasgo que distinga un elemento pasante de uno ciego.",
+      "pasos": [
+        "Caras.cs: rasgo «entre_opuestas», que vale 1 si la cara tiene dos caras planas vecinas con las normales hacia fuera opuestas en la dirección más corta de la pieza.",
+        "Prueba en una chapa y en una placa: los colisos y los taladros pasantes dan 1; las paredes, el suelo y los radios de la cajera, 0.",
+        "Extracción de nuevo de todas las caras (output/caras_e106). Las reales pasan de 174 a 227 caras de Precious Plastic, porque se suman las bridas de E-102.",
+        "scripts/ml/rasgos_cajera.py: el mismo entrenamiento con el rasgo y sin él."
+      ],
+      "decisiones": [
+        {
+          "decision": "No adoptarlo solo.",
+          "justificacion": "No cambia la cajera de las placas (0,52 frente a 0,54) ni la media de las familias (0,82). En las piezas genéricas los chaveteros también son ciegos, como las cajeras, así que no los separa."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Genéricas + chapas, sin el rasgo y con él.",
+          "resultado": "Reales: 0,949 y 0,945. Media de las familias: 0,82 y 0,82. Cajera en placas: 0,54 y 0,52."
+        },
+        {
+          "prueba": "Diagnóstico de las 68 caras de cajera mal clasificadas.",
+          "resultado": "Todas ciegas; 52 son cilindros: los radios de las esquinas de la cajera, parecidos a los extremos redondos de un chavetero o de un coliso."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Caras.cs",
+        "scripts/ml/rasgos_cajera.py",
+        "experiments/ml_v9/rasgos_cajera.md"
+      ],
+      "imagenes": []
+    },
+    {
+      "id": "E-107",
+      "fecha": "2026-10-19",
+      "titulo": "Barrido de las aristas en arco como rasgo de cara (V9)",
+      "fase": "Reconocimiento de elementos",
+      "contexto": "Las caras de cajera confundidas con el chavetero son sobre todo los radios de sus esquinas (E-106). Una esquina de cajera barre 90°, el extremo de un chavetero o de un coliso 180° y un taladro 360°.",
+      "pasos": [
+        "Caras.cs: rasgo «barrido_deg», el barrido mayor de las aristas en arco de la cara (una circunferencia, 360°).",
+        "Prueba en una chapa y en una placa: 90° en los radios de la cajera y en los redondeos, 180° en los extremos de los colisos y 360° en los taladros.",
+        "Extracción de nuevo de todas las caras (output/caras_e107), que pasan a ser las de referencia en output/caras; las de antes quedan en output/caras_v1.",
+        "Comparación con ninguno de los dos rasgos nuevos, con cada uno y con los dos (scripts/ml/rasgos_cajera.py).",
+        "Los dos rasgos entran en el modelo por defecto (drawing_ai.ml.reconocimiento.NUMERICOS)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Adoptar los dos rasgos.",
+          "justificacion": "Con chapas, las familias sintéticas suben de 0,82 a 0,87 y la cajera de las placas de 0,54 a 0,87. Las reales bajan de 0,949 a 0,937, unas 3 caras de 255, y con umbral 0,8 siguen yendo a revisión todos los errores."
+        },
+        {
+          "decision": "Las extracciones de caras de antes no se mezclan con las nuevas.",
+          "justificacion": "Tienen columnas distintas. Para repetir un experimento antiguo con el modelo nuevo hay que extraer de nuevo sus caras."
+        }
+      ],
+      "problemas": [],
+      "pruebas": [
+        {
+          "prueba": "Solo genéricas, sin rasgos nuevos y con el barrido.",
+          "resultado": "Familias: de 0,86 a 0,90 (escuadras, de 0,69 a 0,93). Reales: de 0,780 a 0,796."
+        },
+        {
+          "prueba": "Genéricas + chapas, sin rasgos nuevos y con los dos.",
+          "resultado": "Familias: de 0,82 a 0,87 (cajera en placas, de 0,54 a 0,87; placas, de 0,88 a 0,96; escuadras, de 0,69 a 0,91; casquillos, de 0,83 a 0,79). Reales: de 0,949 a 0,937, ECE de 0,030 a 0,043; con umbral 0,8 se revisa el 13 % de las caras y van a revisión todos los errores."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Python 71/71."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/Caras.cs",
+        "src/drawing_ai/ml/reconocimiento.py",
+        "scripts/ml/rasgos_cajera.py",
+        "experiments/ml_v9/rasgos_cajera.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [

@@ -509,7 +509,17 @@ En los tres casos, con umbral 0,8 todos los errores van a revisión. El precio e
 - **La cantidad no importa.** Con el 25 % de las chapas se gana ya todo en las piezas reales (0,94) y se pierde lo mismo en las familias; pesarlas menos solo cambia una cosa por otra.
 - **La pérdida tiene dos causas.** En las placas, la etiqueta: los colisos de las chapas son de la clase «chavetero», y las caras de las cajeras se confunden con ellos (65 errores frente a 11). Con los colisos como clase propia, las placas vuelven a 0,96, pero las piezas reales bajan de 0,94 a 0,92. En los casquillos, los taladros de las chapas finas, que no se arreglan con la etiqueta.
 
-No se cambió nada: harían falta rasgos que distingan un elemento pasante de uno ciego. Para el producto importan las piezas reales. Las piezas que se pueden medir así son las sencillas; las complejas, que son las que más necesitan el clasificador, siguen sin verdad. [PENDIENTE: etiquetar a mano algunas piezas complejas.]
+No se cambió nada: harían falta rasgos que distingan un elemento pasante de uno ciego.
+
+**Dos rasgos nuevos (E-106, E-107).** Se extrajeron de nuevo todas las caras con dos rasgos (`experiments/ml_v9/rasgos_cajera.md`):
+- **Pasante o ciego (E-106).** Si la cara queda entre dos caras planas opuestas en la dirección más corta de la pieza. Solo, no cambia nada: los chaveteros de las piezas genéricas también son ciegos, como las cajeras.
+- **Barrido de las aristas en arco (E-107).** De las caras de cajera confundidas, la mayoría eran los radios de las esquinas, parecidos a los extremos redondos de un chavetero. El barrido separa los 90° de una esquina de los 180° de un extremo.
+
+Con genéricas, chapas y los dos rasgos:
+- la media en las familias dejadas fuera sube de 0,82 a 0,87. La cajera de las placas pasa de 0,54 a 0,87, las placas de 0,88 a 0,96 y las escuadras de 0,69 a 0,91, porque su radio interior se reconoce ya;
+- en las piezas reales, ahora 255 caras de 26 piezas con las bridas de E-102, la exactitud pasa de 0,949 a 0,937, unas 3 caras. Con umbral 0,8 siguen yendo a revisión todos los errores.
+
+Se adoptaron los dos rasgos. Para el producto importan las piezas reales. Las piezas que se pueden medir así son las sencillas; las complejas, que son las que más necesitan el clasificador, siguen sin verdad. [PENDIENTE: etiquetar a mano algunas piezas complejas.]
 
 **Interpretación.** Con datos sintéticos los modelos **reaprenden las reglas del generador**. El árbol del Modelo 1 reencuentra por sí solo «se acota desde el canto de origen», con su excepción en la cajera. El circuito de datos, entrenamiento y evaluación queda **verificado**, pero estas cifras no miden calidad profesional. El lado de colocación es la decisión más difícil, porque depende de la composición de la hoja, que no está entre los rasgos. Es precisamente una decisión de estilo (nivel C), que solo podrán enseñar los planos de referencia.
 
