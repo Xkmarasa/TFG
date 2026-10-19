@@ -1,6 +1,6 @@
 # Dudas para consultar con el tutor
 
-TFG «IA para la automatización inteligente de planos de fabricación» · Grado en Ingeniería Informática (UPV) · Preparado el 2026-10-06 · actualizado el 2026-10-14 (E-085)
+TFG «IA para la automatización inteligente de planos de fabricación» · Grado en Ingeniería Informática (UPV) · Preparado el 2026-10-06 · actualizado el 2026-10-19 (E-110)
 
 Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada duda lleva el contexto, una propuesta del autor y lo que depende de la respuesta. Las marcadas como **prioridad alta** bloquean trabajo; las demás pueden esperar.
 
@@ -17,9 +17,9 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
   - el prototipo usa **solo código propio** (colocación y control de calidad reescritos, con mejores resultados que el código reutilizado);
   - **lee piezas ajenas** de las cinco familias (IPT o STEP) y hace su plano;
   - **aprende el estilo** de una empresa a partir de unos 10 planos, como un perfil legible con la confianza de cada parámetro (aprendizaje automático, duda 11);
-  - **reconoce los elementos** de piezas que no ha visto, con un modelo entrenado solo con datos sintéticos propios;
-  - un **revisor de planos existentes** detecta el 97 % de 8 tipos de defectos inyectados en planos propios, sin falsas alarmas (duda 19);
-  - complemento de Inventor con cuatro botones y paquete instalable.
+  - **reconoce los elementos** de piezas que no ha visto, con un modelo entrenado solo con datos sintéticos propios (exactitud 0,96 en piezas reales sencillas y 0,93 en familias que no ha visto);
+  - un **revisor de planos existentes** detecta los 377 defectos de 8 tipos inyectados en planos propios, sin falsas alarmas (duda 19);
+  - complemento de Inventor con cuatro botones, instalador y licencia de prueba.
 - **Lo que falta:** toda la evidencia es técnica. El autor ha escrito a profesores y profesionales para evaluar planos reales (dudas 1 y 2).
 - **Documentación:** memoria en borrador (`docs/memoria/Memoria_TFG.docx`), bitácora y estado (`docs/ESTADO_Y_TRABAJO_PENDIENTE.md`).
 
@@ -46,6 +46,7 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
 | 17 | Calendario y búsqueda bibliográfica | Alta |
 | 18 | Enfoque aplicado del TFG: estilo de empresa, tiempo ahorrado y piloto con una empresa | Alta |
 | 19 | El revisor de planos dentro del TFG | Media |
+| 20 | Lado de una serie cuando hay una vista vecina; vistas de detalle | Baja |
 
 ## Referencias humanas y validación
 
@@ -253,6 +254,18 @@ En ambos casos, cada decisión llevaría una confianza calibrada.
 - ¿Es válida como evaluación la inyección de defectos conocidos en planos propios, o hace falta además una revisión con planos de personas?
 
 **Depende de la respuesta:** los capítulos 5, 6 y 8.
+
+### 20. Lado de una serie cuando hay una vista vecina; vistas de detalle (prioridad baja)
+
+**Contexto.**
+- **Generador:** las horizontales van abajo y las verticales a la derecha, salvo que en ese lado haya una vista vecina. En sus composiciones el corte o la vista lateral suelen ir debajo de la principal (en los ejes, el corte A-A), así que muchas series pasan arriba. Desde E-098 el perfil de estilo elige el lado en todas las familias, pero las series con una vista vecina al otro lado se quedan donde están: los Ø del corte de la brida o la serie del casquillo con engrase.
+- **Muestras de Autodesk** (11 planos de pieza, E-043): ponen el texto sobre todo abajo y a la derecha, y usan 7 vistas de detalle. El generador no hace vistas de detalle.
+
+**Preguntas.**
+- Con una vista vecina en el lado preferente, ¿se separan las vistas para mantener el lado o se pasa la serie al otro lado?
+- ¿Se esperan vistas de detalle en los planos de la asignatura, por ejemplo para ranuras o chaveteros pequeños?
+
+**Depende de la respuesta:** la composición de la hoja, el perfil de estilo (V3) y el capítulo 8.
 
 ## Lo que el autor hará después de la reunión
 

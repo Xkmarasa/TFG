@@ -1,8 +1,8 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-14 · **Generador:** SyntheticGen 1.1 (colocación y control propios) · **Bitácora:** hasta E-085 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-19 · **Generador:** SyntheticGen 1.1 (colocación y control propios) · **Bitácora:** hasta E-110 · **Punto de reanudación:** §6
 
-Foto del estado actual: qué hay, con cifras; qué falta, repartido entre el **autor** (lo que solo él puede hacer) y el **desarrollo**; y cómo continuar. El historial de cada paso, con sus decisiones, problemas y pruebas, está en la bitácora (`docs/memoria/Bitacora_TFG.docx`). Para un resumen autocontenido: `docs/DOSIER_ANALISIS_EXTERNO.md`.
+Foto del estado actual: qué hay, con cifras; qué falta, repartido entre el **autor** (lo que solo él puede hacer) y el **desarrollo**; y cómo continuar. El historial de cada paso, con sus decisiones, problemas y pruebas, está en la bitácora (`docs/memoria/Bitacora_TFG.docx`). Para un resumen autocontenido: `docs/DOSIER_ANALISIS_EXTERNO.md`. Informe por apartados, con dónde está cada uno, lo conseguido y lo pendiente, a 2026-10-19: `docs/INFORME_ESTADO_2026-10-19.md` (y `.docx`).
 
 **Orientación (desde el 2026-10-07):** la prioridad es la venta; el TFG tiene que seguir siendo defendible (`CLAUDE.md`, `docs/PLAN_COMERCIAL.md`). El primer producto candidato es el **revisor de planos** (V8).
 
@@ -17,30 +17,36 @@ Foto del estado actual: qué hay, con cifras; qué falta, repartido entre el **a
 - **Dataset sintético:** 240 piezas de cinco familias (50 ejes, 50 bridas, 20 casquillos, 80 placas, 40 escuadras) más 40 placas generales; 3.145 cotas, todas comprobadas contra el modelo; completitud 3D→plano sin huecos (2.909 intenciones). `dataset/synthetic/`.
 - **Arquitectura por capas** (intención → vistas → asignación → colocación → creación → colocación global → control), con cada decisión clasificada como restricción, heurística o estilo (`docs/criterios_acotacion_sinteticos.md`, `docs/DRAWING_INTENT.md`).
 - **A/B v0.9 → v1.0:** 91,7 → 99,5 de media con el mismo analizador (163 mejor, 77 igual, 0 peor).
-- **Producto con código propio** (E-067 a E-072): colocación propia 97,2 → 99,3 frente a la reutilizada (280 planos, 0 peor); control propio (`Control.cs`) equivalente al QA reutilizado; geometría de la hoja propia (`Planos.Geometria`). El producto se compila sin código de 3DDescomposer. Tras ver las circunferencias como obstáculo, control medio 98,9; con la segunda pasada de la reparación (E-086), 99,0 (2 bridas mejor, 0 peor), moviendo los símbolos de rugosidad atravesados (E-090), 99,3 (5 ejes mejor, 0 peor; errores 21 → 12), y también los que llevan directriz (E-091), 99,5 (3 bridas mejor, 0 peor; 7 errores en 280 planos).
+- **Producto con código propio** (E-067 a E-072): colocación propia 97,2 → 99,3 frente a la reutilizada (280 planos, 0 peor); control propio (`Control.cs`) equivalente al QA reutilizado; geometría de la hoja propia (`Planos.Geometria`). El producto se compila sin código de 3DDescomposer.
+- **Colocación y control desde entonces** (280 planos, siempre 0 peor):
+  - tras ver las circunferencias como obstáculo, control medio 98,9; con la segunda pasada de la reparación (E-086), 99,0; moviendo los símbolos de rugosidad atravesados (E-090), 99,3, y también los que llevan directriz (E-091), 99,5, con 7 errores;
+  - el control ve más desde E-092 a E-094: las etiquetas de corte medidas en los PDF, la caja medida de los símbolos, las etiquetas de vista y las prolongaciones de las líneas que dibuja Inventor. Con ese control, más estricto, la referencia daba 24 errores; al generar con E-094 quedan **12 en 280 planos, con 99,3 de media**;
+  - E-101: en 29 de las 50 bridas la serie de espesores caía dentro del corte, sin que el control lo viera; ahora va sobre su borde real.
 - **Informe de justificación** por plano (E-045): cada cota con su regla, su norma y su nivel; catálogo de 38 reglas.
 
 ### 1.2 Estilo de empresa (V3, V6, V11)
 
 - **Perfil de estilo** como configuración (E-046, E-047, E-077, E-098): filas, lados (desde E-098 también en bridas, casquillos y escuadras), texto de Ø, tolerancia y rugosidad generales, plantilla, isométrica y campos obligatorios del cajetín.
 - **Aprendido de los planos** (E-050): con ~10 planos de una familia se recupera exactamente un perfil conocido. La confianza vale (E-065): alta 99,9 % de aciertos, media 96,2 %, baja 75 %.
+- **Desde E-105** el extractor lee también las cotas de las vistas en corte y deja fuera las series encajadas entre dos vistas. Con el perfil de la empresa de ejemplo, el lado de las series se aprende bien en el 100 % de las pruebas con 20 planos, frente al 33 % de antes. En 37 planos humanos de Autodesk (investigación), el perfil aprendido apenas cambia.
 
 ### 1.3 Piezas de clientes (V4)
 
-- **Lectores** de las cinco familias desde IPT o STEP y **detección de la familia** (E-051 a E-062): exactos en las sintéticas; 23 de 119 piezas reales de Precious Plastic reconocidas por completo (20 hasta el chaflán de la boca del agujero de las bridas, E-102) (las demás, «incompletas» con lo no reconocido explicado).
+- **Lectores** de las cinco familias desde IPT o STEP y **detección de la familia** (E-051 a E-062): exactos en las sintéticas; 23 de 119 piezas reales de Precious Plastic reconocidas por completo (20 hasta el chaflán de la boca del agujero de las bridas, E-102) (las demás, «incompletas» con lo no reconocido explicado). El rebaje de centrado del agujero de las bridas se lee, pero queda como parche sin validar (E-103, `experiments/pendiente/`).
 - **Placa general** con taladros por coordenadas y **tabla de taladros** (E-060, E-061).
 - **Plantilla para dar de alta una familia** (E-076): procedimiento y esqueleto que compila.
 
 ### 1.4 Revisor de planos (V8)
 
 - Legibilidad, cotas que faltan y que sobran (cada cota unida al cilindro del modelo que mide), escala, cajetín y desviaciones del estilo, con un esquema de la hoja donde se marca cada problema (E-072 a E-078).
-- **Evaluación con defectos inyectados** en 60 planos propios: **344 de 353 (97 %)** de 8 tipos, **0 falsas alarmas** en los planos limpios (`experiments/revision/evaluacion_v8_e078.md`). Desde E-105, con la «primera fila» inyectada en una serie de estilo y las cotas de los cortes leídas: **377 de 377**, 0 falsas alarmas (`experiments/revision/evaluacion_v8_e105.md`). Es validación técnica.
+- **Evaluación con defectos inyectados** en 60 planos propios: **377 de 377** de 8 tipos, **0 falsas alarmas** en los planos limpios (E-105, `experiments/revision/evaluacion_v8_e105.md`). La cifra anterior, 344 de 353 (97 %, E-078), se midió con otra inyección de la «primera fila» y no se compara con esta. Es validación técnica: no mide los errores de un delineante.
 - **Planos de otras empresas** (E-080 a E-082): lee tablas de taladros de Inventor, cotas por coordenadas y planos en pulgadas; las tablas son obstáculo; comprueba la legibilidad de las cotas por coordenadas.
 - **Revisión de carpetas** con índice y resumen (E-079, E-084); **hoja de validación** para medirlo con planos reales (E-085).
 
 ### 1.5 Reconocimiento de elementos (V9, V11)
 
-- Entrenado solo con piezas propias (sintéticas, genéricas, chapas). En familias no vistas, F1 medio 0,86 (E-055). En piezas reales sencillas, exactitud 0,94–0,955; con umbral de confianza 0,8, todos los errores van a revisión revisando el 10–14 % de las caras (E-063, E-064).
+- Entrenado solo con piezas propias (sintéticas, genéricas, chapas). En familias no vistas, F1 medio 0,86 (E-055). En piezas reales sencillas, exactitud 0,94–0,955 (E-063, E-064).
+- Con los rasgos de cara de E-107 a E-109 (barrido de los arcos, el cilindro exterior como referencia de «coaxial» y la convexidad de las vecinas cilíndricas): **0,957 en piezas reales** (255 caras de 26 piezas, ECE 0,025; con umbral 0,8 se revisa el 11 % de las caras y entre ellas están todos los errores) y **0,93 de media en las familias no vistas**. Las chapas ya no obligan a elegir entre las dos cosas. Lo más flojo: el eje (0,80), sobre todo sus ranuras. E-106 (pasante o ciego, solo) fue un resultado negativo. `experiments/ml_v9/`.
 - Los primeros modelos sobre el dataset sintético (E-029) reaprenden las reglas del generador: verifican el circuito, no miden calidad profesional.
 
 ### 1.6 Referencias externas (solo investigación, E-032 a E-043)
@@ -51,7 +57,8 @@ Leister, Precious Plastic, NIST y muestras de Autodesk (`dataset/externo/`, fuer
 
 - **Complemento de Inventor** con cuatro botones: «Generar plano», «Revisar plano», «Revisar carpeta» y «Aprender estilo» (E-057, E-066, E-079).
 - **Paquete del producto** (`cad/tools/Construir-Producto.ps1` → `dist/producto`), trasladable, con instalador (`-Simular`), guía de uso para el cliente (E-071, E-083) Python incluido (`python\runtime`, E-087) e instalador de un solo archivo (`dist/PlanosTFG-Instalador.exe`, E-095): el cliente no instala nada más que el complemento. Sin ningún archivo de Autodesk (E-088). El paquete instalado está al día (2026-10-14) y sus cuatro botones funcionan en modo silencioso con el Python incluido. **Instalado por el autor** (comprobado el 2026-10-14: el manifiesto apunta a `dist\producto` y la configuración tiene Python).
-- **Presentación comercial** (versión 16, en inglés, solo con datos propios) y condiciones para vender el complemento (`docs/PLAN_COMERCIAL.md`, tareas P1 a P8).
+- **Licencia y prueba** (E-096): licencia firmada por el autor (ECDSA, sin servidor; comprobada con las pruebas automáticas) y prueba de 30 días (comprobada dentro de Inventor). **Varias versiones e idiomas de Inventor** (E-097): el instalador lo pone en cada versión desde la 2027 y la plantilla sale de la instalación si falta la fija (probado solo con la 2027 en inglés de este equipo y con carpetas simuladas de la 2026 y la 2028). **Protección del código** evaluada (E-099, `docs/producto/PROTECCION_CODIGO.md`).
+- **Presentación comercial** (versión 16, en inglés, solo con datos propios; sus cifras son de antes de E-093) y condiciones para vender el complemento (`docs/PLAN_COMERCIAL.md`, tareas P1 a P8).
 
 ### 1.8 Pruebas
 
@@ -63,7 +70,7 @@ C# 43 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 71 (`.
 
 | # | Tarea | Por qué | Cómo |
 |---|---|---|---|
-| A1 | **Reunión con el tutor** | Desbloquea alcance, calendario, referencias GOLD y las decisiones de acotación abiertas (V5, modo chapa, revisor en el TFG) | Llevar `docs/DUDAS_TUTOR.docx` (19 dudas por prioridad) y anotar las respuestas |
+| A1 | **Reunión con el tutor** | Desbloquea alcance, calendario, referencias GOLD y las decisiones de acotación abiertas (V5, modo chapa, revisor en el TFG) | Llevar `docs/DUDAS_TUTOR.docx` (20 dudas por prioridad) y anotar las respuestas |
 | A7 | **Evaluación por un profesional: 10 planos reales** (en marcha: escritos el 2026-10-14) y evaluación ciega con 2–3 evaluadores | Es la evidencia que falta para el TFG (nivel C) y para la venta | `docs/CONTACTO_EVALUADORES.md`: mensaje, qué llevar (hoja de validación E-085, protocolo de tiempos) y qué medir. Kit ciego: `output/evaluacion_ciega_v09_v10` |
 | A2 | **Pedir ejercicios de Expresión Gráfica u Oficina Técnica** (20–50, con IPT + IDW corregidos) | Referencias GOLD | Con autorización escrita. Preguntar: «¿Cumple las convenciones que enseñáis como correctas?» |
 | A10 | **Entrevistar a 10 oficinas técnicas o talleres** | Comprobar la demanda antes de invertir más | Preguntas en `docs/PLAN_COMERCIAL.md`, fase 0 |
@@ -85,10 +92,10 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 3. Desarrollo pendiente (por orden)
 
-1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); formato de la tienda para el instalador (P4: el instalador de un solo archivo con Python incluido ya está hecho, E-087 y E-095); términos de la licencia de uso (P5: el mecanismo de licencia y prueba ya está hecho, E-096); protección del código (P8: evaluada en E-099; falta la decisión del autor, A16); varias versiones de Inventor (P6: el instalador y la plantilla ya no dependen de la versión ni del idioma, E-097; falta probarlo con otra versión o idioma).
-2. **V3:** hecho el lado de las series en bridas, casquillos y escuadras desde el perfil (E-098). Queda:
-   - hecho en E-105 que el extractor de estilo lea las cotas de las vistas en corte (E-100), sin las series encajadas entre dos vistas: 0 falsas desviaciones y todos los defectos de estilo inyectados detectados. Queda la primera fila «corta» en series de dos filas, que rebaja la confianza de la primera fila aprendida;
-   - el lado de las series con una vista vecina o anotaciones al otro lado.
+1. **Preparar la venta** (`docs/PLAN_COMERCIAL.md`, P3 a P8; P2 hecho en E-088: el paquete ya no lleva archivos de Autodesk): nombre comercial cuando el autor lo elija (P3); formato de la tienda para el instalador (P4: el instalador de un solo archivo con Python incluido ya está hecho, E-087 y E-095); términos de la licencia de uso (P5: el mecanismo de licencia y prueba ya está hecho, E-096); protección del código (P8: evaluada en E-099; falta la decisión del autor, A16); varias versiones de Inventor (P6: el instalador y la plantilla ya no dependen de la versión ni del idioma, E-097; falta probarlo con otra versión o idioma). Actualizar la presentación comercial con las cifras de E-093 a E-109 que salen de datos propios (las de piezas reales de terceros no pueden ir).
+2. **V3:** hechos el lado de las series en bridas, casquillos y escuadras desde el perfil (E-098) y las evidencias de estilo de las vistas en corte sin las series encajadas entre dos vistas (E-100 y E-105). Queda:
+   - la primera fila «corta» del generador en series de dos filas, que rebaja la confianza de la primera fila aprendida;
+   - el lado de las series con una vista vecina o anotaciones al otro lado (duda 20 del tutor).
 3. **Colocación y control** (`experiments/pendiente/LEEME.md`):
    - **E-091**, símbolos con directriz atravesados: adoptado el 2026-10-15 (3 bridas mejor, 0 peor; control 99,5).
    - **E-092**, zonas de las etiquetas de corte medidas en los PDF: adoptado el 2026-10-15. El control ve 9 de los 16 planos con algo sobre una etiqueta real, sin falsas alarmas (antes, 0 y 3), y al generar desaparecen los textos sobre etiquetas.
@@ -101,7 +108,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
      - en el control: la interrupción de la línea de cota que hace Inventor alrededor de un texto (falsa alarma en EJE-S-0048); la directriz de un Ø sobre un símbolo (PLG-S-0021, no la ve); y una cota dentro de la pieza en un hueco blanco, que tampoco ve (E-101 lo arregló en las bridas, pero no hay regla general);
      - EJE-S-0047, el Ø sobre la vista de EJE-S-0031, las notas atravesadas (PLG-S-0011) y los cruces que quedan en algunos ejes.
 4. **V5 y modo chapa** (tras las dudas 4, 5 y 19 del tutor): Ø de conos, entrecaras, chaveteros interiores, patrón cuadrado, rosca por designación; placas simétricas desde el eje de simetría.
-5. **V4:** contorno con pestañas de las placas de chapa; agujeros escalonados en bridas y casquillos (p. ej., el rebaje de centrado Ø80 × 2 de la brida del husillo de Precious Plastic; el chaflán de la boca del agujero de las bridas ya está, E-102); agujeros interiores y entrecaras en ejes; roscas de un STEP. Medir el tiempo de alta con la familia de un piloto.
+5. **V4:** contorno con pestañas de las placas de chapa; agujeros escalonados en bridas y casquillos (p. ej., el rebaje de centrado Ø80 × 2 de la brida del husillo de Precious Plastic, que lee el parche de E-103 y queda sin validar porque no hay ninguna pieza con rebaje que encaje en la familia; el chaflán de la boca del agujero de las bridas ya está, E-102); agujeros interiores y entrecaras en ejes; roscas de un STEP. Medir el tiempo de alta con la familia de un piloto.
 6. **V9:** equilibrar las formas de partida de las piezas genéricas. E-104: la cantidad de chapas no importa. E-107 y E-108: con el barrido de las aristas en arco, el rasgo de pasante o ciego y el cilindro exterior como referencia de «coaxial», el entrenamiento con chapas da 0,94 en las piezas reales y 0,93 en las familias (antes, 0,94 y 0,82). E-109, con las vecinas cilíndricas convexas y cóncavas: 0,957 y 0,934. Queda el eje (0,80), sobre todo sus ranuras; casos que fallan (ranuras estrechas, radios interiores a lo largo de una arista). El etiquetado a mano de piezas complejas necesita al autor o a un evaluador.
 7. **Con los planos de los evaluadores:** medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6). Si traen `.dwg` de Inventor: admitirlos en el revisor y en «Aprender estilo», probándolo antes con Inventor visible y un DWG real (E-089: crear o guardar DWG desde la API en modo silencioso colgó Inventor).
 
@@ -156,13 +163,14 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 
 ## 6. Punto de reanudación
 
-**Última sesión:** 2026-10-18 (trabajo desatendido).
-- Adoptados: **E-093** (caja medida de los símbolos y etiquetas de vista), **E-094** (prolongación de las líneas en el `Medidor` y símbolo apartado), **E-097** (varias versiones e idiomas de Inventor, P6), **E-098** (V3, lado del perfil en todas las familias) y **E-101** (espesores de la brida sobre el borde real del corte).
-- Hechos: **E-096** (licencia firmada y prueba de 30 días, P5) y **E-099** (evaluación de la protección del código, P8).
-- Probado y no adoptado: **E-100** (evidencias de estilo de las vistas en corte).
+**Últimas sesiones:** 2026-10-18 y 19 (trabajo desatendido, E-093 a E-109) y revisión de la documentación del 2026-10-19 (E-110).
+- Adoptados: **E-093** (caja medida de los símbolos y etiquetas de vista), **E-094** (prolongación de las líneas en el `Medidor` y símbolo apartado), **E-097** (varias versiones e idiomas de Inventor, P6), **E-098** (V3, lado del perfil en todas las familias), **E-101** (espesores de la brida sobre el borde real del corte), **E-102** (chaflán de la boca del agujero de las bridas leídas), **E-105** (con E-100: evidencias de estilo de los cortes, sin las series encajadas) y **E-107 a E-109** (rasgos de cara de V9).
+- Hechos: **E-095** (instalador de un solo archivo), **E-096** (licencia firmada y prueba de 30 días, P5), **E-099** (evaluación de la protección del código, P8) y **E-104** (equilibrio de las chapas en V9).
+- Negativo: **E-106** (rasgo de pasante o ciego, solo). Como parche sin validar: **E-103** (rebaje de centrado de las bridas, `experiments/pendiente/`).
 - El control de E-094 es el instrumento desde ahora. La referencia del próximo A/B es `output/ab/e094c` (las bridas, `output/ab/e101`), con sus revisiones en `output/ab/rev/e094c_e094c` y `rev/e101_e101`.
-- `dist/producto` está recompilado con todo lo anterior y con E-102 y E-105, y los cuatro botones pasan `Probar-Producto.ps1` (el complemento anota «Periodo de prueba hasta el 17/11/2026»). `dist/PlanosTFG-Instalador.exe` está rehecho y pasa la simulación.
+- Las caras de referencia de V9 son las de E-109 (`output/caras`; las de antes de E-107, en `output/caras_v1`). No se mezclan extracciones distintas: tienen columnas distintas.
+- `dist/producto` está recompilado con todo lo anterior hasta E-105, y los cuatro botones pasan `Probar-Producto.ps1` (el complemento anota «Periodo de prueba hasta el 17/11/2026»). `dist/PlanosTFG-Instalador.exe` está rehecho y pasa la simulación. E-106 a E-109 no están en el paquete: solo cambian la extracción de caras y el reconocimiento de elementos, que ningún botón usa. Entran al recompilarlo.
 
 1. Con lo que traigan los evaluadores: revisar sus planos con «Revisar carpeta», generar la hoja de validación y medir (§3, punto 7).
-2. **Hechos E-097 (P6), E-098 (V3), E-101, E-102 y E-105 (E-100 adoptado con las series encajadas fuera).** Siguiente: recompilar el producto y pasar `Probar-Producto.ps1`. La referencia del próximo A/B de bridas es `output/ab/e101` (las demás familias, `output/ab/e094c`).
-3. Seguir el orden de §3: formato de la tienda (P4, P6), protección del código (P8)…
+2. Tras la reunión con el tutor (A1): aplicar sus respuestas a V5, al modo chapa, al lado de las series con vista vecina (duda 20) y a la memoria.
+3. Seguir el orden de §3: preparar la venta (P3, P4, P8 tras la decisión A16), la presentación con las cifras nuevas de datos propios y, si hace falta, las ranuras de los ejes en V9.

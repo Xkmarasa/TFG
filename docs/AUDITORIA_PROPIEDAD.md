@@ -1,6 +1,6 @@
 # Auditoría de propiedad y licencias del producto
 
-**Fecha:** 2026-10-08 · **Objetivo:** que lo que se venda sea **100 % del autor**: código, modelos y datos propios, y dependencias que no impongan obligaciones a un producto comercial. Es un inventario técnico, no un dictamen jurídico. Antes de vender conviene que lo revise un asesor y comprobar la normativa de la UPV sobre el TFG (duda 15 del tutor).
+**Fecha:** 2026-10-08, actualizada el 2026-10-19 · **Objetivo:** que lo que se venda sea **100 % del autor**: código, modelos y datos propios, y dependencias que no impongan obligaciones a un producto comercial. Es un inventario técnico, no un dictamen jurídico. Antes de vender conviene que lo revise un asesor y comprobar la normativa de la UPV sobre el TFG (duda 15 del tutor).
 
 ## Resumen
 
@@ -15,6 +15,8 @@
 | Dependencias Python del producto | ✅ Permisivas (BSD, MIT, Apache) | — |
 | PyMuPDF (AGPL-3.0) | Solo en scripts de validación del TFG | No incluirla nunca en el producto |
 | Licencia de Inventor | Educativa: solo para el TFG | Licencia comercial para desarrollar y hacer demostraciones; en el cliente, la suya |
+| Licencia de uso del producto (E-096) | ✅ Mecanismo propio: licencia firmada con ECDSA (criptografía de .NET, sin dependencias nuevas) y prueba de 30 días. La clave privada está fuera del repositorio (`%USERPROFILE%\.planos-tfg`) | Copia de seguridad de la clave (P5); términos de la licencia con el asesor (A14) |
+| Protección del código (E-099) | Sin ofuscar: el .NET se puede descompilar. La única opción gratuita evaluada es Obfuscar (MIT), una herramienta de compilación que no se distribuye | Decisión del autor (A16, `docs/producto/PROTECCION_CODIGO.md`) |
 
 ## 1. Código
 
@@ -23,6 +25,7 @@
 - `cad/tools/SyntheticGen`: generador de las cinco familias, lectores (`Lector*.cs`), plano de piezas leídas (`PlanoPieza.cs`), piezas aleatorias y genéricas, descriptores de caras, etiquetado.
 - `cad/tools/SyntheticGen.Intenciones`: capa de intención, plan de vistas, `Colocador`, perfil de estilo.
 - `cad/tools/SyntheticGen.AddIn`: complemento de Inventor.
+- `cad/tools/Licencias`: herramienta del autor para crear las claves y emitir las licencias (no se distribuye).
 - `src/drawing_ai`: informe de justificación, aprendizaje del estilo, reconocimiento de elementos y su confianza.
 - `scripts/` y `tests/`.
 

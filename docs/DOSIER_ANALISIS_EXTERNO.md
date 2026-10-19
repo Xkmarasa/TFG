@@ -1,6 +1,6 @@
 # Dosier para el análisis externo del proyecto y del producto
 
-**Fecha:** 2026-10-14 · **Estado:** bitácora técnica hasta E-084 (2026-10-09) · **Uso:** documento autocontenido para que una IA o un asesor externo analice el proyecto como trabajo académico y como producto comercial. Resume y enlaza los documentos del repositorio; no contiene planos ni datos de terceros.
+**Fecha:** 2026-10-14, cifras al día el 2026-10-19 · **Estado:** bitácora técnica hasta E-110 (2026-10-19) · **Uso:** documento autocontenido para que una IA o un asesor externo analice el proyecto como trabajo académico y como producto comercial. Resume y enlaza los documentos del repositorio; no contiene planos ni datos de terceros.
 
 ---
 
@@ -28,7 +28,8 @@ Preguntas concretas al final (§13).
 - **Estado técnico:** prototipo funcional en local, con complemento de Inventor y cuatro botones: «Generar plano», «Revisar plano», «Revisar carpeta» y «Aprender estilo».
   - Genera planos de cinco familias de piezas.
   - Lee piezas ajenas (IPT o STEP) de esas familias y detecta la familia.
-  - El revisor detecta el 97 % de 8 tipos de defectos inyectados en planos propios, sin falsas alarmas en los planos limpios.
+  - El revisor detecta los 377 defectos de 8 tipos inyectados en planos propios, sin falsas alarmas en los planos limpios.
+  - Licencia firmada y periodo de prueba de 30 días; instalador de un solo archivo con Python incluido.
 - **Candidato a primer producto:** el **revisor de planos**. Funciona con los planos que la empresa ya tiene y no exige que sus piezas encajen en una familia.
 - **Diferencia frente a la competencia** (según lo que los competidores publican): trabaja en local; justifica cada cota y cada aviso con regla y norma; su calidad se mide con un método reproducible; aprende un perfil de estilo legible y editable, con una confianza por parámetro.
 - **Lo que falta:** validación con profesionales y con planos reales de una empresa, medida del tiempo ahorrado, entrevistas de mercado, licencia comercial de Inventor y revisión legal (titularidad y condiciones de Autodesk).
@@ -44,7 +45,7 @@ Preguntas concretas al final (§13).
 | Coste | **Cero**: licencia educativa de Inventor 2027, software libre, normas UNE a través de la Biblioteca UPV (AENORmás) |
 | Trabajo previo | **3DDescomposer**, proyecto anterior del autor: motor de planos para Inventor basado en reglas y calibrado con planos de una empresa. Se reutilizó su código **solo para la investigación del TFG**; el producto se compila sin él (§8) |
 | Licencias de datos | Los datos de terceros y la licencia educativa sirven solo para investigar; el producto solo usa datos propios (sintéticos) o de clientes con contrato |
-| Tutor | Pendiente de reunión; 19 dudas preparadas (`docs/DUDAS_TUTOR.docx`) |
+| Tutor | Pendiente de reunión; 20 dudas preparadas (`docs/DUDAS_TUTOR.docx`) |
 
 ---
 
@@ -102,13 +103,13 @@ Familias de piezas soportadas: **ejes escalonados, casquillos, bridas y discos, 
 |---|---|---|
 | V1 | Medir el tiempo ahorrado | Protocolo y cálculo hechos; **sin medidas** |
 | V2 | Informe de justificación por plano | Hecho; falta anotar el apartado de cada norma (A4) |
-| V3 | Perfil de estilo como configuración | Hecho (incluida la isométrica); falta el lado de las series en tres familias |
+| V3 | Perfil de estilo como configuración | Hecho (incluidas la isométrica y el lado de las series en todas las familias); falta el lado de las series que tienen una vista vecina al otro lado |
 | V4 | Alta de una familia del cliente en días | Lectores de 5 familias, detección, plantilla de familia; **sin medir el tiempo de alta** |
 | V5 | Reglas para piezas reales (conos, entrecaras, roscas por designación, chaveteros interiores) | Identificadas; pendientes de decidir con el tutor |
 | V6 | Aprender el perfil de estilo de 5–20 planos | Primera versión; validada con perfiles conocidos, **no con planos de una empresa** |
-| V7 | Complemento de Inventor | Funciona (instalado y probado por el autor en la versión de investigación); el paquete del producto está por probar en Inventor |
+| V7 | Complemento de Inventor | Paquete del producto instalado por el autor; sus cuatro botones pasan la prueba automática dentro de Inventor. Falta usarlo a mano como un cliente |
 | V8 | Revisor de planos | Primera versión completa; **sin probar con planos de una empresa** |
-| V9 | Reconocimiento de elementos entrenado con datos sintéticos propios | Primera versión |
+| V9 | Reconocimiento de elementos entrenado con datos sintéticos propios | Segunda versión de los rasgos de cara (E-107 a E-109); sin etiquetas a mano de piezas complejas |
 | V10 | Sugerencia de tolerancias y ajustes | Solo una versión fija por reglas |
 | V11 | Confianza por decisión | En el reconocimiento de elementos y en el estilo |
 
@@ -125,11 +126,12 @@ Familias de piezas soportadas: **ejes escalonados, casquillos, bridas y discos, 
 | Arquitectura v1.0 frente a v0.9 | Puntuación media 91,7 → 99,5; 163 mejor / 77 igual / 0 peor | A/B con mismas semillas y mismo analizador |
 | Colocación propia frente a la reutilizada | 97,2 → 99,3 (280 planos; 109 / 171 / 0) | Mismo analizador, lector corregido en ambas |
 | Control propio tras ver las circunferencias como obstáculo | Media 98,9; planos con algún error 57 → 16 | 280 planos |
-| Revisor: defectos inyectados | **344 de 353 (97 %)** de 8 tipos: Ø quitado 50/50, cota repetida 39/39, texto sobre línea 35/35, fuera de hoja 55/55, solape 33/33, escala equivocada 60/60, campo del cajetín vacío 60/60; primera fila de serie 12/21 | Copias de 60 planos propios con un defecto cada una; 0 falsas alarmas en los 60 limpios |
-| Aprendizaje del estilo | Con ~10 planos de una familia se recupera exactamente un perfil conocido; confianza alta: 99,9 % de aciertos; media: 96,2 %; baja: 75 % | 3 perfiles conocidos, 30 repeticiones por tamaño de muestra |
+| Colocación y control hasta E-101 | Con el control más estricto de E-094 (cajas medidas de símbolos y etiquetas, prolongaciones de las líneas): media 99,3, 12 errores en 280 planos; cada cambio, 0 planos peor | A/B con mismas semillas, verdad medida en los PDF y revisión a ojo |
+| Revisor: defectos inyectados | **377 de 377** de 8 tipos (E-105): Ø quitado, cota repetida, texto sobre línea, fuera de hoja, solape, escala equivocada, campo del cajetín vacío y primera fila de una serie de estilo (45/45). La cifra anterior, 344 de 353 (97 %), usaba otra inyección de la primera fila | Copias de 60 planos propios con un defecto cada una; 0 falsas alarmas en los 60 limpios |
+| Aprendizaje del estilo | Con ~10 planos de una familia se recupera exactamente un perfil conocido; confianza alta: 99,9 % de aciertos; media: 96,2 %; baja: 75 %. Desde E-105, con las cotas de los cortes, el lado del perfil de ejemplo se aprende bien con 20 planos en el 100 % de las pruebas (antes, el 33 %) | 3 perfiles conocidos, 30 repeticiones por tamaño de muestra |
 | Isométrica en el perfil | Puesta en 40 de 40 planos sin mover ninguna cota; el perfil se recupera del estilo de esos planos | A/B con mismas semillas |
 | Lectores de piezas | Exactos en las sintéticas (en placas, salvo la broca de algunas roscas); plano desde la lectura igual que el original, salvo en los ejes el símbolo de rugosidad del asiento con ajuste, que no está en la geometría; familia detectada en 240 de 240 | Comparación con los parámetros generados |
-| Reconocimiento de elementos (V9) | Entrenado solo con piezas genéricas, F1 medio 0,86 en familias no vistas | Validación dejando fuera cada familia |
+| Reconocimiento de elementos (V9) | Entrenado solo con piezas genéricas, F1 medio 0,86 en familias no vistas; con chapas y los rasgos de cara de E-107 a E-109, 0,93 | Validación dejando fuera cada familia |
 
 ### 6.2 Evidencia con datos de terceros (solo investigación, agregada)
 
@@ -137,8 +139,8 @@ Familias de piezas soportadas: **ejes escalonados, casquillos, bridas y discos, 
 |---|---|
 | Reglas frente a planos de delineantes (13 de Leister y 32 de Precious Plastic, piezas de revolución) | Las reglas reproducen ~70 % de lo que acota el delineante, 86–87 % contando formas equivalentes |
 | Placas de Precious Plastic (60) | 67 % en un sentido, 30 % en el otro: la mayoría son chapa láser, cuyo plano no sitúa los taladros |
-| Piezas reales de Precious Plastic leídas (119) | 20 reconocidas por completo; las demás, «incompletas» con lo no reconocido explicado |
-| Reconocimiento de elementos en piezas reales sencillas (23 piezas, 202 caras, etiquetas «de plata» de los lectores) | Exactitud 0,94–0,955; con umbral de confianza 0,8, todos los errores van a revisión revisando el 10–14 % de las caras |
+| Piezas reales de Precious Plastic leídas (119) | 23 reconocidas por completo (20 antes del chaflán de la boca del agujero de las bridas, E-102); las demás, «incompletas» con lo no reconocido explicado |
+| Reconocimiento de elementos en piezas reales sencillas (26 piezas, 255 caras, etiquetas «de plata» de los lectores) | Exactitud 0,957, ECE 0,025 (E-109; antes, 0,94–0,955 en 23 piezas); con umbral de confianza 0,8, todos los errores van a revisión revisando el 11 % de las caras |
 | Revisor con 37 planos de las muestras de Autodesk | Sin verdad de referencia: en los 11 planos de pieza se redujeron las falsas «cotas que faltan» al leer tablas de taladros, cotas por coordenadas y pulgadas; lo que queda son sobre todo taladros que esos planos no acotan |
 | Estilo aprendido de 11 planos de Autodesk | Confianza baja en las filas (los delineantes son irregulares); la isométrica aparece en 7 de 11 |
 
@@ -153,12 +155,13 @@ Familias de piezas soportadas: **ejes escalonados, casquillos, bridas y discos, 
 
 ## 7. Limitaciones y riesgos técnicos
 
-1. **Evidencia mayoritariamente sintética.** El 97 % del revisor es sobre **defectos inyectados en planos propios**, no sobre errores de delineantes. Además, las 353 copias salen de los mismos 60 planos y 6 familias: no son observaciones independientes, y la cifra puede sobrestimar el rendimiento en planos variados.
+1. **Evidencia mayoritariamente sintética.** El 100 % del revisor (377 de 377) es sobre **defectos inyectados en planos propios**, no sobre errores de delineantes. Además, las 377 copias salen de los mismos 60 planos y 6 familias: no son observaciones independientes, y la cifra puede sobrestimar el rendimiento en planos variados.
 2. **Riesgo de circularidad.** El control de calidad y el generador comparten reglas. Una puntuación alta del control no prueba calidad profesional. Los modelos de aprendizaje entrenados con el dataset sintético reaprenden las reglas del generador (está documentado).
-3. **Familias estrechas.** Las piezas reales casi nunca son «de libro»: 20 de 119 reconocidas por completo.
-4. **Dependencia de Inventor** (API COM, versión 2027; cada versión anual exige recompilar y probar).
+3. **Familias estrechas.** Las piezas reales casi nunca son «de libro»: 23 de 119 reconocidas por completo.
+4. **Dependencia de Inventor** (API COM, versión 2027; cada versión anual exige recompilar y probar). Desde E-097 el instalador y la plantilla no dependen de la versión ni del idioma, pero solo se ha probado con la 2027 en inglés.
 5. **Rendimiento:** el complemento trabaja en el hilo de Inventor y lo bloquea mientras genera o revisa; lotes largos se ralentizan si Inventor lleva horas abierto.
-6. **Pendientes técnicos concretos:** la segunda pasada de la reparación (corrige un solape en 2 de 8 bridas) está a la espera de su A/B; la hoja de validación con planos reales, en borrador; el lado de las series en tres familias.
+6. **Pendientes técnicos concretos:** el lado de las series con una vista vecina al otro lado; la primera fila «corta» en series de dos filas; 12 errores de legibilidad que quedan en 280 planos (auxiliares sobre etiquetas de corte en 4 ejes y 6 placas, entre otros); las ranuras de los ejes en el reconocimiento de elementos.
+7. **El control no lo ve todo.** Cuatro veces, un cambio daba «ninguno peor» según el control y la revisión a ojo encontró lo contrario o algo que no veía (p. ej., 29 de 50 bridas con la serie de espesores dentro del corte, con 100 puntos). Desde entonces cada A/B se completa con la verdad medida en los PDF y la revisión a ojo.
 
 ---
 
@@ -221,7 +224,7 @@ Cifras de los propios fabricantes, sin metodología publicada.
 | 2 · Primeras ventas | Proyectos, mantenimiento, planos como servicio; alta como autónomo o sociedad; licencia comercial; canal: distribuidores de Autodesk en España; apoyos: UPV, AIDIMME, ENISA, CDTI, IVACE | — |
 | 3 · Producto | Complemento en local; piezas genéricas; tienda de Autodesk | — |
 
-**Vender un complemento de Inventor es viable:** hay una tienda de Autodesk para ello (exige instalación sin pasos manuales, un sistema de licencias, no dañar el trabajo en Inventor; la comisión la fija su acuerdo de publicación). Tareas antes de vender: licencia comercial de Inventor, quitar del paquete la DLL de Autodesk, nombre comercial, instalador con Python incluido, licencia de uso y activación, compatibilidad con varias versiones de Inventor, firma del código y protección contra la descompilación.
+**Vender un complemento de Inventor es viable:** hay una tienda de Autodesk para ello (exige instalación sin pasos manuales, un sistema de licencias, no dañar el trabajo en Inventor; la comisión la fija su acuerdo de publicación). Tareas antes de vender: licencia comercial de Inventor, quitar del paquete la DLL de Autodesk (hecho, E-088), nombre comercial, instalador con Python incluido (hecho, E-087 y E-095), licencia de uso y activación (mecanismo hecho, E-096; faltan los términos), compatibilidad con varias versiones de Inventor (hecha en parte, E-097), firma del código y protección contra la descompilación (evaluada, E-099; falta la decisión del autor).
 
 **Material ya preparado para un piloto:** paquete del producto copiable a otro equipo con instalador (`dist/producto`), guía de uso para el cliente (`docs/producto/GUIA_DE_USO.md`) y una presentación comercial en inglés con resultados solo de datos propios.
 
@@ -248,9 +251,9 @@ Se pide poco (una sesión corta, piezas anonimizadas, nada publicado sin permiso
 
 ## 12. Trabajo pendiente
 
-**Del autor (no lo puede hacer el asistente):** reunión con el tutor (19 dudas); confirmación escrita de la titularidad de 3DDescomposer y revisión legal; instalar y probar el paquete del producto en Inventor; contrastar las reglas con las normas UNE en AENORmás; acotar a mano una pieza propia de referencia; buscar evaluadores y hacer la evaluación ciega; entrevistas de mercado; buscar una empresa para el piloto; medir tiempos; licencia comercial de Inventor.
+**Del autor (no lo puede hacer el asistente):** reunión con el tutor (20 dudas); confirmación escrita de la titularidad de 3DDescomposer y revisión legal; usar a mano el producto instalado y probar el instalador de un solo archivo; copia de seguridad de la clave privada de las licencias; decidir la protección del código (Obfuscar); nombre comercial; contrastar las reglas con las normas UNE en AENORmás; acotar a mano una pieza propia de referencia; buscar evaluadores y hacer la evaluación ciega; entrevistas de mercado; buscar una empresa para el piloto; medir tiempos; licencia comercial de Inventor.
 
-**Desarrollo:** A/B de la segunda pasada de la reparación; terminar la hoja de validación con planos reales; preparar la venta (DLL, nombre, instalador); lado de las series en tres familias; reglas para piezas reales y modo chapa (tras el tutor).
+**Desarrollo:** medir el revisor y el estilo aprendido con los planos de los evaluadores; preparar la venta (nombre, formato de la tienda, protección del código, otra versión de Inventor); lado de las series con vista vecina; reglas para piezas reales y modo chapa (tras el tutor); ranuras de los ejes en V9.
 
 ---
 
@@ -272,7 +275,7 @@ Se pide poco (una sesión corta, piezas anonimizadas, nada publicado sin permiso
 
 ## 14. Lo que no se debe afirmar (disciplina de las cifras)
 
-- No: «detecta el 97 % de los errores de un plano». Sí: «detecta el 97 % de 8 tipos de defectos inyectados en planos propios, sin falsas alarmas en los planos limpios».
+- No: «detecta todos los errores de un plano». Sí: «detecta los 377 defectos de 8 tipos inyectados en planos propios, sin falsas alarmas en los planos limpios».
 - No: «planos de calidad profesional». Sí: «planos que cumplen las reglas de legibilidad medidas y cuyas cotas se comprueban contra el modelo».
 - No usar resultados con datos de terceros ni planos hechos con la licencia educativa en material comercial.
 - No presentar el sistema como «el primero» en revisar planos con IA (NexCAD ya lo hace en Inventor).

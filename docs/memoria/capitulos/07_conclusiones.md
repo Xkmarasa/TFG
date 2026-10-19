@@ -1,6 +1,6 @@
 # Conclusiones
 
-[PENDIENTE: redactar las conclusiones finales cuando terminen los modelos de aprendizaje automático y la evaluación frente a planos de referencia. Estas son las **conclusiones parciales** a 2026-10-18.]
+[PENDIENTE: redactar las conclusiones finales cuando terminen los modelos de aprendizaje automático y la evaluación frente a planos de referencia. Estas son las **conclusiones parciales** a 2026-10-19.]
 
 ## Conclusiones parciales
 

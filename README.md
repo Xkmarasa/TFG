@@ -14,6 +14,7 @@ Es un TFG y la base de un producto que el autor quiere vender: ante dos tareas, 
 | Documento | Contenido |
 |---|---|
 | [docs/ESTADO_Y_TRABAJO_PENDIENTE.md](docs/ESTADO_Y_TRABAJO_PENDIENTE.md) | **Estado actual**, tareas del autor, desarrollo pendiente y **cómo continuar** (§6) |
+| [docs/INFORME_ESTADO_2026-10-19.md](docs/INFORME_ESTADO_2026-10-19.md) (y `.docx`) | Informe del estado a 2026-10-19 por apartados: dónde está cada uno, qué se ha conseguido y qué falta |
 | [docs/DOSIER_ANALISIS_EXTERNO.md](docs/DOSIER_ANALISIS_EXTERNO.md) | Resumen autocontenido del proyecto y del producto, para un análisis externo |
 | [docs/PLAN_COMERCIAL.md](docs/PLAN_COMERCIAL.md) | Tesis, capacidades V1–V11, fases, condiciones para vender el complemento |
 | [docs/HERRAMIENTAS_COMERCIALES_2026.md](docs/HERRAMIENTAS_COMERCIALES_2026.md) | Competencia |

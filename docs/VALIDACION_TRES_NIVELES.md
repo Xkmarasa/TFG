@@ -3,11 +3,11 @@
 **Origen:** propuesta del autor del TFG (2026-09-30), analizada frente al plan inicial del TFG, frente al código reutilizado de 3DDescomposer y frente a los resultados obtenidos hasta entonces.
 **Estado:** propuesta aceptada. Este documento fija el diseño; el estado de cada nivel a 2026-10-14 está justo debajo.
 
-## Estado a 2026-10-14
+## Estado a 2026-10-19
 
 | Nivel | Qué hay | Qué falta |
 |---|---|---|
-| **A. Normativo** | Autovalidación de cada cota contra el modelo; completitud 3D→plano; **control propio** (`Control.cs`, E-069), que sustituye en el producto al QA reutilizado (este queda como instrumento de la investigación); **revisor de planos** (V8, E-073 a E-082), evaluado con defectos inyectados: 97 % de 8 tipos, 0 falsas alarmas en 60 planos limpios | Contraste de las reglas con el texto UNE (A4) |
+| **A. Normativo** | Autovalidación de cada cota contra el modelo; completitud 3D→plano; **control propio** (`Control.cs`, E-069), que sustituye en el producto al QA reutilizado (este queda como instrumento de la investigación); **revisor de planos** (V8, E-073 a E-082), evaluado con defectos inyectados: 377 de 377 de 8 tipos desde E-105 (antes, el 97 % con otra inyección), 0 falsas alarmas en 60 planos limpios. Desde E-092 a E-094 el control se contrasta con la verdad medida en los PDF y cada A/B se revisa también a ojo | Contraste de las reglas con el texto UNE (A4) |
 | **B. Comparativo** | Comparación con planos de delineantes de terceros, solo para investigación (E-032 a E-043): las reglas reproducen ~70 % de lo que acota el delineante (86–87 % con formas equivalentes); comparador por decisiones | Casos GOLD de profesores y de empresas (A2, A11) |
 | **C. Humano** | Kit de evaluación ciega con α de Krippendorff (V4 de este plan); protocolo de medida del tiempo (E-048); hoja de validación de los avisos del revisor con planos reales (E-085) | **Hacerlo:** 10 planos reales evaluados por un profesional (próximo hito; `docs/CONTACTO_EVALUADORES.md`) |
 

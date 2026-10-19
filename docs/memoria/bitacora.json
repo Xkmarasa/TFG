@@ -38,8 +38,8 @@
       "problemas": [],
       "pruebas": [],
       "referencias": [
-        "docs/INICIO_PROYECTO.md §2",
-        "docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md §5"
+        "docs/INICIO_PROYECTO.md §2 (retirado del repositorio el 2026-10-14 en la limpieza de la documentación; queda en el historial de git)",
+        "docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md §5 (retirado del repositorio el 2026-10-14 en la limpieza de la documentación; queda en el historial de git)"
       ],
       "imagenes": []
     },
@@ -72,8 +72,8 @@
       ],
       "pruebas": [],
       "referencias": [
-        "docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md §1",
-        "docs/INICIO_PROYECTO.md §3"
+        "docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md §1 (retirado del repositorio el 2026-10-14 en la limpieza de la documentación; queda en el historial de git)",
+        "docs/INICIO_PROYECTO.md §3 (retirado del repositorio el 2026-10-14 en la limpieza de la documentación; queda en el historial de git)"
       ],
       "imagenes": []
     },
@@ -96,7 +96,7 @@
       "problemas": [],
       "pruebas": [],
       "referencias": [
-        "docs/INICIO_PROYECTO.md §6"
+        "docs/INICIO_PROYECTO.md §6 (retirado del repositorio el 2026-10-14 en la limpieza de la documentación; queda en el historial de git)"
       ],
       "imagenes": []
     },
@@ -137,9 +137,9 @@
       ],
       "pruebas": [],
       "referencias": [
-        "docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md §4 bis, §29 (R6, R7)",
-        "docs/legacy_3ddescomposer/PLAN_ALIGNMENT_ENGINE.md",
-        "docs/legacy_3ddescomposer/INVENTOR_BUGS.md"
+        "docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md §4 bis, §29 (R6, R7) (retirado del repositorio el 2026-10-14 en la limpieza de la documentación; queda en el historial de git)",
+        "docs/legacy_3ddescomposer/PLAN_ALIGNMENT_ENGINE.md (retirado en E-070; queda en el historial de git)",
+        "docs/legacy_3ddescomposer/INVENTOR_BUGS.md (retirado en E-070; queda en el historial de git)"
       ],
       "imagenes": []
     },
@@ -181,7 +181,7 @@
         }
       ],
       "referencias": [
-        "docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md §22"
+        "docs/PLAN_ACCION_TFG_IA_PLANOS_FABRICACION.md §22 (retirado del repositorio el 2026-10-14 en la limpieza de la documentación; queda en el historial de git)"
       ],
       "imagenes": []
     },
@@ -223,7 +223,7 @@
         }
       ],
       "referencias": [
-        "docs/INICIO_PROYECTO.md §3"
+        "docs/INICIO_PROYECTO.md §3 (retirado del repositorio el 2026-10-14 en la limpieza de la documentación; queda en el historial de git)"
       ],
       "imagenes": [
         {
@@ -267,8 +267,8 @@
         }
       ],
       "referencias": [
-        "cad/InventorDrawingAutomation.sln",
-        "docs/legacy_3ddescomposer/"
+        "cad/InventorDrawingAutomation.sln (retirado en E-070; queda en el historial de git)",
+        "docs/legacy_3ddescomposer/ (retirado en E-070; queda en el historial de git)"
       ],
       "imagenes": []
     },
@@ -932,7 +932,7 @@
       ],
       "referencias": [
         "docs/normativa/REGLAS_ACOTACION_Y_COMPOSICION_PLANOS.md",
-        "docs/normativa/ANALISIS_REGLAS_VS_GENERADOR.md",
+        "docs/normativa/ANALISIS_REGLAS_VS_GENERADOR.md (retirado del repositorio el 2026-10-14 en la limpieza de la documentación; queda en el historial de git)",
         "dataset/synthetic/qa_metricas.csv",
         "cad/tools/SyntheticGen/Qa.cs"
       ],
@@ -5800,7 +5800,7 @@
     {
       "id": "E-100",
       "fecha": "2026-10-18",
-      "titulo": "Evidencias de estilo de las vistas en corte (probado, no adoptado)",
+      "titulo": "Evidencias de estilo de las vistas en corte (no adoptado entonces; adoptado en E-105)",
       "fase": "Estilo de empresa",
       "contexto": "Al validar E-098 se vio que el extractor de estilo (EstiloPlano, el de «Aprender estilo» y el revisor) no leía ninguna cota lineal de las bridas ni de los casquillos: toma la vista de cada cota de los puntos de su intención (PointOnSheet), que fallan en las cotas de una vista en corte, y las descarta. Los planos de los clientes tienen cortes, así que se pierden evidencias.",
       "pasos": [
@@ -5855,7 +5855,7 @@
         "experiments/estilo/E-100_vistas_en_corte.md",
         "experiments/estilo/validacion_v6_e100_antes.md",
         "experiments/estilo/validacion_v6_e100_despues.md",
-        "experiments/pendiente/E-100_estilo_vistas_en_corte.patch"
+        "experiments/pendiente/E-100_estilo_vistas_en_corte.patch (retirado al adoptarse en E-105; queda en el historial de git)"
       ],
       "imagenes": []
     },
@@ -6262,16 +6262,99 @@
         "experiments/ml_v9/cilindro_convexo.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-110",
+      "fecha": "2026-10-19",
+      "titulo": "Revisión de la documentación e informe del estado del proyecto",
+      "fase": "Documentación",
+      "contexto": "Entre el 2026-10-18 y el 19 se dieron diecisiete pasos (E-093 a E-109) en trabajo desatendido, cada uno con su bitácora, su memoria y el estado al día. Antes de la reunión con el tutor y de la evaluación con profesionales hacía falta comprobar que toda la documentación fuera coherente y tener un informe que explicara, por apartados, dónde está cada parte del proyecto, qué se ha conseguido y qué falta.",
+      "pasos": [
+        "Bitácora: comprobación automática de las 109 entradas (identificadores seguidos, sin duplicados, fechas en orden, todos los campos) y de que sus referencias y figuras existan en el repositorio.",
+        "Memoria y ESTADO: comprobación de que cada paso desde E-080 aparece en los capítulos y en ESTADO, y de que los documentos Word son posteriores a sus fuentes.",
+        "Búsqueda de cifras desfasadas en el resto de documentos: plan comercial, dosier externo, dudas del tutor, validación en tres niveles y auditoría de propiedad.",
+        "Pruebas automáticas de C# y de Python.",
+        "Corrección de lo encontrado (problemas, abajo).",
+        "Informe del estado por apartados: docs/INFORME_ESTADO_2026-10-19.md y su Word, generado con generar_documento.js."
+      ],
+      "decisiones": [
+        {
+          "decision": "El informe es una foto fechada; el documento vivo sigue siendo ESTADO.",
+          "justificacion": "Un informe con fecha no hay que mantenerlo al día en cada paso y se puede entregar tal cual al tutor o a un evaluador. ESTADO lo enlaza."
+        },
+        {
+          "decision": "Las referencias a archivos retirados se anotan, no se quitan.",
+          "justificacion": "La bitácora es histórica: dice qué se consultó en cada paso. Cada referencia indica ahora dónde está el archivo (el historial de git) o en qué paso se retiró."
+        },
+        {
+          "decision": "Nueva duda 20 para el tutor: el lado de una serie con una vista vecina y las vistas de detalle.",
+          "justificacion": "El capítulo 8 remitía esa decisión al tutor desde E-043, pero no estaba en el documento de dudas que el autor llevará a la reunión."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "ESTADO tenía la cabecera del 2026-10-14 y, en su punto de reanudación, decía que E-100 no se había adoptado y que faltaba recompilar el producto.",
+          "solucion": "Puestos al día la cabecera, los resultados (§1), el desarrollo pendiente (§3) y el punto de reanudación (§6) con E-093 a E-110."
+        },
+        {
+          "problema": "Cifras de antes en otros documentos: el revisor al 97 %, 20 de 119 piezas reales, el reconocimiento de elementos en 0,94–0,955 y «falta el lado en tres familias».",
+          "solucion": "Puestas al día en el plan comercial, el dosier externo, las dudas del tutor y la validación en tres niveles, diciendo que la cifra del revisor de antes se midió con otra inyección y no se compara con la actual."
+        },
+        {
+          "problema": "14 referencias de la bitácora a archivos que ya no están: 13 retirados en la limpieza de la documentación del 2026-10-14 y en E-070, y el parche de E-100.",
+          "solucion": "Anotadas; el título de E-100 dice que se adoptó después en E-105, y la lista de pendientes de la bitácora quita lo ya hecho (E-094, P4, P5, V3 en tres familias)."
+        },
+        {
+          "problema": "La memoria no recogía E-089 (planos DWG) ni E-103 (parche del rebaje), y el capítulo 8 decía que las chapas empeoran las familias sintéticas, lo que dejó de ser cierto en E-108.",
+          "solucion": "E-089 en el capítulo 5; E-103 y las ranuras de los ejes en el capítulo 8; fecha de las conclusiones parciales al día."
+        },
+        {
+          "problema": "La auditoría de propiedad no recogía la licencia de uso (E-096) ni la protección del código (E-099).",
+          "solucion": "Añadidas: la licencia usa la criptografía de .NET, sin dependencias nuevas, y la clave privada está fuera del repositorio; Obfuscar sería una herramienta de compilación que no se distribuye."
+        },
+        {
+          "problema": "El paquete del producto lleva el reconocimiento de elementos de antes de E-107.",
+          "solucion": "Anotado en ESTADO §6: ningún botón lo usa, y E-106 a E-109 entran al recompilar el paquete."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Integridad de la bitácora.",
+          "resultado": "109 entradas de E-001 a E-109, sin huecos ni duplicados y con las fechas en orden. E-001 a E-004 no llevan pruebas, porque son decisiones de planificación y análisis."
+        },
+        {
+          "prueba": "Pasos de E-080 a E-109 en la memoria y en ESTADO.",
+          "resultado": "Todos en la memoria salvo E-089 y E-103, añadidos ahora."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 43/43; Python 71/71."
+        },
+        {
+          "prueba": "Documentos Word.",
+          "resultado": "Memoria, bitácora y dudas del tutor regenerados; informe de estado generado."
+        }
+      ],
+      "referencias": [
+        "docs/INFORME_ESTADO_2026-10-19.md",
+        "docs/ESTADO_Y_TRABAJO_PENDIENTE.md",
+        "docs/DUDAS_TUTOR.md",
+        "docs/DOSIER_ANALISIS_EXTERNO.md",
+        "docs/VALIDACION_TRES_NIVELES.md",
+        "docs/AUDITORIA_PROPIEDAD.md",
+        "docs/PLAN_COMERCIAL.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
-    "Estado, tareas del autor y desarrollo pendiente al día en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación). Orientación: producto para la venta sin dejar de ser un TFG defendible (docs/PLAN_COMERCIAL.md).",
-    "Autor: reunión con el tutor con docs/DUDAS_TUTOR.docx (alcance, referencias GOLD, V5 y modo chapa, el revisor en el TFG) y aplicar sus respuestas a las reglas, al control y a la memoria.",
+    "Estado, tareas del autor y desarrollo pendiente al día en docs/ESTADO_Y_TRABAJO_PENDIENTE.md (§2 autor, §3 desarrollo, §6 punto de reanudación); informe por apartados a 2026-10-19 en docs/INFORME_ESTADO_2026-10-19.md. Orientación: producto para la venta sin dejar de ser un TFG defendible (docs/PLAN_COMERCIAL.md).",
+    "Autor: reunión con el tutor con docs/DUDAS_TUTOR.docx (20 dudas: alcance, referencias GOLD, V5 y modo chapa, el revisor en el TFG, el lado de las series con vista vecina) y aplicar sus respuestas a las reglas, al control y a la memoria.",
     "Autor: evaluación por un profesional de 10 planos reales con la hoja de validación del revisor (E-085) y evaluación ciega con 2–3 evaluadores (docs/CONTACTO_EVALUADORES.md); medida de tiempos (docs/PROTOCOLO_MEDIDA_TIEMPO.md).",
-    "Autor: ejercicios corregidos de Expresión Gráfica u Oficina Técnica, entrevistas a oficinas técnicas, empresa para un piloto, acotar a mano eje_001 (R6, EJE-R-001), contrastar las reglas con las normas UNE y revisar una muestra de planos generados.",
-    "Autor, para vender: usar el producto instalado a mano, con sus diálogos (A15; la prueba automática ya pasa), titularidad y revisión legal (A14), licencia comercial de Inventor (P1) y nombre comercial (P3).",
-    "Desarrollo, colocación y control: la prolongación de las auxiliares y de la línea de cota hasta su texto exterior en el Medidor (E-094), un margen para los textos junto a las etiquetas de corte y las notas atravesadas.",
-    "Desarrollo: preparar la venta (P4 instalador empaquetado, P5 licencia de uso y activación, P6 varias versiones de Inventor; P2 y el Python incluido ya están hechos, E-087 y E-088); lado de las series desde el perfil (V3); cruces que quedan en algunos ejes; V5 y modo chapa tras el tutor; ampliaciones de los lectores (V4) y del reconocimiento de elementos (V9).",
-    "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6)."
+    "Autor: ejercicios corregidos de Expresión Gráfica u Oficina Técnica, entrevistas a oficinas técnicas, empresa para un piloto, acotar a mano eje_001 (R6, EJE-R-001), contrastar las reglas con las normas UNE, revisar una muestra de planos generados; en la memoria, nombre del autor y del tutor, asignaturas cursadas, anexo de los ODS y resumen en valenciano.",
+    "Autor, para vender: usar el producto instalado a mano y probar el instalador de un solo archivo (A15), copia de seguridad de la clave privada de las licencias (P5), decidir la protección del código con Obfuscar (A16), titularidad y revisión legal (A14), licencia comercial de Inventor (P1) y nombre comercial (P3).",
+    "Desarrollo, colocación y control (poco valor para la venta): auxiliares sobre la etiqueta de corte en 4 ejes y 6 placas, la interrupción de la línea de cota alrededor de un texto (EJE-S-0048), la directriz de un Ø sobre un símbolo (PLG-S-0021), las notas atravesadas y un margen para los textos junto a las etiquetas de corte.",
+    "Desarrollo: preparar la venta (P4 formato de la tienda, P6 probar otra versión o idioma de Inventor, P8 tras la decisión A16, recompilar el paquete con E-106 a E-109, presentación con las cifras nuevas de datos propios); V3, la primera fila «corta» y el lado con vista vecina; V5 y modo chapa tras el tutor; V4 con la familia de un piloto (rebaje de E-103); V9, las ranuras de los ejes.",
+    "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089)."
   ]
 }
