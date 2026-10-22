@@ -41,7 +41,7 @@ Preguntas concretas al final (§13).
 | Aspecto | Situación |
 |---|---|
 | Autor | Estudiante de Ingeniería Informática (UPV). Desarrolla en solitario, con un asistente de programación con IA (Claude) |
-| Calendario | Bitácora desde el 2026-09-26; 84 entradas técnicas hasta el 2026-10-09 |
+| Calendario | Bitácora desde el 2026-09-26; 110 entradas técnicas hasta el 2026-10-19 |
 | Coste | **Cero**: licencia educativa de Inventor 2027, software libre, normas UNE a través de la Biblioteca UPV (AENORmás) |
 | Trabajo previo | **3DDescomposer**, proyecto anterior del autor: motor de planos para Inventor basado en reglas y calibrado con planos de una empresa. Se reutilizó su código **solo para la investigación del TFG**; el producto se compila sin él (§8) |
 | Licencias de datos | Los datos de terceros y la licencia educativa sirven solo para investigar; el producto solo usa datos propios (sintéticos) o de clientes con contrato |
@@ -86,11 +86,11 @@ Estilo: carpeta de planos → evidencias (EstiloPlano) → perfil aprendido con 
 
 | Componente | Tecnología | Notas |
 |---|---|---|
-| Generador, lectores, revisor, adaptador | C# (.NET 8), API COM de Inventor 2027 | ~10.000 líneas propias |
-| Capa de intención, perfil de estilo, lectura de textos | C#, sin dependencia de Inventor | Probada aparte (36 casos) |
+| Generador, lectores, revisor, adaptador | C# (.NET 8), API COM de Inventor 2027 | ~11.400 líneas propias en `cad/tools` (con comentarios, 2026-10-19) |
+| Capa de intención, perfil de estilo, lectura de textos | C#, sin dependencia de Inventor | Probada aparte (43 casos) |
 | Geometría de la hoja | `Planos.Geometria` (propia) | Cajas, segmentos, obstáculos, huecos libres |
 | Complemento | C#, manifiesto `.addin` sin registro | 4 botones; modo silencioso para pruebas automáticas |
-| Informes, estilo, reconocimiento de elementos | Python 3.11 (~6.000 líneas); informes y estilo solo con la biblioteca estándar; reconocimiento con numpy, pandas y scikit-learn | 66 pruebas |
+| Informes, estilo, reconocimiento de elementos | Python 3.11 en desarrollo y 3.14 embebido en el producto (~6.500 líneas); informes y estilo solo con la biblioteca estándar; reconocimiento con numpy, pandas y scikit-learn | 71 pruebas |
 | Documentación | Markdown → Word (memoria y bitácora) | |
 
 Familias de piezas soportadas: **ejes escalonados, casquillos, bridas y discos, placas con taladros (en rejilla o por coordenadas, con tabla de taladros) y escuadras en L**.
@@ -242,7 +242,7 @@ El proyecto distingue tres objetivos de evidencia:
 
 **Próximo hito:** **10 piezas o planos reales evaluados por un profesional** (profesor de Expresión Gráfica, delineante o una pequeña oficina técnica), aunque solo sean diez:
 
-- para el **revisor**: revisar con él 10–20 de sus planos y marcar cada aviso como correcto o no, y anotar lo que no se señaló (hoja de validación en preparación: precisión por tipo y cobertura estimada);
+- para el **revisor**: revisar con él 10–20 de sus planos y marcar cada aviso como correcto o no, y anotar lo que no se señaló (hoja de validación hecha, E-085: precisión por tipo y cobertura estimada);
 - para el **generador**: comparar el plano generado con el suyo y medir cuánto tarda en corregirlo frente a hacerlo desde cero.
 
 Se pide poco (una sesión corta, piezas anonimizadas, nada publicado sin permiso), se registra la procedencia y la licencia de todo, y los resultados sintéticos se presentan separados de los reales, como **validación técnica**, no como validación profesional.
@@ -262,7 +262,7 @@ Se pide poco (una sesión corta, piezas anonimizadas, nada publicado sin permiso
 1. ¿Es el revisor (V8) el mejor primer producto, o lo es la automatización de familias como servicio? ¿Qué vender primero con un solo desarrollador y sin presupuesto?
 2. ¿Bastan «local + justificación de cada cota + calidad medida» como diferencia frente a NexCAD, DraftAid y los CAD que integran planos automáticos? ¿A qué sectores les importa de verdad (auditoría, ISO 9001, defensa, sanitario)?
 3. ¿Qué experimento mínimo con profesionales daría una evidencia defendible tanto para el TFG como para una empresa? ¿Cómo evitar sesgos con muestras de 10–20 planos?
-4. ¿Cómo presentar el 97 % de defectos inyectados sin que se interprete como acierto con errores reales? ¿Qué métrica pedirá una empresa?
+4. ¿Cómo presentar el 377 de 377 de defectos inyectados sin que se interprete como acierto con errores reales? ¿Qué métrica pedirá una empresa?
 5. ¿Es razonable el criterio de la fase 1 (ahorro ≥ 50 % y voluntad de pagar)? ¿Qué preguntas de entrevista lo validan antes del piloto?
 6. ¿Qué modelo de precio (por puesto, por plano, por proyecto, mantenimiento) encaja con pymes de Inventor en España?
 7. ¿Qué riesgo supone depender de Inventor y de su tienda? ¿Conviene diseñar desde ya para un segundo CAD?
@@ -306,7 +306,7 @@ Se pide poco (una sesión corta, piezas anonimizadas, nada publicado sin permiso
 | `docs/HERRAMIENTAS_COMERCIALES_2026.md` | Competencia, con fuentes |
 | `docs/AUDITORIA_PROPIEDAD.md` | Propiedad del código, datos, modelos y dependencias |
 | `docs/memoria/Memoria_TFG.docx` (capítulos en `docs/memoria/capitulos/`) | Memoria del TFG; resultados en el capítulo 6, conclusiones parciales en el 7 |
-| `docs/memoria/Bitacora_TFG.docx` (`bitacora.json`) | 84 entradas técnicas con decisiones, problemas y pruebas |
+| `docs/memoria/Bitacora_TFG.docx` (`bitacora.json`) | 110 entradas técnicas con decisiones, problemas y pruebas |
 | `docs/VALIDACION_TRES_NIVELES.md` | Método de validación |
 | `docs/PROTOCOLO_MEDIDA_TIEMPO.md` | Cómo medir el tiempo ahorrado |
 | `docs/DUDAS_TUTOR.md` | Decisiones abiertas para el tutor |
