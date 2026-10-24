@@ -191,5 +191,6 @@
   "piezas": "60 placas (56 ISO 2768-c, chapa o láser; 3 ISO 2768-m, mecanizadas; 1 sin tolerancia legible)",
   "resultado": "255 cotas del delineante y 574 de las reglas. Las reglas reproducen el 67 % de lo humano (78 % con equivalentes). El delineante acota el 30 % de las cotas distintas de las reglas (chapa 28 %, mecanizadas 56 %).",
   "observacion": "En chapa de láser el plano no sitúa los taladros ni las ventanas: los define el DXF. 3 placas de la tolva: «t=2» en el plano, 1,5 mm en el 3D."
- }
+ },
+ "uso_comercial": "Sí, las piezas propias de Precious Plastic (prefijos SHRPRO, EXTPRO, SPR y las de las máquinas v2.0), con atribución a Precious Plastic / One Army y CC BY-SA 4.0 para lo que se derive de ellas (p. ej., un plano generado que se enseñe). No los modelos de proveedores incluidos en los conjuntos (motores, electrónica, tornillería de biblioteca). Que lo revise el asesor (A14)."
 }

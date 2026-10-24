@@ -9,7 +9,11 @@ El proyecto es un TFG y también la base de un producto que el autor quiere **ve
 - **Prioridad:** ante dos tareas, va antes la que acerca a la venta. El TFG tiene que seguir siendo defendible, pero no se pulen métricas que no aporten a ninguno de los dos objetivos.
 - **Plan y orden de trabajo:** `docs/PLAN_COMERCIAL.md` (fases, criterios para seguir adelante y prioridades del desarrollo). Competencia: `docs/HERRAMIENTAS_COMERCIALES_2026.md`.
 - **Cada tarea nueva** se valora por su valor para el TFG y para la venta. Lo que solo sirve a uno de los dos se justifica o se aplaza.
-- **Licencias:** la licencia educativa de Inventor y los datos de terceros (`dataset/externo`) sirven para investigar el TFG, **no** para el producto ni para demostraciones comerciales. El producto solo usa datos propios (sintéticos) o de clientes con contrato.
+- **Licencias:**
+  - La licencia educativa de Inventor sirve para investigar el TFG, **no** para el producto ni para demostraciones comerciales.
+  - Los datos de terceros (`dataset/externo`) sirven para investigar el TFG. Para probar el producto y para demostraciones comerciales solo valen los que tienen una licencia que permite el uso comercial (dominio público, CC0, CC BY, CC BY-SA, MIT), anotada en su `fichas.json` (`uso_comercial`), y cumpliendo sus condiciones: atribución y, con CC BY-SA, la misma licencia para lo que se derive de ellos. Decisión del autor del 2026-10-24.
+  - Nunca entran en lo comercial las muestras de Autodesk (uso personal no comercial) ni los modelos de catálogos de proveedores (McMaster-Carr…), aunque vengan dentro de un conjunto abierto.
+  - Los modelos de aprendizaje del producto se entrenan solo con datos propios (sintéticos) o de clientes con contrato.
 - **Memoria y bitácora:** recogen lo que es del TFG, incluida la orientación a la aplicación industrial. Precios, clientes y estrategia comercial van en `docs/PLAN_COMERCIAL.md`, no en la memoria.
 
 ## Documentación viva (obligatorio, en cada sesión)

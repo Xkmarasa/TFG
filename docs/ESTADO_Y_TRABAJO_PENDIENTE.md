@@ -1,6 +1,6 @@
 # Estado del proyecto y trabajo pendiente
 
-**Fecha:** 2026-10-19 · **Generador:** SyntheticGen 1.1 (colocación y control propios) · **Bitácora:** hasta E-110 · **Punto de reanudación:** §6
+**Fecha:** 2026-10-24 · **Generador:** SyntheticGen 1.1 (colocación y control propios) · **Bitácora:** hasta E-111 · **Punto de reanudación:** §6
 
 Foto del estado actual: qué hay, con cifras; qué falta, repartido entre el **autor** (lo que solo él puede hacer) y el **desarrollo**; y cómo continuar. El historial de cada paso, con sus decisiones, problemas y pruebas, está en la bitácora (`docs/memoria/Bitacora_TFG.docx`). Para un resumen autocontenido: `docs/DOSIER_ANALISIS_EXTERNO.md`. Informe por apartados, con dónde está cada uno, lo conseguido y lo pendiente, a 2026-10-19: `docs/INFORME_ESTADO_2026-10-19.md` (y `.docx`).
 
@@ -33,6 +33,7 @@ Foto del estado actual: qué hay, con cifras; qué falta, repartido entre el **a
 ### 1.3 Piezas de clientes (V4)
 
 - **Lectores** de las cinco familias desde IPT o STEP y **detección de la familia** (E-051 a E-062): exactos en las sintéticas; 23 de 119 piezas reales de Precious Plastic reconocidas por completo (20 hasta el chaflán de la boca del agujero de las bridas, E-102) (las demás, «incompletas» con lo no reconocido explicado). El rebaje de centrado del agujero de las bridas se lee, pero queda como parche sin validar (E-103, `experiments/pendiente/`).
+- **Conjuntos reales con licencia comercial** (E-111): el conjunto MTC del NIST y siete de Precious Plastic convertidos a Inventor (.iam con sus .ipt; todos se leen enteros, hasta 164 piezas y 658 apariciones). En sus 532 piezas, 253 tienen familia y 95 se reconocen por completo; sus planos automáticos dan control medio 99,4, y a ojo 79 de 95 se pueden enseñar tal cual. Fallan las chapas de corte láser (ventanas y entallas sin acotar, 12), una chapa grande que no cabe en A3, dos casquillos sin la longitud y un eje con dos cabezas (`experiments/lectura/conjuntos_licencia_comercial.md`).
 - **Placa general** con taladros por coordenadas y **tabla de taladros** (E-060, E-061).
 - **Plantilla para dar de alta una familia** (E-076): procedimiento y esqueleto que compila.
 
@@ -108,7 +109,7 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
      - en el control: la interrupción de la línea de cota que hace Inventor alrededor de un texto (falsa alarma en EJE-S-0048); la directriz de un Ø sobre un símbolo (PLG-S-0021, no la ve); y una cota dentro de la pieza en un hueco blanco, que tampoco ve (E-101 lo arregló en las bridas, pero no hay regla general);
      - EJE-S-0047, el Ø sobre la vista de EJE-S-0031, las notas atravesadas (PLG-S-0011) y los cruces que quedan en algunos ejes.
 4. **V5 y modo chapa** (tras las dudas 4, 5 y 19 del tutor): Ø de conos, entrecaras, chaveteros interiores, patrón cuadrado, rosca por designación; placas simétricas desde el eje de simetría.
-5. **V4:** contorno con pestañas de las placas de chapa; agujeros escalonados en bridas y casquillos (p. ej., el rebaje de centrado Ø80 × 2 de la brida del husillo de Precious Plastic, que lee el parche de E-103 y queda sin validar porque no hay ninguna pieza con rebaje que encaje en la familia; el chaflán de la boca del agujero de las bridas ya está, E-102); agujeros interiores y entrecaras en ejes; roscas de un STEP. Medir el tiempo de alta con la familia de un piloto.
+5. **V4:** contorno con pestañas de las placas de chapa y sus ventanas y entallas, que hoy el lector de placas ni siquiera marca como no reconocidas (12 de 58 placas de E-111); escala y formato que dejen la vista y sus cotas fuera del cajetín, con su comprobación en el control (una chapa de 1205 mm a 1:5 en A3, E-111); el eje con el diámetro mayor en los dos extremos (un remache hace fallar al generador) y la longitud total de casquillos muy largos; **planos de montaje a partir de un .iam** (vistas del conjunto, lista de piezas y globos), la capacidad nueva que pide E-111; agujeros escalonados en bridas y casquillos (p. ej., el rebaje de centrado Ø80 × 2 de la brida del husillo de Precious Plastic, que lee el parche de E-103 y queda sin validar porque no hay ninguna pieza con rebaje que encaje en la familia; el chaflán de la boca del agujero de las bridas ya está, E-102); agujeros interiores y entrecaras en ejes; roscas de un STEP. Medir el tiempo de alta con la familia de un piloto.
 6. **V9:** equilibrar las formas de partida de las piezas genéricas. E-104: la cantidad de chapas no importa. E-107 y E-108: con el barrido de las aristas en arco, el rasgo de pasante o ciego y el cilindro exterior como referencia de «coaxial», el entrenamiento con chapas da 0,94 en las piezas reales y 0,93 en las familias (antes, 0,94 y 0,82). E-109, con las vecinas cilíndricas convexas y cóncavas: 0,957 y 0,934. Queda el eje (0,80), sobre todo sus ranuras; casos que fallan (ranuras estrechas, radios interiores a lo largo de una arista). El etiquetado a mano de piezas complejas necesita al autor o a un evaluador.
 7. **Con los planos de los evaluadores:** medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6). Si traen `.dwg` de Inventor: admitirlos en el revisor y en «Aprender estilo», probándolo antes con Inventor visible y un DWG real (E-089: crear o guardar DWG desde la API en modo silencioso colgó Inventor).
 
@@ -157,13 +158,14 @@ Hechas: A6 (licencia de las muestras de Autodesk), A6b, A8 (limpieza de `OldVers
 - Reiniciar Inventor antes de lotes largos: con el mismo Inventor abierto muchas horas, los lotes van varias veces más lentos.
 - Si un lote arrancó Inventor, cerrarlo al terminar: deja una instancia sin ventana que bloquea el instalador del producto. Con el complemento del producto instalado, `Construir-Producto.ps1` necesita Inventor cerrado (la DLL está en uso).
 - Al editar código desde la consola, cuidado con las barras invertidas (`\b`, `\t`): usar las herramientas de edición y comprobar los bytes de control con Python.
-- La licencia educativa y `dataset/externo` solo para el TFG; nada de terceros en el producto ni en el material comercial.
+- La licencia educativa, solo para el TFG. De `dataset/externo`, en las pruebas del producto y en el material comercial solo entra lo que tiene una licencia que permite el uso comercial, anotada en su `fichas.json` (`uso_comercial`): hoy, las piezas del NIST y las piezas propias de Precious Plastic (CC BY-SA, con atribución). Nunca las muestras de Autodesk ni modelos de catálogos de proveedores (decisión del autor del 2026-10-24).
 
 ---
 
 ## 6. Punto de reanudación
 
-**Últimas sesiones:** 2026-10-18 y 19 (trabajo desatendido, E-093 a E-109) y revisión de la documentación del 2026-10-19 (E-110).
+**Últimas sesiones:** 2026-10-18 y 19 (trabajo desatendido, E-093 a E-109), revisión de la documentación del 2026-10-19 (E-110) y conjuntos de prueba con licencia comercial del 2026-10-24 (E-111).
+- **E-111:** conjuntos del NIST y de Precious Plastic convertidos a Inventor en `dataset/externo/nist_mtc/inventor` y `dataset/externo/preciousplastic/inventor/<máquina>`; detecciones y planos en `output/conjuntos`. Para lo comercial, solo las piezas del NIST y las propias de Precious Plastic, con atribución. Inventor se colgaba al arrancarlo desde los scripts (sin diálogo, con el agente de licencias): abrir Inventor a mano y dejar que los scripts se enganchen.
 - Adoptados: **E-093** (caja medida de los símbolos y etiquetas de vista), **E-094** (prolongación de las líneas en el `Medidor` y símbolo apartado), **E-097** (varias versiones e idiomas de Inventor, P6), **E-098** (V3, lado del perfil en todas las familias), **E-101** (espesores de la brida sobre el borde real del corte), **E-102** (chaflán de la boca del agujero de las bridas leídas), **E-105** (con E-100: evidencias de estilo de los cortes, sin las series encajadas) y **E-107 a E-109** (rasgos de cara de V9).
 - Hechos: **E-095** (instalador de un solo archivo), **E-096** (licencia firmada y prueba de 30 días, P5), **E-099** (evaluación de la protección del código, P8) y **E-104** (equilibrio de las chapas en V9).
 - Negativo: **E-106** (rasgo de pasante o ciego, solo). Como parche sin validar: **E-103** (rebaje de centrado de las bridas, `experiments/pendiente/`).

@@ -1,0 +1,8 @@
+{
+  "descripcion": "Modelos del proyecto D2MI del NIST (Design to Manufacturing and Inspection, 2015): seis piezas (827-9999-903 a 908) con su plano de fabricación en PDF, su modelo en NX 8 y, en cinco de ellas, STEP; más el informe NIST.GCR.15-1009. El texto de los planos está en trazos (grado GOLD-B). Descargado el 2026-10-24 (zip de 5,5 MB, revisado antes de extraerlo: 21 entradas, sin ejecutables ni rutas fuera de la carpeta).",
+  "origen": "https://www.nist.gov/el/systems-integration-division-73400/mbe-pmi-validation-and-conformance-testing/download-free-cad",
+  "descargas": ["https://www.nist.gov/document/nist-d2mi-modelszip"],
+  "licencia": "Dominio público (17 U.S.C. §105), según el README.txt del zip: «the results are not subject to copyright protection and are in the public domain». El uso en otros productos no implica el respaldo del NIST.",
+  "uso_comercial": "Sí.",
+  "cita": "NIST Design to Manufacturing and Inspection (D2MI) project; NIST GCR 15-1009."
+}

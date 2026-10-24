@@ -117,5 +117,5 @@ Para que Claude siga trabajando con Inventor mientras el portátil está cerrado
 ## Restricciones
 
 - Coste cero en el TFG: licencia educativa de Inventor, software libre y recursos de la UPV.
-- La licencia educativa y los datos de terceros (`dataset/externo`) solo sirven para investigar; el producto usa solo datos propios o de clientes con contrato.
+- La licencia educativa de Inventor solo sirve para investigar. Los datos de terceros (`dataset/externo`) sirven para investigar, y para probar el producto o hacer demostraciones solo los que tienen licencia que permite el uso comercial (dominio público, CC BY, CC BY-SA…), anotada en su `fichas.json`; nunca las muestras de Autodesk. Los modelos del producto se entrenan solo con datos propios o de clientes con contrato.
 - No se usan planos ni datos de empresas sin autorización escrita; los planos de la empresa del proyecto previo y todo lo derivado de ellos están excluidos. Del proyecto previo (3DDescomposer) solo se reutilizó código, para la investigación; su procedencia está documentada.

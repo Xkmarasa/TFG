@@ -110,5 +110,6 @@
   "resumen_publicable": "experiments/referencias_externas/colocacion_huella.md",
   "detalle_local": "experiments/referencias_externas/inventor/autodesk/huellas/*.huella.json (bloque colocacion; ignorado por git)",
   "resultado": "11 planos de pieza, 236 cotas: texto abajo 22 %, derecha 29 %, arriba 9 %, dentro del rectángulo de la vista 21 %; 5,4 cotas por vista; isométrica en el 64 % y 7 vistas de detalle. Placas mecanizadas: abajo 30 % y derecha 41 %."
- }
+ },
+ "uso_comercial": "No: uso personal no comercial, sin modificar ni redistribuir (ni la información derivada)."
 }

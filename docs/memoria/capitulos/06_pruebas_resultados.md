@@ -417,10 +417,13 @@ No hay errores, pero sí avisos de líneas que se cruzan: con muchos taladros di
 
 **Tabla de taladros (E-061).** Con las mismas semillas, la tabla sube la puntuación media de las 40 placas generales de 82,0 a 99,3: 32 mejoran, 8 quedan igual y ninguna empeora. Las 80 placas en rejilla no cambian. En las 25 placas reales, la media pasa de 81,3 a 96,7, con todas las filas de las tablas validadas en la vista. Además, se vio que muchos de los «taladros» de esas placas eran entallas semicirculares de las pestañas: ahora se informan como no reconocidas y el plano lo indica. Con la placa general, las piezas reales de Precious Plastic reconocidas por completo pasan de 11 a 20 de 119 (E-062).
 
+**Conjuntos reales completos (E-111).** Se convirtieron a Inventor ocho conjuntos de terceros con licencia que permite el uso comercial: la caja MTC del NIST y siete máquinas de Precious Plastic, de 36 a 164 piezas distintas y hasta 658 apariciones. Todos se leen enteros, sin ninguna referencia que falte. En sus 532 piezas, 253 tienen familia y 95 se reconocen por completo, sobre todo placas, casquillos y ejes; las piezas de prueba del NIST, prismáticas, casi no encajan. Los planos automáticos de las 95 dan un control medio de 99,4. La revisión a ojo encontró 79 correctos y 13 con defectos que el control no ve: 12 chapas de corte láser con ventanas o entallas que el lector de placas no marca como no reconocidas, y una chapa de 1205 mm a escala 1:5 en A3 que pisa el cajetín (`experiments/lectura/conjuntos_licencia_comercial.md`).
+
 Para un piloto, esto indica que hace falta:
 
 - ampliar la familia con agujeros interiores y entrecaras (V5 y la familia casquillo);
-- leer el ajuste o pedirlo al cliente.
+- leer el ajuste o pedirlo al cliente;
+- que el lector de placas marque los huecos no circulares y las entallas, y elegir la escala y el formato según el tamaño de la pieza (E-111).
 
 ## Primeros modelos de aprendizaje automático (E-029)
 

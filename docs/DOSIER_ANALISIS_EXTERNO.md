@@ -44,7 +44,7 @@ Preguntas concretas al final (§13).
 | Calendario | Bitácora desde el 2026-09-26; 110 entradas técnicas hasta el 2026-10-19 |
 | Coste | **Cero**: licencia educativa de Inventor 2027, software libre, normas UNE a través de la Biblioteca UPV (AENORmás) |
 | Trabajo previo | **3DDescomposer**, proyecto anterior del autor: motor de planos para Inventor basado en reglas y calibrado con planos de una empresa. Se reutilizó su código **solo para la investigación del TFG**; el producto se compila sin él (§8) |
-| Licencias de datos | Los datos de terceros y la licencia educativa sirven solo para investigar; el producto solo usa datos propios (sintéticos) o de clientes con contrato |
+| Licencias de datos | La licencia educativa sirve solo para investigar. Los datos de terceros, para investigar; para probar el producto y demostrarlo, solo los de licencia que permite el uso comercial (NIST, dominio público; piezas propias de Precious Plastic, CC BY-SA). Los modelos del producto se entrenan solo con datos propios o de clientes con contrato |
 | Tutor | Pendiente de reunión; 20 dudas preparadas (`docs/DUDAS_TUTOR.docx`) |
 
 ---
@@ -174,7 +174,7 @@ Familias de piezas soportadas: **ejes escalonados, casquillos, bridas y discos, 
 | Asistente de IA | Código y documentación escritos con Claude | Revisar con el asesor los términos sobre titularidad de lo generado y lo que pida la UPV |
 | Licencia de Inventor | Educativa (solo TFG) | Licencia comercial para desarrollar y hacer demostraciones; el cliente usa la suya |
 | Archivos de Autodesk | Resuelto (E-088): el paquete no incluye ningún archivo de Autodesk; el complemento usa la interop de la instalación de Inventor | — |
-| Datos de terceros | Solo evaluación del TFG; fuera del producto y de las demostraciones | — |
+| Datos de terceros | Evaluación del TFG; los de licencia que permite el uso comercial (NIST, Precious Plastic) también para probar el producto y para demostraciones, con atribución | Revisión del asesor (A14), sobre todo de CC BY-SA |
 | Modelos de aprendizaje | Entrenados solo con piezas propias (sintéticas, genéricas, chapas) | — |
 | Dependencias | Permisivas (BSD, MIT, Apache). PyMuPDF (AGPL) solo en scripts de investigación | — |
 | Marca | El complemento se llama aún «Planos TFG» y su manifiesto empieza por «Autodesk.» | Nombre comercial; comprobar disponibilidad (OEPM, EUIPO) |
@@ -277,7 +277,7 @@ Se pide poco (una sesión corta, piezas anonimizadas, nada publicado sin permiso
 
 - No: «detecta todos los errores de un plano». Sí: «detecta los 377 defectos de 8 tipos inyectados en planos propios, sin falsas alarmas en los planos limpios».
 - No: «planos de calidad profesional». Sí: «planos que cumplen las reglas de legibilidad medidas y cuyas cotas se comprueban contra el modelo».
-- No usar resultados con datos de terceros ni planos hechos con la licencia educativa en material comercial.
+- No usar en material comercial planos hechos con la licencia educativa, ni datos de terceros sin licencia que permita el uso comercial (Autodesk, Leister, catálogos de proveedores). Los del NIST y Precious Plastic sí, con atribución.
 - No presentar el sistema como «el primero» en revisar planos con IA (NexCAD ya lo hace en Inventor).
 
 ---

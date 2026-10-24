@@ -1,0 +1,8 @@
+{
+  "descripcion": "Conjunto «MTC» del NIST (caja, tapa, placa y ventana de policarbonato, con tornillería): versión simplificada de FTC-07, FTC-08 y FTC-09 del proyecto «Design, Manufacturing, and Inspection Data for a Box Assembly» (NIST y Manufacturing Technology Centre, 2018). Modelos en SolidWorks y NX, sin planos 2D. Descargado el 2026-10-24 (zip de 15,9 MB, revisado antes de extraerlo: 30 entradas, sin ejecutables ni rutas fuera de la carpeta). Convertido a Inventor con scripts/inventor/importar_conjunto.ps1 en la carpeta «inventor» (un .iam y 8 .ipt; se lee entero: 8 archivos, ninguna referencia que falte, 36 apariciones).",
+  "origen": "https://www.nist.gov/node/1096351",
+  "descargas": ["https://www.nist.gov/document/nist-cad-models-mtc-assembly (redirige a https://www.nist.gov/system/files/documents/noindex/2025/09/04/NIST-MTC-Assembly.zip)"],
+  "licencia": "Las piezas del NIST son de dominio público: «The test cases, CAD models, and STEP files can be used without any restrictions»; se agradece citar al NIST y no se puede usar su logotipo en material promocional. La tornillería (90591A141, 91274A118, 91274A141 y 91304A112) son modelos de McMaster-Carr, no del NIST: sus condiciones limitan el uso de sus modelos y no entran en el uso comercial. Para el producto y las demostraciones, solo las cuatro piezas del NIST (caja, tapa, placa y ventana).",
+  "uso_comercial": "Sí, las cuatro piezas del NIST y el conjunto sin la tornillería de McMaster-Carr.",
+  "cita": "NIST MBE PMI Validation and Conformance Testing Project, MTC assembly; Design, Manufacturing, and Inspection Data for a Box Assembly (NIST/MTC, 2018)."
+}

@@ -145,5 +145,6 @@
   "pmi": "145 cotas semánticas en las 11 piezas FTC/CTC: 102 de tamaño (93 Ø), 41 de situación y 2 angulares; 221 tolerancias geométricas (94 de posición, 70 de perfil de superficie), 122 tolerancias dimensionales (±) y 78 datums. En CTC-03, FTC-06 y FTC-09 hay cotas en pulgadas dentro de un modelo en mm: manda la unidad de cada medida.",
   "geometria": "139 de las 142 cotas comparables (98 %) miden un elemento reconocible: Ø o radio de un cilindro o redondeo, distancia entre planos, ejes y planos, o Ø nominal de una rosca modelada con su Ø de núcleo.",
   "reglas": "Encajan en una familia del generador FTC-09 (placa: 14 de 22 cotas coinciden, 64 %), FTC-11 (disco: 3 de 6) y CTC-05 (en pulgadas, sin comparar). Las otras 8 son bloques, carcasas y chapa plegada."
- }
+ },
+ "uso_comercial": "Sí: dominio público («can be used without any restrictions»); citar al NIST y no usar su logotipo."
 }

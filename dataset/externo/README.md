@@ -2,18 +2,20 @@
 
 Separadas de los datos sintéticos (`dataset/synthetic`) y de los humanos del autor. Los archivos de terceros **no se publican** (`.gitignore` ignora todo salvo `*.json` y `*.md`): en el repositorio solo van las fichas (`*/fichas.json`, curadas a mano) y los inventarios (`*/inventario.json`, automáticos).
 
-Uso previsto: evaluar las reglas del generador frente a decisiones humanas reales (validador B), no entrenar.
+Uso previsto: evaluar las reglas del generador frente a decisiones humanas reales (validador B), no entrenar. Desde el 2026-10-24 (decisión del autor, `CLAUDE.md`), las fuentes con licencia que permite el uso comercial (columna «Uso comercial» y campo `uso_comercial` de su ficha) sirven también para probar el producto y para demostraciones, con su atribución.
 
 ## Fuentes
 
-| Carpeta | Qué es | Cómo se obtuvo | Licencia | Piezas útiles |
-|---|---|---|---|---|
-| `leister/` | 13 bridas y adaptadores de Leister (STEP + PDF + DXF) | A mano, el autor (web con control antibots) | Del fabricante; no reproducir | 12 GOLD-A (179.537 con su DXF: el fabricante no publica el PDF 2D); 107.254 solo plano (no publica el STEP) |
-| `traceparts/` | Piloto: Leister 125.316, HepcoMotion BHF 16 y BEF 8, ANR | A mano, el autor (CAPTCHA) | Del fabricante | 1 GOLD-A, 2 SILVER-catálogo |
-| `nist/` | 11 piezas de prueba MBE PMI (CTC 1-5, FTC 6-11) + STC + HTC | Zips del NIST bajados por el autor, ordenados por pieza (E-036) | **Dominio público** | 11 MBD-PMI |
-| `preciousplastic/` | Planos y CAD de las máquinas de Precious Plastic (v2.0 y Pro) | Descarga automática desde GitHub (E-036) | CC BY-SA 4.0 (documentación) y MIT (código) | 104 GOLD-A (78 Shredder Pro + 26 Extrusion Pro, 20 de ellos separados del conjunto en Inventor, E-037) |
-| `modelmania/` | 38 planos del concurso SOLIDWORKS Model Mania (2001-2025) | Descarga automática desde el blog (E-036) | Uso no comercial; no reproducir | 21 SOLO-PLANO |
-| `autodesk/` | Inventor 2022 Sample Files (ipt + idw + dwg) | Descarga manual del autor (2026-10-07; la automática de E-036 se sustituyó porque la web prohíbe la descarga con robots) | Uso personal no comercial; sin modificar ni redistribuir (ni la información derivada) | 10 planos de pieza acotados (.ipt + .idw), E-037 |
+| Carpeta | Qué es | Cómo se obtuvo | Licencia | Uso comercial | Piezas útiles |
+|---|---|---|---|---|---|
+| `leister/` | 13 bridas y adaptadores de Leister (STEP + PDF + DXF) | A mano, el autor (web con control antibots) | Del fabricante; no reproducir | No | 12 GOLD-A (179.537 con su DXF: el fabricante no publica el PDF 2D); 107.254 solo plano (no publica el STEP) |
+| `traceparts/` | Piloto: Leister 125.316, HepcoMotion BHF 16 y BEF 8, ANR | A mano, el autor (CAPTCHA) | Del fabricante | No | 1 GOLD-A, 2 SILVER-catálogo |
+| `nist/` | 11 piezas de prueba MBE PMI (CTC 1-5, FTC 6-11) + STC + HTC, con IPT nativos de Inventor | Zips del NIST bajados por el autor, ordenados por pieza (E-036) | **Dominio público** | Sí | 11 MBD-PMI |
+| `nist_mtc/` | Conjunto MTC del NIST (caja, tapa, placa y ventana, con tornillería), en SolidWorks y NX; convertido a Inventor en `inventor/` | Zip de nist.gov, revisado antes de extraerlo (2026-10-24) | **Dominio público** (la tornillería es de McMaster-Carr) | Sí, sin la tornillería | Conjunto .iam que se lee entero, 4 piezas propias |
+| `nist_d2mi/` | 6 piezas del proyecto D2MI con plano de fabricación PDF, NX y STEP | Zip de nist.gov, revisado antes de extraerlo (2026-10-24) | **Dominio público** | Sí | 6 GOLD-B (texto en trazos) |
+| `preciousplastic/` | Planos y CAD de las máquinas de Precious Plastic (v2.0 y Pro): conjuntos STEP, piezas STEP y planos PDF de montaje y de fabricación | Descarga automática desde GitHub (E-036); el STEP del conjunto de la Shredder Pro se extrajo de su zip el 2026-10-24 | CC BY-SA 4.0 (documentación) y MIT (código) | Sí, las piezas propias, con atribución y CC BY-SA en lo derivado | 104 GOLD-A (78 Shredder Pro + 26 Extrusion Pro, 20 de ellos separados del conjunto en Inventor, E-037) |
+| `modelmania/` | 38 planos del concurso SOLIDWORKS Model Mania (2001-2025) | Descarga automática desde el blog (E-036) | Uso no comercial; no reproducir | No | 21 SOLO-PLANO |
+| `autodesk/` | Inventor 2022 Sample Files (ipt + idw + dwg) | Descarga manual del autor (2026-10-07; la automática de E-036 se sustituyó porque la web prohíbe la descarga con robots) | Uso personal no comercial; sin modificar ni redistribuir (ni la información derivada) | No | 10 planos de pieza acotados (.ipt + .idw), E-037 |
 
 Detalle de cada una en su `fichas.json`. Inventario y grados automáticos: `python scripts/validacion/inventario_externo.py` → `*/inventario.json` y `experiments/referencias_externas/inventario.md`.
 

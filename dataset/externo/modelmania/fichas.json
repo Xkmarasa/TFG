@@ -217,5 +217,6 @@
  "uso": "Validador B por intención y por estilo de colocación en soportes y piezas prismáticas (familias con menos referencias). Requiere transcribir las cotas (JPG) o extraerlas del PDF (2023-2025).",
  "pendiente": [
   "Elegir 3-5 piezas «alta» de soportes y bloques (2003, 2011, 2022, 2024, 2025) y modelarlas en Inventor para tener el par 3D ↔ plano."
- ]
+ ],
+ "uso_comercial": "No: uso no comercial."
 }

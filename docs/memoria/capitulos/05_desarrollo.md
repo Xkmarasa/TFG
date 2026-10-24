@@ -243,6 +243,12 @@ La posición de cada fila se mide en la propia vista y se compara con la esperad
 
 **Alta de una familia nueva (E-076).** Para llevar el generador a la familia de una empresa, el procedimiento está escrito en ocho pasos, desde el análisis de sus piezas hasta la validación, con la escuadra como ejemplo de cada uno. Un script crea el esqueleto de la familia: los parámetros y las intenciones, el modelo, el plano y el lector. Solo crea archivos nuevos, que compilan desde el principio, y lista dónde hay que registrar la familia. Cada paso de la validación tiene un criterio de aceptación (lote sintético sin errores, lectura exacta, detección sin confusiones). El tiempo que cuesta dar de alta una familia está por medir [PENDIENTE: primera medida, con una familia real].
 
+**Conjuntos de otros CAD (E-111).** Para probar con conjuntos completos, dos herramientas de consola:
+- una convierte un conjunto STEP, SolidWorks o NX en un conjunto de Inventor con sus piezas, con el traductor de Inventor y sin referencia al archivo de origen. Guarda primero las piezas y después los subconjuntos, de abajo arriba: en el orden contrario, Inventor guardaba las piezas aún sin archivo junto al origen y el subconjunto quedaba apuntando allí. Una pasada final enlaza con su copia cualquier referencia que quede fuera;
+- otra abre un conjunto sin guardar nada y comprueba que se lee entero: que todas sus referencias se resuelven, cuántas piezas, subconjuntos y apariciones tiene y qué planos lo acompañan.
+
+Se usan conjuntos convertidos de STEP o de otro CAD, y no los archivos nativos de Inventor de terceros, porque estos pueden llevar reglas iLogic, código que Inventor puede ejecutar al abrirlos.
+
 ![Plano generado a partir de la lectura del STEP del eje de acoplamiento de la extrusora Precious Plastic (modelo CC BY-SA 4.0): tramos y chavetero real, no centrado, en el alzado y en el corte A-A. Sus agujeros interiores no los cubre la familia eje, así que el plano queda marcado «incompleto».](img/2026-10-08_eje_leido_precious_plastic.png)
 
 ## Datos sintéticos para reconocer elementos (E-053 a E-055)

@@ -6345,6 +6345,88 @@
         "docs/PLAN_COMERCIAL.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-111",
+      "fecha": "2026-10-24",
+      "titulo": "Conjuntos de prueba con licencia comercial: conversión a Inventor, lectura de sus piezas y planos de fabricación",
+      "fase": "Piezas de clientes",
+      "contexto": "Para probar el producto con conjuntos reales (un .iam que se lea entero, con planos de montaje y de fabricación de sus piezas) hacían falta datos que se pudieran usar también en lo comercial. Las muestras de Autodesk, que tienen conjuntos con planos, son de uso personal no comercial. El autor decidió (2026-10-24) que los datos de terceros cuya licencia permite el uso comercial sirven para probar el producto y para demostraciones, con su atribución.",
+      "pasos": [
+        "Regla de licencias en CLAUDE.md, la auditoría de propiedad, el plan comercial, el dosier, ESTADO, el README y dataset/externo/README.md; campo «uso_comercial» en cada fichas.json.",
+        "Búsqueda de fuentes: el NIST publica sus modelos de prueba sin restricciones de uso; Precious Plastic, con CC BY-SA 4.0. Descarga desde nist.gov del conjunto MTC (caja, tapa, placa y ventana; SolidWorks y NX) y de los modelos del proyecto D2MI (6 piezas con plano PDF), cada zip revisado antes de extraerlo (sin ejecutables ni rutas fuera de su carpeta) y extraído en una carpeta nueva.",
+        "scripts/inventor/importar_conjunto.ps1: convierte un conjunto STEP, SolidWorks o NX en un .iam con sus .ipt en una carpeta nueva, con el traductor de Inventor; modo «reubicar» para enlazar con su copia las referencias que queden fuera.",
+        "scripts/inventor/conjunto.ps1: abre un conjunto sin guardar y comprueba que todas sus referencias se resuelven; cuenta piezas, subconjuntos y apariciones, y hace el inventario de sus planos.",
+        "Conversión del conjunto del NIST y de siete de Precious Plastic (extrusora y trituradora Pro, prensa de láminas y las cuatro máquinas v2.0).",
+        "Detección de la familia con el ejecutable del producto en 532 piezas y planos automáticos de las 95 reconocidas por completo; resumen con scripts/lectura/resumen_conjuntos.py y revisión a ojo de los 95 planos con hojas de miniaturas.",
+        "Informe en experiments/lectura/conjuntos_licencia_comercial.md."
+      ],
+      "decisiones": [
+        {
+          "decision": "Para lo comercial solo las piezas del NIST y las piezas propias de Precious Plastic.",
+          "justificacion": "La tornillería del conjunto MTC son modelos de McMaster-Carr, y en los conjuntos de Precious Plastic hay modelos de proveedores (motores, electrónica, tornillería de biblioteca): sus condiciones no son las del conjunto."
+        },
+        {
+          "decision": "Convertir los STEP y SolidWorks a Inventor en lugar de usar los IPT/IAM de terceros.",
+          "justificacion": "Un IPT o IAM puede llevar reglas iLogic, código que Inventor puede ejecutar; un STEP o un modelo de otro CAD solo trae geometría."
+        },
+        {
+          "decision": "Guardar primero las piezas y después los subconjuntos, de abajo arriba.",
+          "justificacion": "En el orden contrario, Inventor guardaba las piezas aún sin archivo en la carpeta del origen (49 copias junto al STEP de la extrusora v2.0) y un subconjunto quedaba apuntando a una de ellas."
+        },
+        {
+          "decision": "No dar por buenas las 95 piezas «reconocidas por completo» sin mirar sus planos.",
+          "justificacion": "Como en E-091 a E-101, el control no lo ve todo: la revisión a ojo encontró 13 planos con defectos que el control no marca."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Al arrancar Inventor desde los scripts, varias instancias se quedaron sin responder, sin ningún diálogo visible y con el agente de licencias recién arrancado; las que no respondían por COM no se podían cerrar.",
+          "solucion": "El autor las cerró y abrió Inventor a mano; los scripts se enganchan a esa sesión, como SyntheticGen. Las muestras de moldes de Autodesk colgaron Inventor también al abrirlas."
+        },
+        {
+          "problema": "El traductor de STEP guardó una copia de cada componente junto al archivo de origen.",
+          "solucion": "Orden de guardado de abajo arriba y pasada final de reubicación; las copias de las primeras conversiones (escogidas por su fecha, todas creadas en esta prueba) se borraron tras comprobar que el conjunto ya no las usaba. En las seis conversiones siguientes no quedó ningún archivo junto al origen."
+        },
+        {
+          "problema": "En las chapas de corte láser el lector de placas da la pieza por reconocida aunque tenga ventanas, ranuras o entallas, y el plano no las acota.",
+          "solucion": "Pendiente: marcar esos elementos como no reconocidos y después leerlos (V4)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Conversión y lectura de los ocho conjuntos.",
+          "resultado": "Todos se leen enteros: 0 referencias que falten y todas dentro de su carpeta. Trituradora Pro: 164 piezas, 18 subconjuntos y 531 apariciones; prensa de láminas: 62 piezas y 658 apariciones; caja del NIST: 8 piezas y 36 apariciones."
+        },
+        {
+          "prueba": "Detección de la familia en 532 piezas.",
+          "resultado": "253 con familia y 95 reconocidas por completo (prensa de compresión v2.0, 20 de 46; prensa de láminas, 18 de 62; trituradora Pro, 15 de sus 95 piezas propias). Las piezas del NIST, prismáticas, casi no encajan (ninguna por completo de 60; 1 de la caja MTC)."
+        },
+        {
+          "prueba": "Planos automáticos de las 95.",
+          "resultado": "94 planos (un error), control medio 99,4, 2 errores y 16 avisos, 580 cotas, de 3,5 a 11,8 s por plano."
+        },
+        {
+          "prueba": "Revisión a ojo de los 95.",
+          "resultado": "79 correctos (83 %); 12 placas de chapa láser con elementos sin acotar y 1 chapa de 1205 × 1205 mm a escala 1:5 en A3 que pisa el cajetín, que el control no ve; 2 casquillos sin la longitud total y 1 eje con dos cabezas que hace fallar al generador, que sí marca."
+        }
+      ],
+      "referencias": [
+        "experiments/lectura/conjuntos_licencia_comercial.md",
+        "scripts/inventor/importar_conjunto.ps1",
+        "scripts/inventor/conjunto.ps1",
+        "scripts/lectura/resumen_conjuntos.py",
+        "dataset/externo/README.md",
+        "dataset/externo/nist_mtc/fichas.json",
+        "dataset/externo/nist_d2mi/fichas.json",
+        "docs/AUDITORIA_PROPIEDAD.md"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-24_e111_ventana_nist.png",
+          "pie": "Plano generado por el producto para la ventana de policarbonato del conjunto MTC del NIST (modelo de dominio público): contorno, espesor y los 10 taladros con su tabla."
+        }
+      ]
     }
   ],
   "pendientes": [
@@ -6355,6 +6437,7 @@
     "Autor, para vender: usar el producto instalado a mano y probar el instalador de un solo archivo (A15), copia de seguridad de la clave privada de las licencias (P5), decidir la protección del código con Obfuscar (A16), titularidad y revisión legal (A14), licencia comercial de Inventor (P1) y nombre comercial (P3).",
     "Desarrollo, colocación y control (poco valor para la venta): auxiliares sobre la etiqueta de corte en 4 ejes y 6 placas, la interrupción de la línea de cota alrededor de un texto (EJE-S-0048), la directriz de un Ø sobre un símbolo (PLG-S-0021), las notas atravesadas y un margen para los textos junto a las etiquetas de corte.",
     "Desarrollo: preparar la venta (P4 formato de la tienda, P6 probar otra versión o idioma de Inventor, P8 tras la decisión A16, recompilar el paquete con E-106 a E-109, presentación con las cifras nuevas de datos propios); V3, la primera fila «corta» y el lado con vista vecina; V5 y modo chapa tras el tutor; V4 con la familia de un piloto (rebaje de E-103); V9, las ranuras de los ejes.",
-    "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089)."
+    "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089).",
+    "Desarrollo, tras E-111: el lector de placas debe marcar como no reconocidos los huecos no circulares y las entallas de las chapas de corte láser; escala y formato que dejen la vista y sus cotas fuera del cajetín (y que el control lo compruebe); el eje con el diámetro mayor en los dos extremos; planos de montaje a partir de un .iam."
   ]
 }
