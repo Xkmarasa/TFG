@@ -558,5 +558,23 @@ Caso("Perfil de norma separado del estilo (E-118): solo ISO, primer diedro y mm;
     }
 });
 
+Caso("Tornillería y ejes sin cortar a lo largo (E-119): por su nombre y solo en los cortes longitudinales", () =>
+{
+    // Nombres de verdad de los conjuntos de prueba y de la tornillería propia.
+    foreach (var n in new[] { "hex bolt gradeb_din_DIN EN 24015 - M10 x 40 x 40-N", "hex nut gradec_iso_ISO - 4034 - M8 - S", "EXTPRO-V1 31 M8 Nut_90591A161",
+                              "plain washer normal grade a_iso_Washer ISO 7089 - 16", "91274A118_COATED ALLOY STEEL SOCKET HEAD CAP SCREW", "SOP-005 Eje",
+                              "Tornillo hexagonal M8 x 20", "Passfeder DIN 6885", "Zylinderstift ISO 2338", "Welle" })
+        Check(Planos.Geometria.Cortes.NoSeCorta(n), $"«{n}» no se corta a lo largo");
+    foreach (var n in new[] { "SOP-001 Base", "SHRPRO-V1 1000.01-A Coupling cover", "Bearing-coupling spacer 10mm", "Keyway plate", "Spinning disc", "ejemplo", "Box assembly" })
+        Check(!Planos.Geometria.Cortes.NoSeCorta(n), $"«{n}» se corta");
+    // Corte horizontal (normal Z): un tornillo horizontal (lado largo en X) se corta a lo largo y uno vertical, de través;
+    // una arandela horizontal (espesor en Z) se corta de través y una vertical (espesor en X), a lo largo.
+    Check(Planos.Geometria.Cortes.Longitudinal(40, 13, 13, 0, 0, 1), "tornillo horizontal: longitudinal");
+    Check(!Planos.Geometria.Cortes.Longitudinal(13, 13, 40, 0, 0, 1), "tornillo vertical: transversal");
+    Check(!Planos.Geometria.Cortes.Longitudinal(16, 16, 1.6, 0, 0, 1), "arandela tumbada: transversal");
+    Check(Planos.Geometria.Cortes.Longitudinal(1.6, 16, 16, 0, 0, 1), "arandela de canto: longitudinal");
+    Check(Planos.Geometria.Cortes.Longitudinal(10, 10, 10, 0, 0, 1), "sin eje claro: se trata como longitudinal");
+});
+
 Console.WriteLine($"{total - fallos}/{total} casos correctos");
 return fallos == 0 ? 0 : 1;

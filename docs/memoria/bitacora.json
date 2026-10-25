@@ -6949,6 +6949,87 @@
         "experiments/normativa/E-118_perfil_de_norma.md",
         "Catálogo de normas de ISO (iso.org), consultado el 2026-10-25: ISO 129-1, 128-3, 286-1, 1302, 21920-1, 6410-1, 2768-1, 2768, 5455, 5456-2, 6433, 7200, 4762 y 9001"
       ]
+    },
+    {
+      "id": "E-119",
+      "fecha": "2026-10-25",
+      "titulo": "Tornillería propia en el conjunto de demostración y tornillería sin cortar a lo largo en los planos de montaje",
+      "fase": "Piezas de clientes",
+      "contexto": "Quedaban dos puntos de los planos de montaje: el conjunto de demostración no llevaba sus uniones, y en los cortes la tornillería y los ejes salían rayados a lo largo, lo que UNE-EN ISO 128-3 no admite (tornillos, tuercas, pasadores, chavetas y ejes no se cortan longitudinalmente).",
+      "pasos": [
+        "Tornillería propia en el soporte de eje: tornillos M8 × 20 con arandela en taladros roscados de la base y tornillos M8 × 35 con arandelas y tuerca entre escuadras y montantes; piezas compradas, en su propia carpeta y con «no participar en los cortes» en su documento.",
+        "Prueba de un corte por los tornillos del soporte y del comando del navegador del plano que quita un componente del corte.",
+        "PlanoConjunto: las piezas que no se cortan (por su nombre, número o descripción) se quitan de los cortes longitudinales desde el navegador del plano, sin tocar los archivos del cliente.",
+        "Regla por nombre y decisión longitudinal en Planos.Geometria/Cortes.cs, con su prueba; nueve conjuntos de prueba y comprobación del rayado en los planos guardados."
+      ],
+      "decisiones": [
+        {
+          "decision": "La tornillería propia lleva «no participar en los cortes» en su documento (AllowSectioningThruPart = false).",
+          "justificacion": "Es nuestra: se puede ajustar al crearla. Comprobado con un corte que atraviesa los tornillos: no se rayan y salen enteros."
+        },
+        {
+          "decision": "La tornillería del cliente se quita de los cortes desde el navegador del plano (comando AllowNoneParticipation).",
+          "justificacion": "La API no tiene la participación de cada componente, y la única propiedad (AllowSectioningThruPart) cambiaría el archivo del cliente, que el producto no toca. El ajuste del navegador es del plano y queda guardado en él."
+        },
+        {
+          "decision": "Solo en los cortes longitudinales.",
+          "justificacion": "La norma raya una pieza cortada de través (por ejemplo, un tornillo vertical en un corte horizontal). El eje se toma de la caja de la pieza: el lado largo si es alargada, el espesor si es plana."
+        },
+        {
+          "decision": "Las piezas se reconocen por su nombre, número o descripción.",
+          "justificacion": "Es lo que se puede saber de un componente importado sin abrir su geometría; reconocerlas por su forma queda pendiente."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "En un plano oculto, el navegador no selecciona nada; y al cerrar la ventana temporal se cerró el plano (era su única ventana).",
+          "solucion": "Se abre una ventana del plano solo cuando hay piezas que quitar, y no se cierra hasta que se cierra el plano."
+        },
+        {
+          "problema": "DoSelect no seleccionaba el nodo.",
+          "solucion": "Hay que desplegar su rama y hacerlo visible (EnsureVisible) antes."
+        },
+        {
+          "problema": "Recorrer el navegador entero por cada pieza tardaba 10 minutos con la trituradora Pro.",
+          "solucion": "Solo se recorren hojas y vistas, y bajo el corte un nivel de componentes: un minuto desde fuera de Inventor."
+        },
+        {
+          "problema": "Con tuercas bajo la base, la máquina se apoyaría en ellas.",
+          "solucion": "Las escuadras van a la base con tornillos en taladros roscados M8; el análisis de interferencias da la de la rosca (vástago Ø8 en broca Ø6,8), la esperada en un modelo sin la rosca modelada."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Soporte de eje con tornillería.",
+          "resultado": "35 apariciones; solo las cuatro interferencias de rosca. Seis planos de pieza como antes (la base acota «M8-6H pasante» en su tabla) y plano de montaje en A3 1:5 con 10 globos de 10 y control 100; los números de la lista siguen a los de pieza."
+        },
+        {
+          "prueba": "Corte por los tornillos del soporte.",
+          "resultado": "Se rayan montantes, escuadras y brida; ningún tornillo, arandela ni tuerca, y el tornillo sale entero."
+        },
+        {
+          "prueba": "Nueve conjuntos de prueba.",
+          "resultado": "Control 100 y todos los globos en los nueve. Piezas quitadas de los cortes: 10 en la caja del NIST, 24 en la prensa de láminas y 8 en la trituradora Pro. Rayado comprobado en los planos guardados: el corte B-B de la trituradora Pro pasa de 8 piezas de tornillería rayadas a 0, y el A-A de la prensa de láminas de 48 componentes rayados a 24 (arandelas, de 12 a 0)."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 48/48."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/ConjuntoDemo.cs",
+        "cad/tools/SyntheticGen/PlanoConjunto.cs",
+        "cad/tools/Planos.Geometria/Cortes.cs",
+        "experiments/conjuntos/E-119_tornilleria_y_cortes.md",
+        "UNE-EN ISO 128-3 (vistas, cortes y secciones)",
+        "Foros de Autodesk sobre la participación en los cortes desde la API (comando AllowNoneParticipation), contrastado con pruebas propias"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-25_e119_demo_con_tornilleria.png",
+          "pie": "Plano de montaje del soporte de eje con su tornillería propia: lista de piezas de 10 elementos (tornillos M8 × 20 y M8 × 35, arandelas y tuercas) y un globo por elemento."
+        }
+      ]
     }
   ],
   "pendientes": [
@@ -6960,6 +7041,6 @@
     "Desarrollo, colocación y control (poco valor para la venta): auxiliares sobre la etiqueta de corte en 4 ejes y 6 placas, la interrupción de la línea de cota alrededor de un texto (EJE-S-0048), la directriz de un Ø sobre un símbolo (PLG-S-0021), las notas atravesadas y un margen para los textos junto a las etiquetas de corte.",
     "Desarrollo: preparar la venta (P4 formato de la tienda, P6 probar otra versión o idioma de Inventor, P8 tras la decisión A16, recompilar el paquete con E-106 a E-109, presentación con las cifras nuevas de datos propios); V3, la primera fila «corta» y el lado con vista vecina; V5 y modo chapa tras el tutor; V4 con la familia de un piloto (rebaje de E-103); V9, las ranuras de los ejes.",
     "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089).",
-    "Desarrollo, tras E-118: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, no cortar a lo largo tuercas, tornillos y ejes importados de STEP; recompilar el producto con E-116 y E-117 (Inventor cerrado) y probarlo con el soporte de eje; tornillería propia para el soporte; rehacer el soporte con la licencia comercial para las demostraciones. Normativa: comprobar en AENORmás las ediciones UNE (ediciones_normas.json), la vigencia de la UNE-EN ISO 1302 (su base ISO está anulada) y la nueva ISO 2768 cuando se publique."
+    "Desarrollo, tras E-119: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, la tornillería dentro de subconjuntos y reconocerla por su forma; recompilar el producto con E-116 y E-117 (Inventor cerrado) y probarlo con el soporte de eje; recompilar el producto con E-119; rehacer el soporte con la licencia comercial para las demostraciones. Normativa: comprobar en AENORmás las ediciones UNE (ediciones_normas.json), la vigencia de la UNE-EN ISO 1302 (su base ISO está anulada) y la nueva ISO 2768 cuando se publique."
   ]
 }

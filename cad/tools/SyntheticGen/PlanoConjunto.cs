@@ -75,6 +75,118 @@ public static class PlanoConjunto
         return iam;
     }
 
+    /// <summary>
+    /// Quita de cada corte las piezas que no se cortan a lo largo (E-119). Una pieza de Content Center ya la deja fuera
+    /// <see cref="StandardPartsSectionBehaviorEnum.kNeverSectionStandardParts"/>, y una con «no participar en los cortes» en su
+    /// documento ya no se corta. Para las demás (tornillería importada de un STEP, por ejemplo), la API no tiene la
+    /// participación de cada componente: se hace como a mano, desde el navegador del plano (comando
+    /// «AllowNoneParticipation»), sin tocar los archivos del cliente. Solo en los cortes longitudinales: los que contienen
+    /// el eje de la pieza (el lado largo de su caja si es alargada, o su espesor si es plana) y la atraviesan. Hace falta
+    /// abrir una ventana del plano: el navegador no selecciona en un documento oculto. Devuelve lo que se ha quitado.
+    /// </summary>
+    static List<string> NoCortarALoLargo(Application app, DrawingKit k, DrawingView alzado, List<(DrawingView Vista, double Y)> cortes,
+        List<(string Archivo, List<ComponentOccurrence> Apariciones)> elementos, Action<string> log)
+    {
+        var hechos = new List<string>();
+        // Dirección del modelo que va a lo alto de la hoja en el alzado: la normal de los cortes horizontales.
+        double[] m = new double[16];
+        try { alzado.ModelToSheetTransform.GetMatrixData(ref m); } catch { return hechos; }
+        var norma = Math.Sqrt(m[4] * m[4] + m[5] * m[5] + m[6] * m[6]);
+        if (norma < 1e-9) return hechos;
+        double nx = m[4] / norma, ny = m[5] / norma, nz = m[6] / norma;
+        var candidatas = new List<(ComponentOccurrence O, double Y0, double Y1)>();
+        foreach (var (archivo, apariciones) in elementos)
+        {
+            var o0 = apariciones[0];
+            string texto = Path.GetFileNameWithoutExtension(archivo);
+            try
+            {
+                var d = (Document)o0.Definition.Document;
+                texto += " " + d.PropertySets["Design Tracking Properties"]["Part Number"].Value + " " + d.PropertySets["Design Tracking Properties"]["Description"].Value;
+                if (d is PartDocument pd && (pd.ComponentDefinition.IsContentMember || !pd.ModelingSettings.AllowSectioningThruPart)) continue;
+            }
+            catch { }
+            if (!Cortes.NoSeCorta(texto)) continue;
+            foreach (var o in apariciones)
+                try
+                {
+                    double[] mn = new double[3], mx = new double[3];
+                    o.RangeBox.GetBoxData(ref mn, ref mx);
+                    if (!Cortes.Longitudinal(mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2], nx, ny, nz)) continue;   // corte transversal: se raya
+                    double y0 = double.MaxValue, y1 = double.MinValue;
+                    for (var c = 0; c < 8; c++)
+                    {
+                        double px = (c & 1) == 0 ? mn[0] : mx[0], py = (c & 2) == 0 ? mn[1] : mx[1], pz = (c & 4) == 0 ? mn[2] : mx[2];
+                        var sy = m[4] * px + m[5] * py + m[6] * pz + m[7];
+                        y0 = Math.Min(y0, sy); y1 = Math.Max(y1, sy);
+                    }
+                    candidatas.Add((o, y0, y1));
+                }
+                catch { }
+        }
+        var porCorte = cortes.Select(c => (c.Vista, Piezas: candidatas.Where(x => x.Y0 < c.Y && c.Y < x.Y1).Select(x => x.O).ToList())).Where(c => c.Piezas.Count > 0).ToList();
+        if (porCorte.Count == 0) return hechos;
+        ControlDefinition? ninguna = null;
+        try { ninguna = app.CommandManager.ControlDefinitions["AllowNoneParticipation"]; } catch { }
+        if (ninguna == null) { log("    · no está el comando de participación en el corte: la tornillería se corta"); return hechos; }
+        try { if (k.Doc.Views.Count == 0) k.Doc.Views.Add(); k.Doc.Activate(); }
+        catch (Exception ex) { log($"    · no se pudo abrir el plano para quitar piezas del corte ({ex.Message})"); return hechos; }
+        // El navegador del plano: hojas → vistas (las proyectadas y los cortes cuelgan de su vista madre) → el conjunto →
+        // sus componentes. Se recorren solo las hojas y las vistas, y bajo el corte un nivel de componentes: recorrer el
+        // árbol entero por cada pieza tardaba 10 minutos con la trituradora Pro.
+        BrowserNode? BuscarVista(BrowserNode nodo, string nombre, int prof)
+        {
+            if (prof > 6) return null;
+            foreach (BrowserNode h in nodo.BrowserNodes)
+            {
+                object? nativo = null; try { nativo = h.NativeObject; } catch { }
+                if (nativo is DrawingView dv) { if (dv.Name == nombre) return h; }
+                else if (nativo is not Sheet) continue;
+                var r = BuscarVista(h, nombre, prof + 1); if (r != null) return r;
+            }
+            return null;
+        }
+        BrowserPane panel;
+        try { panel = k.Doc.BrowserPanes["Model"]; } catch { panel = k.Doc.BrowserPanes.ActivePane; }
+        foreach (var (vista, piezas) in porCorte)
+        {
+            var nodoVista = BuscarVista(panel.TopNode, vista.Name, 0);
+            if (nodoVista == null) continue;
+            var nodos = new Dictionary<string, BrowserNode>();
+            try
+            {
+                nodoVista.Expanded = true;
+                foreach (BrowserNode doc in nodoVista.BrowserNodes)
+                {
+                    object? nd = null; try { nd = doc.NativeObject; } catch { }
+                    if (nd is DrawingView) continue;   // una vista hija, no el conjunto
+                    doc.Expanded = true;
+                    foreach (BrowserNode h in doc.BrowserNodes)
+                        try { if (h.NativeObject is ComponentOccurrence c) nodos[c.Name] = h; } catch { }
+                }
+            }
+            catch { }
+            foreach (var o in piezas)
+            {
+                var nombre = o.Name;
+                if (!nodos.TryGetValue(nombre, out var nodo)) continue;
+                try
+                {
+                    k.Doc.SelectSet.Clear();
+                    try { nodo.EnsureVisible(); } catch { }
+                    nodo.DoSelect();
+                    if (k.Doc.SelectSet.Count == 0) continue;
+                    ninguna.Execute();
+                    hechos.Add($"{vista.Name}: {nombre}");
+                }
+                catch (Exception ex) { log($"    · {nombre}: no se pudo quitar del corte ({ex.Message})"); }
+            }
+        }
+        try { k.Doc.SelectSet.Clear(); k.Doc.Update(); } catch { }
+        if (hechos.Count > 0) log($"    sin cortar a lo largo (tornillería, pasadores, ejes): {hechos.Count} apariciones");
+        return hechos;
+    }
+
     public static Dictionary<string, object?> Plano(Application app, string iam, string outRoot, Action<string> log, bool cerrarConjunto = true)
     {
         var inicio = DateTime.Now;
@@ -196,6 +308,7 @@ public static class PlanoConjunto
             int Curvas(DrawingView v, List<ComponentOccurrence> ap) { var n = 0; foreach (var o in ap.Take(8)) try { n += v.get_DrawingCurves(o).Count; } catch { } return n; }
             var ocultos = Enumerable.Range(0, elementos.Count).Where(i => vistas.All(v => Curvas(v, elementos[i].Apariciones) == 0)).ToList();
             string? corte = null; var tramosCorte = new List<Caja>();
+            var cortes = new List<(DrawingView Vista, double Y)>();   // vista en corte y altura de su línea en la hoja
             if (ocultos.Count > 0 && planta != null)
             {
                 // Altura del corte en la hoja: la que pasa más cerca del centro de los elementos ocultos (Cortes.MejorAltura).
@@ -225,7 +338,7 @@ public static class PlanoConjunto
                         var vc = k.Section(alzado, tg.CreatePoint2d(ca.X0 - 0.5, yc), tg.CreatePoint2d(ca.X1 + 0.5, yc), posPlanta, "A")
                             ?? throw new InvalidOperationException("Inventor rechaza el corte");
                         try { vc.StandardPartsSectionBehavior = StandardPartsSectionBehaviorEnum.kNeverSectionStandardParts; } catch { }
-                        vistas.Insert(Math.Min(2, vistas.Count), vc); corte = "A-A"; yA = yc;
+                        vistas.Insert(Math.Min(2, vistas.Count), vc); corte = "A-A"; yA = yc; cortes.Add((vc, yc));
                         // Las flechas y letras del corte, a los lados del alzado: los globos no van encima.
                         tramosCorte.Add(new Caja(ca.X0 - 1.6, ca.X0 + 0.2, yc - 1.2, yc + 1.2));
                         tramosCorte.Add(new Caja(ca.X1 - 0.2, ca.X1 + 1.6, yc - 1.2, yc + 1.2));
@@ -260,7 +373,7 @@ public static class PlanoConjunto
                         && k.Section(alzado, tg.CreatePoint2d(ca.X0 - largoB, yb), tg.CreatePoint2d(ca.X1 + largoB, yb), tg.CreatePoint2d(hb.Hueco.Cx, hb.Hueco.Cy), "B") is DrawingView vb)
                     {
                         try { vb.StandardPartsSectionBehavior = StandardPartsSectionBehaviorEnum.kNeverSectionStandardParts; } catch { }
-                        vistas.Add(vb); corte = "A-A, B-B";
+                        vistas.Add(vb); corte = "A-A, B-B"; cortes.Add((vb, yb));
                         tramosCorte.Add(new Caja(ca.X0 - largoB - 1.1, ca.X0 + 0.2, yb - 1.2, yb + 1.2));
                         tramosCorte.Add(new Caja(ca.X1 - 0.2, ca.X1 + largoB + 1.1, yb - 1.2, yb + 1.2));
                         log($"    corte B-B en el hueco libre: se ven {restantes.Count(i => Curvas(vb, elementos[i].Apariciones) > 0)} de {restantes.Count} elementos que seguían ocultos");
@@ -269,6 +382,8 @@ public static class PlanoConjunto
                 }
             }
 
+            // Tornillería, pasadores, chavetas y ejes no se cortan a lo largo (UNE-EN ISO 128-3, E-119).
+            if (cortes.Count > 0) info["sin_cortar"] = NoCortarALoLargo(app, k, alzado, cortes, elementos, log);
             Marca("ocultos_y_corte");
 
             // Nota en la franja inferior izquierda, en líneas cortas y apoyada en el borde útil: en una línea, la del

@@ -268,6 +268,13 @@ La elección del plano de corte y la búsqueda del hueco son geometría sin Inve
 
 Para probar el producto con un conjunto grande sin datos de terceros, un script monta un conjunto con piezas sintéticas propias.
 
+**Tornillería sin cortar a lo largo (E-119).** UNE-EN ISO 128-3 no corta a lo largo tornillos, tuercas, pasadores, chavetas ni ejes. En el plano de montaje:
+- las piezas de Content Center y las que llevan «no participar en los cortes» ya quedaban fuera;
+- las demás se reconocen por su nombre, número o descripción y se quitan de los cortes que contienen su eje, como haría el delineante: desde el navegador del plano, sin tocar los archivos del cliente, porque la API no tiene la participación de cada componente;
+- las cortadas de través se rayan, como pide la norma.
+
+El conjunto de demostración lleva ya su tornillería propia (tornillos, arandelas y tuercas M8), que no se corta.
+
 **Norma y estilo (E-118).** El perfil de estilo, que mezclaba las preferencias de la empresa con los mínimos de la norma, se separó en dos (capítulo 4). Además:
 - el catálogo de reglas pasó a la versión 1.1, con la edición de sus normas, la severidad (obligatoria o recomendada), el ámbito, la versión y las excepciones de cada regla;
 - el informe de justificación añade un registro de revisión: versiones del motor, del catálogo y de los perfiles, ediciones de las normas, reglas aplicadas, avisos y el campo del cajetín de quien aprueba;

@@ -11,6 +11,9 @@ namespace SyntheticGen;
 /// agujero central H7, cuatro escuadras que unen los montantes a la base, dos casquillos con valona encajados en los
 /// montantes, un eje escalonado con chavetero que pasa por los casquillos y una brida de arrastre en un extremo del eje.
 /// Las medidas casan entre sí (taladros alineados, agujeros y tramos iguales), así que el conjunto parece una máquina.
+/// Lleva su tornillería, también propia (E-119): tornillos M8 × 20 con arandela en los taladros roscados de la base y
+/// tornillos M8 × 35 con arandelas y tuerca entre las escuadras y los montantes. Esas piezas no se cortan en los planos
+/// (UNE-EN ISO 128-3: tornillos y tuercas no se seccionan a lo largo) y van en su propia carpeta, sin plano de fabricación.
 /// Después hace lo que haría el producto con el conjunto de un cliente: los planos de fabricación de las piezas,
 /// leyéndolas (<see cref="PlanoPieza.PlanoAuto"/>), y el plano de montaje (<see cref="PlanoConjunto.Plano"/>).
 /// <c>--conjunto-demo &lt;carpeta&gt;</c>: modelo en carpeta/modelo, planos de pieza en carpeta/piezas y plano de montaje en
@@ -25,8 +28,8 @@ public static class ConjuntoDemo
 
     static readonly PlacaParams Base = new(360, 160, 15, 0, 0, 0, 0, 0, null, null, null, null, 10, Taladros: new List<TaladroXY>
     {
-        // Taladros de las escuadras (Ø9) y de anclaje al suelo (Ø11).
-        new(20, 40, 9), new(20, 120, 9), new(340, 40, 9), new(340, 120, 9),
+        // Taladros roscados M8 de las escuadras (broca 6,8) y de anclaje al suelo (Ø11).
+        new(20, 40, 6.8, "M8"), new(20, 120, 6.8, "M8"), new(340, 40, 6.8, "M8"), new(340, 120, 6.8, "M8"),
         new(15, 15, 11), new(345, 15, 11), new(15, 145, 11), new(345, 145, 11),
     });
     // Montante: 120 de ancho (Y) × 150 de alto (Z) × 15 de espesor (X), agujero central Ø35 a 75 de altura (Z = 90) y dos
@@ -38,6 +41,9 @@ public static class ConjuntoDemo
     // de accionamiento; ajuste h6 en el asiento del primer casquillo.
     static readonly EjeParams Eje = new(new List<Tramo> { new(20, 40), new(25, 35), new(30, 190), new(25, 35), new(20, 40) }, 1, 0.5, new Chavetero(4, 6, 3.5, 28), 1);
     static readonly BridaParams Brida = new(90, 12, 20, 40, 15, 4, 9, 65, 45, 1);
+    // Tornillería M8 (medidas nominales de catálogo: entrecaras 13, cabeza 5,3, tuerca 6,8, arandela Ø8,4 × Ø16 × 1,6;
+    // [PENDIENTE: contrastar con ISO 4017, ISO 4032 e ISO 7089 en AENORmás]). La rosca no se modela: el vástago va a Ø8.
+    const double M = 8, Entrecaras = 13, Cabeza = 5.3, AlturaTuerca = 6.8, ArandelaInt = 8.4, ArandelaExt = 16, ArandelaEsp = 1.6;
 
     public static void Run(Application app, string carpeta, Action<string> log)
     {
@@ -67,6 +73,29 @@ public static class ConjuntoDemo
             var casquillo = Pieza("SOP-004", "Casquillo", r => SyntheticGen.Casquillo.BuildPart(app, Casquillo, r, log));
             var eje = Pieza("SOP-005", "Eje", r => SyntheticGen.Eje.BuildPart(app, Eje, r, log));
             var brida = Pieza("SOP-006", "Brida de arrastre", r => SyntheticGen.Brida.BuildPart(app, Brida, r, log));
+            // Tornillería, en su carpeta: el producto no hace planos de fabricación de piezas compradas.
+            var normalizadas = Path.Combine(carpeta, "normalizadas"); Directory.CreateDirectory(normalizadas);
+            string Normalizada(string numero, string descripcion, Action<PartComponentDefinition, TransientGeometry> modelar)
+            {
+                var ruta = Path.Combine(normalizadas, $"{numero} {descripcion}.ipt");
+                var doc = (PartDocument)app.Documents.Add(DocumentTypeEnum.kPartDocumentObject, Inv.Plantilla(app, DocumentTypeEnum.kPartDocumentObject), false);
+                try
+                {
+                    modelar(doc.ComponentDefinition, tg);
+                    doc.ModelingSettings.AllowSectioningThruPart = false;   // no se corta en las vistas en corte
+                    doc.ComponentDefinition.BOMStructure = BOMStructureEnum.kPurchasedBOMStructure;
+                    doc.PropertySets["Design Tracking Properties"]["Part Number"].Value = numero;
+                    doc.PropertySets["Design Tracking Properties"]["Description"].Value = descripcion;
+                    doc.SaveAs(ruta, false);
+                }
+                finally { doc.Close(true); }
+                log($"  {numero} {descripcion}");
+                return ruta;
+            }
+            var tornillo20 = Normalizada("SOP-007", "Tornillo hexagonal M8 x 20", (cd, t) => Tornillo(cd, t, 20));
+            var tornillo35 = Normalizada("SOP-008", "Tornillo hexagonal M8 x 35", (cd, t) => Tornillo(cd, t, 35));
+            var arandela = Normalizada("SOP-009", "Arandela M8", Arandela);
+            var tuerca = Normalizada("SOP-010", "Tuerca hexagonal M8", Tuerca);
 
             // Colocación: origen y ejes de la pieza en el conjunto (mm). Cada matriz lleva los ejes X, Y y Z de la pieza a
             // las direcciones dadas del conjunto.
@@ -99,6 +128,38 @@ public static class ConjuntoDemo
             // Eje de X = 10 a 350; brida en su extremo izquierdo, con el cubo hacia el casquillo.
             oc.Add(eje, M((10, Yeje, Zeje), (1, 0, 0), (0, 1, 0), (0, 0, 1)));
             oc.Add(brida, M((10, Yeje, Zeje), (0, 1, 0), (0, 0, 1), (1, 0, 0)));
+            // Escuadras a la base: arandela sobre el ala horizontal (Z = 23) y tornillo M8 × 20 hacia abajo, al taladro
+            // roscado de la base. Las piezas de tornillería tienen su eje en Z, con la cabeza en z < 0.
+            // Se añaden por tipos (tornillos, arandelas, tuercas) para que los números de la lista de piezas, que siguen el
+            // orden en que aparece cada pieza en el conjunto, vayan como los de pieza (SOP-007 a SOP-010).
+            var juntasBase = new[] { (20.0, 40.0), (20.0, 120.0), (340.0, 40.0), (340.0, 120.0) };
+            foreach (var (x, y) in juntasBase)
+                oc.Add(tornillo20, M((x, y, 23 + ArandelaEsp), (1, 0, 0), (0, -1, 0), (0, 0, -1)));
+            // Escuadras a los montantes: tornillo M8 × 35 desde fuera, con arandela bajo la cabeza y arandela y tuerca por
+            // dentro del montante. Izquierda: ala vertical X 52..60, montante X 60..75; derecha: montante 285..300, ala 300..308.
+            var haciaX = ((0.0, 0.0, 1.0), (0.0, -1.0, 0.0), (1.0, 0.0, 0.0));      // eje de la pieza hacia +X
+            var haciaMenosX = ((0.0, 0.0, 1.0), (0.0, 1.0, 0.0), (-1.0, 0.0, 0.0));  // eje de la pieza hacia −X
+            Matrix A((double, double, double) o, ((double, double, double) X, (double, double, double) Y, (double, double, double) Z) e) => M(o, e.X, e.Y, e.Z);
+            var alturas = new[] { 40.0, 120.0 };
+            foreach (var y in alturas)
+            {
+                oc.Add(tornillo35, A((52 - ArandelaEsp, y, 55), haciaX));
+                oc.Add(tornillo35, A((308 + ArandelaEsp, y, 55), haciaMenosX));
+            }
+            foreach (var (x, y) in juntasBase)
+                oc.Add(arandela, M((x, y, 23), (1, 0, 0), (0, 1, 0), (0, 0, 1)));
+            foreach (var y in alturas)
+            {
+                oc.Add(arandela, A((52, y, 55), haciaMenosX));
+                oc.Add(arandela, A((75, y, 55), haciaX));
+                oc.Add(arandela, A((308, y, 55), haciaX));
+                oc.Add(arandela, A((285, y, 55), haciaMenosX));
+            }
+            foreach (var y in alturas)
+            {
+                oc.Add(tuerca, A((75 + ArandelaEsp, y, 55), haciaX));
+                oc.Add(tuerca, A((285 - ArandelaEsp, y, 55), haciaMenosX));
+            }
             var iam = Path.Combine(modelo, "SOP-000 Soporte de eje.iam");
             try
             {
@@ -128,8 +189,63 @@ public static class ConjuntoDemo
         finally { app.SilentOperation = silencio; }
     }
 
+    /// <summary>Contorno cerrado de segmentos por los puntos dados (cm), en un boceto.</summary>
+    static void Poligono(PlanarSketch sk, TransientGeometry tg, IReadOnlyList<(double X, double Y)> pts)
+    {
+        SketchLine? primera = null, previa = null;
+        for (var i = 0; i < pts.Count; i++)
+        {
+            object a = previa != null ? previa.EndSketchPoint : tg.CreatePoint2d(pts[i].X, pts[i].Y);
+            object b = i == pts.Count - 1 ? primera!.StartSketchPoint : tg.CreatePoint2d(pts[i + 1].X, pts[i + 1].Y);
+            previa = sk.SketchLines.AddByTwoPoints(a, b);
+            primera ??= previa;
+        }
+    }
+
+    /// <summary>Hexágono de entrecaras <paramref name="s"/> (mm) centrado en el origen del boceto.</summary>
+    static void Hexagono(PlanarSketch sk, TransientGeometry tg, double s)
+    {
+        var r = s / Math.Sqrt(3) / 10;   // radio circunscrito, en cm
+        Poligono(sk, tg, Enumerable.Range(0, 6).Select(k => (r * Math.Cos(Math.PI / 3 * k), r * Math.Sin(Math.PI / 3 * k))).ToList());
+    }
+
+    /// <summary>Tornillo de cabeza hexagonal: cabeza en z = −k..0 y vástago Ø8 en z = 0..L (mm).</summary>
+    static void Tornillo(PartComponentDefinition cd, TransientGeometry tg, double largo)
+    {
+        var sk = cd.Sketches.Add(cd.WorkPlanes[3]);
+        Hexagono(sk, tg, Entrecaras);
+        cd.Features.ExtrudeFeatures.AddByDistanceExtent(sk.Profiles.AddForSolid(), $"{Cabeza} mm",
+            PartFeatureExtentDirectionEnum.kNegativeExtentDirection, PartFeatureOperationEnum.kNewBodyOperation).Name = "Cabeza";
+        var sv = cd.Sketches.Add(cd.WorkPlanes[3]);
+        sv.SketchCircles.AddByCenterRadius(tg.CreatePoint2d(0, 0), M / 20);
+        cd.Features.ExtrudeFeatures.AddByDistanceExtent(sv.Profiles.AddForSolid(), $"{largo} mm",
+            PartFeatureExtentDirectionEnum.kPositiveExtentDirection, PartFeatureOperationEnum.kJoinOperation).Name = "Vástago";
+    }
+
+    /// <summary>Tuerca hexagonal: z = 0..m, agujero Ø8.</summary>
+    static void Tuerca(PartComponentDefinition cd, TransientGeometry tg)
+    {
+        var sk = cd.Sketches.Add(cd.WorkPlanes[3]);
+        Hexagono(sk, tg, Entrecaras);
+        sk.SketchCircles.AddByCenterRadius(tg.CreatePoint2d(0, 0), M / 20);
+        cd.Features.ExtrudeFeatures.AddByDistanceExtent(sk.Profiles.AddForSolid(), $"{AlturaTuerca} mm",
+            PartFeatureExtentDirectionEnum.kPositiveExtentDirection, PartFeatureOperationEnum.kNewBodyOperation).Name = "Tuerca";
+    }
+
+    /// <summary>Arandela plana: z = 0..h.</summary>
+    static void Arandela(PartComponentDefinition cd, TransientGeometry tg)
+    {
+        var sk = cd.Sketches.Add(cd.WorkPlanes[3]);
+        sk.SketchCircles.AddByCenterRadius(tg.CreatePoint2d(0, 0), ArandelaExt / 20);
+        sk.SketchCircles.AddByCenterRadius(tg.CreatePoint2d(0, 0), ArandelaInt / 20);
+        cd.Features.ExtrudeFeatures.AddByDistanceExtent(sk.Profiles.AddForSolid(), $"{ArandelaEsp} mm",
+            PartFeatureExtentDirectionEnum.kPositiveExtentDirection, PartFeatureOperationEnum.kNewBodyOperation).Name = "Arandela";
+    }
+
     /// <summary>Comprueba que las piezas no se pisan (análisis de interferencias de Inventor entre todas las apariciones).
-    /// Los ajustes casquillo-montante y eje-casquillo son de la misma medida nominal: no cuentan como interferencia.</summary>
+    /// Los ajustes casquillo-montante y eje-casquillo son de la misma medida nominal: no cuentan como interferencia. Los
+    /// tornillos M8 en los taladros roscados sí dan interferencia, la de la rosca (vástago Ø8 en una broca de Ø6,8): es la
+    /// que se espera en un modelo sin la rosca modelada.</summary>
     static void Interferencias(Application app, AssemblyDocument asm, Action<string> log)
     {
         try
