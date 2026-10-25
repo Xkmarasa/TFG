@@ -6498,6 +6498,73 @@
         "experiments/lectura/E-112_placas_de_chapa_y_planos_de_piezas_reales.md"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-113",
+      "fecha": "2026-10-25",
+      "titulo": "Primer modelo de reconocimiento de elementos versionado (v0.1), con evaluación ampliada a 84 piezas reales",
+      "fase": "Reconocimiento de elementos",
+      "contexto": "Hasta ahora el modelo de reconocimiento de elementos (V9) se entrenaba dentro de cada experimento y no quedaba guardado, así que no había una versión de referencia con la que comparar las siguientes. Además, su evaluación con piezas reales se hacía con solo 26 piezas. El autor pidió un primer modelo para ver la evolución del producto.",
+      "pasos": [
+        "Etiquetas «de plata» de las caras de las piezas que su lector reconoce por completo en los ocho conjuntos de E-111, con el lector de placas de E-112 (SyntheticGen --etiquetar-lectura): 579 caras.",
+        "scripts/ml/entrenar_modelo.py: entrena el modelo de V9 con la confianza calibrada (isotónica, por piezas), lo evalúa por familias con el protocolo de E-104 a E-109 y en piezas reales (las de referencia y las nuevas, sin piezas repetidas), y deja el modelo (output/modelos, fuera de git), su ficha con la huella SHA-256 de cada archivo de datos y la licencia con que se generaron, y una fila en el registro de versiones (experiments/ml_v9/modelos).",
+        "drawing_ai.ml.reconocimiento: cargar_modelo y predecir_con, para usar un modelo guardado con las columnas con que se entrenó.",
+        "joblib declarado como dependencia del paquete Python del producto (BSD-3; ya venía con scikit-learn)."
+      ],
+      "decisiones": [
+        {
+          "decision": "La v0.1 se entrena con todos los datos propios: piezas genéricas, chapas y las cinco familias sintéticas.",
+          "justificacion": "Es el modelo que se guardaría. La evaluación por familias se hace aparte, con el protocolo de antes (entrenado sin la familia que se evalúa), para que las cifras se puedan comparar con E-104 a E-109."
+        },
+        {
+          "decision": "Las piezas reales solo evalúan; no entrenan.",
+          "justificacion": "Regla del proyecto: los modelos del producto se entrenan solo con datos propios o de clientes con contrato."
+        },
+        {
+          "decision": "Una pieza que aparece en dos fuentes (un STEP separado y la misma pieza dentro de un conjunto) se cuenta una vez.",
+          "justificacion": "Si no, la evaluación contaría dos veces las mismas caras."
+        },
+        {
+          "decision": "La v0.1 es de uso interno.",
+          "justificacion": "Sus datos se generaron con la licencia educativa de Inventor. Para el producto, se regeneran con la licencia comercial y se entrena otra versión (P1)."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El F1 de «ranura» salía 0 en piezas reales, aunque en ellas no hay ninguna ranura: el modelo la predice en 5 caras por error.",
+          "solucion": "La ficha da el F1 solo de las clases que hay en las piezas reales y cuenta aparte las clases predichas sin que existan."
+        },
+        {
+          "problema": "La comprobación del paquete del producto rechazaba importar joblib.",
+          "solucion": "Se declara como dependencia, también en la auditoría de propiedad."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Por familias (entrenado con genéricas + chapas, la familia fuera).",
+          "resultado": "F1 medio 0,93 (bridas 1,00, casquillos 0,95, ejes 0,80, escuadras 0,95, placas 0,97), igual que en E-109."
+        },
+        {
+          "prueba": "Piezas reales, configuración de E-109 (genéricas + chapas).",
+          "resultado": "Referencia (26 piezas, 255 caras): 0,957, ECE 0,025, 11 % a revisar con umbral 0,8. Con las nuevas (84 piezas, 654 caras): 0,976."
+        },
+        {
+          "prueba": "Piezas reales, v0.1.",
+          "resultado": "84 piezas y 654 caras: exactitud 0,989, ECE 0,025; con umbral 0,8 se revisa el 5 % de las caras y entre ellas están todos los errores. En la referencia de antes, 0,976 y un 7 % a revisar. F1: base 0,99, chaflán 1,00, redondeo 1,00, taladro 0,99."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "Python 72/72 (una nueva: el modelo guardado predice con sus columnas aunque falte algún rasgo)."
+        }
+      ],
+      "referencias": [
+        "scripts/ml/entrenar_modelo.py",
+        "experiments/ml_v9/modelos/reconocimiento_v0.1.md",
+        "experiments/ml_v9/modelos/registro.md",
+        "src/drawing_ai/ml/reconocimiento.py",
+        "tests/test_reconocimiento.py"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
@@ -6509,6 +6576,6 @@
     "Desarrollo, colocación y control (poco valor para la venta): auxiliares sobre la etiqueta de corte en 4 ejes y 6 placas, la interrupción de la línea de cota alrededor de un texto (EJE-S-0048), la directriz de un Ø sobre un símbolo (PLG-S-0021), las notas atravesadas y un margen para los textos junto a las etiquetas de corte.",
     "Desarrollo: preparar la venta (P4 formato de la tienda, P6 probar otra versión o idioma de Inventor, P8 tras la decisión A16, recompilar el paquete con E-106 a E-109, presentación con las cifras nuevas de datos propios); V3, la primera fila «corta» y el lado con vista vecina; V5 y modo chapa tras el tutor; V4 con la familia de un piloto (rebaje de E-103); V9, las ranuras de los ejes.",
     "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089).",
-    "Desarrollo, tras E-112: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser (hoy se informan como no reconocidos); planos de montaje a partir de un .iam (primera versión en curso, E-113)."
+    "Desarrollo, tras E-112: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser (hoy se informan como no reconocidos); planos de montaje a partir de un .iam (primera versión en curso, E-114)."
   ]
 }

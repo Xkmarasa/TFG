@@ -1,7 +1,7 @@
 namespace Planos.Geometria;
 
 /// <summary>
-/// Reparto de los globos de un plano de conjunto alrededor de una vista (E-112), sin Inventor. Cada globo va sobre un
+/// Reparto de los globos de un plano de conjunto alrededor de una vista (E-114), sin Inventor. Cada globo va sobre un
 /// anillo rectangular alrededor de la vista, en el punto donde lo corta el rayo que sale del centro de la vista hacia su
 /// anclaje. Los globos se ordenan por ese punto y se separan lo justo para no solaparse, así que conservan el orden angular
 /// de sus anclajes y sus directrices no se cruzan entre sí. Lo que caiga fuera de la hoja o sobre algo ocupado se desplaza

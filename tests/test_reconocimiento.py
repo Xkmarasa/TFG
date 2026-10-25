@@ -71,3 +71,23 @@ def test_ece_y_revision():
     # Revisar por debajo de 0,7: se revisan las dos caras dudosas, que son los dos errores.
     r = revision([0.95, 0.9, 0.6, 0.5], [True, True, False, False], umbrales=(0.7,))[0]
     assert r == {"umbral": 0.7, "revisadas": 0.5, "exactitud_automaticas": 1.0, "errores_detectados": 1.0}
+
+
+def test_modelo_guardado_predice_con_sus_columnas(tmp_path):
+    """E-113: un modelo guardado con sus metadatos se carga y predice con las columnas con que se entrenó, aunque a las
+    caras nuevas les falte algún rasgo."""
+    import joblib
+    from sklearn.ensemble import RandomForestClassifier
+
+    from drawing_ai.ml.reconocimiento import cargar_modelo, predecir_con
+    filas = []
+    for i in range(8):
+        filas += [_cara(f"x{i}", "f", "cono", "chaflan"), _cara(f"x{i}", "f", "cilindro", "taladro", convexidad=-1, coaxial=0)]
+    df = pd.DataFrame(filas)
+    X = matriz(df)
+    m = RandomForestClassifier(n_estimators=10, random_state=0).fit(X, df["etiqueta"])
+    ruta = tmp_path / "modelo.joblib"
+    joblib.dump({"modelo": m, "meta": {"version": "prueba", "rasgos": list(X.columns)}}, ruta)
+    nuevas = df.drop(columns=["radio_mm"]).head(2)          # le falta un rasgo
+    p = predecir_con(cargar_modelo(str(ruta)), nuevas)
+    assert p["prediccion"].tolist() == ["chaflan", "taladro"] and p["confianza"].between(0, 1).all()

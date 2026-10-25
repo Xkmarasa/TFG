@@ -80,7 +80,7 @@ El aprendizaje del estilo del producto solo lee el bloque `estilo` de la huella,
 | pyarrow | 25.0.1 | Apache-2.0 | Sí (lo usa pandas) |
 | scikit-learn | 1.9.1 | BSD-3-Clause | Sí |
 | xgboost | 3.2.0 | Apache-2.0 | Solo en los modelos de la fase 6 (TFG) |
-| scipy, joblib, threadpoolctl | — | BSD | Sí (las usa scikit-learn) |
+| scipy, joblib, threadpoolctl | — | BSD | Sí (las usa scikit-learn; joblib también lo usa el reconocimiento para guardar y cargar modelos, E-113) |
 | matplotlib, pillow | — | PSF / MIT-CMU | Solo figuras del TFG |
 | openpyxl | 3.1.5 | MIT | Solo validación del TFG |
 | jsonschema, pytest | — | MIT | Solo pruebas |

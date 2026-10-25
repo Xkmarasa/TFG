@@ -1,0 +1,15 @@
+[
+ {
+  "version": "v0.1",
+  "fecha": "2026-10-25",
+  "commit": "f748690",
+  "licencia_inventor": "educativa",
+  "caras_entreno": 15522,
+  "familias_media": 0.933,
+  "reales_piezas": 84,
+  "reales_exactitud": 0.989,
+  "reales_ece": 0.0251,
+  "reales_revisadas_08": 0.052,
+  "notas": "Primera versión registrada: rasgos de E-109, entrenada con todo lo propio; evaluación real ampliada con los conjuntos de E-111 (lector de E-112)."
+ }
+]

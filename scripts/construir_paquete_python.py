@@ -37,9 +37,9 @@ ARCHIVOS = [
     "scripts/revision/validar_revisor.py",
     "docs/normativa/catalogo_reglas.json",
 ]
-# Dependencias de terceros del producto: todas con licencia permisiva (BSD-3: numpy, pandas, scikit-learn). El informe y el
+# Dependencias de terceros del producto: todas con licencia permisiva (BSD-3: numpy, pandas, scikit-learn y joblib). El informe y el
 # aprendizaje del estilo solo usan la biblioteca estándar; estas solo hacen falta para el reconocimiento de elementos.
-DEPENDENCIAS = {"numpy": "numpy", "pandas": "pandas", "sklearn": "scikit-learn"}
+DEPENDENCIAS = {"numpy": "numpy", "pandas": "pandas", "sklearn": "scikit-learn", "joblib": "joblib"}   # joblib (BSD-3), para guardar y cargar modelos (E-113); ya viene con scikit-learn
 PROHIBIDO = [
     (re.compile(r"^\s*(import|from)\s+(fitz|pymupdf)\b", re.M), "PyMuPDF (AGPL)"),
     (re.compile(r"^\s*(import|from)\s+drawing_ai\.validation\b", re.M), "validación del TFG"),

@@ -8,7 +8,7 @@ using Path = System.IO.Path;
 namespace SyntheticGen;
 
 /// <summary>
-/// Plano de montaje (de conjunto) de un .iam (E-112): vistas del conjunto, lista de piezas y un globo por elemento.
+/// Plano de montaje (de conjunto) de un .iam (E-114): vistas del conjunto, lista de piezas y un globo por elemento.
 ///  · Hoja y escala: la hoja más pequeña (A3 a A0) y la mayor escala normalizada con las que caben el alzado, la planta y el
 ///    perfil con margen para los globos, y la lista de piezas encima del cajetín.
 ///  · Vistas: alzado (base), planta debajo y perfil a la derecha, proyectadas según la norma de la plantilla.

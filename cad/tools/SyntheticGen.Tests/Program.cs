@@ -464,7 +464,7 @@ Caso("Lado de las series en todas las familias (V3, E-098): por defecto, el de l
     Check(PerfilEstilo.Leer(p.Escribir()) == p, "escribir y leer devuelve el mismo perfil");
 });
 
-Caso("Globos del plano de conjunto (E-112): sin solaparse, sin cruzar directrices y fuera de lo ocupado", () =>
+Caso("Globos del plano de conjunto (E-114): sin solaparse, sin cruzar directrices y fuera de lo ocupado", () =>
 {
     var vista = new Planos.Geometria.Caja(10, 30, 10, 20);
     var ocupado = new Planos.Geometria.Caja(29, 34, 8, 12);   // p. ej., otra vista en la esquina inferior derecha

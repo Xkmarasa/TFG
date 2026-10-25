@@ -236,3 +236,20 @@ def predecir(df_entreno: pd.DataFrame, df_nuevo: pd.DataFrame) -> pd.DataFrame:
     out["prediccion"] = m.classes_[proba.argmax(axis=1)]
     out["confianza"] = proba.max(axis=1).round(3)
     return out
+
+
+def cargar_modelo(ruta: str) -> dict:
+    """Modelo guardado por scripts/ml/entrenar_modelo.py (E-113): {"modelo": clasificador calibrado, "meta": metadatos}."""
+    import joblib
+    return joblib.load(ruta)
+
+
+def predecir_con(paquete: dict, df_nuevo: pd.DataFrame) -> pd.DataFrame:
+    """Predicción y confianza calibrada de cada cara con un modelo guardado, con las columnas con que se entrenó."""
+    m, cols = paquete["modelo"], paquete["meta"]["rasgos"]
+    X = matriz(df_nuevo).reindex(columns=cols, fill_value=0.0)
+    proba = m.predict_proba(X)
+    out = df_nuevo[["pieza", "cara", "tipo"]].copy()
+    out["prediccion"] = m.classes_[proba.argmax(axis=1)]
+    out["confianza"] = proba.max(axis=1).round(3)
+    return out
