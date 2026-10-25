@@ -89,7 +89,7 @@ da la precisión por tipo de aviso y una cobertura estimada.
 
 ### Plano de conjunto
 
-Con un conjunto (.iam) abierto y guardado, el botón «Plano de conjunto» de la pestaña Herramientas hace su plano de montaje: el alzado, el perfil y la planta, una isométrica si cabe, la lista de piezas sobre el cajetín y un globo por elemento de la lista. Elige la hoja y la escala, no cambia el conjunto y abre el plano al terminar. Si un componente no se ve en ninguna vista (una tuerca interior, por ejemplo), la planta se cambia por un corte que lo deja ver, y su globo va en el corte. Si ni así se ve, el plano lo avisa, porque se queda sin globo. Con conjuntos grandes el plano puede tardar uno o dos minutos. Los planos se guardan en la carpeta de salida, en `_conjuntos`.
+Con un conjunto (.iam) abierto y guardado, el botón «Plano de conjunto» de la pestaña Herramientas hace su plano de montaje: el alzado, el perfil y la planta, una isométrica si cabe, la lista de piezas sobre el cajetín y un globo por elemento de la lista. Elige la hoja y la escala, no cambia el conjunto y abre el plano al terminar. Si un componente no se ve en ninguna vista (una tuerca interior, por ejemplo), la planta se cambia por un corte que lo deja ver, y su globo va en el corte. Si ni así se ve, el plano lo avisa, porque se queda sin globo. Un conjunto de 30 piezas tarda unos 11 segundos; uno grande puede tardar más. Los planos se guardan en la carpeta de salida, en `_conjuntos`.
 
 ### Aprender estilo
 

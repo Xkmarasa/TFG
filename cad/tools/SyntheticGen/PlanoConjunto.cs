@@ -79,6 +79,9 @@ public static class PlanoConjunto
     public static Dictionary<string, object?> Plano(Application app, string iam, string outRoot, Action<string> log, bool cerrarConjunto = true)
     {
         var inicio = DateTime.Now;
+        // Segundos por fase (E-116): para saber dónde se va el tiempo de los conjuntos grandes.
+        var reloj = System.Diagnostics.Stopwatch.StartNew(); var tiempos = new Dictionary<string, double>();
+        void Marca(string fase) { tiempos[fase] = Math.Round(reloj.Elapsed.TotalSeconds, 1); reloj.Restart(); }
         var id = "CONJ-" + Limpio(Path.GetFileNameWithoutExtension(iam));
         var dir = Path.Combine(outRoot, id); Directory.CreateDirectory(dir);
         var info = new Dictionary<string, object?> { ["id"] = id, ["origen"] = iam, ["generador"] = Batch.Version, ["fecha"] = DateTime.Now.ToString("s") };
@@ -151,6 +154,8 @@ public static class PlanoConjunto
             if (!cabe) log($"    ⚠ el conjunto no cabe ni en {hoja.Nombre} a {DrawingKit.EscalaTexto(s)}");
             log($"    hoja {hoja.Nombre} · escala {DrawingKit.EscalaTexto(s)} · lista de piezas de {filasLista} filas");
 
+            Marca("abrir_hoja_lista");
+
             // Vistas
             double fx = region.X0 + MargenGlobos + dx * s / 2, fy = region.Y1 - MargenGlobos - dy * s / 2;
             var alzado = sheet.DrawingViews.AddBaseView((_Document)asm, tg.CreatePoint2d(fx, fy), s,
@@ -183,6 +188,8 @@ public static class PlanoConjunto
                 else log("    · sin sitio para la isométrica");
             }
             catch (Exception ex) { log($"    ✗ isométrica: {ex.Message}"); }
+
+            Marca("vistas");
 
             // Corte para los componentes ocultos (E-115). Un elemento sin ninguna curva visible en las vistas (tuercas tras una
             // chapa, un acoplamiento dentro de su tapa) no puede llevar globo. La planta se sustituye entonces por el corte
@@ -242,11 +249,13 @@ public static class PlanoConjunto
                     if (cajaLista is Caja l1) ocupadas.Add(l1.Ampliar(0.4));
                     if (cajetin is Caja c1) ocupadas.Add(c1.Ampliar(0.4));
                     ocupadas.Add(new Caja(util.X0, cajetin?.X0 ?? util.X1, util.Y0, util.Y0 + 2.2));
-                    var libreB = Huecos.MejorPara(util, ocupadas, dx * s + 2 * MargenGlobos, dz * s + 2 * MargenGlobos + 1.0);
+                    // La designación «B-B» va 0,6 cm por debajo del corte, dentro del margen de sus globos: no pide más alto
+                    // (con 1 cm de más, en la trituradora Pro faltaban 0,4 cm, E-116).
+                    var libreB = Huecos.MejorPara(util, ocupadas, dx * s + 2 * MargenGlobos, dz * s + 2 * MargenGlobos);
                     if (libreB is { Factor: < 1 } lb)
-                        log($"    · hueco mayor para el corte B-B: {lb.Hueco.Ancho:0.0}×{lb.Hueco.Alto:0.0} cm; hace falta {dx * s + 2 * MargenGlobos:0.0}×{dz * s + 2 * MargenGlobos + 1.0:0.0}");
+                        log($"    · hueco mayor para el corte B-B: {lb.Hueco.Ancho:0.0}×{lb.Hueco.Alto:0.0} cm; hace falta {dx * s + 2 * MargenGlobos:0.0}×{dz * s + 2 * MargenGlobos:0.0}");
                     if (libreB is { Factor: >= 1 } hb
-                        && k.Section(alzado, tg.CreatePoint2d(ca.X0 - 0.5, yb), tg.CreatePoint2d(ca.X1 + 0.5, yb), tg.CreatePoint2d(hb.Hueco.Cx, hb.Hueco.Cy + 0.5), "B") is DrawingView vb)
+                        && k.Section(alzado, tg.CreatePoint2d(ca.X0 - 0.5, yb), tg.CreatePoint2d(ca.X1 + 0.5, yb), tg.CreatePoint2d(hb.Hueco.Cx, hb.Hueco.Cy), "B") is DrawingView vb)
                     {
                         try { vb.StandardPartsSectionBehavior = StandardPartsSectionBehaviorEnum.kNeverSectionStandardParts; } catch { }
                         vistas.Add(vb); corte = "A-A, B-B";
@@ -257,6 +266,8 @@ public static class PlanoConjunto
                     else log($"    · sin sitio para el corte B-B de {restantes.Count} elementos que siguen ocultos");
                 }
             }
+
+            Marca("ocultos_y_corte");
 
             // Nota en la franja inferior izquierda, en líneas cortas y apoyada en el borde útil: en una línea, la del
             // conjunto del NIST se metía en el cajetín (E-115).
@@ -279,29 +290,102 @@ public static class PlanoConjunto
             obstaculos.AddRange(tramosCorte);
             var anclas = new List<(int Elemento, DrawingView Vista, GeometryIntent Intent, double X, double Y)>();
             var sinGlobo = new List<string>();
+            // Diagonal de la caja de una aparición proyectada en una vista (cm de hoja): ninguna curva visible del componente
+            // en esa vista puede ser más larga (E-116). La matriz de cada vista y la caja de cada aparición se piden una vez y
+            // la proyección se calcula aquí; la primera se contrasta con ModelToSheetSpace y, si no coincide, se usa este.
+            var matrices = new Dictionary<DrawingView, double[]?>();
+            var cajas3d = new Dictionary<ComponentOccurrence, (double[] Min, double[] Max)?>();
+            bool? matrizFiable = null;
+            // Largo de una curva (cuerda entre sus extremos) con dos llamadas (Evaluator2D.GetEndPoints) en lugar de siete
+            // (tipo, dos puntos y sus cuatro coordenadas). Se contrasta con StartPoint/EndPoint en la primera curva con extremos.
+            bool? extremosFiables = null; int parejasVistas = 0, curvasLeidas = 0, parejasTotal = 0;
+            double Largo(DrawingCurve c)
+            {
+                try
+                {
+                    if (extremosFiables != false)
+                    {
+                        double[] a = new double[2], b = new double[2];
+                        c.Evaluator2D.GetEndPoints(ref a, ref b);
+                        var l = Math.Sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1]));
+                        if (extremosFiables == null && l > 1e-6)
+                        {
+                            Point2d p0 = c.StartPoint, p1 = c.EndPoint;
+                            var ok = (Math.Abs(p0.X - a[0]) < 1e-6 && Math.Abs(p0.Y - a[1]) < 1e-6 && Math.Abs(p1.X - b[0]) < 1e-6 && Math.Abs(p1.Y - b[1]) < 1e-6)
+                                  || (Math.Abs(p0.X - b[0]) < 1e-6 && Math.Abs(p0.Y - b[1]) < 1e-6 && Math.Abs(p1.X - a[0]) < 1e-6 && Math.Abs(p1.Y - a[1]) < 1e-6);
+                            extremosFiables = ok;
+                            if (!ok) log("    · los extremos del evaluador no coinciden con los de la curva: se leen uno a uno");
+                            else return l;
+                        }
+                        else return l;
+                    }
+                    var tipo = c.ProjectedCurveType;
+                    if (tipo == Curve2dTypeEnum.kCircleCurve2d || tipo == Curve2dTypeEnum.kEllipseFullCurve2d) return 0;
+                    Point2d s0 = c.StartPoint, s1 = c.EndPoint;
+                    return Math.Sqrt(Math.Pow(s1.X - s0.X, 2) + Math.Pow(s1.Y - s0.Y, 2));
+                }
+                catch { return 0; }
+            }
+            double Diagonal(DrawingView v, ComponentOccurrence o)
+            {
+                try
+                {
+                    if (!cajas3d.TryGetValue(o, out var caja))
+                    {
+                        try { double[] mn = new double[3], mx = new double[3]; o.RangeBox.GetBoxData(ref mn, ref mx); caja = (mn, mx); } catch { caja = null; }
+                        cajas3d[o] = caja;
+                    }
+                    if (caja is not { } c3) return double.MaxValue;
+                    if (!matrices.TryGetValue(v, out var m))
+                    {
+                        try { var d = new double[16]; v.ModelToSheetTransform.GetMatrixData(ref d); m = d; } catch { m = null; }
+                        matrices[v] = m;
+                    }
+                    double x0 = double.MaxValue, x1 = double.MinValue, y0 = double.MaxValue, y1 = double.MinValue;
+                    for (var k = 0; k < 8; k++)
+                    {
+                        double px = (k & 1) == 0 ? c3.Min[0] : c3.Max[0], py = (k & 2) == 0 ? c3.Min[1] : c3.Max[1], pz = (k & 4) == 0 ? c3.Min[2] : c3.Max[2];
+                        double sx, sy;
+                        if (m != null && matrizFiable != false)
+                        {
+                            sx = m[0] * px + m[1] * py + m[2] * pz + m[3]; sy = m[4] * px + m[5] * py + m[6] * pz + m[7];
+                            if (matrizFiable == null)
+                            {
+                                var q = v.ModelToSheetSpace(tg.CreatePoint(px, py, pz));
+                                matrizFiable = Math.Abs(q.X - sx) < 1e-6 && Math.Abs(q.Y - sy) < 1e-6;
+                                if (matrizFiable == false) { log("    · la matriz de la vista no coincide con ModelToSheetSpace: se proyecta punto a punto"); sx = q.X; sy = q.Y; }
+                            }
+                        }
+                        else { var q = v.ModelToSheetSpace(tg.CreatePoint(px, py, pz)); sx = q.X; sy = q.Y; }
+                        x0 = Math.Min(x0, sx); x1 = Math.Max(x1, sx); y0 = Math.Min(y0, sy); y1 = Math.Max(y1, sy);
+                    }
+                    return Math.Sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
+                }
+                catch { return double.MaxValue; }
+            }
             for (var i = 0; i < elementos.Count; i++)
             {
                 // El globo va en la vista en la que el componente se ve mejor: la de su curva visible más larga en la hoja
                 // (E-115). Con la primera vista en la que se veía, el globo de la caja del NIST apuntaba a una
                 // circunferencia que asomaba por un taladro de la placa.
+                // Las parejas (vista, aparición) se recorren de mayor a menor diagonal proyectada y se para en cuanto la
+                // siguiente no puede tener una curva más larga que la mejor encontrada: el mismo anclaje que recorriéndolas
+                // todas, con muchas menos llamadas a Inventor (E-116).
                 (DrawingView Vista, GeometryIntent Intent, double L)? mejor = null;
-                foreach (var v in vistas)
-                    foreach (var o in elementos[i].Apariciones.Take(8))
+                var parejas = vistas.SelectMany(v => elementos[i].Apariciones.Take(8).Select(o => (V: v, O: o, D: Diagonal(v, o)))).OrderByDescending(p => p.D).ToList();
+                parejasTotal += parejas.Count;
+                foreach (var (v, o, diag) in parejas)
                     {
+                        if (mejor is { } mb && diag <= mb.L) break;
+                        parejasVistas++;
                         // Curvas visibles del componente, de la más larga a la más corta. Una circunferencia no tiene punto
                         // medio ni de inicio (E-072): se prueba la siguiente.
                         var curvas = new List<(DrawingCurve C, double L)>();
                         try
                         {
-                            foreach (DrawingCurve c in v.get_DrawingCurves(o))
-                            {
-                                // Sin pedir los extremos a las circunferencias y elipses completas, que no tienen y lanzan una
-                                // excepción cada una (con la búsqueda en todas las vistas, el plano del NIST pasaba de 2 a 50 s).
-                                var tipo = c.ProjectedCurveType;
-                                if (tipo == Curve2dTypeEnum.kCircleCurve2d || tipo == Curve2dTypeEnum.kEllipseFullCurve2d) continue;
-                                double l; try { Point2d a = c.StartPoint, b = c.EndPoint; l = Math.Sqrt(Math.Pow(b.X - a.X, 2) + Math.Pow(b.Y - a.Y, 2)); } catch { l = 0; }
-                                curvas.Add((c, l));
-                            }
+                            // Una circunferencia o elipse completa da largo 0 (sus extremos coinciden): queda al final y no se
+                            // ancla, porque no tiene punto medio ni de inicio (E-072).
+                            foreach (DrawingCurve c in v.get_DrawingCurves(o)) { curvas.Add((c, Largo(c))); curvasLeidas++; }
                         }
                         catch { }
                         foreach (var (c, l) in curvas.OrderByDescending(x => x.L).Take(12))
@@ -322,6 +406,9 @@ public static class PlanoConjunto
                     log($"    · sin globo: {Path.GetFileName(elementos[i].Archivo)} (curvas visibles por vista: {string.Join(", ", cuenta)})");
                 }
             }
+            Marca("anclajes");
+            log($"    anclajes: {parejasVistas} de {parejasTotal} parejas (vista, aparición) recorridas, {curvasLeidas} curvas leídas");
+            info["anclajes"] = new { parejas_recorridas = parejasVistas, parejas = parejasTotal, curvas_leidas = curvasLeidas };
             var globos = new List<(Caja Caja, Segmento Directriz)>();
             foreach (var grupo in anclas.GroupBy(a => a.Vista))
             {
@@ -341,6 +428,8 @@ public static class PlanoConjunto
                     catch (Exception ex) { log($"    ✗ globo del elemento {a.Elemento + 1}: {ex.Message}"); sinGlobo.Add(Path.GetFileName(elementos[a.Elemento].Archivo)); }
                 }
             }
+
+            Marca("globos");
 
             // Control del plano de conjunto
             var errores = new List<string>(); var avisos = new List<string>();
@@ -396,6 +485,8 @@ public static class PlanoConjunto
         finally
         {
             info["segundos"] = Math.Round((DateTime.Now - inicio).TotalSeconds, 1);
+            Marca("control_y_guardar");
+            info["tiempos"] = tiempos;
             File.WriteAllText(Path.Combine(dir, "conjunto.json"), JsonSerializer.Serialize(info, Json), new UTF8Encoding(false));
             try { k?.Doc.Close(true); } catch { }
             if (cerrarConjunto) try { asm?.Close(true); } catch { }

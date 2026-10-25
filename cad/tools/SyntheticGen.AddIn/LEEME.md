@@ -94,7 +94,7 @@ Get-Content "$env:USERPROFILE\Documents\Planos TFG\_ultimo_resultado.json"
 
 Para recompilar el complemento hay que cerrar Inventor, porque bloquea la DLL cargada.
 
-`cad\tools\Probar-Producto.ps1 -Pieza <pieza.ipt> -Planos <carpeta> -Salida <carpeta>` hace esta prueba con los cuatro botones del producto instalado: apunta temporalmente `Carpeta` y `Salida` de la configuración del paquete a las carpetas de la prueba (y la restaura al terminar), arranca Inventor si hace falta y dice si cada botón ha funcionado. Conviene repetirla después de recompilar el producto.
+`cad\tools\Probar-Producto.ps1 -Pieza <pieza.ipt> -Planos <carpeta> -Salida <carpeta> [-Conjunto <conjunto.iam>]` hace esta prueba con los botones del producto instalado (el quinto, «Plano de conjunto», con `-Conjunto`; por ejemplo, el conjunto propio de `scripts/inventor/conjunto_propio.ps1`, E-116): apunta temporalmente `Carpeta` y `Salida` de la configuración del paquete a las carpetas de la prueba (y la restaura al terminar), arranca Inventor si hace falta y dice si cada botón ha funcionado. Conviene repetirla después de recompilar el producto.
 
 ## Probar sin instalar
 

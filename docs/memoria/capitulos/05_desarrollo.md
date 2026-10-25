@@ -262,6 +262,12 @@ Un control propio comprueba los globos (fuera de la hoja, solapados o sobre otra
 
 La elección del plano de corte y la búsqueda del hueco son geometría sin Inventor (`Planos.Geometria`) y tienen sus pruebas.
 
+**Tiempo del plano de montaje (E-116).** El anclaje de los globos busca la curva visible más larga de cada componente en cada vista y lee miles de curvas. Dos cambios reducen las llamadas a Inventor sin cambiar el criterio:
+- las parejas (vista, aparición) se recorren de mayor a menor diagonal de la caja del componente proyectada en la vista, y se para cuando la siguiente no puede tener una curva más larga que la mejor encontrada (ninguna curva supera esa diagonal);
+- el largo de cada curva se lee con una sola llamada que devuelve sus dos extremos.
+
+Para probar el producto con un conjunto grande sin datos de terceros, un script monta un conjunto con piezas sintéticas propias.
+
 ![Plano generado a partir de la lectura del STEP del eje de acoplamiento de la extrusora Precious Plastic (modelo CC BY-SA 4.0): tramos y chavetero real, no centrado, en el alzado y en el corte A-A. Sus agujeros interiores no los cubre la familia eje, así que el plano queda marcado «incompleto».](img/2026-10-08_eje_leido_precious_plastic.png)
 
 ## Datos sintéticos para reconocer elementos (E-053 a E-055)

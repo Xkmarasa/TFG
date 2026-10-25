@@ -6717,6 +6717,78 @@
           "pie": "Plano de montaje de la prensa de compresión v2.0 de Precious Plastic (CC BY-SA 4.0) hecho por el sistema: el corte A-A sustituye a la planta y deja ver la placa superior de la prensa (globo 6), oculta en las demás vistas; la isométrica va en el mayor hueco libre."
         }
       ]
+    },
+    {
+      "id": "E-116",
+      "fecha": "2026-10-25",
+      "titulo": "Plano de montaje en el producto: tiempo dentro y fuera de Inventor, poda del anclaje, corte B-B y conjunto propio de prueba",
+      "fase": "Piezas de clientes",
+      "contexto": "El producto se recompiló con el quinto botón y se probó. Quedaban dos pendientes de E-115: el corte B-B no encontraba hueco en la trituradora Pro y los planos de montaje tardaban hasta 113 s. Para medir el producto con un conjunto grande sin usar datos de terceros hacía falta un conjunto propio.",
+      "pasos": [
+        "Construir-Producto.ps1 y Probar-Producto.ps1 -Conjunto con el conjunto del NIST sin tornillería: los cinco botones funcionan.",
+        "Segundos por fase en conjunto.json (tiempos) y medición aparte del coste de cada llamada a Inventor.",
+        "scripts/inventor/conjunto_propio.ps1: conjunto de 30 piezas sintéticas propias en cuadrícula, sin datos de terceros.",
+        "Mismo código y mismo conjunto, dentro de Inventor (botón del producto) y fuera (programa de investigación).",
+        "Poda del anclaje por la diagonal proyectada de cada componente, largo de cada curva con Evaluator2D.GetEndPoints y corte B-B sin el centímetro de más.",
+        "Prueba con los nueve conjuntos y revisión a ojo."
+      ],
+      "decisiones": [
+        {
+          "decision": "El tiempo del producto se mide con el botón, dentro de Inventor, y con un conjunto propio.",
+          "justificacion": "Fuera de Inventor cada lectura de una propiedad cuesta de 5 a 10 ms (llamada entre procesos), y el anclaje hace miles; dentro, la misma llamada es directa. Con el mismo código y el mismo conjunto: 11,2 s dentro y 33,7 s fuera. Con datos propios, la prueba del producto respeta la regla de licencias (CLAUDE.md)."
+        },
+        {
+          "decision": "Poda exacta: las parejas (vista, aparición) se recorren de mayor a menor diagonal de la caja del componente proyectada, y se para cuando la siguiente no puede tener una curva más larga.",
+          "justificacion": "Ninguna curva visible de un componente en una vista es más larga que esa diagonal, así que se elige con el mismo criterio con menos llamadas. La proyección se calcula con la matriz de la vista, pedida una vez y contrastada con ModelToSheetSpace."
+        },
+        {
+          "decision": "Largo de cada curva con GetEndPoints.",
+          "justificacion": "Dos llamadas en lugar de siete; con las mismas curvas del NIST, 10,7 s frente a 20,1 s, y sin excepciones en las circunferencias (largo 0)."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El complemento anotó el final de la prueba el 24/11/2026, con el primer uso guardado el 18/10.",
+          "solucion": "No es del producto: la sesión de trabajo corre en el contenedor de la aplicación de escritorio, que redirige %APPDATA%, y el Inventor abierto a mano no ve el archivo que escribió un Inventor arrancado desde ese contenedor."
+        },
+        {
+          "problema": "El corte B-B de la trituradora Pro no cabía: el hueco medía 22,7 × 11,2 cm y pedía 16,6 × 11,6.",
+          "solucion": "La designación «B-B» ya cabe en el margen de los globos: se quitó el centímetro de más y el corte entra."
+        },
+        {
+          "problema": "En la trituradora Pro las dos líneas de corte quedan a 0,75 cm en el alzado y sus letras se apilan.",
+          "solucion": "Pendiente."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Producto recompilado (Probar-Producto.ps1).",
+          "resultado": "Cinco botones correctos; «Plano de conjunto» con el NIST sin tornillería: A3 1:2, 4 globos de 4, control 100, 3 s."
+        },
+        {
+          "prueba": "Conjunto propio de 30 piezas, misma sesión.",
+          "resultado": "Botón del producto (código de E-115): 11,2 s. Programa de investigación: 33,7 s con el código de E-115 y 18,7 s con el de E-116. Los tres, 30 globos de 30 y control 100. El plano de E-116 es igual salvo un globo que, en un empate de largo, pasa a la otra vista con una directriz más corta."
+        },
+        {
+          "prueba": "Nueve conjuntos de prueba con el código de E-116.",
+          "resultado": "Control 100 en los nueve; la trituradora Pro, de 90 a 100, con los cortes A-A y B-B. La poda se salta del 10 al 30 % de las parejas."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 46/46; Python 72/72."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/PlanoConjunto.cs",
+        "scripts/inventor/conjunto_propio.ps1",
+        "experiments/conjuntos/E-116_tiempo_y_conjunto_propio.md"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-25_e116_plano_conjunto_dos_cortes.png",
+          "pie": "Plano de montaje de la trituradora Pro de Precious Plastic (CC BY-SA 4.0; lleva modelos de proveedores, solo para investigar): el corte A-A por el eje del acoplamiento y el corte B-B, en el hueco libre, por las tuercas de su soporte; 15 globos de 15."
+        }
+      ]
     }
   ],
   "pendientes": [
@@ -6728,6 +6800,6 @@
     "Desarrollo, colocación y control (poco valor para la venta): auxiliares sobre la etiqueta de corte en 4 ejes y 6 placas, la interrupción de la línea de cota alrededor de un texto (EJE-S-0048), la directriz de un Ø sobre un símbolo (PLG-S-0021), las notas atravesadas y un margen para los textos junto a las etiquetas de corte.",
     "Desarrollo: preparar la venta (P4 formato de la tienda, P6 probar otra versión o idioma de Inventor, P8 tras la decisión A16, recompilar el paquete con E-106 a E-109, presentación con las cifras nuevas de datos propios); V3, la primera fila «corta» y el lado con vista vecina; V5 y modo chapa tras el tutor; V4 con la familia de un piloto (rebaje de E-103); V9, las ranuras de los ejes.",
     "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089).",
-    "Desarrollo, tras E-115: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, que el corte B-B encuentre su hueco (trituradora Pro), no cortar a lo largo tuercas, tornillos y ejes importados de STEP, y bajar el tiempo (hasta 113 s); recompilar el producto con el botón «Plano de conjunto» (Inventor cerrado) y probarlo con el conjunto del NIST sin tornillería."
+    "Desarrollo, tras E-116: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, separar las letras de dos líneas de corte cercanas y no cortar a lo largo tuercas, tornillos y ejes importados de STEP; recompilar el producto con E-116 (Inventor cerrado) y medir el botón con el conjunto propio; un conjunto propio que parezca una máquina para las demostraciones."
   ]
 }
