@@ -273,7 +273,7 @@ Para probar el producto con un conjunto grande sin datos de terceros, un script 
 - las demás se reconocen por su nombre, número o descripción y se quitan de los cortes que contienen su eje, como haría el delineante: desde el navegador del plano, sin tocar los archivos del cliente, porque la API no tiene la participación de cada componente;
 - las cortadas de través se rayan, como pide la norma.
 
-El conjunto de demostración lleva ya su tornillería propia (tornillos, arandelas y tuercas M8), que no se corta.
+El conjunto de demostración lleva ya su tornillería propia (tornillos, arandelas y tuercas M8), que no se corta. Desde E-120 lleva también un mangón de acoplamiento con su chaveta en el extremo del eje: la chaveta queda oculta y el plano lleva un corte por el eje, en el que el eje y la chaveta no se cortan.
 
 **Norma y estilo (E-118).** El perfil de estilo, que mezclaba las preferencias de la empresa con los mínimos de la norma, se separó en dos (capítulo 4). Además:
 - el catálogo de reglas pasó a la versión 1.1, con la edición de sus normas, la severidad (obligatoria o recomendada), el ámbito, la versión y las excepciones de cada regla;

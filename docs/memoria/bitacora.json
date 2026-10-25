@@ -7034,6 +7034,54 @@
           "pie": "Plano de montaje del soporte de eje con su tornillería propia: lista de piezas de 10 elementos (tornillos M8 × 20 y M8 × 35, arandelas y tuercas) y un globo por elemento."
         }
       ]
+    },
+    {
+      "id": "E-120",
+      "fecha": "2026-10-25",
+      "titulo": "Mangón y chaveta en el conjunto de demostración: el corte sin la tornillería, probado dentro del producto",
+      "fase": "Producto",
+      "contexto": "En E-119, quitar la tornillería y los ejes de los cortes se probó solo con el programa de investigación: el soporte de eje no tenía piezas ocultas, así que su plano no llevaba corte y el botón del producto no pasaba por ese camino. Con conjuntos de terceros no se puede probar el producto (reglas de licencias).",
+      "pasos": [
+        "Dos piezas compradas más en el soporte de eje: un mangón de acoplamiento Ø50 × 30 con chavetero en el agujero (se corta) y una chaveta 6 × 6 × 28 de forma A en el chavetero del eje (no se corta). La chaveta queda oculta bajo el mangón.",
+        "Plano de montaje con el programa de investigación y con el botón del producto (Probar-Producto.ps1), y recuento del rayado en los planos guardados."
+      ],
+      "decisiones": [
+        {
+          "decision": "Un mangón comprado con chaveta, en lugar de otra pieza de las familias.",
+          "justificacion": "Es una unión habitual en el extremo de accionamiento de un eje, y la chaveta oculta obliga al plano a llevar un corte por el eje, en el que el eje (pieza propia que se corta, reconocida por su nombre) pasa por el camino del navegador del plano."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Ninguno nuevo: el mangón y la chaveta casan con el eje.",
+          "solucion": "Holgura de 0,3 mm entre la chaveta y el fondo del chavetero del cubo; el análisis de interferencias solo da las de rosca de E-119."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Programa de investigación.",
+          "resultado": "37 apariciones, 12 elementos; corte A-A por el eje en lugar de la planta; el eje se quita del corte; A3 1:5, 12 globos de 12, control 100."
+        },
+        {
+          "prueba": "Botón del producto (dentro de Inventor).",
+          "resultado": "El mismo plano y el mismo corte, con el eje quitado de él, 12 globos de 12 y control 100, en 3,1 s; los cinco botones funcionan."
+        },
+        {
+          "prueba": "Rayado del corte A-A en los planos guardados.",
+          "resultado": "Igual con el programa y con el producto: rayados los montantes, los casquillos, la brida y el mangón; sin rayar el eje y la chaveta, que salen enteros."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/ConjuntoDemo.cs",
+        "experiments/conjuntos/E-120_mangon_chaveta_y_corte_en_el_producto.md",
+        "UNE-EN ISO 128-3 (vistas, cortes y secciones)"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-25_e120_demo_corte_chaveta.png",
+          "pie": "Plano de montaje del soporte de eje con mangón y chaveta: el corte A-A por el eje no corta el eje ni la chaveta y sí el mangón, los casquillos, los montantes y la brida."
+        }
+      ]
     }
   ],
   "pendientes": [
@@ -7045,6 +7093,6 @@
     "Desarrollo, colocación y control (poco valor para la venta): auxiliares sobre la etiqueta de corte en 4 ejes y 6 placas, la interrupción de la línea de cota alrededor de un texto (EJE-S-0048), la directriz de un Ø sobre un símbolo (PLG-S-0021), las notas atravesadas y un margen para los textos junto a las etiquetas de corte.",
     "Desarrollo: preparar la venta (P4 formato de la tienda, P6 probar otra versión o idioma de Inventor, P8 tras la decisión A16, recompilar el paquete con E-106 a E-109, presentación con las cifras nuevas de datos propios); V3, la primera fila «corta» y el lado con vista vecina; V5 y modo chapa tras el tutor; V4 con la familia de un piloto (rebaje de E-103); V9, las ranuras de los ejes.",
     "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089).",
-    "Desarrollo, tras E-119: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, la tornillería dentro de subconjuntos y reconocerla por su forma; recompilar el producto con E-116 y E-117 (Inventor cerrado) y probarlo con el soporte de eje; recompilar el producto con E-119; rehacer el soporte con la licencia comercial para las demostraciones. Normativa: comprobar en AENORmás las ediciones UNE (ediciones_normas.json), la vigencia de la UNE-EN ISO 1302 (su base ISO está anulada) y la nueva ISO 2768 cuando se publique."
+    "Desarrollo, tras E-120: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, la tornillería dentro de subconjuntos y reconocerla por su forma; recompilar el producto con E-116 y E-117 (Inventor cerrado) y probarlo con el soporte de eje; rehacer el soporte con la licencia comercial para las demostraciones. Normativa: comprobar en AENORmás las ediciones UNE (ediciones_normas.json), la vigencia de la UNE-EN ISO 1302 (su base ISO está anulada) y la nueva ISO 2768 cuando se publique."
   ]
 }

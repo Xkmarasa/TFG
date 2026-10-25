@@ -14,6 +14,9 @@ namespace SyntheticGen;
 /// Lleva su tornillería, también propia (E-119): tornillos M8 × 20 con arandela en los taladros roscados de la base y
 /// tornillos M8 × 35 con arandelas y tuerca entre las escuadras y los montantes. Esas piezas no se cortan en los planos
 /// (UNE-EN ISO 128-3: tornillos y tuercas no se seccionan a lo largo) y van en su propia carpeta, sin plano de fabricación.
+/// En el extremo de accionamiento del eje lleva un mangón de acoplamiento comprado, con chavetero, y su chaveta 6 × 6 × 28
+/// (E-120): la chaveta queda oculta bajo el mangón, así que el plano de montaje lleva un corte por el eje, en el que el eje
+/// y la chaveta no se cortan y el mangón sí.
 /// Después hace lo que haría el producto con el conjunto de un cliente: los planos de fabricación de las piezas,
 /// leyéndolas (<see cref="PlanoPieza.PlanoAuto"/>), y el plano de montaje (<see cref="PlanoConjunto.Plano"/>).
 /// <c>--conjunto-demo &lt;carpeta&gt;</c>: modelo en carpeta/modelo, planos de pieza en carpeta/piezas y plano de montaje en
@@ -75,14 +78,14 @@ public static class ConjuntoDemo
             var brida = Pieza("SOP-006", "Brida de arrastre", r => SyntheticGen.Brida.BuildPart(app, Brida, r, log));
             // Tornillería, en su carpeta: el producto no hace planos de fabricación de piezas compradas.
             var normalizadas = Path.Combine(carpeta, "normalizadas"); Directory.CreateDirectory(normalizadas);
-            string Normalizada(string numero, string descripcion, Action<PartComponentDefinition, TransientGeometry> modelar)
+            string Normalizada(string numero, string descripcion, Action<PartComponentDefinition, TransientGeometry> modelar, bool seCorta = false)
             {
                 var ruta = Path.Combine(normalizadas, $"{numero} {descripcion}.ipt");
                 var doc = (PartDocument)app.Documents.Add(DocumentTypeEnum.kPartDocumentObject, Inv.Plantilla(app, DocumentTypeEnum.kPartDocumentObject), false);
                 try
                 {
                     modelar(doc.ComponentDefinition, tg);
-                    doc.ModelingSettings.AllowSectioningThruPart = false;   // no se corta en las vistas en corte
+                    doc.ModelingSettings.AllowSectioningThruPart = seCorta;   // tornillería y chavetas no se cortan en las vistas en corte
                     doc.ComponentDefinition.BOMStructure = BOMStructureEnum.kPurchasedBOMStructure;
                     doc.PropertySets["Design Tracking Properties"]["Part Number"].Value = numero;
                     doc.PropertySets["Design Tracking Properties"]["Description"].Value = descripcion;
@@ -96,6 +99,8 @@ public static class ConjuntoDemo
             var tornillo35 = Normalizada("SOP-008", "Tornillo hexagonal M8 x 35", (cd, t) => Tornillo(cd, t, 35));
             var arandela = Normalizada("SOP-009", "Arandela M8", Arandela);
             var tuerca = Normalizada("SOP-010", "Tuerca hexagonal M8", Tuerca);
+            var mangon = Normalizada("SOP-011", "Mangón de acoplamiento", Mangon, seCorta: true);
+            var chaveta = Normalizada("SOP-012", "Chaveta 6 x 6 x 28", Chaveta);
 
             // Colocación: origen y ejes de la pieza en el conjunto (mm). Cada matriz lleva los ejes X, Y y Z de la pieza a
             // las direcciones dadas del conjunto.
@@ -160,6 +165,10 @@ public static class ConjuntoDemo
                 oc.Add(tuerca, A((75 + ArandelaEsp, y, 55), haciaX));
                 oc.Add(tuerca, A((285 - ArandelaEsp, y, 55), haciaMenosX));
             }
+            // Mangón en el extremo derecho del eje (X 315..345), con su chavetero hacia +Y como el del eje; la chaveta, en el
+            // chavetero del eje (X 316..344, centrado en X = 330), desde su fondo (Y = 86,5) hacia arriba.
+            oc.Add(mangon, M((315, Yeje, Zeje), (0, 0, -1), (0, 1, 0), (1, 0, 0)));
+            oc.Add(chaveta, M((330, Yeje + 10 - 3.5, Zeje), (1, 0, 0), (0, 0, -1), (0, 1, 0)));
             var iam = Path.Combine(modelo, "SOP-000 Soporte de eje.iam");
             try
             {
@@ -240,6 +249,34 @@ public static class ConjuntoDemo
         sk.SketchCircles.AddByCenterRadius(tg.CreatePoint2d(0, 0), ArandelaInt / 20);
         cd.Features.ExtrudeFeatures.AddByDistanceExtent(sk.Profiles.AddForSolid(), $"{ArandelaEsp} mm",
             PartFeatureExtentDirectionEnum.kPositiveExtentDirection, PartFeatureOperationEnum.kNewBodyOperation).Name = "Arandela";
+    }
+
+    /// <summary>Mangón de acoplamiento: Ø50 × 30 en z = 0..30, agujero Ø20 con chavetero 6 × 2,8 (DIN 6885, cubo) hacia +y.</summary>
+    static void Mangon(PartComponentDefinition cd, TransientGeometry tg)
+    {
+        var sk = cd.Sketches.Add(cd.WorkPlanes[3]);
+        sk.SketchCircles.AddByCenterRadius(tg.CreatePoint2d(0, 0), 2.5);
+        sk.SketchCircles.AddByCenterRadius(tg.CreatePoint2d(0, 0), 1.0);
+        cd.Features.ExtrudeFeatures.AddByDistanceExtent(sk.Profiles.AddForSolid(), "30 mm",
+            PartFeatureExtentDirectionEnum.kPositiveExtentDirection, PartFeatureOperationEnum.kNewBodyOperation).Name = "Mangón";
+        var sc = cd.Sketches.Add(cd.WorkPlanes[3]);
+        sc.SketchLines.AddAsTwoPointRectangle(tg.CreatePoint2d(-0.3, 0.5), tg.CreatePoint2d(0.3, 1.28));
+        var def = cd.Features.ExtrudeFeatures.CreateExtrudeDefinition(sc.Profiles.AddForSolid(), PartFeatureOperationEnum.kCutOperation);
+        def.SetDistanceExtent("30 mm", PartFeatureExtentDirectionEnum.kPositiveExtentDirection);
+        cd.Features.ExtrudeFeatures.Add(def).Name = "Chavetero 6 x 2,8";
+    }
+
+    /// <summary>Chaveta paralela de extremos redondeados 6 × 6 × 28 (forma A): largo en x (−14..14), ancho en y (−3..3) y alto
+    /// en z (0..6).</summary>
+    static void Chaveta(PartComponentDefinition cd, TransientGeometry tg)
+    {
+        var sk = cd.Sketches.Add(cd.WorkPlanes[3]);
+        var l1 = sk.SketchLines.AddByTwoPoints(tg.CreatePoint2d(-1.1, -0.3), tg.CreatePoint2d(1.1, -0.3));
+        var l2 = sk.SketchLines.AddByTwoPoints(tg.CreatePoint2d(-1.1, 0.3), tg.CreatePoint2d(1.1, 0.3));
+        sk.SketchArcs.AddByCenterStartEndPoint(tg.CreatePoint2d(1.1, 0), l1.EndSketchPoint, l2.EndSketchPoint, true);
+        sk.SketchArcs.AddByCenterStartEndPoint(tg.CreatePoint2d(-1.1, 0), l2.StartSketchPoint, l1.StartSketchPoint, true);
+        cd.Features.ExtrudeFeatures.AddByDistanceExtent(sk.Profiles.AddForSolid(), "6 mm",
+            PartFeatureExtentDirectionEnum.kPositiveExtentDirection, PartFeatureOperationEnum.kNewBodyOperation).Name = "Chaveta";
     }
 
     /// <summary>Comprueba que las piezas no se pisan (análisis de interferencias de Inventor entre todas las apariciones).
