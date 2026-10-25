@@ -23,6 +23,8 @@ Sin diálogos (`SilentOperation`), las dos usan la carpeta del campo `Carpeta` d
 
 Es una herramienta de **demostración**. Trabaja en el hilo de Inventor y bloquea la interfaz mientras genera, y «Generar plano» solo reconoce las cinco familias que tienen lector (el revisor funciona con cualquier plano). Guía para el cliente: `docs/producto/GUIA_DE_USO.md`. Las piezas de demostración comercial tienen que ser propias o de clientes con contrato, nunca de `dataset/externo` ni de las muestras de Autodesk.
 
+En la pestaña **Herramientas** de los conjuntos añade **Plano de conjunto** (E-114): el plano de montaje del conjunto activo, con sus vistas, la lista de piezas y un globo por elemento (`PlanoConjunto`). No cambia ni cierra el conjunto y, si tiene cambios sin guardar, pide guardarlo antes.
+
 ## Compilación del producto (E-069)
 
 El complemento que se entrega se compila solo con código propio:

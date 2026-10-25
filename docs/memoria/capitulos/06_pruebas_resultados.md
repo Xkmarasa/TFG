@@ -425,6 +425,8 @@ Para un piloto, esto indica que hace falta:
 - leer el ajuste o pedirlo al cliente;
 - que el lector de placas marque los huecos no circulares y las entallas, y elegir la escala y el formato según el tamaño de la pieza (E-111; hecho en E-112).
 
+**Planos de montaje (E-114).** Con los ocho conjuntos, el plano de montaje sale con control 100 en cuatro (la caja del NIST, a 1:2 en A3, y tres máquinas v2.0) y con elementos sin globo en los demás: componentes que no se ven en ninguna vista, como tuercas interiores o el acoplamiento de la trituradora Pro (control de 90 a 60). La revisión a ojo encuentra las vistas legibles, la lista sobre el cajetín y los globos sin solaparse ni cruzar sus directrices (`experiments/conjuntos/E-114_planos_de_montaje.md`).
+
 **Arreglos tras la revisión a ojo (E-112).** El lector de placas informa ya como no reconocidos los huecos no circulares y las entallas: en las 120 placas sintéticas la lectura no cambia, y en las piezas de los conjuntos las reconocidas por completo pasan de 95 a 83. Las 12 que dejan de estarlo son exactamente las 12 que la revisión a ojo había encontrado con elementos sin acotar, y ninguna de las correctas cambia. Con las escalas 1:10 y 1:20, la chapa de 1205 mm cabe en A3; el control da ya un error si una vista se sale del marco o pisa el cajetín. Los dos casquillos de pared fina llevan su longitud total y el remache en pulgadas tiene plano (`experiments/lectura/E-112_placas_de_chapa_y_planos_de_piezas_reales.md`). Con las mismas semillas, las 280 piezas sintéticas salen iguales (todas las cotas en la misma posición y el mismo control), y la comprobación nueva de vistas no da ningún error en ellas.
 
 ## Primeros modelos de aprendizaje automático (E-029)

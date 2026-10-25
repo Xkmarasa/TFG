@@ -249,6 +249,13 @@ La posición de cada fila se mide en la propia vista y se compara con la esperad
 
 Se usan conjuntos convertidos de STEP o de otro CAD, y no los archivos nativos de Inventor de terceros, porque estos pueden llevar reglas iLogic, código que Inventor puede ejecutar al abrirlos.
 
+**Planos de montaje (E-114).** A partir de un conjunto, el sistema hace su plano de montaje:
+- la lista de piezas de primer nivel, creada desde el conjunto y medida antes de colocar nada, sobre el cajetín;
+- la hoja (A3 a A0) y la escala normalizada en las que caben el alzado, el perfil y la planta en el mayor hueco libre, y una isométrica si queda sitio;
+- un globo por elemento, anclado en la curva visible más larga de una aparición del componente. Los globos se reparten alrededor de su vista en el orden angular de sus anclajes y, si dos directrices se cruzan, los dos globos intercambian la posición. Este reparto es geometría sin Inventor y tiene su propia prueba.
+
+Un control propio comprueba los globos (fuera de la hoja, solapados o sobre otra cosa), las directrices que se cruzan y los elementos sin globo. Si el conjunto solo contiene un subconjunto, se hace el plano de ese subconjunto. En el complemento es el quinto botón, «Plano de conjunto».
+
 ![Plano generado a partir de la lectura del STEP del eje de acoplamiento de la extrusora Precious Plastic (modelo CC BY-SA 4.0): tramos y chavetero real, no centrado, en el alzado y en el corte A-A. Sus agujeros interiores no los cubre la familia eje, así que el plano queda marcado «incompleto».](img/2026-10-08_eje_leido_precious_plastic.png)
 
 ## Datos sintéticos para reconocer elementos (E-053 a E-055)

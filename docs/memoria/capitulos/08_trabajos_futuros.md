@@ -21,7 +21,7 @@
 - un piloto con una empresa: su familia de piezas, su cajetín y su estilo, midiendo el tiempo de alta de la familia (plantilla preparada, E-076) y el tiempo ahorrado;
 - el revisor con planos de empresas: medir su precisión con la hoja de validación y ampliar lo que lee (tablas de punzonado de chapa, conjuntos);
 - sugerencia de ajustes, tolerancias y rugosidades según el tipo de elemento, aprendida de lo que usa cada empresa y siempre sujeta a la aprobación de una persona (V10);
-- planos de montaje a partir de un conjunto (.iam): vistas del conjunto, lista de piezas y globos. Los planos de fabricación de sus piezas ya se pueden generar para las que encajan en una familia (E-111);
+- planos de montaje: la primera versión está hecha (E-114); faltan los globos de los componentes ocultos (vista en corte o isométrica desde otro lado) y que el revisor lea también planos de montaje;
 - piezas genéricas, empezando por las de revolución, apoyadas en el reconocimiento de elementos;
 - nuevas familias (carcasas, bloques, chapa plegada) solo si las pide un cliente;
 - tolerancias geométricas (UNE-EN ISO 1101). Las piezas del NIST ya dan 221 tolerancias y 78 datums leídos de su PMI con los que contrastarlas (E-042);

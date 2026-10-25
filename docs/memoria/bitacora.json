@@ -6565,6 +6565,78 @@
         "tests/test_reconocimiento.py"
       ],
       "imagenes": []
+    },
+    {
+      "id": "E-114",
+      "fecha": "2026-10-25",
+      "titulo": "Planos de montaje a partir de un conjunto (.iam): vistas, lista de piezas y globos",
+      "fase": "Piezas de clientes",
+      "contexto": "Los conjuntos de E-111 se leen enteros, pero el sistema solo hacía planos de piezas. Un plano de montaje (de conjunto) con su lista de piezas y sus globos es lo que permite enseñar una máquina completa y es lo que pedía el autor («planos de montaje (.iam) y de fabricación (.ipt)»).",
+      "pasos": [
+        "PlanoConjunto.cs (--plano-conjunto <conjunto.iam|carpeta> <salida>): baja al subconjunto si el conjunto solo contiene uno; crea la lista de piezas de primer nivel desde el conjunto, la mide y la coloca sobre el cajetín; elige la hoja (A3 a A0) y la escala normalizada (de 1:10 o mayor) para el alzado, el perfil y la planta en el mayor hueco libre; añade una isométrica si cabe; pone un globo por elemento y aplica un control propio del plano de conjunto.",
+        "Planos.Geometria/Globos.cs: reparto de los globos alrededor de su vista (rayo desde el centro de la vista hacia el anclaje, separación mínima e intercambio de posiciones si dos directrices se cruzan), sin Inventor y con su prueba.",
+        "Quinto botón del complemento, «Plano de conjunto», en la cinta de los conjuntos: no cambia ni cierra el conjunto del usuario y pide guardarlo si tiene cambios; Probar-Producto.ps1 lo prueba con -Conjunto.",
+        "Prueba con los ocho conjuntos de E-111 e informe en experiments/conjuntos/E-114_planos_de_montaje.md."
+      ],
+      "decisiones": [
+        {
+          "decision": "Lista de piezas de primer nivel (estructurada) y un globo por elemento.",
+          "justificacion": "Es la convención de un plano de montaje: cada subconjunto es un elemento con su propio plano de conjunto."
+        },
+        {
+          "decision": "La lista se crea antes que las vistas y se mide.",
+          "justificacion": "Con un ancho estimado, las vistas salían a 1:5 en un conjunto de 152 mm y sobraba media hoja; con la lista medida, a 1:2."
+        },
+        {
+          "decision": "Isométrica en el hueco libre.",
+          "justificacion": "Además de dar una idea del conjunto, deja ver componentes que tapan las tres vistas ortogonales: en la caja del NIST, la ventana y una tuerca solo tienen globo gracias a ella."
+        },
+        {
+          "decision": "Un elemento sin globo es un error del control.",
+          "justificacion": "En un plano de montaje cada elemento de la lista tiene que estar señalado; no se oculta aunque la pieza esté tapada."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "La prueba del reparto encontró dos directrices cruzadas aunque los globos seguían el orden angular de sus anclajes (anclajes a distinta distancia del centro).",
+          "solucion": "Pasada final que intercambia las posiciones de dos globos si así dejan de cruzarse; la prueba pasa con 20 semillas."
+        },
+        {
+          "problema": "Una circunferencia no tiene punto medio ni de inicio (E-072), y el globo de un componente cuya curva más larga es una circunferencia no se podía anclar.",
+          "solucion": "Se prueban sus curvas por orden de longitud hasta que una admita el anclaje."
+        },
+        {
+          "problema": "El conjunto de la trituradora v2.0 solo contiene un subconjunto: su plano salía con un elemento.",
+          "solucion": "Se baja al subconjunto (4 elementos, todos con globo)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Planos de montaje de los ocho conjuntos.",
+          "resultado": "Caja del NIST: A3 1:2, 8 globos de 8, control 100. Inyectora, extrusora y trituradora v2.0: 100. Prensa de compresión y prensa de láminas: 90 (un elemento oculto). Extrusora Pro: 80. Trituradora Pro: 60 (4 elementos ocultos y sin isométrica). De 5 a 49 s por plano."
+        },
+        {
+          "prueba": "Revisión a ojo (caja del NIST, prensa de láminas y trituradora Pro).",
+          "resultado": "Vistas legibles, lista sobre el cajetín y globos sin solaparse ni cruzar sus directrices; algunas directrices largas atraviesan la geometría de la vista."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 44/44 (reparto de los globos con 20 semillas); Python 72/72."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/PlanoConjunto.cs",
+        "cad/tools/Planos.Geometria/Globos.cs",
+        "cad/tools/SyntheticGen.AddIn/Complemento.cs",
+        "cad/tools/Probar-Producto.ps1",
+        "experiments/conjuntos/E-114_planos_de_montaje.md"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-25_e114_plano_conjunto_nist.png",
+          "pie": "Plano de montaje de la caja MTC del NIST (modelo de dominio público), hecho por el sistema: alzado, perfil, planta, isométrica, lista de piezas y 8 globos."
+        }
+      ]
     }
   ],
   "pendientes": [
@@ -6576,6 +6648,6 @@
     "Desarrollo, colocación y control (poco valor para la venta): auxiliares sobre la etiqueta de corte en 4 ejes y 6 placas, la interrupción de la línea de cota alrededor de un texto (EJE-S-0048), la directriz de un Ø sobre un símbolo (PLG-S-0021), las notas atravesadas y un margen para los textos junto a las etiquetas de corte.",
     "Desarrollo: preparar la venta (P4 formato de la tienda, P6 probar otra versión o idioma de Inventor, P8 tras la decisión A16, recompilar el paquete con E-106 a E-109, presentación con las cifras nuevas de datos propios); V3, la primera fila «corta» y el lado con vista vecina; V5 y modo chapa tras el tutor; V4 con la familia de un piloto (rebaje de E-103); V9, las ranuras de los ejes.",
     "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089).",
-    "Desarrollo, tras E-112: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser (hoy se informan como no reconocidos); planos de montaje a partir de un .iam (primera versión en curso, E-114)."
+    "Desarrollo, tras E-114: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, los componentes ocultos (vista en corte o isométrica desde otro lado) y la isométrica cuando la lista ocupa la columna de la derecha; recompilar el producto con el botón «Plano de conjunto» (Inventor cerrado)."
   ]
 }

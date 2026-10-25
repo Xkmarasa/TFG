@@ -25,7 +25,7 @@ public class Complemento : ApplicationAddInServer
 {
     const string IdCliente = "{85648047-DD2A-4ADB-9740-7F9E90D1C9E8}";
     Inventor.Application? app;
-    ButtonDefinition? boton, botonRevisar, botonCarpeta, botonEstilo;
+    ButtonDefinition? boton, botonRevisar, botonCarpeta, botonEstilo, botonConjunto;
 
     /// <summary>Configuración. <c>Carpeta</c>: carpeta de planos para «Revisar carpeta» y «Aprender estilo» cuando se
     /// ejecutan sin diálogos (pruebas automáticas); con diálogos, es la carpeta que se propone.</summary>
@@ -73,6 +73,20 @@ public class Complemento : ApplicationAddInServer
             panelDibujo.CommandControls.AddButton(botonEstilo, true);
         }
         catch (Exception ex) { Debug.WriteLine($"Planos TFG: no se pudo añadir «Revisar plano» a la cinta: {ex.Message}"); }
+        // E-114: «Plano de conjunto» en la cinta de los conjuntos.
+        botonConjunto = app.CommandManager.ControlDefinitions.AddButtonDefinition(
+            "Plano de conjunto", "TFG.PlanoConjunto", CommandTypesEnum.kQueryOnlyCmdType, IdCliente,
+            "Plano de montaje del conjunto activo: vistas, lista de piezas y un globo por elemento", "Plano de conjunto");
+        botonConjunto.OnExecute += PlanoDeConjunto;
+        try
+        {
+            var pestañaConjunto = app.UserInterfaceManager.Ribbons["Assembly"].RibbonTabs["id_TabTools"];
+            RibbonPanel? panelConjunto = null;
+            foreach (RibbonPanel p in pestañaConjunto.RibbonPanels) if (p.InternalName == "TFG.PanelConjunto") panelConjunto = p;
+            panelConjunto ??= pestañaConjunto.RibbonPanels.Add("Planos TFG", "TFG.PanelConjunto", IdCliente);
+            panelConjunto.CommandControls.AddButton(botonConjunto, true);
+        }
+        catch (Exception ex) { Debug.WriteLine($"Planos TFG: no se pudo añadir «Plano de conjunto» a la cinta: {ex.Message}"); }
     }
 
     public void Deactivate()
@@ -81,7 +95,8 @@ public class Complemento : ApplicationAddInServer
         if (botonRevisar != null) botonRevisar.OnExecute -= Revisar;
         if (botonCarpeta != null) botonCarpeta.OnExecute -= RevisarCarpeta;
         if (botonEstilo != null) botonEstilo.OnExecute -= AprenderEstilo;
-        boton = null; botonRevisar = null; botonCarpeta = null; botonEstilo = null; app = null;
+        if (botonConjunto != null) botonConjunto.OnExecute -= PlanoDeConjunto;
+        boton = null; botonRevisar = null; botonCarpeta = null; botonEstilo = null; botonConjunto = null; app = null;
         GC.Collect();
     }
 
@@ -153,6 +168,34 @@ public class Complemento : ApplicationAddInServer
             else Avisar($"Revisiones guardadas en {salida}. Configura «Python» y «Repositorio» para ver los informes.\n\n{log}");
         }
         catch (Exception ex) { resultado["estado"] = "error"; resultado["error"] = ex.ToString(); Avisar($"No se pudo revisar la carpeta: {ex.Message}"); }
+        finally { resultado["log"] = log.ToString(); Guardar(cfg, resultado); }
+    }
+
+    /// <summary>
+    /// «Plano de conjunto» (E-114): plano de montaje del conjunto activo con PlanoConjunto (vistas, lista de piezas y globos)
+    /// y su control. No cambia ni cierra el conjunto; si tiene cambios sin guardar, pide guardarlos antes, porque el plano se
+    /// hace del archivo. Con diálogos, abre el plano al terminar.
+    /// </summary>
+    void PlanoDeConjunto(NameValueMap contexto)
+    {
+        if (app == null) return;
+        var interactivo = !app.SilentOperation;
+        var cfg = Cargar();
+        var log = new StringBuilder();
+        var resultado = new Dictionary<string, object?> { ["fecha"] = DateTime.Now.ToString("s"), ["interactivo"] = interactivo, ["accion"] = "plano_conjunto" };
+        void Avisar(string msg) { resultado["mensaje"] = msg; if (interactivo) MessageBox.Show(msg, "Planos TFG"); }
+        try
+        {
+            if (!LicenciaPermite(resultado, Avisar)) return;   // P5, E-096
+            if (app.ActiveDocument is not AssemblyDocument conjunto) { resultado["estado"] = "sin_conjunto"; Avisar("Abre un conjunto (.iam) para hacer su plano de montaje."); return; }
+            if (string.IsNullOrEmpty(conjunto.FullFileName) || conjunto.Dirty) { resultado["estado"] = "sin_guardar"; Avisar("Guarda el conjunto antes de hacer su plano de montaje."); return; }
+            var iam = PlanoConjunto.Nivel(app, conjunto.FullFileName, m => log.AppendLine(m));
+            var info = PlanoConjunto.Plano(app, iam, Path.Combine(cfg.Salida, "_conjuntos"), m => log.AppendLine(m), cerrarConjunto: false);
+            foreach (var k in new[] { "estado", "plano", "hoja", "escala", "elementos", "globos", "sin_globo", "control", "error" })
+                if (info.TryGetValue(k, out var v)) resultado[k] = v;
+            if (interactivo && info.GetValueOrDefault("plano") is string idw && File.Exists(idw)) app.Documents.Open(idw, true);
+        }
+        catch (Exception ex) { resultado["estado"] = "error"; resultado["error"] = ex.ToString(); Avisar($"No se pudo hacer el plano de conjunto: {ex.Message}"); }
         finally { resultado["log"] = log.ToString(); Guardar(cfg, resultado); }
     }
 

@@ -32,13 +32,13 @@ public static class PlanoConjunto
         ("A1", DrawingSheetSizeEnum.kA1DrawingSheetSize, 84.1, 59.4), ("A0", DrawingSheetSizeEnum.kA0DrawingSheetSize, 118.9, 84.1),
     };
     static readonly double[] Escalas = { 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.02 };   // UNE-EN ISO 5455
-    const double MargenGlobos = 2.6, Hueco = 3.2, AnchoLista = 18.0, AltoFila = 0.75, Cajetin = 6.0, DiamGlobo = 1.1;
+    const double MargenGlobos = 2.2, Hueco = 2.6, AnchoLista = 18.0, DiamGlobo = 1.1;
 
     /// <summary><c>--plano-conjunto &lt;conjunto.iam|carpeta&gt; &lt;salida&gt;</c>.</summary>
     public static void Run(Application app, string ruta, string salida, Action<string> log)
     {
         var lista = File.Exists(ruta) ? new[] { ruta } : Directory.GetFiles(ruta, "*.iam", SearchOption.TopDirectoryOnly).OrderBy(f => f).ToArray();
-        foreach (var f in lista) Plano(app, f, salida, log);
+        foreach (var f in lista) Plano(app, Nivel(app, f, log), salida, log);
     }
 
     static string Limpio(string s)
@@ -48,7 +48,34 @@ public static class PlanoConjunto
         return sb.ToString().Trim('-');
     }
 
-    public static Dictionary<string, object?> Plano(Application app, string iam, string outRoot, Action<string> log)
+    /// <summary>
+    /// Conjunto del que se hace el plano: si un conjunto solo contiene un subconjunto (un envoltorio, como el de la
+    /// trituradora v2.0 de Precious Plastic), su plano tendría un único elemento; se baja a ese subconjunto, las veces que
+    /// haga falta. No cierra un conjunto que ya estuviera abierto (el del usuario, en el complemento).
+    /// </summary>
+    public static string Nivel(Application app, string iam, Action<string> log)
+    {
+        for (var vuelta = 0; vuelta < 5; vuelta++)
+        {
+            var abierto = false;
+            foreach (Document d in app.Documents) if (string.Equals(d.FullFileName, iam, StringComparison.OrdinalIgnoreCase)) abierto = true;
+            var doc = (AssemblyDocument)app.Documents.Open(iam, false);
+            string? sub = null;
+            try
+            {
+                var ocs = doc.ComponentDefinition.Occurrences.Cast<ComponentOccurrence>().Where(o => !o.Suppressed).ToList();
+                var archivos = ocs.Select(o => { try { return ((Document)o.Definition.Document).FullFileName; } catch { return null; } }).Distinct().ToList();
+                if (ocs.Count == 1 && ocs[0].DefinitionDocumentType == DocumentTypeEnum.kAssemblyDocumentObject && archivos[0] != null) sub = archivos[0];
+            }
+            finally { if (!abierto) try { doc.Close(true); } catch { } }
+            if (sub == null) return iam;
+            log($"    {Path.GetFileName(iam)} solo contiene el subconjunto {Path.GetFileName(sub)}: se hace su plano");
+            iam = sub;
+        }
+        return iam;
+    }
+
+    public static Dictionary<string, object?> Plano(Application app, string iam, string outRoot, Action<string> log, bool cerrarConjunto = true)
     {
         var inicio = DateTime.Now;
         var id = "CONJ-" + Limpio(Path.GetFileNameWithoutExtension(iam));
@@ -74,35 +101,57 @@ public static class PlanoConjunto
             double dx = rb.MaxPoint.X - rb.MinPoint.X, dy = rb.MaxPoint.Y - rb.MinPoint.Y, dz = rb.MaxPoint.Z - rb.MinPoint.Z;   // cm
             log($"    {elementos.Count} elementos de primer nivel · caja {dx * 10:0}×{dy * 10:0}×{dz * 10:0} mm");
 
-            // Hoja y escala: alzado (dx × dy), perfil a la derecha (dz × dy) y planta debajo (dx × dz), con margen para los
-            // globos alrededor; a la derecha, la columna de la lista de piezas y el cajetín.
-            (string Nombre, DrawingSheetSizeEnum Tam, double W, double H) hoja = Hojas[^1]; double s = Escalas[^1]; var cabe = false;
-            foreach (var h in Hojas)
-            {
-                var altoLista = 1.5 + AltoFila * (elementos.Count + 1);
-                if (altoLista > h.H - 2 - Cajetin - 1) continue;              // la lista no cabe encima del cajetín
-                var anchoVistas = h.W - 2 - AnchoLista - 1.5; var altoVistas = h.H - 2;
-                foreach (var e in Escalas)
-                {
-                    var w = 2 * MargenGlobos + dx * e + Hueco + dz * e; var hh = 2 * MargenGlobos + dy * e + Hueco + dz * e;
-                    if (w <= anchoVistas && hh <= altoVistas) { hoja = h; s = e; cabe = true; break; }
-                }
-                if (cabe) break;
-            }
-            if (!cabe) log($"    ⚠ el conjunto no cabe ni en {hoja.Nombre} a {DrawingKit.EscalaTexto(s)}");
-
+            // Hoja, lista de piezas y escala. La lista se crea primero (desde el conjunto) y se mide: va a la derecha, sobre el
+            // cajetín. Las vistas (alzado dx × dy, perfil a la derecha dz × dy y planta debajo dx × dz, con margen para los
+            // globos) van en el mayor hueco libre: a la izquierda de la lista o encima de ella. Se pasa a una hoja mayor si la
+            // lista no cabe o si la escala bajaría de 1:10.
             k = new DrawingKit(app, log);
             var sheet = k.Sheet;
-            if (hoja.Tam != DrawingSheetSizeEnum.kA3DrawingSheetSize)
-                try { sheet.Size = hoja.Tam; } catch (Exception ex) { log($"    ✗ tamaño de hoja {hoja.Nombre}: {ex.Message}"); }
-            try { sheet.Update(); } catch { }
-            var util = LectorHoja.BordeUtil(sheet);
-            Caja? cajetin = null; try { cajetin = LectorHoja.Caja(sheet.TitleBlock.RangeBox); } catch { }
-            log($"    hoja {hoja.Nombre} · escala {DrawingKit.EscalaTexto(s)}");
+            var tg = app.TransientGeometry;
+            PartsList? pl = null; Caja? cajaLista = null; var filasLista = 0;
+            var util = LectorHoja.BordeUtil(sheet); Caja? cajetin = null;
+            (string Nombre, DrawingSheetSizeEnum Tam, double W, double H) hoja = Hojas[0]; double s = Escalas[^1]; var cabe = false;
+            Caja region = util;
+            for (var ih = 0; ih < Hojas.Length; ih++)
+            {
+                hoja = Hojas[ih];
+                if (ih > 0) try { sheet.Size = hoja.Tam; } catch (Exception ex) { log($"    ✗ tamaño de hoja {hoja.Nombre}: {ex.Message}"); }
+                try { sheet.Update(); } catch { }
+                util = LectorHoja.BordeUtil(sheet);
+                cajetin = null; try { cajetin = LectorHoja.Caja(sheet.TitleBlock.RangeBox); } catch { }
+                try
+                {
+                    pl ??= sheet.PartsLists.Add(asm, tg.CreatePoint2d(util.X1 - AnchoLista, util.Y1), PartsListLevelEnum.kStructured);
+                    var r = LectorHoja.Caja(pl.RangeBox);
+                    var techo = (cajetin?.Y1 ?? util.Y0) + 0.4;   // la lista se apoya sobre el cajetín
+                    pl.Position = tg.CreatePoint2d(pl.Position.X + (util.X1 - r.X1), pl.Position.Y + (techo - r.Y0));
+                    cajaLista = LectorHoja.Caja(pl.RangeBox);
+                    filasLista = pl.PartsListRows.Count;
+                }
+                catch (Exception ex) { log($"    ✗ lista de piezas: {ex.Message}"); }
+                if (cajaLista is Caja cl0 && cl0.Y1 > util.Y1 && ih < Hojas.Length - 1) continue;   // la lista no cabe
+                var arriba = Math.Max(cajaLista?.Y1 ?? 0, cajetin?.Y1 ?? 0) + 0.8;
+                var regiones = new[]
+                {
+                    new Caja(util.X0, (cajaLista?.X0 ?? cajetin?.X0 ?? util.X1) - 0.8, util.Y0 + 2.2, util.Y1),   // a la izquierda
+                    new Caja(util.X0, util.X1, Math.Max(arriba, util.Y0 + 2.2), util.Y1),                        // encima
+                };
+                double mejor = 0; Caja mejorRegion = regiones[0];
+                foreach (var rg in regiones)
+                    foreach (var e in Escalas)
+                    {
+                        var w = 2 * MargenGlobos + dx * e + Hueco + dz * e; var hh = 2 * MargenGlobos + dy * e + Hueco + dz * e;
+                        if (w <= rg.X1 - rg.X0 && hh <= rg.Y1 - rg.Y0) { if (e > mejor) { mejor = e; mejorRegion = rg; } break; }
+                    }
+                cabe = mejor > 0;
+                s = cabe ? mejor : Escalas[^1]; region = cabe ? mejorRegion : regiones[0];
+                if (cabe && s >= 0.1) break;
+            }
+            if (!cabe) log($"    ⚠ el conjunto no cabe ni en {hoja.Nombre} a {DrawingKit.EscalaTexto(s)}");
+            log($"    hoja {hoja.Nombre} · escala {DrawingKit.EscalaTexto(s)} · lista de piezas de {filasLista} filas");
 
             // Vistas
-            var tg = app.TransientGeometry;
-            double fx = util.X0 + MargenGlobos + dx * s / 2, fy = util.Y1 - MargenGlobos - dy * s / 2;
+            double fx = region.X0 + MargenGlobos + dx * s / 2, fy = region.Y1 - MargenGlobos - dy * s / 2;
             var alzado = sheet.DrawingViews.AddBaseView((_Document)asm, tg.CreatePoint2d(fx, fy), s,
                 ViewOrientationTypeEnum.kFrontViewOrientation, DrawingViewStyleEnum.kHiddenLineRemovedDrawingViewStyle);
             var vistas = new List<DrawingView> { alzado };
@@ -110,19 +159,21 @@ public static class PlanoConjunto
             catch (Exception ex) { log($"    ✗ perfil: {ex.Message}"); }
             try { vistas.Add(sheet.DrawingViews.AddProjectedView(alzado, tg.CreatePoint2d(fx, fy - dy * s / 2 - Hueco - dz * s / 2), DrawingViewStyleEnum.kFromBaseDrawingViewStyle)); }
             catch (Exception ex) { log($"    ✗ planta: {ex.Message}"); }
-
-            // Lista de piezas encima del cajetín, alineada a la derecha
-            Caja? cajaLista = null; var filasLista = 0;
+            // Isométrica en el hueco libre de la derecha (entre el perfil y el borde, encima de la lista de piezas): da una idea
+            // del conjunto y deja ver los componentes que tapan las tres vistas ortogonales (sus globos van en ella).
             try
             {
-                var pl = sheet.PartsLists.Add(alzado, tg.CreatePoint2d(util.X1 - AnchoLista, util.Y1), PartsListLevelEnum.kStructured);
-                var r = LectorHoja.Caja(pl.RangeBox);
-                var techo = (cajetin?.Y1 ?? util.Y0) + 0.4;   // la lista se apoya sobre el cajetín
-                pl.Position = tg.CreatePoint2d(pl.Position.X + (util.X1 - r.X1), pl.Position.Y + (techo - r.Y0));
-                cajaLista = LectorHoja.Caja(pl.RangeBox);
-                filasLista = pl.PartsListRows.Count;
+                var derecha = vistas.Max(v => LectorHoja.CajaVista(v).X1) + MargenGlobos;
+                var hueco = new Caja(derecha, util.X1, Math.Max(cajaLista?.Y1 ?? util.Y0, cajetin?.Y1 ?? util.Y0) + 0.8, util.Y1);
+                double anchoIso(double e) => (dx + dz) * 0.87 * e;
+                double altoIso(double e) => (dy + (dx + dz) * 0.5) * e;
+                var ei = Escalas.Where(e => e <= s).FirstOrDefault(e => anchoIso(e) + 2 * MargenGlobos <= hueco.X1 - hueco.X0 && altoIso(e) + 2 * MargenGlobos <= hueco.Y1 - hueco.Y0);
+                if (ei > 0)
+                    vistas.Add(sheet.DrawingViews.AddBaseView((_Document)asm, tg.CreatePoint2d(hueco.Cx, hueco.Cy), ei,
+                        ViewOrientationTypeEnum.kIsoTopRightViewOrientation, DrawingViewStyleEnum.kHiddenLineRemovedDrawingViewStyle));
+                else log("    · sin sitio para la isométrica");
             }
-            catch (Exception ex) { log($"    ✗ lista de piezas: {ex.Message}"); }
+            catch (Exception ex) { log($"    ✗ isométrica: {ex.Message}"); }
 
             // Globos
             var obstaculos = vistas.Select(v => LectorHoja.CajaVista(v)).ToList();
@@ -162,7 +213,12 @@ public static class PlanoConjunto
                     }
                     if (hecho) break;
                 }
-                if (!hecho) sinGlobo.Add(Path.GetFileName(elementos[i].Archivo));
+                if (!hecho)
+                {
+                    sinGlobo.Add(Path.GetFileName(elementos[i].Archivo));
+                    var cuenta = vistas.Select(v => { var n = 0; foreach (var o in elementos[i].Apariciones) try { n += v.get_DrawingCurves(o).Count; } catch { } return n; });
+                    log($"    · sin globo: {Path.GetFileName(elementos[i].Archivo)} (curvas visibles por vista: {string.Join(", ", cuenta)})");
+                }
             }
             var globos = new List<(Caja Caja, Segmento Directriz)>();
             foreach (var grupo in anclas.GroupBy(a => a.Vista))
@@ -214,6 +270,7 @@ public static class PlanoConjunto
             info["globos"] = globos.Count;
             info["sin_globo"] = sinGlobo;
             info["control"] = new { Puntuacion = puntuacion, Errores = errores.Count, Avisos = avisos.Count, Incidencias = errores.Concat(avisos).ToList() };
+            info["plano"] = idw;
             info["estado"] = errores.Count == 0 ? "ok" : "con errores";
         }
         catch (Exception ex)
@@ -226,7 +283,7 @@ public static class PlanoConjunto
             info["segundos"] = Math.Round((DateTime.Now - inicio).TotalSeconds, 1);
             File.WriteAllText(Path.Combine(dir, "conjunto.json"), JsonSerializer.Serialize(info, Json), new UTF8Encoding(false));
             try { k?.Doc.Close(true); } catch { }
-            try { asm?.Close(true); } catch { }
+            if (cerrarConjunto) try { asm?.Close(true); } catch { }
             app.SilentOperation = silencio;
             Inv.Liberar(app);
         }

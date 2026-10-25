@@ -1,14 +1,16 @@
-# Prueba automatica del PRODUCTO INSTALADO (E-087, E-088): ejecuta los cuatro botones del complemento desde la API en
+# Prueba automatica del PRODUCTO INSTALADO (E-087, E-088): ejecuta los botones del complemento desde la API en
 # modo silencioso (SilentOperation, sin dialogos) y resume el resultado de cada uno (_ultimo_resultado.json).
 #
 # - Usa la configuracion del paquete (dist\producto\SyntheticGen.AddIn.json): apunta temporalmente Carpeta y Salida a las
 #   carpetas de la prueba y la restaura byte a byte al terminar, falle o no.
 # - Si Inventor no esta abierto, lo arranca y, al terminar, lo cierra si no tiene documentos con cambios.
-# - Solo con piezas y planos propios (nunca de dataset\externo ni de las muestras de Autodesk).
+# - Solo con piezas y planos propios o con licencia que permita el uso comercial (p. ej., el conjunto del NIST), nunca con
+#   las muestras de Autodesk.
+# - Con -Conjunto <conjunto.iam>, prueba tambien el quinto boton, «Plano de conjunto» (E-114).
 #
-# Uso: powershell -ExecutionPolicy Bypass -File cad\tools\Probar-Producto.ps1 -Pieza <pieza.ipt> -Planos <carpeta con .idw> -Salida <carpeta>
+# Uso: powershell -ExecutionPolicy Bypass -File cad\tools\Probar-Producto.ps1 -Pieza <pieza.ipt> -Planos <carpeta con .idw> -Salida <carpeta> [-Conjunto <conjunto.iam>]
 param([Parameter(Mandatory)][string]$Pieza, [Parameter(Mandatory)][string]$Planos, [Parameter(Mandatory)][string]$Salida,
-      [string]$Producto)
+      [string]$Producto, [string]$Conjunto)
 $ErrorActionPreference = "Stop"
 if (-not $Producto) { $Producto = Join-Path $PSScriptRoot "..\..\dist\producto" }   # en 5.1, $PSScriptRoot no vale en el param
 $cfgPath = Join-Path ([IO.Path]::GetFullPath($Producto)) "SyntheticGen.AddIn.json"
@@ -65,6 +67,11 @@ try {
     Ejecutar $app "TFG.RevisarCarpeta" @("revisado")
     Ejecutar $app "TFG.AprenderEstilo" @("aprendido")
     try { $dib.Close($true); $doc.Close($true) } catch { }
+    if ($Conjunto) {
+        $conj = $app.Documents.Open([IO.Path]::GetFullPath($Conjunto), $true); $conj.Activate()
+        Ejecutar $app "TFG.PlanoConjunto" @("ok", "con errores")
+        try { $conj.Close($true) } catch { }
+    }
 }
 finally {
     [IO.File]::WriteAllBytes($cfgPath, $bytes)
@@ -73,5 +80,5 @@ finally {
         if ($sucios.Count -eq 0) { $app.SilentOperation = $true; try { $app.Quit() } catch { } }
     }
 }
-Write-Output $(if ($fallos -eq 0) { "Producto: los cuatro botones funcionan." } else { "Producto: $fallos boton(es) con fallo." })
+Write-Output $(if ($fallos -eq 0) { "Producto: los botones probados funcionan." } else { "Producto: $fallos boton(es) con fallo." })
 exit $fallos

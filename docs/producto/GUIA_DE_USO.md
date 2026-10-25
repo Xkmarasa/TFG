@@ -87,6 +87,10 @@ runtime\python.exe scripts\revision\validar_revisor.py precision hoja.csv
 
 da la precisión por tipo de aviso y una cobertura estimada.
 
+### Plano de conjunto
+
+Con un conjunto (.iam) abierto y guardado, el botón «Plano de conjunto» de la pestaña Herramientas hace su plano de montaje: el alzado, el perfil y la planta, una isométrica si cabe, la lista de piezas sobre el cajetín y un globo por elemento de la lista. Elige la hoja y la escala, no cambia el conjunto y abre el plano al terminar. Si un componente no se ve en ninguna vista (una tuerca interior, por ejemplo), el plano lo avisa, porque se queda sin globo. Los planos se guardan en la carpeta de salida, en `_conjuntos`.
+
 ### Aprender estilo
 
 Pulsa **Aprender estilo** y elige una carpeta con 5–20 planos representativos de la empresa. Al terminar enseña lo aprendido y la confianza de cada parámetro (alta, media o baja). Los parámetros de confianza baja conviene revisarlos: el perfil es un archivo JSON legible (`perfil.json`) que se puede corregir a mano. Si se acepta, «Generar plano» y «Revisar plano» lo usan desde ese momento.
