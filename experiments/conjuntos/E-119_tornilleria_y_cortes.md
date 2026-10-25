@@ -77,7 +77,13 @@ Código de E-119, el mismo día que E-116 (los segundos no se comparan entre ses
 
 **Pruebas automáticas:** C# 48/48. La prueba nueva cubre los nombres reales de la tornillería de los conjuntos y piezas que no lo son, y el corte longitudinal frente al transversal de tornillos y arandelas. La regla por nombre y la decisión longitudinal están en `Planos.Geometria/Cortes.cs`, sin Inventor.
 
+## Producto
+
+Recompilado con E-119: los cinco botones pasan `Probar-Producto.ps1` con la brida BRI-S-0001 y el soporte de eje con su tornillería, y el instalador rehecho pasa la simulación. El plano del soporte no lleva corte, porque no tiene piezas ocultas. Por eso quitar piezas de un corte se ha probado con el programa de investigación y no todavía dentro del producto.
+
 ## Pendiente
+
+- Probar en el producto que la tornillería se quita de los cortes, con un conjunto propio que tenga corte (por ejemplo, un cubo de accionamiento con chaveta en el extremo del eje).
 
 - La tornillería que va dentro de un subconjunto: hoy solo se miran los componentes de primer nivel.
 - Reconocer la tornillería por su forma y no solo por su nombre; un tornillo sin nombre que lo diga se corta.

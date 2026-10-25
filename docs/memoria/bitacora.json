@@ -7014,6 +7014,10 @@
         {
           "prueba": "Pruebas automáticas.",
           "resultado": "C# 48/48."
+        },
+        {
+          "prueba": "Producto recompilado con E-119 y probado con Probar-Producto.ps1 (brida BRI-S-0001 y soporte de eje con su tornillería); instalador rehecho.",
+          "resultado": "Los cinco botones funcionan; el instalador pasa la simulación. El plano del soporte no lleva corte (no tiene piezas ocultas), así que el paso de quitar piezas de un corte está probado con el programa de investigación y queda por probar dentro del producto con un conjunto propio que tenga corte."
         }
       ],
       "referencias": [
