@@ -21,6 +21,7 @@
 - un piloto con una empresa: su familia de piezas, su cajetín y su estilo, midiendo el tiempo de alta de la familia (plantilla preparada, E-076) y el tiempo ahorrado;
 - el revisor con planos de empresas: medir su precisión con la hoja de validación y ampliar lo que lee (tablas de punzonado de chapa, conjuntos);
 - sugerencia de ajustes, tolerancias y rugosidades según el tipo de elemento, aprendida de lo que usa cada empresa y siempre sujeta a la aprobación de una persona (V10);
+- conjunto de demostración con piezas propias: hecho (E-117); falta tornillería propia para sus uniones;
 - planos de montaje: hechos, con cortes para los componentes ocultos (E-114 a E-116). Faltan los componentes que ningún corte horizontal deja ver, no cortar a lo largo las tuercas, tornillos y ejes que no son de Content Center (la API de Inventor no da la participación en el corte de cada componente), separar las letras de dos cortes cercanos y que el revisor lea también planos de montaje;
 - piezas genéricas, empezando por las de revolución, apoyadas en el reconocimiento de elementos;
 - nuevas familias (carcasas, bloques, chapa plegada) solo si las pide un cliente;

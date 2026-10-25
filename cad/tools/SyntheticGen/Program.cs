@@ -93,6 +93,10 @@ switch (mode)
     case "--plano-auto":
         PlanoPieza.PlanoAuto(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;
+    case "--conjunto-demo":
+        // --conjunto-demo <carpeta>: soporte de eje con piezas propias, sus planos de pieza y su plano de montaje (E-117).
+        ConjuntoDemo.Run(app, Path.GetFullPath(args[1]), Log);
+        break;
     case "--plano-conjunto":
         // --plano-conjunto <conjunto.iam|carpeta> <salida>: plano de montaje con vistas, lista de piezas y globos (E-114).
         PlanoConjunto.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);

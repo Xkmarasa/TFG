@@ -95,7 +95,8 @@ public static class Batch
 
     /// <summary>Lo que sigue a crear las cotas, común a los lotes y a los planos de piezas leídas (E-051): colocación global,
     /// QA, cierre de las intenciones, guardado del plano y del PDF, y los campos de pieza.json salvo estado y tiempo.</summary>
-    public static void Finalizar(DrawingKit kit, string dir, string id, string nombreFamilia, Dictionary<string, object?> info, Action<string> log)
+    /// <param name="numero">número del plano en el cajetín, si no es el identificador (piezas leídas, E-117).</param>
+    public static void Finalizar(DrawingKit kit, string dir, string id, string nombreFamilia, Dictionary<string, object?> info, Action<string> log, string? numero = null)
     {
         // Colocación global (Colocador, reparación y resolución de cruces del Medidor; en investigación, también el optimizador
         // reutilizado si no se pide --sin-optimizador) y control de calidad antes de guardar.
@@ -110,7 +111,7 @@ public static class Batch
 #endif
         Pipeline.CerrarIntenciones(kit);
         try { kit.Control = Control.Analizar(kit, id, log); } catch (Exception ex) { log($"    ✗ control: {ex.Message}"); }
-        kit.SaveAndPdf(Path.Combine(dir, $"{id}.idw"), Path.Combine(dir, $"{id}.pdf"), id, nombreFamilia);
+        kit.SaveAndPdf(Path.Combine(dir, $"{id}.idw"), Path.Combine(dir, $"{id}.pdf"), numero ?? id, nombreFamilia);
         Anotaciones.Completar(kit);
         info["hoja"] = new { formato = "A3", ancho_cm = kit.Sheet.Width, alto_cm = kit.Sheet.Height };
         info["vistas"] = Anotaciones.Vistas(kit);

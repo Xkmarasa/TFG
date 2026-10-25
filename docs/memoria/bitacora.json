@@ -6789,6 +6789,83 @@
           "pie": "Plano de montaje de la trituradora Pro de Precious Plastic (CC BY-SA 4.0; lleva modelos de proveedores, solo para investigar): el corte A-A por el eje del acoplamiento y el corte B-B, en el hueco libre, por las tuercas de su soporte; 15 globos de 15."
         }
       ]
+    },
+    {
+      "id": "E-117",
+      "fecha": "2026-10-25",
+      "titulo": "Conjunto de demostración con piezas propias (soporte de eje) y planos de piezas leídas listos para un cliente",
+      "fase": "Piezas de clientes",
+      "contexto": "Las demostraciones del plano de montaje dependían de conjuntos de terceros, y de ellos solo se puede enseñar la caja del NIST sin tornillería. Hacía falta una máquina propia que recorriera la cadena entera del producto: leer las piezas de un conjunto, hacer sus planos de fabricación y el plano de montaje. Al hacerlo aparecieron dos cosas que un cliente vería mal en los planos de sus piezas.",
+      "pasos": [
+        "ConjuntoDemo.cs (--conjunto-demo <carpeta>): seis piezas propias con medidas que casan (base, dos montantes, cuatro escuadras, dos casquillos, un eje con chavetero y una brida de arrastre), colocadas en un conjunto, con su número y descripción.",
+        "Análisis de interferencias de Inventor entre las 11 apariciones.",
+        "Planos de fabricación leyendo las piezas (PlanoPieza.PlanoAuto) y plano de montaje (PlanoConjunto.Plano), como haría el producto.",
+        "Nota y número del plano de las piezas leídas; letras de dos cortes cercanos en el plano de montaje.",
+        "A/B de los planos de pieza y revisión a ojo."
+      ],
+      "decisiones": [
+        {
+          "decision": "Una máquina sencilla con piezas de las familias que ya existen.",
+          "justificacion": "Todo es propio, así que vale para las pruebas del producto y, rehecha con la licencia comercial, para enseñarla. Además recorre la lectura de piezas, que es lo que el producto hará con los conjuntos de los clientes."
+        },
+        {
+          "decision": "«SINTÉTICO» en la nota solo para las piezas del generador.",
+          "justificacion": "El plano de la pieza de un cliente no es sintético: dice que sale del modelo y que está pendiente de verificación."
+        },
+        {
+          "decision": "Número del plano: el número de pieza del modelo si cabe en el cajetín y, si no, el identificador recortado.",
+          "justificacion": "Es lo que pondría el delineante, y el identificador entero de una pieza leída se salía del cajetín. El límite (22 caracteres) está en un solo sitio para los planos de pieza y de montaje."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "La plantilla de las piezas no vale para crear un conjunto (Inv.Plantilla solo distingue pieza y dibujo).",
+          "solucion": "Se pide a Inventor la plantilla métrica ISO de conjunto."
+        },
+        {
+          "problema": "La nota nueva de las piezas leídas, más larga, se metía en el cajetín.",
+          "solucion": "Va en dos líneas, con el identificador en la segunda."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Soporte de eje.",
+          "resultado": "Sin interferencias entre las 11 apariciones. Las seis piezas se leen enteras con su familia (volumen leído/real de 1,00 a 1,01). Planos de pieza con control 100, salvo el eje (96, dos avisos de agrupación). Plano de montaje en A3 a 1:5 con 6 globos de 6 y control 100."
+        },
+        {
+          "prueba": "Revisión a ojo.",
+          "resultado": "El plano de montaje parece el de una máquina, con la lista de piezas numerada y el número SOP-000 en el cajetín; los planos de pieza llevan su número (SOP-001 a SOP-006) y la nota nueva, sin meterse en el cajetín. Faltan los ajustes que no están en la geometría (h6, H7), como en toda pieza leída."
+        },
+        {
+          "prueba": "A/B de los planos de pieza (280 piezas).",
+          "resultado": "Mismo control, mismas posiciones y el mismo texto en los 280 PDF que la referencia. output/ab/e117 es la nueva referencia."
+        },
+        {
+          "prueba": "Trituradora Pro con las letras escalonadas.",
+          "resultado": "Las letras A y B se leen; 15 globos de 15 y control 100."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 46/46."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/ConjuntoDemo.cs",
+        "cad/tools/SyntheticGen/DrawingKit.cs",
+        "cad/tools/SyntheticGen/PlanoPieza.cs",
+        "cad/tools/SyntheticGen/PlanoConjunto.cs",
+        "experiments/conjuntos/E-117_conjunto_de_demostracion.md"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-25_e117_demo_plano_montaje.png",
+          "pie": "Plano de montaje del soporte de eje, un conjunto con piezas propias, hecho por el sistema: cuatro vistas, lista de piezas numerada y 6 globos."
+        },
+        {
+          "ruta": "img/2026-10-25_e117_demo_plano_eje.png",
+          "pie": "Plano de fabricación del eje del soporte, hecho leyendo la pieza del conjunto: tramos, chaflanes, redondeos y el chavetero en el corte A-A; número SOP-005 y nota de pieza leída."
+        }
+      ]
     }
   ],
   "pendientes": [
@@ -6800,6 +6877,6 @@
     "Desarrollo, colocación y control (poco valor para la venta): auxiliares sobre la etiqueta de corte en 4 ejes y 6 placas, la interrupción de la línea de cota alrededor de un texto (EJE-S-0048), la directriz de un Ø sobre un símbolo (PLG-S-0021), las notas atravesadas y un margen para los textos junto a las etiquetas de corte.",
     "Desarrollo: preparar la venta (P4 formato de la tienda, P6 probar otra versión o idioma de Inventor, P8 tras la decisión A16, recompilar el paquete con E-106 a E-109, presentación con las cifras nuevas de datos propios); V3, la primera fila «corta» y el lado con vista vecina; V5 y modo chapa tras el tutor; V4 con la familia de un piloto (rebaje de E-103); V9, las ranuras de los ejes.",
     "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089).",
-    "Desarrollo, tras E-116: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, separar las letras de dos líneas de corte cercanas y no cortar a lo largo tuercas, tornillos y ejes importados de STEP; recompilar el producto con E-116 (Inventor cerrado) y medir el botón con el conjunto propio; un conjunto propio que parezca una máquina para las demostraciones."
+    "Desarrollo, tras E-117: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, no cortar a lo largo tuercas, tornillos y ejes importados de STEP; recompilar el producto con E-116 y E-117 (Inventor cerrado) y probarlo con el soporte de eje; tornillería propia para el soporte; rehacer el soporte con la licencia comercial para las demostraciones."
   ]
 }

@@ -22,6 +22,8 @@ public static class PlanoPieza
 {
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
     static readonly Regex IdSintetico = new(@"^[A-Z]{3}-S-\d{4}$");
+    /// <summary>¿Es el identificador de una pieza del generador (no la de un cliente)?</summary>
+    public static bool EsSintetico(string id) => IdSintetico.IsMatch(id);
 
     /// <summary>Lectura común a las familias.</summary>
     sealed record Lectura(object? Params, string Eje, IReadOnlyList<string> NoReconocido, IReadOnlyList<string> Avisos);
@@ -318,7 +320,18 @@ public static class PlanoPieza
                 if (l.Params == null) { info["estado"] = "no_leida"; mal++; log($"  · no leída: {string.Join("; ", l.NoReconocido)}"); continue; }
                 foreach (var x in l.NoReconocido) log($"    · no reconocido: {x}");
                 kit = fam.Construir(app, part, l.Params, id, log);
-                Batch.Finalizar(kit, dir, id, fam.Nombre, info, log);
+                // Número del plano en el cajetín: el número de pieza del modelo, como haría el delineante, si cabe; si no,
+                // el identificador (E-117).
+                string? numero = null;
+                if (!sintetico)
+                    try
+                    {
+                        var pn = Convert.ToString(part.PropertySets["Design Tracking Properties"]["Part Number"].Value)?.Trim();
+                        if (!string.IsNullOrEmpty(pn) && pn.Length <= DrawingKit.MaxNumeroCajetin) numero = pn;
+                    }
+                    catch { }
+                if (numero != null) info["numero"] = numero;
+                Batch.Finalizar(kit, dir, id, fam.Nombre, info, log, numero);
                 // Lo que no se ha reconocido no está acotado: el plano queda incompleto y el informe lo dice.
                 if (l.NoReconocido.Count > 0) info["estado"] = "incompleto";
                 if (copia) part.Save();

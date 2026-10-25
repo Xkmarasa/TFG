@@ -268,6 +268,10 @@ La elección del plano de corte y la búsqueda del hueco son geometría sin Inve
 
 Para probar el producto con un conjunto grande sin datos de terceros, un script monta un conjunto con piezas sintéticas propias.
 
+**Conjunto de demostración (E-117).** Un soporte de eje con dos casquillos, hecho con piezas propias de las familias del generador y con medidas que casan entre sí (base, montantes, escuadras, casquillos, eje con chavetero y brida de arrastre). Recorre la cadena que el producto aplicará a los conjuntos de los clientes: lee cada pieza, hace su plano de fabricación y después el plano de montaje.
+
+Al probarlo se corrigieron dos detalles de los planos de piezas leídas. La nota ya no dice que el plano es sintético, sino que sale del modelo. El número del cajetín es el número de pieza del modelo, como lo pondría el delineante.
+
 ![Plano generado a partir de la lectura del STEP del eje de acoplamiento de la extrusora Precious Plastic (modelo CC BY-SA 4.0): tramos y chavetero real, no centrado, en el alzado y en el corte A-A. Sus agujeros interiores no los cubre la familia eje, así que el plano queda marcado «incompleto».](img/2026-10-08_eje_leido_precious_plastic.png)
 
 ## Datos sintéticos para reconocer elementos (E-053 a E-055)

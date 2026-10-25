@@ -261,9 +261,13 @@ public sealed class DrawingKit
         catch (Exception ex) { _log($"    ✗ etiqueta de la vista {v.Name}: {ex.Message}"); }
     }
 
+    /// <summary>Nota general. «SINTÉTICO» solo en las piezas del generador: el plano de una pieza leída (la de un cliente)
+    /// dice que sale de su modelo (E-117).</summary>
     public void NotaGeneral(double escala, string id) =>
         Note(2.5, 4.2, $"Cotas en mm. Escala {EscalaTexto(escala)}. Tolerancias generales {Opciones.Perfil.ToleranciaGeneral}.\n" +
-                       $"Plano SINTÉTICO generado automáticamente ({id}) — pendiente de verificación.");
+                       (PlanoPieza.EsSintetico(id)
+                           ? $"Plano SINTÉTICO generado automáticamente ({id}) — pendiente de verificación."
+                           : $"Plano generado automáticamente a partir del modelo, pendiente de verificación.\n({id})"));
 
     /// <summary>Nota de texto libre en la hoja (cm).</summary>
     public GeneralNote? Note(double x, double y, string text)
@@ -414,8 +418,13 @@ public sealed class DrawingKit
         part.PropertySets["Inventor Summary Information"]["Author"].Value = "SyntheticGen";
     }
 
+    /// <summary>Caracteres que caben en el campo del número del cajetín de la plantilla (E-115, E-117).</summary>
+    public const int MaxNumeroCajetin = 22;
+
     public void SaveAndPdf(string idwPath, string pdfPath, string? partNumber = null, string? title = null)
     {
+        // Un número más largo se sale del cajetín (el de una pieza leída con nombre largo, E-117): se recorta.
+        if (partNumber is { Length: > MaxNumeroCajetin }) partNumber = partNumber[..MaxNumeroCajetin].TrimEnd('-', ' ');
         if (partNumber != null)
         {
             try

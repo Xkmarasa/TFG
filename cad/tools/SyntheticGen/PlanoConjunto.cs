@@ -33,7 +33,6 @@ public static class PlanoConjunto
     };
     static readonly double[] Escalas = { 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.02 };   // UNE-EN ISO 5455
     const double MargenGlobos = 2.2, Hueco = 2.6, AnchoLista = 18.0, DiamGlobo = 1.1;
-    const int MaxNumero = 22;   // caracteres que caben en el campo del número del cajetín (E-115)
 
     /// <summary><c>--plano-conjunto &lt;conjunto.iam|carpeta&gt; &lt;salida&gt;</c>.</summary>
     public static void Run(Application app, string ruta, string salida, Action<string> log)
@@ -254,13 +253,16 @@ public static class PlanoConjunto
                     var libreB = Huecos.MejorPara(util, ocupadas, dx * s + 2 * MargenGlobos, dz * s + 2 * MargenGlobos);
                     if (libreB is { Factor: < 1 } lb)
                         log($"    · hueco mayor para el corte B-B: {lb.Hueco.Ancho:0.0}×{lb.Hueco.Alto:0.0} cm; hace falta {dx * s + 2 * MargenGlobos:0.0}×{dz * s + 2 * MargenGlobos:0.0}");
+                    // Si la línea B queda cerca de la A, se alarga más por los dos lados para que sus flechas y letras no se
+                    // apilen con las de la A (en la trituradora Pro quedaban a 0,75 cm, E-116).
+                    var largoB = Math.Abs(yb - yA) < 1.5 ? 1.5 : 0.5;
                     if (libreB is { Factor: >= 1 } hb
-                        && k.Section(alzado, tg.CreatePoint2d(ca.X0 - 0.5, yb), tg.CreatePoint2d(ca.X1 + 0.5, yb), tg.CreatePoint2d(hb.Hueco.Cx, hb.Hueco.Cy), "B") is DrawingView vb)
+                        && k.Section(alzado, tg.CreatePoint2d(ca.X0 - largoB, yb), tg.CreatePoint2d(ca.X1 + largoB, yb), tg.CreatePoint2d(hb.Hueco.Cx, hb.Hueco.Cy), "B") is DrawingView vb)
                     {
                         try { vb.StandardPartsSectionBehavior = StandardPartsSectionBehaviorEnum.kNeverSectionStandardParts; } catch { }
                         vistas.Add(vb); corte = "A-A, B-B";
-                        tramosCorte.Add(new Caja(ca.X0 - 1.6, ca.X0 + 0.2, yb - 1.2, yb + 1.2));
-                        tramosCorte.Add(new Caja(ca.X1 - 0.2, ca.X1 + 1.6, yb - 1.2, yb + 1.2));
+                        tramosCorte.Add(new Caja(ca.X0 - largoB - 1.1, ca.X0 + 0.2, yb - 1.2, yb + 1.2));
+                        tramosCorte.Add(new Caja(ca.X1 - 0.2, ca.X1 + largoB + 1.1, yb - 1.2, yb + 1.2));
                         log($"    corte B-B en el hueco libre: se ven {restantes.Count(i => Curvas(vb, elementos[i].Apariciones) > 0)} de {restantes.Count} elementos que seguían ocultos");
                     }
                     else log($"    · sin sitio para el corte B-B de {restantes.Count} elementos que siguen ocultos");
@@ -459,10 +461,10 @@ public static class PlanoConjunto
             try
             {
                 var pn = Convert.ToString(((Document)asm).PropertySets["Design Tracking Properties"]["Part Number"].Value)?.Trim();
-                if (!string.IsNullOrEmpty(pn) && pn.Length <= MaxNumero) numero = pn;
+                if (!string.IsNullOrEmpty(pn) && pn.Length <= DrawingKit.MaxNumeroCajetin) numero = pn;
             }
             catch { }
-            if (numero.Length > MaxNumero) numero = numero[..MaxNumero].TrimEnd('-');
+            if (numero.Length > DrawingKit.MaxNumeroCajetin) numero = numero[..DrawingKit.MaxNumeroCajetin].TrimEnd('-', ' ');
             info["numero"] = numero;
             k.SaveAndPdf(idw, Path.ChangeExtension(idw, ".pdf"), numero, "Plano de conjunto");
             info["hoja"] = new { formato = hoja.Nombre, ancho_cm = hoja.W, alto_cm = hoja.H, cabe };
