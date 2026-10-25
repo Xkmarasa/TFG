@@ -6933,6 +6933,10 @@
         {
           "prueba": "Informe de justificación de una brida del lote.",
           "resultado": "Registro de revisión completo (versiones, cuatro normas con su edición, siete reglas con su severidad) con dos avisos: ISO 1302 anulada e ISO 2768-1 en sustitución; sin aviso de tolerancia por ser sintético, y sin cambiar la nota del plano («sin incidencias graves»)."
+        },
+        {
+          "prueba": "Producto recompilado con E-116 a E-118 (Construir-Producto.ps1) y probado con Probar-Producto.ps1 (brida BRI-S-0001 y soporte de eje); instalador de un solo archivo rehecho.",
+          "resultado": "Los cinco botones funcionan. «Plano de conjunto» del soporte: A3 1:5, 6 globos de 6, control 100, en 1,5 s dentro de Inventor. El informe del producto lleva el registro de revisión (perfil de norma 1.0, aviso de la ISO 1302 anulada y la frase de que no certifica la conformidad). El instalador (12,4 MB) pasa la simulación."
         }
       ],
       "referencias": [
