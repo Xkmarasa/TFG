@@ -16,7 +16,7 @@ Herramientas (`herramientas/`):
 **Cómo lanzar un A/B:**
 - Con Inventor abierto y libre, desde la raíz del repositorio y con el bash de **Git**. Desde PowerShell, `bash` es el de WSL y no sirve; hay que usar `& "C:\Program Files\Git\bin\bash.exe" <script>`.
 - Copiar antes la compilación a `output/ab/bin_<nombre>`.
-- La referencia «antes» del próximo cambio es `output/ab/e094c`, fuera de git: las 280 piezas con el código de E-094, que sigue igual salvo en las bridas (E-101: `output/ab/e101`). Sus revisiones con el control actual están en `output/ab/rev/e094c_e094c` y `output/ab/rev/e101_e101`.
+- La referencia «antes» del próximo cambio es `output/ab/e112`, fuera de git: las 280 piezas con el código de E-112 (con el binario en `output/ab/bin_e112`). Es igual que `output/ab/e094c` con las bridas de E-101 (`output/ab/e101`), cuyas revisiones están en `output/ab/rev/e094c_e094c` y `output/ab/rev/e101_e101`.
 - Si el cambio toca el control, hay que medir los dos lotes con el MISMO control: `--revisar` + `comparar_revisiones.py`.
 
 ## E-103: rebaje de centrado del agujero en las bridas leídas (`E-103_rebaje_agujero_brida.patch`, sin validar)
@@ -43,3 +43,4 @@ El lector reconoce el rebaje, pero esa brida tampoco encaja por otra razón: tie
 - **E-101, la serie de espesores de la brida sobre el borde real del corte:** adoptado el 2026-10-18 (29 bridas arregladas, 0 peor; `experiments/colocacion/AB_espesores_brida.md`).
 - **E-102, chaflán de la boca del agujero en las bridas leídas:** adoptado el 2026-10-18 (las 50 bridas sintéticas iguales y con lectura exacta; 3 bridas reales más reconocidas por completo; `experiments/lectura/chaflan_agujero_bridas.md`).
 - **E-105, evidencias de estilo de los cortes sin las series encajadas (con E-100):** adoptado el 2026-10-18 (revisor, 377 de 377 con la «primera fila» inyectada en una serie de estilo, 0 falsas desviaciones; `experiments/estilo/E-105_estilo_de_cortes_y_series_encajadas.md`).
+- **E-112, chapas de corte láser, escalas 1:10 y 1:20, control de vistas, casquillos de pared fina y ejes en pulgadas:** adoptado el 2026-10-25 (280 iguales en el A/B; en las piezas reales, los cinco defectos de E-111 arreglados; `experiments/lectura/E-112_placas_de_chapa_y_planos_de_piezas_reales.md`).

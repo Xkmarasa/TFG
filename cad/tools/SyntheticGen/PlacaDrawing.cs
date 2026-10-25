@@ -31,8 +31,9 @@ public static class PlacaDrawing
             var i0 = IntencionesPlaca.Derivar(p, derecha); var p0 = IntencionesPlaca.PlanVistas(i0, derecha);
             AsignadorVistas.Asignar(i0, p0); Colocador.Colocar(i0, p0, norma);
             var r0 = Colocador.Reserva(i0, IntencionesPlaca.Planta, norma);
-            var s0 = 0.2;
-            foreach (var cand in new[] { 2.0, 1.0, 0.5, 0.2 })
+            // 1:10 y 1:20 para chapas grandes leídas (E-111: una de 1205 mm salía a 1:5 y pisaba el cajetín)
+            var s0 = 0.05;
+            foreach (var cand in new[] { 2.0, 1.0, 0.5, 0.2, 0.1, 0.05 })
             {
                 var w = derecha ? Cm(p.L) * cand + r0.Izquierda + r0.Derecha + 2.5 + Cm(p.T) * cand + 1.0 : Cm(p.L) * cand + r0.Izquierda + r0.Derecha + 0.5;
                 var h = derecha ? Cm(p.W) * cand + r0.Arriba + r0.Abajo + 0.9 : Cm(p.W) * cand + r0.Arriba + 3.5 + Cm(p.T) * cand + 0.9;

@@ -1,4 +1,5 @@
 using Inventor;
+using Planos.Geometria;
 
 namespace SyntheticGen;
 
@@ -9,6 +10,7 @@ namespace SyntheticGen;
 ///  · Errores: texto fuera del borde útil, texto sobre una vista o una tabla, textos solapados, texto sobre líneas (o
 ///    líneas sobre el texto de una nota, un símbolo o una tabla, R-G3), cota cuyo valor en el modelo no es el esperado e
 ///    intención sin colocar.
+///  · Errores también: una vista que se sale del marco o pisa el cajetín (E-111).
 ///  · Avisos: cruces de líneas entre cotas.
 /// Puntuación: 100 − 10 por cada error − 2 por cada aviso, con mínimo 0. Un error deja el plano mal o ilegible, y un plano
 /// con uno solo ya no se puede entregar sin revisar; un cruce empeora la lectura, pero no la impide.
@@ -42,6 +44,18 @@ public static class Control
                 foreach (var x in med.DetalleAnotaciones(d)) log($"      [debug] {Etiqueta(d)}: {x}");
         }
         foreach (var m in Pipeline.AnotacionesSobreEtiquetas(sheet)) Error("sobre-etiqueta", m);   // E-093
+        // Vistas que se salen del marco o pisan el cajetín (E-111): una pieza grande dibujada a una escala que no cabe en la
+        // hoja (una chapa de 1205 mm a 1:5 en A3 sacaba 100 puntos). La caja de la vista se encoge 1 mm por su margen.
+        Caja? marco = null, cajetin = null;
+        try { marco = LectorHoja.Caja(sheet.Border.RangeBox); } catch { }
+        try { cajetin = LectorHoja.Caja(sheet.TitleBlock.RangeBox); } catch { }
+        foreach (DrawingView v in sheet.DrawingViews)
+        {
+            Caja cv; string nv;
+            try { cv = LectorHoja.CajaVista(v).Ampliar(-0.1); nv = v.Name; } catch { continue; }
+            if (marco is Caja m && !cv.Dentro(m)) Error("vista-fuera-de-hoja", $"La vista {nv} se sale del marco de la hoja.");
+            else if (cajetin is Caja t && cv.Toca(t)) Error("vista-sobre-cajetin", $"La vista {nv} pisa el cajetín.");
+        }
         foreach (var r in records.Where(r => !r.Ok))
             Error("cota-no-comprobada", r.ValorMedidoMm is double m
                 ? $"La cota {r.Id} ({r.Feature}) mide {m:0.###} mm en el modelo y debía medir {r.ValorEsperadoMm:0.###} mm."

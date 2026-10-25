@@ -93,6 +93,10 @@ switch (mode)
     case "--plano-auto":
         PlanoPieza.PlanoAuto(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;
+    case "--plano-conjunto":
+        // --plano-conjunto <conjunto.iam|carpeta> <salida>: plano de montaje con vistas, lista de piezas y globos (E-112).
+        PlanoConjunto.Run(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
+        break;
     case "--leer-eje" or "--leer-casquillo" or "--leer-placa" or "--leer-brida" or "--leer-escuadra":
         PlanoPieza.Leer(app, mode[7..], Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;

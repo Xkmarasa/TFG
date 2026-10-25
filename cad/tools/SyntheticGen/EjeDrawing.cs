@@ -32,12 +32,16 @@ public static class EjeDrawing
 
         // Escala y posiciones: se busca la mayor escala normalizada que cabe con las filas de cotas.
         double s = 1, frontY = 0, topY = 0, cx = 20.5;
-        foreach (var cand in new[] { 5.0, 2.0, 1.0, 0.5, 0.2 })
+        var escalas = new[] { 5.0, 2.0, 1.0, 0.5, 0.2, 0.1, 0.05 };   // 1:10 y 1:20 para ejes leídos largos (E-111)
+        foreach (var cand in escalas)
         {
             var w = Cm(p.Longitud) * cand; var h = Cm(p.DMax) * cand;
             var dk = top ? Cm(p.Tramos[p.Chavetero!.Tramo].D) * cand : 0;
             var total = reservaSerie + h + (top ? 2.6 + 1.6 + dk + 1.2 : 0);
-            if (w > 28 || total > 20.5) continue;
+            var cabe = w <= 28 && total <= 20.5;
+            // Si no cabe con ninguna, la menor (antes se quedaba en 1:1 con la vista en el borde de la hoja)
+            if (!cabe && cand != escalas[^1]) continue;
+            if (!cabe) log($"    ⚠ el eje no cabe en la hoja ni a {DrawingKit.EscalaTexto(cand)}");
             s = cand;
             frontY = 27.6 - reservaSerie - h / 2;
             topY = frontY - h / 2 - 3.2 - 1.6 - dk / 2;   // centro del corte A-A
@@ -57,7 +61,17 @@ public static class EjeDrawing
         var yc = (endLeft.Y1 + endLeft.Y2) / 2;
         double SY(double ymm) => yc + Cm(ymm) * s;
 
-        Seg VertAt(double xmm) => verts.Where(c => Math.Abs(c.X1 - SX(xmm)) < 2e-3).OrderByDescending(c => c.Length).First();
+        Seg VertAt(double xmm)
+        {
+            var x = SX(xmm);
+            if (verts.Where(c => Math.Abs(c.X1 - x) < 2e-3).OrderByDescending(c => c.Length).FirstOrDefault() is Seg a) return a;
+            // Pieza leída: la longitud leída va redondeada a 0,01 mm (en piezas en pulgadas, 1,5875 → 1,59) y, a escala 5:1,
+            // la arista queda fuera de la tolerancia de 2e-3 cm (E-112, remache de Precious Plastic). Se toma la más cercana
+            // si está a menos de 0,1 mm reales.
+            var cerca = verts.OrderBy(c => Math.Abs(c.X1 - x)).ThenByDescending(c => c.Length).FirstOrDefault();
+            if (cerca != null && Math.Abs(cerca.X1 - x) <= Cm(0.1) * s + 2e-3) return cerca;
+            throw new InvalidOperationException($"no hay arista vertical en x = {xmm} mm" + (cerca != null ? $" (la más cercana, a {Math.Abs(cerca.X1 - x) / s * 10:0.###} mm)" : ""));
+        }
 
         // R-E3: longitudes en paralelo desde la cara izquierda (x=0). Lado y fila de cada una: los del Colocador (por encima
         // de la vista, la menor más cerca).

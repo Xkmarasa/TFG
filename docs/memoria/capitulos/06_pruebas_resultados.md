@@ -423,7 +423,9 @@ Para un piloto, esto indica que hace falta:
 
 - ampliar la familia con agujeros interiores y entrecaras (V5 y la familia casquillo);
 - leer el ajuste o pedirlo al cliente;
-- que el lector de placas marque los huecos no circulares y las entallas, y elegir la escala y el formato según el tamaño de la pieza (E-111).
+- que el lector de placas marque los huecos no circulares y las entallas, y elegir la escala y el formato según el tamaño de la pieza (E-111; hecho en E-112).
+
+**Arreglos tras la revisión a ojo (E-112).** El lector de placas informa ya como no reconocidos los huecos no circulares y las entallas: en las 120 placas sintéticas la lectura no cambia, y en las piezas de los conjuntos las reconocidas por completo pasan de 95 a 83. Las 12 que dejan de estarlo son exactamente las 12 que la revisión a ojo había encontrado con elementos sin acotar, y ninguna de las correctas cambia. Con las escalas 1:10 y 1:20, la chapa de 1205 mm cabe en A3; el control da ya un error si una vista se sale del marco o pisa el cajetín. Los dos casquillos de pared fina llevan su longitud total y el remache en pulgadas tiene plano (`experiments/lectura/E-112_placas_de_chapa_y_planos_de_piezas_reales.md`). Con las mismas semillas, las 280 piezas sintéticas salen iguales (todas las cotas en la misma posición y el mismo control), y la comprobación nueva de vistas no da ningún error en ellas.
 
 ## Primeros modelos de aprendizaje automático (E-029)
 

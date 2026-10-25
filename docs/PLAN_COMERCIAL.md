@@ -114,7 +114,7 @@ V10 queda para después del TFG. V8 se adelantó (E-073) porque se montaba con p
 
 | # | Tarea | Quién | Cuándo |
 |---|---|---|---|
-| P1 | Licencia comercial de Inventor | Autor | Antes de la primera demostración comercial |
+| P1 | Licencia comercial de Inventor (o de desarrollador, p. ej. la Autodesk Developer Network: comprobar condiciones y precio). Hasta entonces, la educativa solo para el TFG y las pruebas internas del desarrollo (decisión del 2026-10-25). Con la comercial se rehace **desde cero**, a partir de los originales y con los scripts: los conjuntos de demostración (`scripts/inventor/importar_conjunto.ps1` desde los STEP y SolidWorks), sus planos (`--plano-auto`, `--plano-conjunto`), el dataset sintético si sale en algo comercial (mismas semillas), los datos de entrenamiento y cualquier modelo entrenado que vaya en el producto (lote sintético, `--caras` y entrenamiento), las cifras que se usen en el material comercial (A/B y evaluación del revisor, con los mismos scripts) y la presentación. El código no se regenera: no es un archivo de Inventor. Nunca se abre y se vuelve a guardar un archivo hecho con la educativa, ni se combina con lo nuevo, ni se abren archivos de clientes con ella. Que el asesor (A14) revise también el acuerdo de licencia educativa | Autor | Antes de la primera demostración comercial |
 | P2 | Quitar `Autodesk.Inventor.Interop.dll` del paquete: comprobar al instalar (A15) que el complemento carga sin ella; para la consola, cargarla de la instalación de Inventor del cliente. **Hecho (E-088)**: probado con los cuatro botones y con la consola del paquete | Desarrollo | Antes del piloto |
 | P3 | Nombre comercial: manifiesto, botones, textos e informes sin «TFG» ni «Autodesk» como marca; comprobar que el nombre está libre (OEPM, EUIPO) | Autor y desarrollo | Antes del piloto |
 | P4 | Instalación sin pasos manuales: instalador empaquetado (MSI o el formato de la tienda) que incluya Python (la distribución embebible de python.org se puede redistribuir) o los informes hechos en C#. **Python incluido: hecho (E-087)**; el paquete lleva Python 3.14 en `python/runtime` y el instalador lo usa. **Instalador de un solo archivo: hecho (E-095)**, con IExpress, que viene con Windows (`cad/tools/Empaquetar-Producto.ps1` → `dist/PlanosTFG-Instalador.exe`, 12 MB). Falta el formato de la tienda (paquete o MSI) y firmarlo (P7) | Desarrollo | Antes de vender sin el autor delante |
@@ -158,6 +158,8 @@ La reorientación está integrada en la documentación del TFG desde la entrada 
 - **Dudas para el tutor:** 11, 15 y 18.
 
 Precios, clientes y estrategia siguen solo en este documento.
+
+**Desde el 2026-10-25** el desarrollo se dedica a la parte comercial (producto, pruebas y demostraciones), y cada paso se registra igualmente en el TFG: bitácora, memoria (como aplicación industrial) y ESTADO (`CLAUDE.md`). Aquí solo va lo que no tiene contenido técnico.
 
 **Presentación comercial** (privada, en inglés): https://claude.ai/artifact/UAf5mudm58iKaA1zUEBSsn. Solo usa resultados con datos propios. La versión 12 (2026-10-09) añade el revisor de planos (V8) y su posición frente a los revisores comerciales; la 14 (2026-10-09), la escala y el cajetín en el revisor (97 % de 8 tipos de defecto), la revisión de carpetas, la isométrica del perfil y la plantilla de familia. Desde E-105 la cifra del revisor es 377 de 377 con otra inyección de la «primera fila»: si se actualiza la presentación, hay que decir que es sobre defectos inyectados y que no se compara con la de antes.
 

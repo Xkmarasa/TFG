@@ -464,5 +464,33 @@ Caso("Lado de las series en todas las familias (V3, E-098): por defecto, el de l
     Check(PerfilEstilo.Leer(p.Escribir()) == p, "escribir y leer devuelve el mismo perfil");
 });
 
+Caso("Globos del plano de conjunto (E-112): sin solaparse, sin cruzar directrices y fuera de lo ocupado", () =>
+{
+    var vista = new Planos.Geometria.Caja(10, 30, 10, 20);
+    var ocupado = new Planos.Geometria.Caja(29, 34, 8, 12);   // p. ej., otra vista en la esquina inferior derecha
+    for (var semilla = 1; semilla <= 20; semilla++)
+    {
+        var r = new Random(semilla);
+        var anclas = new List<(double X, double Y)>();
+        for (var i = 0; i < 6 + semilla % 15; i++) anclas.Add((10 + r.NextDouble() * 20, 10 + r.NextDouble() * 10));
+        var pos = Planos.Geometria.Globos.Repartir(vista, 1.5, anclas, 1.0, c => !c.Toca(ocupado));
+        Check(pos.Count == anclas.Count, "un globo por anclaje");
+        var cajas = pos.Select(p => new Planos.Geometria.Caja(p.X - 0.5, p.X + 0.5, p.Y - 0.5, p.Y + 0.5)).ToArray();
+        for (var i = 0; i < cajas.Length; i++)
+        {
+            Check(!cajas[i].Toca(vista), $"semilla {semilla}: el globo {i + 1} no pisa la vista");
+            Check(!cajas[i].Toca(ocupado), $"semilla {semilla}: el globo {i + 1} no pisa lo ocupado");
+            for (var j = i + 1; j < cajas.Length; j++)
+            {
+                Check(!cajas[i].Toca(cajas[j]), $"semilla {semilla}: los globos {i + 1} y {j + 1} no se solapan");
+                Check(!Planos.Geometria.Globos.SeCruzan(new Planos.Geometria.Segmento(pos[i].X, pos[i].Y, anclas[i].X, anclas[i].Y), new Planos.Geometria.Segmento(pos[j].X, pos[j].Y, anclas[j].X, anclas[j].Y)),
+                    $"semilla {semilla}: las directrices {i + 1} y {j + 1} no se cruzan");
+            }
+        }
+    }
+    var uno = Planos.Geometria.Globos.Repartir(vista, 1.5, new[] { (29.0, 15.0) }, 1.0);
+    Check(Math.Abs(uno[0].X - 31.5) < 1e-9 && Math.Abs(uno[0].Y - 15) < 1e-9, "un globo solo: en el lado de su anclaje");
+});
+
 Console.WriteLine($"{total - fallos}/{total} casos correctos");
 return fallos == 0 ? 0 : 1;

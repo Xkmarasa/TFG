@@ -31,7 +31,7 @@ public static class CasquilloDrawing
         var sheet = k.Sheet; var tg = app.TransientGeometry;
 
         double s = 1;
-        foreach (var cand in new[] { 5.0, 2.0, 1.0, 0.5, 0.2, 0.1 })   // 1:5 y 1:10 para tubos largos leídos (E-052)
+        foreach (var cand in new[] { 5.0, 2.0, 1.0, 0.5, 0.2, 0.1, 0.05 })   // 1:5, 1:10 y 1:20 para tubos largos leídos (E-052, E-111)
         {
             s = cand;
             var w = p.DEngrase != null ? Cm(p.L) * cand + 9 : Cm(p.DMax) * cand + 5 + Cm(p.L) * cand + 5;
@@ -84,8 +84,21 @@ public static class CasquilloDrawing
 
         var lUp = LineThrough(M(xMid, ro), M(xMid + 0.5, ro)); var lDn = LineThrough(M(xMid, -ro), M(xMid + 0.5, -ro));
         var iUp = LineThrough(M(xMid, ri), M(xMid + 0.5, ri)); var iDn = LineThrough(M(xMid, -ri), M(xMid + 0.5, -ri));
-        var f0 = LineThrough(M(0, lado * (ri + rv) / 2), M(0, lado * ((ri + rv) / 2 + 0.3)));
-        var fL = LineThrough(M(p.L, lado * (ri + ro) / 2), M(p.L, lado * ((ri + ro) / 2 + 0.3)));
+        // Caras extremas: a media pared y, si ahí no hay línea (pared fina con chaflanes: la mitad cae en el chaflán, E-111),
+        // en otros radios entre el agujero y el exterior, hasta dar con la parte plana de la cara.
+        Seg? CaraExtrema(double x, double rExt)
+        {
+            var r0 = (ri + rExt) / 2;
+            if (LineThrough(M(x, lado * r0), M(x, lado * (r0 + 0.3))) is Seg s0) return s0;
+            for (var i = 1; i <= 9; i++)
+            {
+                var r = ri + (rExt - ri) * i / 10.0;
+                if (LineThrough(M(x, lado * r), M(x, lado * (r + 0.05))) is Seg s) return s;
+            }
+            return null;
+        }
+        var f0 = CaraExtrema(0, rv);
+        var fL = CaraExtrema(p.L, ro);
         var o = M(0, 0); var far = M(p.L, rv);
         var yTop = Math.Max(M(0, rv).Y, M(0, -rv).Y); var yBot = Math.Min(M(0, rv).Y, M(0, -rv).Y);
         var dirX = Math.Sign(M(p.L, 0).X - o.X);

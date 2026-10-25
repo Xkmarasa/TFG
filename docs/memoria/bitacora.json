@@ -6427,6 +6427,77 @@
           "pie": "Plano generado por el producto para la ventana de policarbonato del conjunto MTC del NIST (modelo de dominio público): contorno, espesor y los 10 taladros con su tabla."
         }
       ]
+    },
+    {
+      "id": "E-112",
+      "fecha": "2026-10-25",
+      "titulo": "Chapas de corte láser, escala de piezas grandes, control de las vistas y dos fallos de los planos de piezas reales",
+      "fase": "Piezas de clientes",
+      "contexto": "La revisión a ojo de E-111 encontró en los planos de piezas reales defectos que el control no veía (12 chapas de corte láser con ventanas o entallas sin acotar y una chapa de 1205 mm que no cabía en A3) y otros que sí veía (dos casquillos sin la longitud total y un eje que hacía fallar al generador). Desde este paso el desarrollo se dedica a la parte comercial, y cada paso se sigue registrando en el TFG (decisión del autor del 2026-10-25).",
+      "pasos": [
+        "LectorPlaca: un plano lateral solo es un canto si está en el contorno exterior, y una pared de cajera si no atraviesa el espesor y cae dentro de la caja de un suelo de cajera; las demás paredes se agrupan por contacto y se informan como hueco no circular o entalla del canto.",
+        "Escalas 1:10 y 1:20 (UNE-EN ISO 5455) en placas, bridas, escuadras, ejes y casquillos; en los ejes, si nada cabe, la menor con su posición y un aviso (antes, 1:1 con la vista en el borde de la hoja).",
+        "Control: error si una vista se sale del marco o pisa el cajetín.",
+        "Casquillos: la cara extrema se busca primero a media pared, como antes, y si no hay línea, en otros radios de la pared.",
+        "Ejes: si no hay arista vertical dentro de la tolerancia, la más cercana a menos de 0,1 mm reales.",
+        "Herramienta scripts/lectura/comparar_lecturas.py (dos lecturas de las mismas piezas) e informe experiments/lectura/E-112_placas_de_chapa_y_planos_de_piezas_reales.md."
+      ],
+      "decisiones": [
+        {
+          "decision": "Mantener la búsqueda de siempre y añadir la nueva solo como respaldo, en los casquillos y en los ejes.",
+          "justificacion": "Así las piezas sintéticas, en las que la búsqueda de siempre funciona, no cambian."
+        },
+        {
+          "decision": "Informar los huecos no circulares y las entallas como no reconocidos, sin leerlos todavía.",
+          "justificacion": "Primero que el sistema no dé por completa una placa que no lo está; leer y acotar esos elementos (chapa láser) es el paso siguiente de V4."
+        },
+        {
+          "decision": "Registrar en el TFG el desarrollo comercial.",
+          "justificacion": "Decisión del autor: el desarrollo es para el producto, pero la memoria y la bitácora tienen que recogerlo como aplicación industrial del trabajo."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El remache superior de la prensa de compresión, en pulgadas: sus longitudes leídas van redondeadas a 0,01 mm (1,5875 → 1,59) y, a escala 5:1, la arista del hombro quedaba fuera de la tolerancia de búsqueda.",
+          "solucion": "Respaldo con la arista más cercana a menos de 0,1 mm reales; si no la hay, el error dice a qué distancia está."
+        },
+        {
+          "problema": "En un tubo de pared fina con chaflanes, el radio de media pared cae en el chaflán y la cara extrema no se encontraba.",
+          "solucion": "Búsqueda en otros radios de la pared."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Lectura de las 80 placas sintéticas y las 40 placas generales, antes y después.",
+          "resultado": "120 de 120 iguales: mismos parámetros y nada nuevo sin reconocer."
+        },
+        {
+          "prueba": "Detección en las 532 piezas de los conjuntos de E-111.",
+          "resultado": "Reconocidas por completo: de 95 a 83. Las 12 que dejan de estarlo son exactamente las 12 placas que la revisión a ojo encontró con elementos sin acotar; ninguna de las correctas cambia."
+        },
+        {
+          "prueba": "Planos de las piezas reales afectadas.",
+          "resultado": "Chapa de 1205 mm: a 1:10, cabe en A3, control 100. Cilindro de 578 mm y separador de brida: longitud total colocada, control 100. Remache: plano «ok», 9 de 9 cotas comprobadas, control 98. Placa de la tolva: «incompleto», con sus ventanas y entallas en la lista de lo no reconocido."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 44/44."
+        },
+        {
+          "prueba": "A/B de las 280 piezas sintéticas con las mismas semillas (output/ab/e112).",
+          "resultado": "280 de 280 con todas las cotas en la misma posición y el mismo control (media 99,3, 12 errores), frente a output/ab/e094c y, en las bridas, output/ab/e101. La comprobación nueva de vistas no da ningún error en las piezas sintéticas."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/LectorPlaca.cs",
+        "cad/tools/SyntheticGen/Control.cs",
+        "cad/tools/SyntheticGen/PlacaDrawing.cs",
+        "cad/tools/SyntheticGen/EjeDrawing.cs",
+        "cad/tools/SyntheticGen/CasquilloDrawing.cs",
+        "scripts/lectura/comparar_lecturas.py",
+        "experiments/lectura/E-112_placas_de_chapa_y_planos_de_piezas_reales.md"
+      ],
+      "imagenes": []
     }
   ],
   "pendientes": [
@@ -6438,6 +6509,6 @@
     "Desarrollo, colocación y control (poco valor para la venta): auxiliares sobre la etiqueta de corte en 4 ejes y 6 placas, la interrupción de la línea de cota alrededor de un texto (EJE-S-0048), la directriz de un Ø sobre un símbolo (PLG-S-0021), las notas atravesadas y un margen para los textos junto a las etiquetas de corte.",
     "Desarrollo: preparar la venta (P4 formato de la tienda, P6 probar otra versión o idioma de Inventor, P8 tras la decisión A16, recompilar el paquete con E-106 a E-109, presentación con las cifras nuevas de datos propios); V3, la primera fila «corta» y el lado con vista vecina; V5 y modo chapa tras el tutor; V4 con la familia de un piloto (rebaje de E-103); V9, las ranuras de los ejes.",
     "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089).",
-    "Desarrollo, tras E-111: el lector de placas debe marcar como no reconocidos los huecos no circulares y las entallas de las chapas de corte láser; escala y formato que dejen la vista y sus cotas fuera del cajetín (y que el control lo compruebe); el eje con el diámetro mayor en los dos extremos; planos de montaje a partir de un .iam."
+    "Desarrollo, tras E-112: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser (hoy se informan como no reconocidos); planos de montaje a partir de un .iam (primera versión en curso, E-113)."
   ]
 }

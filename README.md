@@ -7,7 +7,7 @@
 
 Sistema para Autodesk Inventor que **genera planos de fabricación acotados** de piezas mecánicas a partir del modelo 3D y **revisa planos existentes**. Justifica cada cota y cada aviso con la regla y la norma UNE-EN ISO que los respaldan, mide la calidad de cada plano y se adapta al **estilo de cada empresa**, aprendido de unos pocos planos suyos. Todo se ejecuta en local.
 
-Es un TFG y la base de un producto que el autor quiere vender: ante dos tareas, va antes la que acerca a la venta, sin dejar de ser un TFG defendible (`CLAUDE.md`, `docs/PLAN_COMERCIAL.md`).
+Es un TFG y la base de un producto que el autor quiere vender: ante dos tareas, va antes la que acerca a la venta, sin dejar de ser un TFG defendible (`CLAUDE.md`, `docs/PLAN_COMERCIAL.md`). Desde el 2026-10-25 el desarrollo se dedica a la parte comercial, y cada paso se registra también en el TFG (bitácora y memoria).
 
 ## Documentación
 

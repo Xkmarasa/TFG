@@ -52,6 +52,10 @@ public static class LectorPlaca
         var ciegos = new List<(double R, double U, double V, double A, double B)>(); // cilindros cóncavos que no atraviesan
         var esquinas = new List<(double R, double U, double V)>();
         var suelos = new List<(Face F, double Z)>();
+        // Paredes planas laterales que no están en el contorno exterior: de la cajera, o de un hueco no circular o una
+        // entalla (chapa de corte láser, E-111). Caja en el plano de la placa y extensión a lo largo del espesor (cm).
+        var paredes = new List<(double U0, double U1, double V0, double V1, double Z0, double Z1)>();
+        var entallas = new List<(double R, double U, double V)>();   // cilindros pasantes con un solo bucle (no son taladros)
         foreach (Face f in body.Faces)
         {
             var fr = f.Evaluator.RangeBox; var fa = P(fr.MinPoint); var fb = P(fr.MaxPoint);
@@ -61,7 +65,15 @@ public static class LectorPlaca
                     var z = P(pl.RootPoint)[k];
                     if (Math.Abs(z - mn[k]) > Tol && Math.Abs(z - mx[k]) > Tol) suelos.Add((f, z));
                     break;
-                case Plane pl when Alineado(V(pl.Normal)): break;          // cantos de la placa y paredes de la cajera
+                case Plane pl when Alineado(V(pl.Normal)):
+                {
+                    // Un canto está en el contorno exterior. Lo demás es una pared interior: de la cajera, o de un hueco no
+                    // circular o una entalla, que la familia no tiene (antes se daban todas por cantos y no se informaban).
+                    var nv = V(pl.Normal); var ax = Enumerable.Range(0, 3).First(i => Math.Abs(Math.Abs(nv[i]) - 1) < 1e-4);
+                    var pos = P(pl.RootPoint)[ax];
+                    if (Math.Abs(pos - mn[ax]) > Tol && Math.Abs(pos - mx[ax]) > Tol) paredes.Add((fa[a1], fb[a1], fa[a2], fb[a2], fa[k], fb[k]));
+                    break;
+                }
                 case Cylinder c when Paralelo(V(c.AxisVector)):
                 {
                     var bp = P(c.BasePoint);
@@ -73,7 +85,7 @@ public static class LectorPlaca
                         // el canto, uno solo (E-061): no es un taladro y no cabe en la tabla.
                         int bucles = 2; try { bucles = f.EdgeLoops.Count; } catch { }
                         if (bucles >= 2) taladros.Add((c.Radius, bp[a1], bp[a2], f));
-                        else no.Add($"entalla circular Ø{Mm(2 * c.Radius)} en el canto ({Mm(bp[a1] - mn[a1])}, {Mm(bp[a2] - mn[a2])}) mm");
+                        else entallas.Add((c.Radius, bp[a1], bp[a2]));
                     }
                     else ciegos.Add((c.Radius, bp[a1], bp[a2], fa[k], fb[k]));
                     break;
@@ -179,6 +191,41 @@ public static class LectorPlaca
             }
         }
         foreach (var c in ciegos) no.Add($"taladro ciego Ø{Mm(2 * c.R)} en ({Mm(c.U - mn[a1])}, {Mm(c.V - mn[a2])}) mm");
+
+        // Paredes interiores (E-111). Las de una cajera no atraviesan la placa y caen dentro de la caja de su suelo (la cajera
+        // ya se ha leído o informado). Las demás se agrupan por contacto: cada grupo es un hueco no circular o, si llega al
+        // contorno, una entalla o pestaña del canto. Antes se tomaban todas por cantos y la placa salía «reconocida por
+        // completo» sin acotar sus ventanas ni sus entallas (12 de 58 placas reales, E-111).
+        var cajas = suelos.Select(s => { var r = s.F.Evaluator.RangeBox; return (A: P(r.MinPoint), B: P(r.MaxPoint)); }).ToList();
+        bool Pasante(double z0, double z1) => z0 - mn[k] < Tol && mx[k] - z1 < Tol;
+        var sueltas = paredes.Where(w => Pasante(w.Z0, w.Z1) || !cajas.Any(cj =>
+            w.U0 > cj.A[a1] - Tol && w.U1 < cj.B[a1] + Tol && w.V0 > cj.A[a2] - Tol && w.V1 < cj.B[a2] + Tol)).ToList();
+        var grupos2 = sueltas.ToList();
+        for (var unido = true; unido;)          // une cajas que se tocan hasta que no quede ninguna por unir
+        {
+            unido = false;
+            for (var i = 0; i < grupos2.Count && !unido; i++)
+                for (var j = i + 1; j < grupos2.Count && !unido; j++)
+                {
+                    var (g, h) = (grupos2[i], grupos2[j]);
+                    if (g.U0 <= h.U1 + Tol && h.U0 <= g.U1 + Tol && g.V0 <= h.V1 + Tol && h.V0 <= g.V1 + Tol)
+                    {
+                        grupos2[i] = (Math.Min(g.U0, h.U0), Math.Max(g.U1, h.U1), Math.Min(g.V0, h.V0), Math.Max(g.V1, h.V1), Math.Min(g.Z0, h.Z0), Math.Max(g.Z1, h.Z1));
+                        grupos2.RemoveAt(j); unido = true;
+                    }
+                }
+        }
+        foreach (var g in grupos2)
+        {
+            var enCanto = g.U0 - mn[a1] < Tol || mx[a1] - g.U1 < Tol || g.V0 - mn[a2] < Tol || mx[a2] - g.V1 < Tol;
+            no.Add($"{(enCanto ? "entalla o pestaña en el canto" : "hueco no circular")} en ({Mm(g.U0 - mn[a1])}–{Mm(g.U1 - mn[a1])}, "
+                   + $"{Mm(g.V0 - mn[a2])}–{Mm(g.V1 - mn[a2])}) mm" + (Pasante(g.Z0, g.Z1) ? "" : $", de {Mm(g.Z1 - g.Z0)} mm de profundidad"));
+        }
+        // Un cilindro pasante con un solo bucle es una entalla circular en el canto (E-061) o el rincón redondeado de uno de
+        // esos huecos o entallas, que ya se ha informado con su grupo.
+        foreach (var e in entallas)
+            if (!grupos2.Any(g => e.U > g.U0 - e.R - Tol && e.U < g.U1 + e.R + Tol && e.V > g.V0 - e.R - Tol && e.V < g.V1 + e.R + Tol))
+                no.Add($"entalla circular Ø{Mm(2 * e.R)} en el canto ({Mm(e.U - mn[a1])}, {Mm(e.V - mn[a2])}) mm");
 
         // Radio de esquina: cuatro cilindros convexos iguales, cada uno tangente a dos cantos.
         double? re = null;

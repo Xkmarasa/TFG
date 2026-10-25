@@ -28,7 +28,7 @@ public static class EscuadraDrawing
         var zs = p.Zs.Distinct().OrderBy(z => z).ToList();
 
         double s = 1, left = n.PrimeraFilaCm + n.PasoFilaCm * (zs.Count + 1);
-        foreach (var cand in new[] { 2.0, 1.0, 0.5, 0.2 })
+        foreach (var cand in new[] { 2.0, 1.0, 0.5, 0.2, 0.1, 0.05 })   // 1:10 y 1:20 para piezas leídas grandes (E-111)
         {
             s = cand;
             var w = left + Cm(p.Lh) * s + 2.8 + Cm(p.B) * s + n.PrimeraFilaCm + n.PasoFilaCm * p.YsVertical.Length;

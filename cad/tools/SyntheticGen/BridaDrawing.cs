@@ -30,7 +30,7 @@ public static class BridaDrawing
 
         // Escala: vista circular (D) + lateral (altura) + huecos para cotas.
         double s = 1;
-        foreach (var cand in new[] { 2.0, 1.0, 0.5, 0.2 })
+        foreach (var cand in new[] { 2.0, 1.0, 0.5, 0.2, 0.1, 0.05 })   // 1:10 y 1:20 para piezas leídas grandes (E-111)
         {
             var w = Cm(p.D) * cand + 6 + Cm(p.Altura) * cand + 4;
             var h = Cm(p.D) * cand + 5;

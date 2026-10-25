@@ -30,6 +30,8 @@ Sin esa relación no se puede aprender qué decisión tomó el delineante.
 6. Validar los resultados en tres niveles: normativo, comparativo y humano.
 7. Orientar el prototipo a su uso en la industria: justificar cada cota (regla, norma y nivel de decisión), adaptarse al estilo de cada empresa y medir el tiempo que ahorra al delineante. [PENDIENTE: acordar con el tutor esta orientación (duda 18 de `docs/DUDAS_TUTOR.md`).]
 
+En la última etapa (desde E-111), el desarrollo se dedica sobre todo a esa aplicación industrial: probar el sistema con conjuntos reales completos, corregir lo que falla con piezas de máquinas reales y hacer planos de montaje. Cada paso se documenta igual en la bitácora y en esta memoria.
+
 **Restricción transversal:** el proyecto debe realizarse **sin coste económico**: licencias educativas, recursos de la universidad, software libre y fuentes de datos gratuitas.
 
 ## Impacto esperado
