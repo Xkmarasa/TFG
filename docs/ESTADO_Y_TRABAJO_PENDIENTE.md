@@ -73,7 +73,7 @@ C# 43 casos (`dotnet run --project cad/tools/SyntheticGen.Tests`); Python 71 (`.
 
 | # | Tarea | Por qué | Cómo |
 |---|---|---|---|
-| A1 | **Reunión con el tutor** | Desbloquea alcance, calendario, referencias GOLD y las decisiones de acotación abiertas (V5, modo chapa, revisor en el TFG) | Llevar `docs/DUDAS_TUTOR.docx` (20 dudas por prioridad) y anotar las respuestas |
+| A1 | **Reunión con el tutor** | Desbloquea alcance, calendario, referencias GOLD y las decisiones de acotación abiertas (V5, modo chapa, revisor en el TFG) | Llevar `docs/DUDAS_TUTOR.docx` (21 dudas por prioridad; resumen y dudas 10 y 21 al día con E-111 a E-118, el 2026-10-25) y anotar las respuestas |
 | A7 | **Evaluación por un profesional: 10 planos reales** (en marcha: escritos el 2026-10-14) y evaluación ciega con 2–3 evaluadores | Es la evidencia que falta para el TFG (nivel C) y para la venta | `docs/CONTACTO_EVALUADORES.md`: mensaje, qué llevar (hoja de validación E-085, protocolo de tiempos) y qué medir. Kit ciego: `output/evaluacion_ciega_v09_v10` |
 | A2 | **Pedir ejercicios de Expresión Gráfica u Oficina Técnica** (20–50, con IPT + IDW corregidos) | Referencias GOLD | Con autorización escrita. Preguntar: «¿Cumple las convenciones que enseñáis como correctas?» |
 | A10 | **Entrevistar a 10 oficinas técnicas o talleres** | Comprobar la demanda antes de invertir más | Preguntas en `docs/PLAN_COMERCIAL.md`, fase 0 |

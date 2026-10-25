@@ -1,6 +1,6 @@
 # Dudas para consultar con el tutor
 
-TFG «IA para la automatización inteligente de planos de fabricación» · Grado en Ingeniería Informática (UPV) · Preparado el 2026-10-06 · actualizado el 2026-10-19 (E-110)
+TFG «IA para la automatización inteligente de planos de fabricación» · Grado en Ingeniería Informática (UPV) · Preparado el 2026-10-06 · actualizado el 2026-10-25 (E-118)
 
 Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada duda lleva el contexto, una propuesta del autor y lo que depende de la respuesta. Las marcadas como **prioridad alta** bloquean trabajo; las demás pueden esperar.
 
@@ -19,7 +19,13 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
   - **aprende el estilo** de una empresa a partir de unos 10 planos, como un perfil legible con la confianza de cada parámetro (aprendizaje automático, duda 11);
   - **reconoce los elementos** de piezas que no ha visto, con un modelo entrenado solo con datos sintéticos propios (exactitud 0,96 en piezas reales sencillas y 0,93 en familias que no ha visto);
   - un **revisor de planos existentes** detecta los 377 defectos de 8 tipos inyectados en planos propios, sin falsas alarmas (duda 19);
-  - complemento de Inventor con cuatro botones, instalador y licencia de prueba.
+  - complemento de Inventor con cinco botones, instalador y licencia de prueba.
+- **Desde el 2026-10-24** (E-111 a E-118):
+  - lee **conjuntos completos** (.iam): ocho máquinas reales con licencia que permite el uso comercial, convertidas a Inventor y leídas enteras;
+  - hace el **plano de montaje** de un conjunto (vistas, corte cuando una pieza queda oculta, lista de piezas y globos), con control 100 en los nueve conjuntos de prueba (duda 21);
+  - un **conjunto de demostración con piezas propias** recorre la cadena entera: lee sus piezas, hace sus planos de fabricación y el de montaje, sin errores;
+  - el primer **modelo de reconocimiento versionado** (v0.1), con su ficha y su registro, acierta el 98,9 % en 84 piezas reales sencillas;
+  - la **norma** (solo ISO, con la edición de cada norma) está separada del **estilo** de la empresa. El informe de cada plano registra con qué normas, reglas y perfiles se hizo (duda 10).
 - **Lo que falta:** toda la evidencia es técnica. El autor ha escrito a profesores y profesionales para evaluar planos reales (dudas 1 y 2).
 - **Documentación:** memoria en borrador (`docs/memoria/Memoria_TFG.docx`), bitácora y estado (`docs/ESTADO_Y_TRABAJO_PENDIENTE.md`).
 
@@ -47,6 +53,7 @@ Este documento reúne las decisiones que no conviene tomar sin el tutor. Cada du
 | 18 | Enfoque aplicado del TFG: estilo de empresa, tiempo ahorrado y piloto con una empresa | Alta |
 | 19 | El revisor de planos dentro del TFG | Media |
 | 20 | Lado de una serie cuando hay una vista vecina; vistas de detalle | Baja |
+| 21 | Los planos de montaje dentro del TFG | Media |
 
 ## Referencias humanas y validación
 
@@ -153,6 +160,10 @@ La comparación con los planos de taller de Precious Plastic (E-039) confirma la
 ### 10. Contraste con las normas (prioridad media)
 
 - ¿Qué normas UNE son imprescindibles citar y contrastar? La lista actual está en el capítulo 9 de la memoria (ISO 128, 129-1, 286-1, 1302, 22768-1, 5455, 5457, 7200 y 6410-1).
+- **Ediciones (E-118).** La edición ISO de cada norma se ha comprobado en el catálogo de iso.org (`docs/normativa/ediciones_normas.json`). Faltan las ediciones UNE, que solo están en AENORmás. Al comprobarlas aparecieron dos cosas:
+  - la **ISO 1302** (rugosidad), que citan dos reglas, está **anulada**; la sustituye la ISO 21920-1:2021. ¿Se cita ya la nueva o la UNE que siga vigente?
+  - la **ISO 2768-1** (tolerancias generales de la nota del plano) tiene una **nueva edición en publicación**. ¿Se cita la vigente al cerrar la memoria?
+- ¿Conviene que la memoria recoja la edición de cada norma citada?
 - ¿Es suficiente contrastarlas en AENORmás a través de la Biblioteca?
 - **Regla R-G3 del autor** (ningún número sobre líneas ni otros elementos). ¿Es más estricta que la norma, y se puede presentar así?
 
@@ -266,6 +277,22 @@ En ambos casos, cada decisión llevaría una confianza calibrada.
 - ¿Se esperan vistas de detalle en los planos de la asignatura, por ejemplo para ranuras o chaveteros pequeños?
 
 **Depende de la respuesta:** la composición de la hoja, el perfil de estilo (V3) y el capítulo 8.
+
+### 21. Los planos de montaje dentro del TFG (prioridad media)
+
+**Contexto.** Desde E-114 el sistema hace también el plano de montaje de un conjunto:
+- alzado, perfil y planta, o un corte que deja ver las piezas ocultas;
+- isométrica, lista de piezas y un globo por pieza.
+
+Se evalúa con su control propio y a ojo, con nueve conjuntos (ocho máquinas reales y una caja del NIST). Además hay un conjunto de demostración con piezas propias, que hace los planos de fabricación de cada pieza y el de montaje. Como el revisor (duda 19), se ha adelantado por la orientación a la aplicación industrial.
+
+**Propuesta.** Incluirlo en los capítulos 5 y 6 como aplicación de lo desarrollado, sin ampliar los objetivos, y dejar sus mejoras (tornillería, otros cortes, revisión de planos de montaje) en trabajos futuros.
+
+**Preguntas.**
+- ¿Le parece bien incluirlo, o la memoria se centra en los planos de pieza?
+- ¿Basta con la evaluación por el control y la revisión a ojo, o hace falta que una persona evalúe también algún plano de montaje?
+
+**Depende de la respuesta:** los capítulos 5, 6 y 8.
 
 ## Lo que el autor hará después de la reunión
 
