@@ -7,4 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>SyntheticGen</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Ediciones de las normas (E-118): la misma fuente que leen el catálogo de reglas y el informe de justificación. -->
+    <EmbeddedResource Include="..\..\..\docs\normativa\ediciones_normas.json" LogicalName="ediciones_normas.json" />
+  </ItemGroup>
 </Project>

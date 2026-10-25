@@ -52,6 +52,7 @@ public static class Batch
                 ["fecha"] = DateTime.Now.ToString("s"), ["sintetico"] = true,
                 ["verificado_por_humano"] = false, ["perfil"] = Opciones.Perfil.Nombre, ["parametros"] = p,
             };
+            Opciones.Registrar(info);   // norma, ediciones y tolerancia general (E-118)
             for (var intento = 1; intento <= 2; intento++)
             {
                 try

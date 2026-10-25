@@ -290,6 +290,7 @@ public static class PlanoPieza
                 ["id"] = id, ["familia"] = fam.Nombre, ["generador"] = Batch.Version, ["fecha"] = DateTime.Now.ToString("s"),
                 ["sintetico"] = sintetico, ["verificado_por_humano"] = false, ["perfil"] = Opciones.Perfil.Nombre, ["origen"] = f,
             };
+            Opciones.Registrar(info);   // norma, ediciones y tolerancia general (E-118)
             PartDocument? part = null; DrawingKit? kit = null; var copia = false;
             try
             {

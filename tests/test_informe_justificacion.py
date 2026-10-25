@@ -120,3 +120,75 @@ def test_control_propio_tiene_preferencia_sobre_el_qa_reutilizado():
     r = inf["resumen"]
     assert r["qa_instrumento"] == "control propio" and r["qa_puntuacion"] == 90 and r["nota"] == "Revisar"
     assert "queda sobre" in inf["cotas"][1]["avisos"][0]
+
+
+# --- Registro de revisión y catálogo con ediciones (E-118) ---
+EDICIONES = {"version": "1.0", "fecha_comprobacion": "2026-10-25", "normas": [
+    {"norma": "UNE-EN ISO 129-1", "edicion_iso": "ISO 129-1:2018", "estado_iso": "vigente", "edicion_une": "[PENDIENTE: comprobar en AENORmás]"},
+    {"norma": "UNE-EN ISO 1302", "edicion_iso": "ISO 1302:2002", "estado_iso": "anulada", "sustituta_iso": "ISO 21920-1:2021",
+     "edicion_une": "[PENDIENTE: comprobar en AENORmás]", "anulada": True},
+    {"norma": "UNE-EN 22768-1", "edicion_iso": "ISO 2768-1:1989", "estado_iso": "vigente, en revisión",
+     "sustituta_iso": "ISO 2768 (edición 2), en publicación", "edicion_une": "[PENDIENTE: comprobar en AENORmás]", "en_revision": True},
+]}
+CATALOGO_ED = {"version": "1.1", "ediciones_version": "1.0 (2026-10-25)", "normas": EDICIONES["normas"],
+               "reglas": [{"id": "R-E3", "normas": ["UNE-EN ISO 129-1"], "severidad": "recomendada", "version": 1},
+                          {"id": "R-E2b", "normas": ["UNE-EN ISO 129-1"], "severidad": "recomendada", "version": 1}]}
+
+
+def test_registro_de_revision():
+    inf = informe(PIEZA, CATALOGO_ED)
+    reg = inf["registro"]
+    assert reg["motor"] == "SyntheticGen 1.0" and reg["catalogo"] == "1.1" and reg["ediciones_version"] == "1.0 (2026-10-25)"
+    assert reg["perfil_estilo"] == "UNE-EN ISO (TFG, SyntheticGen 1.0)"
+    assert [r["id"] for r in reg["reglas_aplicadas"]] == ["R-E2b", "R-E3"]
+    normas = {n["norma"]: n for n in reg["normas"]}
+    assert normas["UNE-EN ISO 129-1"]["edicion_iso"] == "ISO 129-1:2018"
+    assert "PENDIENTE" in normas["UNE-EN ISO 129-1"]["edicion_une"]
+    # La nota general cita la tolerancia: su norma va siempre, y avisa de que la van a sustituir.
+    assert "UNE-EN 22768-1" in normas and any("ISO 2768" in a for a in reg["avisos"])
+    # En los sintéticos del TFG no se avisa de la tolerancia general.
+    assert not any("tolerancia general" in a for a in reg["avisos"])
+    assert reg["aprobacion"]["valor"] is None and "Approved by" in reg["aprobacion"]["campo"]
+    h = a_html(inf)
+    assert "Registro de revisión" in h and "no certifica su conformidad" in h and "sin aprobar" in h
+
+
+def test_registro_avisa_de_la_tolerancia_no_declarada_y_de_normas_anuladas():
+    leida = dict(PIEZA, sintetico=False, tolerancia_general={"texto": "UNE-EN 22768-1 (ISO 2768-m)", "declarada": False, "admitida": True},
+                 norma={"version": "1.0", "sistema": "ISO", "proyeccion": "PrimerDiedro", "unidades": "mm"})
+    cat = dict(CATALOGO_ED, reglas=CATALOGO_ED["reglas"] + [{"id": "R-G1", "normas": ["UNE-EN ISO 1302"], "severidad": "recomendada"}])
+    leida["cotas"] = PIEZA["cotas"] + [dict(PIEZA["cotas"][0], Id="R1", Regla="R-G1 rugosidad general", Norma="UNE-EN ISO 1302")]
+    reg = informe(leida, cat)["registro"]
+    assert any("no ha declarado su tolerancia general" in a for a in reg["avisos"])
+    assert any("ISO 1302:2002 está anulada" in a for a in reg["avisos"])
+    assert reg["perfil_norma"] == "ISO, PrimerDiedro, mm (perfil de norma 1.0)"
+    declarada = dict(leida, tolerancia_general={"texto": "UNE-EN 22768-1 (ISO 2768-f)", "declarada": True, "admitida": True})
+    assert not any("tolerancia general" in a for a in informe(declarada, cat)["registro"]["avisos"])
+    rara = dict(declarada, tolerancia_general={"texto": "DIN 7168-m", "declarada": True, "admitida": False})
+    assert any("no es una clase de la ISO 2768-1" in a for a in informe(rara, cat)["registro"]["avisos"])
+
+
+def test_catalogo_con_edicion_severidad_ambito_version_y_excepciones():
+    criterios = ("## Ejes escalonados (EJE)\n| R-E3 | Longitudes en paralelo |\n"
+                 "## Rugosidad superficial (todas las familias)\n| R-G1 | Rugosidad general Ra 3,2 |\n")
+    import collections
+    def contador(d):
+        c = collections.defaultdict(collections.Counter)
+        for k, v in d.items():
+            c[k].update(v)
+        return c
+    normas = contador({"R-E3": {"UNE-EN ISO 129-1": 3}, "R-G1": {"UNE-EN ISO 1302": 2}})
+    fuentes = contador({"R-E3": {"heurística": 3}, "R-G1": {"heurística": 2}})
+    cat = catalogo_reglas.construir(criterios, normas, fuentes, collections.Counter({"R-E3": 3, "R-G1": 2}), None, EDICIONES)
+    r = {x["id"]: x for x in cat["reglas"]}
+    assert cat["version"] and cat["normas"] == EDICIONES["normas"]
+    assert r["R-E3"]["edicion"] == ["ISO 129-1:2018"] and r["R-E3"]["severidad"] == "recomendada"
+    assert r["R-E3"]["ambito"] == "ejes escalonados" and r["R-E3"]["version"] == 1 and r["R-E3"]["excepciones"] == []
+    assert "anulada" in r["R-G1"]["edicion"][0]
+    assert r["R-G3"]["severidad"] == "obligatoria"
+    assert not any(k in x for x in cat["reglas"] for k in ("condicion", "accion"))
+    # Lo que el autor complete a mano se conserva.
+    previo = {"reglas": [dict(r["R-E3"], severidad="obligatoria", excepciones=["ejes con un solo tramo"])]}
+    cat2 = catalogo_reglas.construir(criterios, normas, fuentes, collections.Counter(), previo, EDICIONES)
+    e3 = next(x for x in cat2["reglas"] if x["id"] == "R-E3")
+    assert e3["severidad"] == "obligatoria" and e3["excepciones"] == ["ejes con un solo tramo"]

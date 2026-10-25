@@ -1,0 +1,156 @@
+{
+ "version": "1.0",
+ "fecha_comprobacion": "2026-10-25",
+ "descripcion": "Edición de cada norma que citan las reglas del generador, la nota del plano o el informe (E-118). La edición ISO se ha comprobado en el catálogo de iso.org en la fecha indicada (enlace en «fuente_iso»). La edición UNE vigente en España solo se puede comprobar en AENORmás: mientras el autor no lo haga, queda como pendiente. No se escribe ningún año que no esté comprobado. El producto no garantiza la conformidad con estas normas: el informe registra con cuáles se ha hecho el plano.",
+ "normas": [
+  {
+   "norma": "UNE-EN ISO 129-1",
+   "tema": "Presentación de cotas y tolerancias",
+   "edicion_iso": "ISO 129-1:2018",
+   "estado_iso": "vigente: edición 2, confirmada en 2023; modificación ISO 129-1:2018/Amd 1:2020; en revisión (etapa 90.92, ISO/AWI 129-1 en desarrollo)",
+   "fuente_iso": "https://www.iso.org/standard/64007.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": true
+  },
+  {
+   "norma": "UNE-EN ISO 128",
+   "tema": "Principios generales de representación: vistas, cortes y secciones",
+   "edicion_iso": "ISO 128-3:2022",
+   "estado_iso": "vigente: edición 2 (etapa 60.60); anula ISO 128-3:2020 e ISO 128-43:2015. Las reglas citan la serie ISO 128; las de vistas y cortes corresponden a esta parte",
+   "fuente_iso": "https://www.iso.org/standard/83356.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN ISO 286-1",
+   "tema": "Sistema ISO de tolerancias de tamaños lineales (ajustes H7, h6)",
+   "edicion_iso": "ISO 286-1:2010",
+   "estado_iso": "vigente: edición 2, confirmada en 2026; corrección ISO 286-1:2010/Cor 1:2013",
+   "fuente_iso": "https://www.iso.org/standard/45975.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN ISO 1302",
+   "tema": "Indicación de la rugosidad superficial",
+   "edicion_iso": "ISO 1302:2002",
+   "estado_iso": "anulada en ISO (etapa 95.99): la sustituye ISO 21920-1:2021 (edición 1, en revisión: ISO/CD 21920-1)",
+   "fuente_iso": "https://www.iso.org/standard/28089.html",
+   "sustituta_iso": "ISO 21920-1:2021",
+   "fuente_sustituta": "https://www.iso.org/standard/72196.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás si la UNE-EN ISO 1302 sigue vigente o la sustituye la UNE-EN ISO 21920-1]",
+   "anulada": true,
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN ISO 6410-1",
+   "tema": "Representación de roscas y piezas roscadas",
+   "edicion_iso": "ISO 6410-1:1993",
+   "estado_iso": "vigente: edición 1, confirmada en 2024",
+   "fuente_iso": "https://www.iso.org/standard/12750.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN 22768-1",
+   "tema": "Tolerancias generales de cotas lineales y angulares (nota general del plano)",
+   "edicion_iso": "ISO 2768-1:1989",
+   "estado_iso": "vigente: edición 1, confirmada en 2022, en revisión (etapa 90.92). La sustituirá ISO 2768 (edición 2), «en publicación» (etapa 60.00) con fecha 2026-10 en iso.org",
+   "fuente_iso": "https://www.iso.org/standard/7748.html",
+   "sustituta_iso": "ISO 2768 (edición 2), en publicación",
+   "fuente_sustituta": "https://www.iso.org/standard/85741.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás; vigilar la adopción europea de la nueva ISO 2768, que algunas fuentes secundarias dan por ratificada en 2026 sin que coincidan entre sí]",
+   "en_revision": true
+  },
+  {
+   "norma": "UNE-EN ISO 5455",
+   "tema": "Escalas",
+   "edicion_iso": "ISO 5455:1979",
+   "estado_iso": "vigente: edición 1, confirmada en 2025",
+   "fuente_iso": "https://www.iso.org/standard/11500.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN ISO 5456-2",
+   "tema": "Proyección ortogonal (primer diedro, método E)",
+   "edicion_iso": "ISO 5456-2:1996",
+   "estado_iso": "vigente: edición 1, confirmada en 2025",
+   "fuente_iso": "https://www.iso.org/standard/11502.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN ISO 6433",
+   "tema": "Referencias de las piezas en los planos de montaje (globos)",
+   "edicion_iso": "ISO 6433:2012",
+   "estado_iso": "vigente: edición 2, confirmada en 2023",
+   "fuente_iso": "https://www.iso.org/standard/51527.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN ISO 7200",
+   "tema": "Campos del cajetín",
+   "edicion_iso": "ISO 7200:2004",
+   "estado_iso": "vigente: edición 2, confirmada en 2025",
+   "fuente_iso": "https://www.iso.org/standard/35446.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "ISO 4762",
+   "tema": "Tornillos de cabeza cilíndrica con hexágono interior (medidas de los cajeados)",
+   "edicion_iso": "ISO 4762:2004",
+   "estado_iso": "vigente: edición 4, confirmada en 2023",
+   "fuente_iso": "https://www.iso.org/standard/34460.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "DIN 974-1",
+   "tema": "Diámetros de los cajeados",
+   "edicion_iso": "no es norma ISO",
+   "estado_iso": "[PENDIENTE: comprobar la edición vigente en DIN]",
+   "fuente_iso": null,
+   "edicion_une": "no tiene adopción UNE conocida [PENDIENTE: comprobar]",
+   "en_revision": false
+  },
+  {
+   "norma": "DIN 6885-1",
+   "tema": "Chavetas paralelas y chaveteros",
+   "edicion_iso": "no es norma ISO",
+   "estado_iso": "[PENDIENTE: comprobar la edición vigente en DIN]",
+   "fuente_iso": null,
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás la UNE 17102-1 equivalente]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE 17102-1",
+   "tema": "Chavetas paralelas y chaveteros (norma española)",
+   "edicion_iso": "no es norma ISO",
+   "estado_iso": "no aplica",
+   "fuente_iso": null,
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "DIN 471",
+   "tema": "Anillos elásticos para ejes (ranuras)",
+   "edicion_iso": "no es norma ISO",
+   "estado_iso": "[PENDIENTE: comprobar la edición vigente en DIN]",
+   "fuente_iso": null,
+   "edicion_une": "no tiene adopción UNE conocida [PENDIENTE: comprobar]",
+   "en_revision": false
+  },
+  {
+   "norma": "ISO 9001",
+   "tema": "Sistemas de gestión de la calidad (el informe como registro de revisión; no es una regla del plano)",
+   "edicion_iso": "ISO 9001:2026",
+   "estado_iso": "publicada en 2026-09 (edición 6, etapa 60.60); anula ISO 9001:2015",
+   "fuente_iso": "https://www.iso.org/standard/9001",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás la adopción UNE-EN ISO 9001:2026]",
+   "en_revision": false
+  }
+ ]
+}

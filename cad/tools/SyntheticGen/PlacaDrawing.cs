@@ -373,4 +373,31 @@ public static class Opciones
     public static bool Producto;
     /// <summary>--perfil &lt;archivo.json&gt;: perfil de estilo de la empresa (V3). Por defecto, el de SyntheticGen 1.0.</summary>
     public static PerfilEstilo Perfil = PerfilEstilo.Defecto;
+    /// <summary>Perfil de norma (E-118): el del objeto «Normas» del perfil de la empresa, o el ISO.</summary>
+    public static PerfilNorma Norma = PerfilNorma.Iso;
+    /// <summary>¿Declara el perfil cargado su tolerancia general? El perfil por defecto no (E-118): en las piezas de un
+    /// cliente, el informe de justificación avisa.</summary>
+    public static bool ToleranciaDeclarada;
+
+    /// <summary>Carga el perfil de la empresa: estilo, norma y si declara la tolerancia general.</summary>
+    public static void CargarPerfil(string ruta)
+    {
+        var json = System.IO.File.ReadAllText(ruta);
+        Perfil = PerfilEstilo.Leer(json);
+        Norma = PerfilNorma.DePerfil(json);
+        ToleranciaDeclarada = PerfilEstilo.DeclaraTolerancia(json);
+    }
+
+    /// <summary>Lo que se anota en pieza.json sobre la norma y la tolerancia general (registro de revisión, E-118).</summary>
+    public static void Registrar(Dictionary<string, object?> info)
+    {
+        info["norma"] = Norma.Registro();
+        info["tolerancia_general"] = new Dictionary<string, object?>
+        {
+            ["texto"] = Perfil.ToleranciaGeneral,
+            ["declarada"] = ToleranciaDeclarada,
+            ["admitida"] = Norma.ToleranciaAdmitida(Perfil.ToleranciaGeneral),
+        };
+        info["aprobado_por"] = null;   // campo «Approved by» del cajetín (UNE-EN ISO 7200): lo rellena quien aprueba el plano
+    }
 }

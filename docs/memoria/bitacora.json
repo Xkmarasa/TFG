@@ -6866,6 +6866,85 @@
           "pie": "Plano de fabricación del eje del soporte, hecho leyendo la pieza del conjunto: tramos, chaflanes, redondeos y el chavetero en el corte A-A; número SOP-005 y nota de pieza leída."
         }
       ]
+    },
+    {
+      "id": "E-118",
+      "fecha": "2026-10-25",
+      "titulo": "Norma y estilo separados (PerfilNorma) y edición de cada norma en el catálogo y en el informe de justificación",
+      "fase": "Producto",
+      "contexto": "El autor revisó una propuesta que separa tres niveles (normas técnicas, sistema de calidad de la empresa y estilo propio) y decidió hacerla en versión reducida. Casi todo existía: los niveles A/B/C de las decisiones, el catálogo de 39 reglas y el perfil de estilo, que al cargarse rechazaba lo que bajara de los mínimos. Pero la norma y el estilo iban mezclados en PerfilEstilo, y ni el catálogo ni el informe registraban la edición de las normas.",
+      "pasos": [
+        "PerfilNorma (archivo aparte): sistema de normas (solo ISO), proyección (primer diedro) y unidades (mm), con rechazo explícito de ASME, el tercer diedro y otras unidades; edición de cada norma; mínimos de presentación (10 mm, 7 mm y R-G3), y clases de tolerancia general admitidas (ISO 2768-1). PerfilEstilo se queda con las preferencias y se comprueba frente a los mínimos de su norma.",
+        "docs/normativa/ediciones_normas.json: edición de cada norma citada, comprobada en el catálogo de iso.org el 2026-10-25, con enlace a la página de cada una; la edición UNE, pendiente de comprobar en AENORmás. La incrusta la biblioteca del producto y la copian el catálogo y el informe.",
+        "pieza.json registra el perfil de norma, si el perfil declara la tolerancia general y si es una de las admitidas, y el campo de aprobación.",
+        "Catálogo de reglas 1.1: edición, severidad, ámbito, versión y excepciones de cada regla.",
+        "Informe de justificación con un registro de revisión: versiones, ediciones, reglas aplicadas, avisos y quién aprueba (campo del cajetín).",
+        "Pruebas de C# y Python, compilación del producto y A/B con las mismas semillas."
+      ],
+      "decisiones": [
+        {
+          "decision": "Solo normas ISO: ASME y el tercer diedro se rechazan con un mensaje claro, sin implementarlos.",
+          "justificacion": "El producto se dirige a talleres que trabajan con normas UNE-EN ISO; admitir otro sistema a medias daría planos con una norma que el sistema no aplica."
+        },
+        {
+          "decision": "No se escribe ningún año de edición que no esté comprobado.",
+          "justificacion": "La edición ISO se comprobó en el catálogo de iso.org; la UNE vigente solo está en AENORmás y queda pendiente (tarea del autor, como el contraste de apartados de A4)."
+        },
+        {
+          "decision": "La tolerancia general no declarada se avisa en el informe, sin cambiar la nota del plano.",
+          "justificacion": "En el producto no se supone la tolerancia de la empresa, pero cambiar la nota rompería la igualdad de los planos con los perfiles de siempre. El informe dice que la nota usa la del perfil por defecto y pide comprobarla; en los sintéticos del TFG no avisa."
+        },
+        {
+          "decision": "El informe es un registro de revisión, no una garantía de conformidad.",
+          "justificacion": "Registra con qué normas, ediciones, reglas y perfiles se hizo el plano, lo que sirve como evidencia en un sistema de calidad, y deja la aprobación a quien firma el cajetín. Sin gestor documental, sin reglas de sectores concretos ni de GD&T."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "iso.org rechaza las descargas directas (403).",
+          "solucion": "Las páginas de cada norma se leyeron con el navegador integrado; se anotan la edición, la etapa y el enlace."
+        },
+        {
+          "problema": "La ISO 1302, que citan las reglas de rugosidad, está anulada: la sustituye la ISO 21920-1:2021.",
+          "solucion": "Se registra como anulada y el informe avisa en los planos que la citan. Queda comprobar en AENORmás la UNE vigente y revisar las reglas R-G1 y R-G2."
+        },
+        {
+          "problema": "La ISO 2768-1:1989, base de la nota de tolerancia general, se va a sustituir: la nueva ISO 2768 (edición 2) figura en publicación con fecha 2026-10. Las fuentes secundarias sobre su adopción europea no coinciden.",
+          "solucion": "Se registra como en revisión y el informe lo avisa; la edición UNE queda pendiente de comprobar."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Pruebas de C#.",
+          "resultado": "47/47; la nueva rechaza ASME, el tercer diedro, otras unidades y mínimos por debajo de la norma con mensajes claros, comprueba que ninguna edición UNE está escrita sin comprobar y que los perfiles de cad/perfiles se cargan igual."
+        },
+        {
+          "prueba": "Pruebas de Python.",
+          "resultado": "75/75, con las del registro de revisión (avisos de tolerancia no declarada y de normas anuladas o en revisión) y las de los campos del catálogo."
+        },
+        {
+          "prueba": "Compilación del producto.",
+          "resultado": "Sin bibliotecas de 3DDescomposer ni de Autodesk; la biblioteca lleva las ediciones y el paquete Python el catálogo 1.1."
+        },
+        {
+          "prueba": "A/B de 280 piezas con los perfiles por defecto, frente a output/ab/e117.",
+          "resultado": "Planos idénticos: mismo control, mismas posiciones y mismo texto en los 280 PDF; los pieza.json llevan el registro de la norma. output/ab/e118 es la nueva referencia."
+        },
+        {
+          "prueba": "Informe de justificación de una brida del lote.",
+          "resultado": "Registro de revisión completo (versiones, cuatro normas con su edición, siete reglas con su severidad) con dos avisos: ISO 1302 anulada e ISO 2768-1 en sustitución; sin aviso de tolerancia por ser sintético, y sin cambiar la nota del plano («sin incidencias graves»)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen.Intenciones/PerfilNorma.cs",
+        "cad/tools/SyntheticGen.Intenciones/Perfil.cs",
+        "docs/normativa/ediciones_normas.json",
+        "docs/normativa/catalogo_reglas.json",
+        "scripts/informes/catalogo_reglas.py",
+        "src/drawing_ai/informes/justificacion.py",
+        "experiments/normativa/E-118_perfil_de_norma.md",
+        "Catálogo de normas de ISO (iso.org), consultado el 2026-10-25: ISO 129-1, 128-3, 286-1, 1302, 21920-1, 6410-1, 2768-1, 2768, 5455, 5456-2, 6433, 7200, 4762 y 9001"
+      ]
     }
   ],
   "pendientes": [
@@ -6877,6 +6956,6 @@
     "Desarrollo, colocación y control (poco valor para la venta): auxiliares sobre la etiqueta de corte en 4 ejes y 6 placas, la interrupción de la línea de cota alrededor de un texto (EJE-S-0048), la directriz de un Ø sobre un símbolo (PLG-S-0021), las notas atravesadas y un margen para los textos junto a las etiquetas de corte.",
     "Desarrollo: preparar la venta (P4 formato de la tienda, P6 probar otra versión o idioma de Inventor, P8 tras la decisión A16, recompilar el paquete con E-106 a E-109, presentación con las cifras nuevas de datos propios); V3, la primera fila «corta» y el lado con vista vecina; V5 y modo chapa tras el tutor; V4 con la familia de un piloto (rebaje de E-103); V9, las ranuras de los ejes.",
     "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089).",
-    "Desarrollo, tras E-117: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, no cortar a lo largo tuercas, tornillos y ejes importados de STEP; recompilar el producto con E-116 y E-117 (Inventor cerrado) y probarlo con el soporte de eje; tornillería propia para el soporte; rehacer el soporte con la licencia comercial para las demostraciones."
+    "Desarrollo, tras E-118: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, no cortar a lo largo tuercas, tornillos y ejes importados de STEP; recompilar el producto con E-116 y E-117 (Inventor cerrado) y probarlo con el soporte de eje; tornillería propia para el soporte; rehacer el soporte con la licencia comercial para las demostraciones. Normativa: comprobar en AENORmás las ediciones UNE (ediciones_normas.json), la vigencia de la UNE-EN ISO 1302 (su base ISO está anulada) y la nueva ISO 2768 cuando se publique."
   ]
 }

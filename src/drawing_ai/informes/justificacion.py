@@ -45,6 +45,60 @@ def _avisos(cota: dict, incidencias: list[str]) -> list[str]:
     return [re.sub(r"^\w+/[\w-]+:\s*", "", x) for x in incidencias if f"'{t}'" in x]
 
 
+PERFIL_DEFECTO = "UNE-EN ISO (TFG, SyntheticGen 1.0)"
+NORMA_TOLERANCIA = "UNE-EN 22768-1"
+CAMPO_APROBACION = "«Approved by» del cajetín (UNE-EN ISO 7200)"
+NO_GARANTIA = ("Este informe registra cómo se ha hecho el plano y con qué normas y ediciones; no certifica su conformidad "
+               "con ellas. La aprobación es de quien firma el cajetín.")
+
+
+def registro(pieza: dict, catalogo: dict | None, cotas: list[dict]) -> dict:
+    """Registro de revisión del plano (E-118): versiones del motor, del catálogo y de los perfiles; ediciones de las
+    normas usadas; reglas aplicadas con su severidad; avisos, y el campo del cajetín de quien lo aprueba. Sirve como
+    evidencia de un sistema de calidad (ISO 9001); no es una garantía de conformidad con las normas."""
+    cat = catalogo or {}
+    reglas = {r["id"]: r for r in cat.get("reglas", [])}
+    ediciones = {e["norma"]: e for e in cat.get("normas", [])}
+    aplicadas = sorted({c["regla"] for c in cotas if c.get("regla")})
+    usadas = {n.strip() for rid in aplicadas for norma in reglas.get(rid, {}).get("normas", []) for n in norma.split("/")}
+    usadas |= {n.strip() for c in cotas for n in (c.get("norma") or "").split("/") if n.strip()}
+    usadas.add(NORMA_TOLERANCIA)                      # la de la nota general, en todos los planos
+    avisos = []
+    tg = pieza.get("tolerancia_general") or {}
+    if not pieza.get("sintetico") and not tg.get("declarada"):
+        avisos.append(f"La empresa no ha declarado su tolerancia general en el perfil: la nota del plano dice "
+                      f"«{tg.get('texto') or 'la del perfil por defecto'}», que es la del perfil por defecto. Compruébala antes de "
+                      "aprobar el plano.")
+    if tg.get("admitida") is False:
+        avisos.append(f"La tolerancia general «{tg.get('texto')}» no es una clase de la ISO 2768-1 (f, m, c o v).")
+    for n in sorted(usadas):
+        e = ediciones.get(n)
+        if not e:
+            continue
+        if e.get("anulada"):
+            avisos.append(f"{n}: la {e.get('edicion_iso')} está anulada en ISO; la sustituye {e.get('sustituta_iso')}. "
+                          "Comprueba la norma UNE vigente.")
+        elif e.get("sustituta_iso"):
+            avisos.append(f"{n}: la {e.get('edicion_iso')} se va a sustituir ({e.get('sustituta_iso')}). Cuando se "
+                          "publique, hay que revisar las reglas y la nota que la citan.")
+    norma = pieza.get("norma")
+    return {
+        "motor": pieza.get("generador"),
+        "catalogo": cat.get("version"),
+        "ediciones_version": cat.get("ediciones_version"),
+        "perfil_estilo": pieza.get("perfil") or PERFIL_DEFECTO,
+        "perfil_norma": (f"{norma.get('sistema')}, {norma.get('proyeccion')}, {norma.get('unidades')} "
+                         f"(perfil de norma {norma.get('version')})") if norma else None,
+        "normas": [{"norma": n, "edicion_iso": (ediciones.get(n) or {}).get("edicion_iso") or "[PENDIENTE: comprobar]",
+                    "edicion_une": (ediciones.get(n) or {}).get("edicion_une") or "[PENDIENTE: comprobar]",
+                    "estado_iso": (ediciones.get(n) or {}).get("estado_iso")} for n in sorted(usadas)],
+        "reglas_aplicadas": [{"id": rid, "severidad": reglas.get(rid, {}).get("severidad"),
+                              "version": reglas.get(rid, {}).get("version")} for rid in aplicadas],
+        "avisos": avisos,
+        "aprobacion": {"campo": CAMPO_APROBACION, "valor": pieza.get("aprobado_por")},
+    }
+
+
 def informe(pieza: dict, catalogo: dict | None = None, scorecard: dict | None = None) -> dict:
     cat = {r["id"]: r for r in (catalogo or {}).get("reglas", [])}
     intenciones = {i.get("Id"): i for i in pieza.get("intenciones") or []}
@@ -132,6 +186,7 @@ def informe(pieza: dict, catalogo: dict | None = None, scorecard: dict | None = 
         "origen": pieza.get("origen"),
         "lectura": lectura,
         "pendientes": pendientes,
+        "registro": registro(pieza, catalogo, cotas),
     }
 
 
@@ -211,6 +266,26 @@ def a_html(inf: dict) -> str:
         h.append("<p class='aviso'><b>Cotas previstas que el plano no tiene o cuyo valor no coincide con el modelo:</b></p><ul>" +
                  "".join(f"<li>{_e(x['id'])} · {_e(x['feature'])} ({_e(x['estado'])}: {_e(x['motivo'])})</li>" for x in inf["pendientes"]) + "</ul>")
     h.append("<div class='tarjetas'>" + "".join(f"<div class='t'><b>{v}</b><span>{_e(t)}</span></div>" for v, t in tarjetas) + "</div>")
+    reg = inf.get("registro")
+    if reg:
+        h.append("<h2>Registro de revisión</h2>")
+        if reg["avisos"]:
+            h.append("<div class='aviso'><b>Avisos</b><ul>" + "".join(f"<li>{_e(a)}</li>" for a in reg["avisos"]) + "</ul></div>")
+        ap = reg["aprobacion"]
+        filas = [("Motor", reg["motor"]), ("Catálogo de reglas", reg["catalogo"] and f"versión {reg['catalogo']}"),
+                 ("Ediciones de las normas", reg["ediciones_version"] and f"versión {reg['ediciones_version']}"),
+                 ("Perfil de estilo", reg["perfil_estilo"]),
+                 ("Perfil de norma", reg["perfil_norma"] or "no consta (plano anterior a E-118)"),
+                 ("Aprobado por", f"{ap['valor'] or 'sin aprobar'} · campo {ap['campo']}")]
+        h.append("<div class='tabla'><table>" + "".join(f"<tr><th>{_e(k)}</th><td>{_e(v if v else '—')}</td></tr>" for k, v in filas)
+                 + "</table></div>")
+        h.append("<div class='tabla'><table><tr><th>Norma</th><th>Edición ISO</th><th>Edición UNE</th><th>Estado en ISO</th></tr>" +
+                 "".join(f"<tr><td>{_e(n['norma'])}</td><td>{_e(n['edicion_iso'])}</td><td class='mini'>{_e(n['edicion_une'])}</td>"
+                         f"<td class='mini'>{_e(n['estado_iso'] or '—')}</td></tr>" for n in reg["normas"]) + "</table></div>")
+        if reg["reglas_aplicadas"]:
+            h.append("<p class='mini'>Reglas aplicadas: " + ", ".join(
+                f"{_e(r['id'])} ({_e(r['severidad'] or '—')}, v{_e(r['version'] or '—')})" for r in reg["reglas_aplicadas"]) + "</p>")
+        h.append(f"<p class='mini'>{_e(NO_GARANTIA)}</p>")
     h.append("<h2>Vistas</h2><div class='tabla'><table><tr><th>Vista</th><th>Tipo</th><th>Por qué está</th></tr>")
     for v in inf["vistas"]:
         h.append(f"<tr><td>{_e(v['rol'])}</td><td>{'corte' if v['corte'] else 'vista'}</td><td>{_e(v['motivo'])}</td></tr>")

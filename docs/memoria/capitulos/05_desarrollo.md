@@ -268,6 +268,15 @@ La elección del plano de corte y la búsqueda del hueco son geometría sin Inve
 
 Para probar el producto con un conjunto grande sin datos de terceros, un script monta un conjunto con piezas sintéticas propias.
 
+**Norma y estilo (E-118).** El perfil de estilo, que mezclaba las preferencias de la empresa con los mínimos de la norma, se separó en dos (capítulo 4). Además:
+- el catálogo de reglas pasó a la versión 1.1, con la edición de sus normas, la severidad (obligatoria o recomendada), el ámbito, la versión y las excepciones de cada regla;
+- el informe de justificación añade un registro de revisión: versiones del motor, del catálogo y de los perfiles, ediciones de las normas, reglas aplicadas, avisos y el campo del cajetín de quien aprueba;
+- en el producto, la tolerancia general no se supone: si el perfil de la empresa no la declara, el informe lo avisa.
+
+Las ediciones ISO se comprobaron en el catálogo de iso.org. Las UNE quedan pendientes de comprobar en AENORmás [PENDIENTE: comprobar las ediciones UNE]. Al comprobarlas aparecieron dos cosas:
+- la ISO 1302, que citan las reglas de rugosidad, está anulada y la sustituye la ISO 21920-1:2021;
+- la ISO 2768-1, base de la nota de tolerancia general, tiene una nueva edición en publicación.
+
 **Conjunto de demostración (E-117).** Un soporte de eje con dos casquillos, hecho con piezas propias de las familias del generador y con medidas que casan entre sí (base, montantes, escuadras, casquillos, eje con chavetero y brida de arrastre). Recorre la cadena que el producto aplicará a los conjuntos de los clientes: lee cada pieza, hace su plano de fabricación y después el plano de montaje.
 
 Al probarlo se corrigieron dos detalles de los planos de piezas leídas. La nota ya no dice que el plano es sintético, sino que sale del modelo. El número del cajetín es el número de pieza del modelo, como lo pondría el delineante.

@@ -1,6 +1,159 @@
 {
- "descripcion": "Reglas R-* del generador con su norma de referencia. «apartado» y «contrastada» los completa el autor al contrastar cada regla con el texto de la norma en AENORmás (tarea A4); mientras tanto, el informe de justificación muestra el apartado como pendiente.",
+ "descripcion": "Reglas R-* del generador con su norma de referencia. «apartado» y «contrastada» los completa el autor al contrastar cada regla con el texto de la norma en AENORmás (tarea A4); mientras tanto, el informe de justificación muestra el apartado como pendiente. «edicion» sale de ediciones_normas.json; «severidad» (obligatoria o recomendada), «ambito», «version» y «excepciones» describen cada regla (E-118).",
+ "version": "1.1",
  "fuente_reglas": "docs/criterios_acotacion_sinteticos.md",
+ "ediciones_version": "1.0 (2026-10-25)",
+ "normas": [
+  {
+   "norma": "UNE-EN ISO 129-1",
+   "tema": "Presentación de cotas y tolerancias",
+   "edicion_iso": "ISO 129-1:2018",
+   "estado_iso": "vigente: edición 2, confirmada en 2023; modificación ISO 129-1:2018/Amd 1:2020; en revisión (etapa 90.92, ISO/AWI 129-1 en desarrollo)",
+   "fuente_iso": "https://www.iso.org/standard/64007.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": true
+  },
+  {
+   "norma": "UNE-EN ISO 128",
+   "tema": "Principios generales de representación: vistas, cortes y secciones",
+   "edicion_iso": "ISO 128-3:2022",
+   "estado_iso": "vigente: edición 2 (etapa 60.60); anula ISO 128-3:2020 e ISO 128-43:2015. Las reglas citan la serie ISO 128; las de vistas y cortes corresponden a esta parte",
+   "fuente_iso": "https://www.iso.org/standard/83356.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN ISO 286-1",
+   "tema": "Sistema ISO de tolerancias de tamaños lineales (ajustes H7, h6)",
+   "edicion_iso": "ISO 286-1:2010",
+   "estado_iso": "vigente: edición 2, confirmada en 2026; corrección ISO 286-1:2010/Cor 1:2013",
+   "fuente_iso": "https://www.iso.org/standard/45975.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN ISO 1302",
+   "tema": "Indicación de la rugosidad superficial",
+   "edicion_iso": "ISO 1302:2002",
+   "estado_iso": "anulada en ISO (etapa 95.99): la sustituye ISO 21920-1:2021 (edición 1, en revisión: ISO/CD 21920-1)",
+   "fuente_iso": "https://www.iso.org/standard/28089.html",
+   "sustituta_iso": "ISO 21920-1:2021",
+   "fuente_sustituta": "https://www.iso.org/standard/72196.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás si la UNE-EN ISO 1302 sigue vigente o la sustituye la UNE-EN ISO 21920-1]",
+   "anulada": true,
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN ISO 6410-1",
+   "tema": "Representación de roscas y piezas roscadas",
+   "edicion_iso": "ISO 6410-1:1993",
+   "estado_iso": "vigente: edición 1, confirmada en 2024",
+   "fuente_iso": "https://www.iso.org/standard/12750.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN 22768-1",
+   "tema": "Tolerancias generales de cotas lineales y angulares (nota general del plano)",
+   "edicion_iso": "ISO 2768-1:1989",
+   "estado_iso": "vigente: edición 1, confirmada en 2022, en revisión (etapa 90.92). La sustituirá ISO 2768 (edición 2), «en publicación» (etapa 60.00) con fecha 2026-10 en iso.org",
+   "fuente_iso": "https://www.iso.org/standard/7748.html",
+   "sustituta_iso": "ISO 2768 (edición 2), en publicación",
+   "fuente_sustituta": "https://www.iso.org/standard/85741.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás; vigilar la adopción europea de la nueva ISO 2768, que algunas fuentes secundarias dan por ratificada en 2026 sin que coincidan entre sí]",
+   "en_revision": true
+  },
+  {
+   "norma": "UNE-EN ISO 5455",
+   "tema": "Escalas",
+   "edicion_iso": "ISO 5455:1979",
+   "estado_iso": "vigente: edición 1, confirmada en 2025",
+   "fuente_iso": "https://www.iso.org/standard/11500.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN ISO 5456-2",
+   "tema": "Proyección ortogonal (primer diedro, método E)",
+   "edicion_iso": "ISO 5456-2:1996",
+   "estado_iso": "vigente: edición 1, confirmada en 2025",
+   "fuente_iso": "https://www.iso.org/standard/11502.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN ISO 6433",
+   "tema": "Referencias de las piezas en los planos de montaje (globos)",
+   "edicion_iso": "ISO 6433:2012",
+   "estado_iso": "vigente: edición 2, confirmada en 2023",
+   "fuente_iso": "https://www.iso.org/standard/51527.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE-EN ISO 7200",
+   "tema": "Campos del cajetín",
+   "edicion_iso": "ISO 7200:2004",
+   "estado_iso": "vigente: edición 2, confirmada en 2025",
+   "fuente_iso": "https://www.iso.org/standard/35446.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "ISO 4762",
+   "tema": "Tornillos de cabeza cilíndrica con hexágono interior (medidas de los cajeados)",
+   "edicion_iso": "ISO 4762:2004",
+   "estado_iso": "vigente: edición 4, confirmada en 2023",
+   "fuente_iso": "https://www.iso.org/standard/34460.html",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "DIN 974-1",
+   "tema": "Diámetros de los cajeados",
+   "edicion_iso": "no es norma ISO",
+   "estado_iso": "[PENDIENTE: comprobar la edición vigente en DIN]",
+   "fuente_iso": null,
+   "edicion_une": "no tiene adopción UNE conocida [PENDIENTE: comprobar]",
+   "en_revision": false
+  },
+  {
+   "norma": "DIN 6885-1",
+   "tema": "Chavetas paralelas y chaveteros",
+   "edicion_iso": "no es norma ISO",
+   "estado_iso": "[PENDIENTE: comprobar la edición vigente en DIN]",
+   "fuente_iso": null,
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás la UNE 17102-1 equivalente]",
+   "en_revision": false
+  },
+  {
+   "norma": "UNE 17102-1",
+   "tema": "Chavetas paralelas y chaveteros (norma española)",
+   "edicion_iso": "no es norma ISO",
+   "estado_iso": "no aplica",
+   "fuente_iso": null,
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás]",
+   "en_revision": false
+  },
+  {
+   "norma": "DIN 471",
+   "tema": "Anillos elásticos para ejes (ranuras)",
+   "edicion_iso": "no es norma ISO",
+   "estado_iso": "[PENDIENTE: comprobar la edición vigente en DIN]",
+   "fuente_iso": null,
+   "edicion_une": "no tiene adopción UNE conocida [PENDIENTE: comprobar]",
+   "en_revision": false
+  },
+  {
+   "norma": "ISO 9001",
+   "tema": "Sistemas de gestión de la calidad (el informe como registro de revisión; no es una regla del plano)",
+   "edicion_iso": "ISO 9001:2026",
+   "estado_iso": "publicada en 2026-09 (edición 6, etapa 60.60); anula ISO 9001:2015",
+   "fuente_iso": "https://www.iso.org/standard/9001",
+   "edicion_une": "[PENDIENTE: comprobar en AENORmás la adopción UNE-EN ISO 9001:2026]",
+   "en_revision": false
+  }
+ ],
  "reglas": [
   {
    "id": "R-G1",
@@ -13,7 +166,14 @@
    "cotas_en_dataset": 240,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 1302:2002 (anulada en ISO; la sustituye ISO 21920-1:2021)"
+   ],
+   "severidad": "recomendada",
+   "ambito": "todas las familias",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-G2",
@@ -26,7 +186,14 @@
    "cotas_en_dataset": 154,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 1302:2002 (anulada en ISO; la sustituye ISO 21920-1:2021)"
+   ],
+   "severidad": "obligatoria",
+   "ambito": "todas las familias",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-E1",
@@ -39,7 +206,14 @@
    "cotas_en_dataset": 0,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 128-3:2022"
+   ],
+   "severidad": "recomendada",
+   "ambito": "ejes escalonados",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-E2",
@@ -52,7 +226,14 @@
    "cotas_en_dataset": 144,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "ejes escalonados",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-E3",
@@ -65,7 +246,14 @@
    "cotas_en_dataset": 202,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "ejes escalonados",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-E4",
@@ -78,7 +266,14 @@
    "cotas_en_dataset": 100,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "ejes escalonados",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-E5",
@@ -91,7 +286,14 @@
    "cotas_en_dataset": 137,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "ejes escalonados",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-E2b",
@@ -104,7 +306,14 @@
    "cotas_en_dataset": 32,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "ejes escalonados",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-E6",
@@ -118,7 +327,16 @@
    "cotas_en_dataset": 128,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018",
+    "DIN 6885-1: [PENDIENTE: comprobar la edición vigente en DIN]",
+    "UNE 17102-1: [PENDIENTE: comprobar en AENORmás]"
+   ],
+   "severidad": "obligatoria",
+   "ambito": "ejes escalonados",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-E7",
@@ -131,7 +349,14 @@
    "cotas_en_dataset": 0,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 286-1:2010"
+   ],
+   "severidad": "recomendada",
+   "ambito": "ejes escalonados",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-E8",
@@ -144,7 +369,14 @@
    "cotas_en_dataset": 11,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 6410-1:1993"
+   ],
+   "severidad": "obligatoria",
+   "ambito": "ejes escalonados",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-E9",
@@ -157,7 +389,14 @@
    "cotas_en_dataset": 30,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "DIN 471: [PENDIENTE: comprobar la edición vigente en DIN]"
+   ],
+   "severidad": "obligatoria",
+   "ambito": "ejes escalonados",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-B1",
@@ -170,7 +409,14 @@
    "cotas_en_dataset": 0,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 128-3:2022"
+   ],
+   "severidad": "recomendada",
+   "ambito": "bridas y discos",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-B2b",
@@ -183,7 +429,14 @@
    "cotas_en_dataset": 72,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "bridas y discos",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-B2",
@@ -196,7 +449,14 @@
    "cotas_en_dataset": 0,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "bridas y discos",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-B3",
@@ -209,7 +469,14 @@
    "cotas_en_dataset": 50,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 286-1:2010"
+   ],
+   "severidad": "obligatoria",
+   "ambito": "bridas y discos",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-B4",
@@ -222,12 +489,19 @@
    "cotas_en_dataset": 91,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "obligatoria",
+   "ambito": "bridas y discos",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-B5",
    "familia": "Bridas y discos (BRI)",
-   "descripcion": "En el corte: espesor del disco y altura total desde la misma cara (la altura del cubo se deduce)",
+   "descripcion": "En el corte: espesor del disco y altura total desde la misma cara (la altura del cubo se deduce). Fuera del corte, sobre su borde real, aunque el agujero o los taladros partan las caras (E-101)",
    "normas": [
     "UNE-EN ISO 129-1"
    ],
@@ -235,12 +509,19 @@
    "cotas_en_dataset": 72,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "bridas y discos",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-B6",
    "familia": "Bridas y discos (BRI)",
-   "descripcion": "Chaflán exterior por nota",
+   "descripcion": "Chaflán exterior por nota; el de la boca del agujero, con su propia nota en el corte (E-102, bridas leídas)",
    "normas": [
     "UNE-EN ISO 129-1"
    ],
@@ -248,7 +529,14 @@
    "cotas_en_dataset": 50,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "bridas y discos",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-B7",
@@ -261,7 +549,15 @@
    "cotas_en_dataset": 9,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "DIN 974-1: [PENDIENTE: comprobar la edición vigente en DIN]",
+    "ISO 4762:2004"
+   ],
+   "severidad": "obligatoria",
+   "ambito": "bridas y discos",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-P1",
@@ -274,7 +570,14 @@
    "cotas_en_dataset": 0,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 128-3:2022"
+   ],
+   "severidad": "recomendada",
+   "ambito": "placas (con taladros y generales)",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-P2",
@@ -287,7 +590,14 @@
    "cotas_en_dataset": 643,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "placas (con taladros y generales)",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-P2b",
@@ -300,7 +610,14 @@
    "cotas_en_dataset": 11,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "placas (con taladros y generales)",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-P3",
@@ -314,7 +631,15 @@
    "cotas_en_dataset": 80,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018",
+    "ISO 6410-1:1993"
+   ],
+   "severidad": "obligatoria",
+   "ambito": "placas (con taladros y generales)",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-P4",
@@ -327,7 +652,14 @@
    "cotas_en_dataset": 34,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 286-1:2010"
+   ],
+   "severidad": "obligatoria",
+   "ambito": "placas (con taladros y generales)",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-P5",
@@ -340,7 +672,14 @@
    "cotas_en_dataset": 56,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "placas (con taladros y generales)",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-P6",
@@ -353,7 +692,14 @@
    "cotas_en_dataset": 26,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "placas (con taladros y generales)",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-P7",
@@ -366,7 +712,14 @@
    "cotas_en_dataset": 80,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "placas (con taladros y generales)",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-P8",
@@ -379,7 +732,14 @@
    "cotas_en_dataset": 0,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "placas (con taladros y generales)",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-L1",
@@ -392,7 +752,14 @@
    "cotas_en_dataset": 0,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 128-3:2022"
+   ],
+   "severidad": "recomendada",
+   "ambito": "escuadras en L",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-L2",
@@ -405,7 +772,14 @@
    "cotas_en_dataset": 189,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "escuadras en L",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-L3",
@@ -418,7 +792,14 @@
    "cotas_en_dataset": 260,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "escuadras en L",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-L4",
@@ -431,7 +812,14 @@
    "cotas_en_dataset": 120,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "obligatoria",
+   "ambito": "escuadras en L",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-C1",
@@ -444,7 +832,14 @@
    "cotas_en_dataset": 0,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 128-3:2022"
+   ],
+   "severidad": "recomendada",
+   "ambito": "casquillos con valona",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-C2",
@@ -458,7 +853,15 @@
    "cotas_en_dataset": 55,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018",
+    "ISO 286-1:2010"
+   ],
+   "severidad": "obligatoria",
+   "ambito": "casquillos con valona",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-C3",
@@ -471,7 +874,14 @@
    "cotas_en_dataset": 35,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "casquillos con valona",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-C4",
@@ -484,7 +894,14 @@
    "cotas_en_dataset": 20,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "recomendada",
+   "ambito": "casquillos con valona",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-C5",
@@ -497,7 +914,14 @@
    "cotas_en_dataset": 14,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [
+    "ISO 129-1:2018"
+   ],
+   "severidad": "obligatoria",
+   "ambito": "casquillos con valona",
+   "version": 1,
+   "excepciones": []
   },
   {
    "id": "R-G3",
@@ -508,7 +932,12 @@
    "cotas_en_dataset": 0,
    "apartado": null,
    "contrastada": false,
-   "nota_contraste": ""
+   "nota_contraste": "",
+   "edicion": [],
+   "severidad": "obligatoria",
+   "ambito": "todas las familias",
+   "version": 1,
+   "excepciones": []
   }
  ]
 }

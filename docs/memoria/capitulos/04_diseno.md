@@ -77,6 +77,18 @@ El `Colocador` aplica los criterios de presentación:
 
 Los parámetros (primera fila, paso entre filas, lados preferentes, separación mínima entre textos) están en una `NormaDibujo` configurable y no dispersos como constantes.
 
+### Norma y estilo, separados
+
+Lo que fija la norma y lo que prefiere la empresa van en dos objetos distintos (E-118):
+
+| | Perfil de norma (`PerfilNorma`) | Perfil de estilo (`PerfilEstilo`) |
+|---|---|---|
+| Qué recoge | Sistema de normas (ISO), proyección (primer diedro), unidades (mm), edición de cada norma, mínimos de presentación (primera línea de cota ≥ 10 mm, separación ≥ 7 mm, R-G3) y clases de tolerancia general admitidas | Filas y lados de las series, orientación del texto de Ø y radios, clase de tolerancia general, rugosidad general, plantilla del cajetín, isométrica |
+| Quién lo decide | La norma: no se configura por debajo de sus mínimos | La empresa, por encima de esos mínimos |
+| Qué pasa si no se cumple | El perfil se rechaza al cargarlo, con un mensaje claro (ASME, tercer diedro u otras unidades no están admitidos) | El perfil se rechaza si una preferencia baja de un mínimo |
+
+La edición de cada norma está en un archivo de datos (`docs/normativa/ediciones_normas.json`). Lo leen el generador, el catálogo de reglas y el informe de justificación, que así registra con qué normas y ediciones se hizo cada plano. Este reparto deja fuera, a propósito, el nivel intermedio del sistema de calidad de cada empresa: no hay gestor documental ni reglas de sectores concretos.
+
 En la versión 1.0, la colocación global reutilizaba el **optimizador de 3DDescomposer**, con dos adaptaciones:
 
 1. sus parámetros se construyen desde la `NormaDibujo` y no desde la calibración original, ajustada al estilo de otra empresa;

@@ -13,8 +13,9 @@ Opciones.SinOptimizador = args.Contains("--sin-optimizador") || Opciones.Product
 var iPerfil = Array.IndexOf(args, "--perfil");
 if (iPerfil >= 0)
 {
-    Opciones.Perfil = PerfilEstilo.Cargar(Path.GetFullPath(args[iPerfil + 1]));
-    Log($"Perfil de estilo: {Opciones.Perfil.Nombre}");
+    Opciones.CargarPerfil(Path.GetFullPath(args[iPerfil + 1]));
+    Log($"Perfil de estilo: {Opciones.Perfil.Nombre} · normas {Opciones.Norma.Sistema}, {Opciones.Norma.Proyeccion}, {Opciones.Norma.Unidades}"
+        + (Opciones.ToleranciaDeclarada ? "" : " · el perfil no declara la tolerancia general"));
     args = args.Where((_, j) => j != iPerfil && j != iPerfil + 1).ToArray();
 }
 if (mode == "--muestras")

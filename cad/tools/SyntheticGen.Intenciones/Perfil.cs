@@ -10,8 +10,12 @@ namespace SyntheticGen;
 /// exactamente SyntheticGen 1.0.
 ///
 /// Un perfil solo cambia CÓMO se presenta lo que la pieza exige; no puede quitar cotas (nivel A) ni saltarse las reglas
-/// de legibilidad (R-G3). Tampoco puede bajar de los mínimos de la norma: primera línea de cota a ≥ 10 mm y separación
-/// entre líneas paralelas ≥ 7 mm (§12, UNE-EN ISO 129-1). <see cref="Validar"/> lo comprueba al cargarlo.
+/// de legibilidad (R-G3). Solo lleva preferencias: lo que fija la norma (sistema, proyección, unidades, ediciones, los
+/// mínimos de presentación y las tolerancias generales admitidas) está en <see cref="PerfilNorma"/> (E-118), y
+/// <see cref="Validar"/> comprueba al cargarlo que las preferencias no bajan de esos mínimos: primera línea de cota a
+/// ≥ 10 mm y separación entre líneas paralelas ≥ 7 mm (§12, UNE-EN ISO 129-1). Los valores de <see cref="NormaDibujo"/>
+/// son preferencias de la empresa por encima de esos mínimos (el nombre «Norma» se conserva para que los perfiles
+/// anteriores se carguen igual).
 ///
 /// Hoy aplican al plano: filas y lados de las series de las placas (las únicas migradas al <see cref="Colocador"/>, D1) y,
 /// si el perfil lo pide, el lado de las series de bridas, casquillos y escuadras (V3, E-098),
@@ -71,22 +75,39 @@ public sealed record PerfilEstilo
 
     public static PerfilEstilo Cargar(string ruta) => Leer(File.ReadAllText(ruta));
 
+    /// <summary>
+    /// Lee un perfil y lo comprueba frente a su perfil de norma (el objeto «Normas» del mismo JSON, o el ISO si no lo
+    /// tiene): un perfil que pida ASME, el tercer diedro u otras unidades se rechaza aquí (E-118).
+    /// </summary>
     public static PerfilEstilo Leer(string json)
     {
+        var norma = PerfilNorma.DePerfil(json);
         var p = JsonSerializer.Deserialize<PerfilEstilo>(json, Json) ?? throw new ArgumentException("perfil vacío");
-        p.Validar();
+        p.Validar(norma);
         return p;
+    }
+
+    /// <summary>
+    /// ¿Declara el perfil su tolerancia general? Si no, la nota usa la del perfil por defecto y, en las piezas de un
+    /// cliente, el informe de justificación avisa (E-118): en el producto no se supone.
+    /// </summary>
+    public static bool DeclaraTolerancia(string json)
+    {
+        using var doc = JsonDocument.Parse(json);
+        return doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.EnumerateObject().Any(p =>
+            string.Equals(p.Name, nameof(ToleranciaGeneral), StringComparison.OrdinalIgnoreCase)
+            && p.Value.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(p.Value.GetString()));
     }
 
     public string Escribir() => JsonSerializer.Serialize(this, Json);
 
-    /// <summary>Errores del perfil (vacío si es válido).</summary>
-    public IReadOnlyList<string> Errores()
+    /// <summary>Errores del perfil frente a los mínimos de su norma (vacío si es válido). Sin norma, la ISO.</summary>
+    public IReadOnlyList<string> Errores(PerfilNorma? norma = null)
     {
         var e = new List<string>();
-        var n = Norma;
-        if (n.PrimeraFilaCm < 1.0) e.Add($"PrimeraFilaCm = {n.PrimeraFilaCm}: la primera línea de cota debe quedar a 10 mm o más (§12)");
-        if (n.PasoFilaCm < 0.7) e.Add($"PasoFilaCm = {n.PasoFilaCm}: las líneas de cota paralelas deben separarse 7 mm o más (§12)");
+        var n = Norma; var m = norma ?? PerfilNorma.Iso;
+        if (n.PrimeraFilaCm < m.PrimeraFilaMinCm) e.Add($"PrimeraFilaCm = {n.PrimeraFilaCm}: la primera línea de cota debe quedar a {m.PrimeraFilaMinCm * 10:0} mm o más (§12)");
+        if (n.PasoFilaCm < m.PasoFilaMinCm) e.Add($"PasoFilaCm = {n.PasoFilaCm}: las líneas de cota paralelas deben separarse {m.PasoFilaMinCm * 10:0} mm o más (§12)");
         if (n.SeparacionMinTextoCm <= 0) e.Add("SeparacionMinTextoCm debe ser positiva");
         if (n.MargenRadialCm <= 0) e.Add("MargenRadialCm debe ser positivo");
         if (n.LadoHorizontales is not (Lado.Arriba or Lado.Abajo)) e.Add($"LadoHorizontales = {n.LadoHorizontales}: debe ser Arriba o Abajo");
@@ -99,9 +120,9 @@ public sealed record PerfilEstilo
         return e;
     }
 
-    public void Validar()
+    public void Validar(PerfilNorma? norma = null)
     {
-        var e = Errores();
+        var e = Errores(norma);
         if (e.Count > 0) throw new ArgumentException($"perfil «{Nombre}» no válido: " + string.Join("; ", e));
     }
 }

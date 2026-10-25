@@ -205,7 +205,7 @@ public sealed record NormaDibujo(
     /// <summary>Primera fila de las cotas sueltas junto a una vista (espesores, alturas, una cota de cajera): 2 mm más cerca
     /// que la primera fila de las series (10 mm en v1.0), y nunca por debajo del mínimo de 10 mm de §12.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
-    public double PrimeraFilaCortaCm => Math.Max(1.0, PrimeraFilaCm - 0.2);
+    public double PrimeraFilaCortaCm => Math.Max(PerfilNorma.Iso.PrimeraFilaMinCm, PrimeraFilaCm - 0.2);
 
     public static Lado Opuesto(Lado l) => l switch
     {

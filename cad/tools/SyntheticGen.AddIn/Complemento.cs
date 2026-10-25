@@ -363,7 +363,7 @@ public class Complemento : ApplicationAddInServer
             if (app.ActiveDocument is not PartDocument pieza) { resultado["estado"] = "sin_pieza"; Avisar("Abre una pieza (.ipt) antes de generar su plano."); return; }
             if (string.IsNullOrEmpty(pieza.FullFileName)) { resultado["estado"] = "sin_guardar"; Avisar("Guarda la pieza antes de generar su plano."); return; }
             resultado["pieza"] = pieza.FullFileName;
-            if (!string.IsNullOrEmpty(cfg.Perfil)) Opciones.Perfil = PerfilEstilo.Cargar(cfg.Perfil);
+            if (!string.IsNullOrEmpty(cfg.Perfil)) Opciones.CargarPerfil(cfg.Perfil);   // estilo y norma (E-118)
             // El producto usa solo código propio: colocación (Colocador, reparación y resolución de cruces del Medidor, E-068)
             // y control de calidad (Control, E-069).
             Opciones.SinOptimizador = true; Opciones.Producto = true;

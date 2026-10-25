@@ -518,5 +518,45 @@ Caso("Corte de los componentes ocultos (E-115): por el centro de los componentes
     Check(solo is not null && Math.Abs(solo.Value - 530.5) < 1e-9, "una chapa fina: por su centro");
 });
 
+Caso("Perfil de norma separado del estilo (E-118): solo ISO, primer diedro y mm; ediciones sin inventar", () =>
+{
+    var n = PerfilNorma.Iso;
+    Check(n.Errores().Count == 0, "el perfil ISO es válido");
+    Check(n.PrimeraFilaMinCm == 1.0 && n.PasoFilaMinCm == 0.7 && n.ReglasObligatorias.Contains("R-G3"), "mínimos de §12 y R-G3");
+    // Lo que no se implementa se rechaza con un mensaje claro, al cargar el perfil de la empresa.
+    foreach (var (json, palabra) in new[] { ("""{ "Normas": { "Sistema": "ASME" } }""", "ASME"),
+                                            ("""{ "Normas": { "Proyeccion": "TercerDiedro" } }""", "tercer diedro"),
+                                            ("""{ "Normas": { "Unidades": "in" } }""", "milímetros"),
+                                            ("""{ "Normas": { "PasoFilaMinCm": 0.5 } }""", "7 mm") })
+    {
+        string? mensaje = null;
+        try { PerfilEstilo.Leer(json); } catch (ArgumentException ex) { mensaje = ex.Message; }
+        Check(mensaje != null && mensaje.Contains(palabra), $"se rechaza {json} con un mensaje que dice «{palabra}» ({mensaje})");
+    }
+    // Una norma más exigente que la ISO sí vale, y sube el mínimo que se comprueba en el estilo.
+    var exigente = PerfilNorma.DePerfil("""{ "Normas": { "PrimeraFilaMinCm": 1.5 } }""");
+    Check(exigente.PrimeraFilaMinCm == 1.5 && PerfilEstilo.Defecto.Errores(exigente).Count == 1, "una primera fila de 12 mm no llega a un mínimo de 15 mm");
+    // Ediciones: la ISO comprobada; la UNE, pendiente mientras no se compruebe en AENORmás.
+    Check(n.Edicion("UNE-EN ISO 129-1")?.EdicionIso == "ISO 129-1:2018", "ISO 129-1:2018");
+    Check(n.Edicion("UNE-EN ISO 1302") is { Anulada: true }, "la ISO 1302 está anulada");
+    Check(n.Edicion("UNE-EN 22768-1") is { EnRevision: true }, "la ISO 2768-1 está en revisión");
+    Check(n.Ediciones.Count > 10 && n.Ediciones.All(e => e.EdicionUne != null && (e.EdicionUne.Contains("PENDIENTE") || e.EdicionUne.Contains("no tiene"))),
+        "ninguna edición UNE escrita sin comprobar");
+    // Tolerancias generales admitidas (ISO 2768-1, clases f, m, c, v).
+    Check(n.ToleranciaAdmitida("UNE-EN 22768-1 (ISO 2768-m)") && n.ToleranciaAdmitida("ISO 2768-mK") && !n.ToleranciaAdmitida("ISO 2768-x")
+          && !n.ToleranciaAdmitida("DIN 7168-m") && !n.ToleranciaAdmitida(null), "clases de la ISO 2768");
+    Check(PerfilEstilo.DeclaraTolerancia("""{ "ToleranciaGeneral": "UNE-EN 22768-1 (ISO 2768-f)" }""") && !PerfilEstilo.DeclaraTolerancia("""{ "Nombre": "X" }"""),
+        "se distingue si el perfil declara la tolerancia general");
+    // Los perfiles de siempre se cargan igual: sin objeto «Normas», el perfil de norma es el ISO.
+    var raiz = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", ".."));
+    foreach (var f in Directory.GetFiles(Path.Combine(raiz, "cad", "perfiles"), "*.json"))
+    {
+        var json = File.ReadAllText(f);
+        Check(PerfilNorma.DePerfil(json) == PerfilNorma.Iso, $"{Path.GetFileName(f)}: norma ISO");
+        var p = PerfilEstilo.Leer(json);
+        Check(PerfilEstilo.Leer(p.Escribir()) == p, $"{Path.GetFileName(f)}: se carga igual");
+    }
+});
+
 Console.WriteLine($"{total - fallos}/{total} casos correctos");
 return fallos == 0 ? 0 : 1;
