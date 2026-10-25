@@ -266,10 +266,10 @@ public sealed class DrawingKit
                        $"Plano SINTÉTICO generado automáticamente ({id}) — pendiente de verificación.");
 
     /// <summary>Nota de texto libre en la hoja (cm).</summary>
-    public void Note(double x, double y, string text)
+    public GeneralNote? Note(double x, double y, string text)
     {
-        try { Sheet.DrawingNotes.GeneralNotes.AddFitted(P(x, y), text); }
-        catch (Exception ex) { _log($"    ✗ nota: {ex.Message}"); }
+        try { return Sheet.DrawingNotes.GeneralNotes.AddFitted(P(x, y), text); }
+        catch (Exception ex) { _log($"    ✗ nota: {ex.Message}"); return null; }
     }
 
     /// <summary>Nota con directriz (chaflanes, etc.). La flecha apunta a la curva indicada.</summary>
@@ -313,6 +313,10 @@ public sealed class DrawingKit
             // Inventor alinea el corte con su vista padre (puede quedar encima): se rompe la alineación y se recoloca.
             try { sv.Aligned = false; } catch (Exception ex) { _log($"    · corte {label}: no se pudo desalinear ({ex.Message})"); }
             sv.Position = pos;
+            // Letras de la línea de corte: solo la letra (ISO 128-50). La plantilla añade la hoja y la zona («A / .C2»),
+            // que en una sola hoja no aporta y ensucia la vista padre (E-115).
+            try { var an = sv.ViewAnnotation; an.FormattedText = label; try { an.SecondFormattedText = label; } catch { } }
+            catch (Exception ex) { _log($"    · corte {label}: no se pudo simplificar la letra de la línea de corte ({ex.Message})"); }
             try
             {
                 sv.Label.FormattedText = $"{label}-{label}";

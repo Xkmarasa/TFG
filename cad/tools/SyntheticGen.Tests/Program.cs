@@ -492,5 +492,31 @@ Caso("Globos del plano de conjunto (E-114): sin solaparse, sin cruzar directrice
     Check(Math.Abs(uno[0].X - 31.5) < 1e-9 && Math.Abs(uno[0].Y - 15) < 1e-9, "un globo solo: en el lado de su anclaje");
 });
 
+Caso("Hueco libre para la isométrica (E-115): el mayor rectángulo sin tocar lo ocupado", () =>
+{
+    var util = new Planos.Geometria.Caja(0, 40, 0, 28);
+    // Vistas a la izquierda y lista de piezas alta en la columna de la derecha: el hueco grande queda abajo a la izquierda.
+    var ocupadas = new[] { new Planos.Geometria.Caja(0, 22, 12, 28), new Planos.Geometria.Caja(28, 40, 0, 28) };
+    var r = Planos.Geometria.Huecos.MejorPara(util, ocupadas, 10, 8);
+    Check(r is not null, "hay hueco");
+    var (h, f) = r!.Value;
+    Check(!ocupadas.Any(c => h.Toca(c)) && h.Dentro(util), "el hueco no toca lo ocupado y está en la hoja");
+    Check(Math.Abs(f - 1.5) < 1e-9, $"factor 1,5 (12 de alto / 8), no {f}");
+    Check(Math.Abs(h.X0) < 1e-9 && Math.Abs(h.X1 - 28) < 1e-9 && Math.Abs(h.Y1 - 12) < 1e-9, $"hueco 0..28 × 0..12, no {h}");
+    Check(Planos.Geometria.Huecos.MejorPara(util, new[] { util }, 10, 8) is null, "sin hueco si todo está ocupado");
+});
+
+Caso("Corte de los componentes ocultos (E-115): por el centro de los componentes, no por su borde", () =>
+{
+    // Trituradora Pro (mm): acoplamiento ±157 con dos apariciones, dos casquillos cónicos ±79 y tuercas a −87..−63.
+    // Contando cajas cortadas, el corte iba a −75 y rozaba el borde de los casquillos, que seguían sin verse.
+    var rangos = new List<(int, double, double)> { (0, -157, 157), (0, -157, 157), (1, -79, 79), (2, -79, 79), (3, -87, -63), (3, -84, -66) };
+    var y = Planos.Geometria.Cortes.MejorAltura(rangos, -800, 700);
+    Check(y is not null && Math.Abs(y.Value) < 1e-9, $"corte por el eje (0), no {y}");
+    Check(Planos.Geometria.Cortes.MejorAltura(rangos, 200, 700) is null, "ningún centro dentro del intervalo");
+    var solo = Planos.Geometria.Cortes.MejorAltura(new List<(int, double, double)> { (0, 529, 532) }, 0, 600);
+    Check(solo is not null && Math.Abs(solo.Value - 530.5) < 1e-9, "una chapa fina: por su centro");
+});
+
 Console.WriteLine($"{total - fallos}/{total} casos correctos");
 return fallos == 0 ? 0 : 1;

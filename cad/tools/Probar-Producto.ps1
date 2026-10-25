@@ -4,7 +4,7 @@
 # - Usa la configuracion del paquete (dist\producto\SyntheticGen.AddIn.json): apunta temporalmente Carpeta y Salida a las
 #   carpetas de la prueba y la restaura byte a byte al terminar, falle o no.
 # - Si Inventor no esta abierto, lo arranca y, al terminar, lo cierra si no tiene documentos con cambios.
-# - Solo con piezas y planos propios o con licencia que permita el uso comercial (p. ej., el conjunto del NIST), nunca con
+# - Solo con piezas y planos propios o con licencia que permita el uso comercial (p. ej., el conjunto del NIST sin su tornilleria de McMaster-Carr, nist_mtc_sin_tornilleria.iam), nunca con
 #   las muestras de Autodesk.
 # - Con -Conjunto <conjunto.iam>, prueba tambien el quinto boton, «Plano de conjunto» (E-114).
 #

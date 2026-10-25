@@ -256,6 +256,12 @@ Se usan conjuntos convertidos de STEP o de otro CAD, y no los archivos nativos d
 
 Un control propio comprueba los globos (fuera de la hoja, solapados o sobre otra cosa), las directrices que se cruzan y los elementos sin globo. Si el conjunto solo contiene un subconjunto, se hace el plano de ese subconjunto. En el complemento es el quinto botón, «Plano de conjunto».
 
+**Componentes ocultos (E-115).** Un componente que no se ve en ninguna vista exterior (una tuerca tras una chapa, un acoplamiento dentro de su tapa) no puede llevar globo. En ese caso la planta se sustituye por un corte: el plano horizontal del alzado que pasa más cerca del centro de los componentes ocultos, como hace el delineante, que corta por los ejes. Si alguno sigue oculto, se añade un segundo corte en el mayor hueco libre de la hoja. Las piezas normalizadas de Content Center no se cortan (UNE-EN ISO 128-50). Además:
+- cada globo va en la vista en la que su componente se ve mejor, la de su curva visible más larga;
+- la isométrica va en el mayor hueco libre de la hoja.
+
+La elección del plano de corte y la búsqueda del hueco son geometría sin Inventor (`Planos.Geometria`) y tienen sus pruebas.
+
 ![Plano generado a partir de la lectura del STEP del eje de acoplamiento de la extrusora Precious Plastic (modelo CC BY-SA 4.0): tramos y chavetero real, no centrado, en el alzado y en el corte A-A. Sus agujeros interiores no los cubre la familia eje, así que el plano queda marcado «incompleto».](img/2026-10-08_eje_leido_precious_plastic.png)
 
 ## Datos sintéticos para reconocer elementos (E-053 a E-055)

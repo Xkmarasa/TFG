@@ -33,6 +33,7 @@ public static class PlanoConjunto
     };
     static readonly double[] Escalas = { 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.02 };   // UNE-EN ISO 5455
     const double MargenGlobos = 2.2, Hueco = 2.6, AnchoLista = 18.0, DiamGlobo = 1.1;
+    const int MaxNumero = 22;   // caracteres que caben en el campo del número del cajetín (E-115)
 
     /// <summary><c>--plano-conjunto &lt;conjunto.iam|carpeta&gt; &lt;salida&gt;</c>.</summary>
     public static void Run(Application app, string ruta, string salida, Action<string> log)
@@ -157,16 +158,24 @@ public static class PlanoConjunto
             var vistas = new List<DrawingView> { alzado };
             try { vistas.Add(sheet.DrawingViews.AddProjectedView(alzado, tg.CreatePoint2d(fx + dx * s / 2 + Hueco + dz * s / 2, fy), DrawingViewStyleEnum.kFromBaseDrawingViewStyle)); }
             catch (Exception ex) { log($"    ✗ perfil: {ex.Message}"); }
-            try { vistas.Add(sheet.DrawingViews.AddProjectedView(alzado, tg.CreatePoint2d(fx, fy - dy * s / 2 - Hueco - dz * s / 2), DrawingViewStyleEnum.kFromBaseDrawingViewStyle)); }
+            var posPlanta = tg.CreatePoint2d(fx, fy - dy * s / 2 - Hueco - dz * s / 2);
+            DrawingView? planta = null;
+            try { planta = sheet.DrawingViews.AddProjectedView(alzado, posPlanta, DrawingViewStyleEnum.kFromBaseDrawingViewStyle); vistas.Add(planta); }
             catch (Exception ex) { log($"    ✗ planta: {ex.Message}"); }
-            // Isométrica en el hueco libre de la derecha (entre el perfil y el borde, encima de la lista de piezas): da una idea
-            // del conjunto y deja ver los componentes que tapan las tres vistas ortogonales (sus globos van en ella).
+            // Isométrica en el mayor hueco libre de la hoja: da una idea del conjunto y deja ver los componentes que tapan las
+            // tres vistas ortogonales (sus globos van en ella). Hasta E-114 solo se probaba el hueco a la derecha del perfil,
+            // encima de la lista de piezas, y con una lista alta no cabía (trituradora Pro); ahora se busca en toda la hoja
+            // (E-115), fuera de los anillos de globos de las otras vistas, de la lista, del cajetín y de la franja de la nota.
             try
             {
-                var derecha = vistas.Max(v => LectorHoja.CajaVista(v).X1) + MargenGlobos;
-                var hueco = new Caja(derecha, util.X1, Math.Max(cajaLista?.Y1 ?? util.Y0, cajetin?.Y1 ?? util.Y0) + 0.8, util.Y1);
                 double anchoIso(double e) => (dx + dz) * 0.87 * e;
                 double altoIso(double e) => (dy + (dx + dz) * 0.5) * e;
+                var ocupadas = vistas.Select(v => LectorHoja.CajaVista(v).Ampliar(MargenGlobos)).ToList();
+                if (cajaLista is Caja l0) ocupadas.Add(l0.Ampliar(0.4));
+                if (cajetin is Caja c0) ocupadas.Add(c0.Ampliar(0.4));
+                ocupadas.Add(new Caja(util.X0, cajetin?.X0 ?? util.X1, util.Y0, util.Y0 + 2.2));
+                var libre = Huecos.MejorPara(util, ocupadas, anchoIso(s) + 2 * MargenGlobos, altoIso(s) + 2 * MargenGlobos);
+                var hueco = libre?.Hueco ?? new Caja(0, 0, 0, 0);
                 var ei = Escalas.Where(e => e <= s).FirstOrDefault(e => anchoIso(e) + 2 * MargenGlobos <= hueco.X1 - hueco.X0 && altoIso(e) + 2 * MargenGlobos <= hueco.Y1 - hueco.Y0);
                 if (ei > 0)
                     vistas.Add(sheet.DrawingViews.AddBaseView((_Document)asm, tg.CreatePoint2d(hueco.Cx, hueco.Cy), ei,
@@ -175,18 +184,109 @@ public static class PlanoConjunto
             }
             catch (Exception ex) { log($"    ✗ isométrica: {ex.Message}"); }
 
+            // Corte para los componentes ocultos (E-115). Un elemento sin ninguna curva visible en las vistas (tuercas tras una
+            // chapa, un acoplamiento dentro de su tapa) no puede llevar globo. La planta se sustituye entonces por el corte
+            // A-A, por el plano horizontal del alzado que atraviesa más elementos ocultos.
+            int Curvas(DrawingView v, List<ComponentOccurrence> ap) { var n = 0; foreach (var o in ap.Take(8)) try { n += v.get_DrawingCurves(o).Count; } catch { } return n; }
+            var ocultos = Enumerable.Range(0, elementos.Count).Where(i => vistas.All(v => Curvas(v, elementos[i].Apariciones) == 0)).ToList();
+            string? corte = null; var tramosCorte = new List<Caja>();
+            if (ocultos.Count > 0 && planta != null)
+            {
+                // Altura del corte en la hoja: la que pasa más cerca del centro de los elementos ocultos (Cortes.MejorAltura).
+                List<(int Elemento, double Y0, double Y1)> Rangos(IEnumerable<int> cuales)
+                {
+                    var rangos = new List<(int Elemento, double Y0, double Y1)>();
+                    foreach (var i in cuales)
+                        foreach (var o in elementos[i].Apariciones.Take(8))
+                            try
+                            {
+                                var b = o.RangeBox; double y0 = double.MaxValue, y1 = double.MinValue;
+                                foreach (var x in new[] { b.MinPoint.X, b.MaxPoint.X })
+                                    foreach (var y in new[] { b.MinPoint.Y, b.MaxPoint.Y })
+                                        foreach (var z in new[] { b.MinPoint.Z, b.MaxPoint.Z })
+                                        { var p = alzado.ModelToSheetSpace(tg.CreatePoint(x, y, z)); y0 = Math.Min(y0, p.Y); y1 = Math.Max(y1, p.Y); }
+                                rangos.Add((i, y0, y1));
+                            }
+                            catch { }
+                    return rangos;
+                }
+                var ca = LectorHoja.CajaVista(alzado); var yA = double.NaN;
+                if (Cortes.MejorAltura(Rangos(ocultos), ca.Y0, ca.Y1) is double yc)
+                {
+                    try
+                    {
+                        planta.Delete(); vistas.Remove(planta);
+                        var vc = k.Section(alzado, tg.CreatePoint2d(ca.X0 - 0.5, yc), tg.CreatePoint2d(ca.X1 + 0.5, yc), posPlanta, "A")
+                            ?? throw new InvalidOperationException("Inventor rechaza el corte");
+                        try { vc.StandardPartsSectionBehavior = StandardPartsSectionBehaviorEnum.kNeverSectionStandardParts; } catch { }
+                        vistas.Insert(Math.Min(2, vistas.Count), vc); corte = "A-A"; yA = yc;
+                        // Las flechas y letras del corte, a los lados del alzado: los globos no van encima.
+                        tramosCorte.Add(new Caja(ca.X0 - 1.6, ca.X0 + 0.2, yc - 1.2, yc + 1.2));
+                        tramosCorte.Add(new Caja(ca.X1 - 0.2, ca.X1 + 1.6, yc - 1.2, yc + 1.2));
+                        var vistos = ocultos.Count(i => Curvas(vc, elementos[i].Apariciones) > 0);
+                        log($"    corte A-A en lugar de la planta: se ven {vistos} de {ocultos.Count} elementos ocultos");
+                    }
+                    catch (Exception ex)
+                    {
+                        log($"    ✗ corte para los ocultos: {ex.Message}");
+                        if (!vistas.Any(v => v.ViewType == DrawingViewTypeEnum.kSectionDrawingViewType))
+                            try { vistas.Insert(Math.Min(2, vistas.Count), sheet.DrawingViews.AddProjectedView(alzado, posPlanta, DrawingViewStyleEnum.kFromBaseDrawingViewStyle)); } catch { }
+                    }
+                }
+                // Segundo corte, B-B, para los que siguen ocultos (en la trituradora Pro, el corte por el eje del acoplamiento
+                // deja tapadas las tuercas de su soporte). Va en el mayor hueco libre, sin alinear con el alzado.
+                var restantes = corte == null ? new List<int>() : ocultos.Where(i => vistas.All(v => Curvas(v, elementos[i].Apariciones) == 0)).ToList();
+                if (restantes.Count > 0 && Cortes.MejorAltura(Rangos(restantes), ca.Y0, ca.Y1) is double yb && !(Math.Abs(yb - yA) <= 0.3))
+                {
+                    var ocupadas = vistas.Select(v => LectorHoja.CajaVista(v).Ampliar(MargenGlobos)).Concat(tramosCorte).ToList();
+                    if (cajaLista is Caja l1) ocupadas.Add(l1.Ampliar(0.4));
+                    if (cajetin is Caja c1) ocupadas.Add(c1.Ampliar(0.4));
+                    ocupadas.Add(new Caja(util.X0, cajetin?.X0 ?? util.X1, util.Y0, util.Y0 + 2.2));
+                    var libreB = Huecos.MejorPara(util, ocupadas, dx * s + 2 * MargenGlobos, dz * s + 2 * MargenGlobos + 1.0);
+                    if (libreB is { Factor: < 1 } lb)
+                        log($"    · hueco mayor para el corte B-B: {lb.Hueco.Ancho:0.0}×{lb.Hueco.Alto:0.0} cm; hace falta {dx * s + 2 * MargenGlobos:0.0}×{dz * s + 2 * MargenGlobos + 1.0:0.0}");
+                    if (libreB is { Factor: >= 1 } hb
+                        && k.Section(alzado, tg.CreatePoint2d(ca.X0 - 0.5, yb), tg.CreatePoint2d(ca.X1 + 0.5, yb), tg.CreatePoint2d(hb.Hueco.Cx, hb.Hueco.Cy + 0.5), "B") is DrawingView vb)
+                    {
+                        try { vb.StandardPartsSectionBehavior = StandardPartsSectionBehaviorEnum.kNeverSectionStandardParts; } catch { }
+                        vistas.Add(vb); corte = "A-A, B-B";
+                        tramosCorte.Add(new Caja(ca.X0 - 1.6, ca.X0 + 0.2, yb - 1.2, yb + 1.2));
+                        tramosCorte.Add(new Caja(ca.X1 - 0.2, ca.X1 + 1.6, yb - 1.2, yb + 1.2));
+                        log($"    corte B-B en el hueco libre: se ven {restantes.Count(i => Curvas(vb, elementos[i].Apariciones) > 0)} de {restantes.Count} elementos que seguían ocultos");
+                    }
+                    else log($"    · sin sitio para el corte B-B de {restantes.Count} elementos que siguen ocultos");
+                }
+            }
+
+            // Nota en la franja inferior izquierda, en líneas cortas y apoyada en el borde útil: en una línea, la del
+            // conjunto del NIST se metía en el cajetín (E-115).
+            var nota = k.Note(util.X0 + 0.5, util.Y0 + 2.0, $"Escala {DrawingKit.EscalaTexto(s)}.\nPlano de conjunto generado automáticamente,\npendiente de verificación ({id}).");
+            Caja? cajaNota = null;
+            if (nota != null)
+                try
+                {
+                    var r = LectorHoja.Caja(nota.RangeBox);
+                    nota.Position = tg.CreatePoint2d(nota.Position.X + (util.X0 + 0.5 - r.X0), nota.Position.Y + (util.Y0 + 0.3 - r.Y0));
+                    cajaNota = LectorHoja.Caja(nota.RangeBox);
+                }
+                catch (Exception ex) { log($"    ✗ posición de la nota: {ex.Message}"); }
+
             // Globos
             var obstaculos = vistas.Select(v => LectorHoja.CajaVista(v)).ToList();
             if (cajaLista is Caja cl) obstaculos.Add(cl);
             if (cajetin is Caja ct) obstaculos.Add(ct);
+            if (cajaNota is Caja cn0) obstaculos.Add(cn0);   // los globos no van sobre la nota
+            obstaculos.AddRange(tramosCorte);
             var anclas = new List<(int Elemento, DrawingView Vista, GeometryIntent Intent, double X, double Y)>();
             var sinGlobo = new List<string>();
             for (var i = 0; i < elementos.Count; i++)
             {
-                var hecho = false;
+                // El globo va en la vista en la que el componente se ve mejor: la de su curva visible más larga en la hoja
+                // (E-115). Con la primera vista en la que se veía, el globo de la caja del NIST apuntaba a una
+                // circunferencia que asomaba por un taladro de la placa.
+                (DrawingView Vista, GeometryIntent Intent, double L)? mejor = null;
                 foreach (var v in vistas)
-                {
-                    foreach (var o in elementos[i].Apariciones)
+                    foreach (var o in elementos[i].Apariciones.Take(8))
                     {
                         // Curvas visibles del componente, de la más larga a la más corta. Una circunferencia no tiene punto
                         // medio ni de inicio (E-072): se prueba la siguiente.
@@ -195,24 +295,26 @@ public static class PlanoConjunto
                         {
                             foreach (DrawingCurve c in v.get_DrawingCurves(o))
                             {
-                                double l; try { l = Math.Sqrt(Math.Pow(c.EndPoint.X - c.StartPoint.X, 2) + Math.Pow(c.EndPoint.Y - c.StartPoint.Y, 2)); } catch { l = 0; }
+                                // Sin pedir los extremos a las circunferencias y elipses completas, que no tienen y lanzan una
+                                // excepción cada una (con la búsqueda en todas las vistas, el plano del NIST pasaba de 2 a 50 s).
+                                var tipo = c.ProjectedCurveType;
+                                if (tipo == Curve2dTypeEnum.kCircleCurve2d || tipo == Curve2dTypeEnum.kEllipseFullCurve2d) continue;
+                                double l; try { Point2d a = c.StartPoint, b = c.EndPoint; l = Math.Sqrt(Math.Pow(b.X - a.X, 2) + Math.Pow(b.Y - a.Y, 2)); } catch { l = 0; }
                                 curvas.Add((c, l));
                             }
                         }
                         catch { }
-                        GeometryIntent? gi = null;
-                        foreach (var (c, _) in curvas.OrderByDescending(x => x.L).Take(12))
+                        foreach (var (c, l) in curvas.OrderByDescending(x => x.L).Take(12))
                         {
+                            if (mejor is { } m0 && l <= m0.L) break;
+                            GeometryIntent? gi = null;
                             foreach (var intento in new object[] { PointIntentEnum.kMidPointIntent, PointIntentEnum.kStartPointIntent })
                                 try { gi = sheet.CreateGeometryIntent(c, intento); var _ = gi.PointOnSheet; break; } catch { gi = null; }
-                            if (gi != null) break;
+                            if (gi != null) { mejor = (v, gi, l); break; }
                         }
-                        if (gi == null) continue;
-                        anclas.Add((i, v, gi, gi.PointOnSheet.X, gi.PointOnSheet.Y));
-                        hecho = true; break;
                     }
-                    if (hecho) break;
-                }
+                var hecho = mejor is not null;
+                if (mejor is { } m) anclas.Add((i, m.Vista, m.Intent, m.Intent.PointOnSheet.X, m.Intent.PointOnSheet.Y));
                 if (!hecho)
                 {
                     sinGlobo.Add(Path.GetFileName(elementos[i].Archivo));
@@ -242,6 +344,8 @@ public static class PlanoConjunto
 
             // Control del plano de conjunto
             var errores = new List<string>(); var avisos = new List<string>();
+            if (cajaNota is Caja cn && (obstaculos.Any(ob => ob != cn && cn.Toca(ob)) || globos.Any(g => cn.Toca(g.Caja)) || !cn.Dentro(util)))
+                errores.Add("Error/nota-sobre-otra-cosa: la nota pisa una vista, la lista de piezas, el cajetín o un globo, o se sale del borde útil.");
             for (var i = 0; i < globos.Count; i++)
             {
                 if (!globos[i].Caja.Dentro(util)) errores.Add($"Error/globo-fuera-de-hoja: el globo {i + 1} queda fuera del borde útil.");
@@ -259,12 +363,23 @@ public static class PlanoConjunto
             log($"    control del plano de conjunto: {puntuacion}/100 ({errores.Count} errores, {avisos.Count} avisos) · {globos.Count} globos de {elementos.Count} elementos");
             foreach (var x in errores.Concat(avisos).Take(6)) log($"      · {x}");
 
-            k.Note(util.X0 + 0.5, util.Y0 + 1.2, $"Escala {DrawingKit.EscalaTexto(s)}.\nPlano de conjunto generado automáticamente ({id}) — pendiente de verificación.");
             var idw = Path.Combine(dir, id + ".idw");
-            k.SaveAndPdf(idw, Path.ChangeExtension(idw, ".pdf"), id, "Plano de conjunto");
+            // Número del plano en el cajetín: el número de pieza del conjunto, como haría el delineante, si cabe; si no, el
+            // identificador recortado. Con el identificador entero, el de la trituradora Pro se salía del cajetín (E-115).
+            var numero = id;
+            try
+            {
+                var pn = Convert.ToString(((Document)asm).PropertySets["Design Tracking Properties"]["Part Number"].Value)?.Trim();
+                if (!string.IsNullOrEmpty(pn) && pn.Length <= MaxNumero) numero = pn;
+            }
+            catch { }
+            if (numero.Length > MaxNumero) numero = numero[..MaxNumero].TrimEnd('-');
+            info["numero"] = numero;
+            k.SaveAndPdf(idw, Path.ChangeExtension(idw, ".pdf"), numero, "Plano de conjunto");
             info["hoja"] = new { formato = hoja.Nombre, ancho_cm = hoja.W, alto_cm = hoja.H, cabe };
             info["escala"] = DrawingKit.EscalaTexto(s);
             info["vistas"] = vistas.Count;
+            info["corte"] = corte;
             info["elementos"] = elementos.Count;
             info["filas_lista"] = filasLista;
             info["globos"] = globos.Count;

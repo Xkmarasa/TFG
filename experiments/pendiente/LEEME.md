@@ -16,7 +16,7 @@ Herramientas (`herramientas/`):
 **Cómo lanzar un A/B:**
 - Con Inventor abierto y libre, desde la raíz del repositorio y con el bash de **Git**. Desde PowerShell, `bash` es el de WSL y no sirve; hay que usar `& "C:\Program Files\Git\bin\bash.exe" <script>`.
 - Copiar antes la compilación a `output/ab/bin_<nombre>`.
-- La referencia «antes» del próximo cambio es `output/ab/e112`, fuera de git: las 280 piezas con el código de E-112 (con el binario en `output/ab/bin_e112`). Es igual que `output/ab/e094c` con las bridas de E-101 (`output/ab/e101`), cuyas revisiones están en `output/ab/rev/e094c_e094c` y `output/ab/rev/e101_e101`.
+- La referencia «antes» del próximo cambio es `output/ab/e115`, fuera de git: las 280 piezas con el código de E-115 (con el binario en `output/ab/bin_e115`). Solo se diferencia de `output/ab/e112` en la letra de la línea de corte, sin la hoja ni la zona; las posiciones y el control son los mismos. `output/ab/e112` es igual que `output/ab/e094c` con las bridas de E-101 (`output/ab/e101`), cuyas revisiones están en `output/ab/rev/e094c_e094c` y `output/ab/rev/e101_e101`.
 - Si el cambio toca el control, hay que medir los dos lotes con el MISMO control: `--revisar` + `comparar_revisiones.py`.
 
 ## E-103: rebaje de centrado del agujero en las bridas leídas (`E-103_rebaje_agujero_brida.patch`, sin validar)

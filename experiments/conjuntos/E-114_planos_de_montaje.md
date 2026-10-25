@@ -30,7 +30,7 @@ Los elementos sin globo son componentes que no se ven en ninguna vista: tuercas,
 
 **Revisión a ojo.** En los planos de la caja del NIST, la prensa de láminas y la trituradora Pro, las vistas se leen bien, la lista queda sobre el cajetín y los globos rodean su vista sin solaparse ni cruzar sus directrices. Las directrices largas atraviesan a veces la geometría de la vista, lo que es normal en un plano de montaje con muchos elementos. En la trituradora Pro no cabe la isométrica, porque la lista ocupa la columna de la derecha.
 
-![Plano de montaje de la caja MTC del NIST (modelo de dominio público): alzado, perfil, planta, isométrica, lista de piezas y 8 globos](../../docs/memoria/img/2026-10-25_e114_plano_conjunto_nist.png)
+![Plano de montaje de la caja MTC del NIST (piezas del NIST, de dominio público, y tornillería de McMaster-Carr, que solo sirve para investigar; para lo comercial está el conjunto sin tornillería, E-115): alzado, perfil, planta, isométrica, lista de piezas y 8 globos](../../docs/memoria/img/2026-10-25_e114_plano_conjunto_nist.png)
 
 ## Pendiente
 

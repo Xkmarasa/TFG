@@ -6634,7 +6634,87 @@
       "imagenes": [
         {
           "ruta": "img/2026-10-25_e114_plano_conjunto_nist.png",
-          "pie": "Plano de montaje de la caja MTC del NIST (modelo de dominio público), hecho por el sistema: alzado, perfil, planta, isométrica, lista de piezas y 8 globos."
+          "pie": "Plano de montaje de la caja MTC del NIST hecho por el sistema: alzado, perfil, planta, isométrica, lista de piezas y 8 globos. Las piezas del NIST son de dominio público; la tornillería es de McMaster-Carr y solo sirve para investigar."
+        }
+      ]
+    },
+    {
+      "id": "E-115",
+      "fecha": "2026-10-25",
+      "titulo": "Planos de montaje: cortes para los componentes ocultos, isométrica en el mayor hueco y conjunto del NIST sin tornillería de proveedor",
+      "fase": "Piezas de clientes",
+      "contexto": "En E-114 los componentes que no se veían en ninguna vista (tuercas tras una chapa, un acoplamiento dentro de su tapa) se quedaban sin globo, y la isométrica no cabía cuando la lista de piezas ocupaba la columna de la derecha. Al revisar los planos a ojo aparecieron además otros defectos, y la tornillería del conjunto del NIST resultó ser de McMaster-Carr, que no puede entrar en lo comercial.",
+      "pasos": [
+        "Corte A-A en lugar de la planta cuando hay elementos sin ninguna curva visible: plano horizontal del alzado que pasa más cerca del centro de esos elementos (Planos.Geometria/Cortes.cs, con su prueba); las piezas de Content Center no se cortan. Segundo corte, B-B, en el mayor hueco libre si siguen quedando ocultos.",
+        "Globo en la vista en la que el componente se ve mejor: la de su curva visible más larga en la hoja.",
+        "Isométrica en el mayor hueco libre de la hoja (Planos.Geometria/Huecos.cs, con su prueba).",
+        "Nota en tres líneas apoyada en el borde y comprobada por el control; número del plano corto en el cajetín; letras de la línea de corte sin la hoja ni la zona, también en los planos de pieza (DrawingKit.Section).",
+        "scripts/inventor/quitar_componentes.ps1: copia de un conjunto sin los componentes cuyo archivo coincide con un patrón. Con él, nist_mtc_sin_tornilleria.iam (las cuatro piezas del NIST), que pasa a ser el conjunto de las pruebas del producto.",
+        "Prueba con los nueve conjuntos antes y después, revisión a ojo y A/B de los planos de pieza."
+      ],
+      "decisiones": [
+        {
+          "decision": "El corte sustituye a la planta en lugar de añadir una vista.",
+          "justificacion": "Ocupa el mismo sitio y mira en la misma dirección, así que no cambia la composición de la hoja; un corte horizontal del alzado es una planta en corte."
+        },
+        {
+          "decision": "El plano de corte pasa por el centro de los componentes, no por donde corta más cajas.",
+          "justificacion": "Es lo que hace el delineante (por los ejes). Con el criterio de contar cajas, el corte de la trituradora Pro rozaba el borde de los casquillos cónicos, que seguían sin verse; por el eje del acoplamiento se ven el acoplamiento, los dos casquillos y los separadores."
+        },
+        {
+          "decision": "El globo va en la vista de la curva visible más larga del componente.",
+          "justificacion": "Con la primera vista en la que aparecía, el globo de la caja del NIST apuntaba a una circunferencia que asomaba por un taladro de la placa."
+        },
+        {
+          "decision": "Para lo comercial, el conjunto del NIST sin su tornillería.",
+          "justificacion": "La tornillería son modelos de McMaster-Carr, cuyas condiciones no permiten el uso comercial (CLAUDE.md: nunca modelos de catálogos de proveedores, aunque vengan dentro de un conjunto abierto). Las máquinas de Precious Plastic también llevan modelos de proveedores, así que sus planos de montaje quedan para investigar."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Con la búsqueda del anclaje en todas las vistas, el plano del NIST pasó de 2 a 50 s: cada circunferencia lanzaba una excepción al pedirle sus extremos.",
+          "solucion": "Se saltan por su tipo de curva (ProjectedCurveType); la extrusora Pro bajó de 206 a 108 s. Sigue siendo más lento que en E-114 (hasta 113 s)."
+        },
+        {
+          "problema": "La línea de corte llevaba «A / .C8» (letra, hoja y zona del formato de la plantilla).",
+          "solucion": "Se deja solo la letra (ViewAnnotation.FormattedText), como en UNE-EN ISO 128-50."
+        },
+        {
+          "problema": "En la trituradora Pro el corte B-B no encuentra hueco, aunque a ojo parece haberlo.",
+          "solucion": "Pendiente: el registro dice ahora el mayor hueco encontrado y el que hacía falta, para revisar las cajas de las vistas."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Planos de montaje de los nueve conjuntos (los ocho de E-111 y el del NIST sin tornillería), antes y después.",
+          "resultado": "Control 100 en ocho de nueve (antes, cinco): la prensa de compresión, la prensa de láminas y la extrusora Pro pasan de 90, 90 y 80 a 100 gracias al corte; la trituradora Pro, de 60 a 90 (le falta el globo de unas tuercas) y con isométrica. De 6 a 113 s por plano."
+        },
+        {
+          "prueba": "Revisión a ojo de cinco planos.",
+          "resultado": "Los cortes dejan ver lo que tapaban las vistas exteriores; nota, número y letras de corte correctos; en el NIST cada globo va donde se ve su pieza. Quedan una letra de corte sobre un contorno y directrices largas en las máquinas grandes."
+        },
+        {
+          "prueba": "A/B de los planos de pieza (280 piezas, mismas semillas, modo producto), por el cambio de la letra de la línea de corte.",
+          "resultado": "Mismo control (99,3; 12 errores) y todas las cotas en la misma posición. La letra llevaba la zona en 116 planos y ahora en ninguno. Adoptado; output/ab/e115 es la nueva referencia."
+        },
+        {
+          "prueba": "Pruebas automáticas.",
+          "resultado": "C# 46/46 (nuevas: hueco libre para la isométrica y altura del corte); Python 72/72."
+        }
+      ],
+      "referencias": [
+        "cad/tools/SyntheticGen/PlanoConjunto.cs",
+        "cad/tools/Planos.Geometria/Cortes.cs",
+        "cad/tools/Planos.Geometria/Huecos.cs",
+        "cad/tools/SyntheticGen/DrawingKit.cs",
+        "scripts/inventor/quitar_componentes.ps1",
+        "experiments/conjuntos/E-115_ocultos_isometrica_y_licencia.md",
+        "UNE-EN ISO 128-50 (cortes y secciones)"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-25_e115_plano_conjunto_corte.png",
+          "pie": "Plano de montaje de la prensa de compresión v2.0 de Precious Plastic (CC BY-SA 4.0) hecho por el sistema: el corte A-A sustituye a la planta y deja ver la placa superior de la prensa (globo 6), oculta en las demás vistas; la isométrica va en el mayor hueco libre."
         }
       ]
     }
@@ -6648,6 +6728,6 @@
     "Desarrollo, colocación y control (poco valor para la venta): auxiliares sobre la etiqueta de corte en 4 ejes y 6 placas, la interrupción de la línea de cota alrededor de un texto (EJE-S-0048), la directriz de un Ø sobre un símbolo (PLG-S-0021), las notas atravesadas y un margen para los textos junto a las etiquetas de corte.",
     "Desarrollo: preparar la venta (P4 formato de la tienda, P6 probar otra versión o idioma de Inventor, P8 tras la decisión A16, recompilar el paquete con E-106 a E-109, presentación con las cifras nuevas de datos propios); V3, la primera fila «corta» y el lado con vista vecina; V5 y modo chapa tras el tutor; V4 con la familia de un piloto (rebaje de E-103); V9, las ranuras de los ejes.",
     "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089).",
-    "Desarrollo, tras E-114: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, los componentes ocultos (vista en corte o isométrica desde otro lado) y la isométrica cuando la lista ocupa la columna de la derecha; recompilar el producto con el botón «Plano de conjunto» (Inventor cerrado)."
+    "Desarrollo, tras E-115: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, que el corte B-B encuentre su hueco (trituradora Pro), no cortar a lo largo tuercas, tornillos y ejes importados de STEP, y bajar el tiempo (hasta 113 s); recompilar el producto con el botón «Plano de conjunto» (Inventor cerrado) y probarlo con el conjunto del NIST sin tornillería."
   ]
 }
