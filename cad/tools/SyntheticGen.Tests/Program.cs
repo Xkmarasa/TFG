@@ -576,5 +576,38 @@ Caso("Tornillería y ejes sin cortar a lo largo (E-119): por su nombre y solo en
     Check(Planos.Geometria.Cortes.Longitudinal(10, 10, 10, 0, 0, 1), "sin eje claro: se trata como longitudinal");
 });
 
+Caso("Huecos no circulares de las chapas (E-121): ventanas, colisos, entallas y esquinas recortadas a partir de paredes y arcos", () =>
+{
+    var placa = (0.0, 200.0, 0.0, 100.0);
+    Planos.Geometria.Recortes.Pared PU(double u0, double u1, double v) => new(u0, u1, v, v);   // pared a lo largo de U
+    Planos.Geometria.Recortes.Pared PV(double v0, double v1, double u) => new(u, u, v0, v1);   // pared a lo largo de V
+    // Ventana 40 × 20 con R3, centrada en (60, 50): las paredes acaban donde empiezan los arcos de las esquinas.
+    var v = Planos.Geometria.Recortes.Clasificar(new[] { PU(43, 77, 40), PU(43, 77, 60), PV(43, 57, 40), PV(43, 57, 80) },
+        new[] { (43.0, 43.0, 3.0), (77.0, 43.0, 3.0), (43.0, 57.0, 3.0), (77.0, 57.0, 3.0) }, placa, 0.01);
+    Check(v is { Tipo: "ventana" } && Math.Abs(v.X - 60) < 1e-9 && Math.Abs(v.Y - 50) < 1e-9 && Math.Abs(v.W - 40) < 1e-9 && Math.Abs(v.H - 20) < 1e-9 && Math.Abs(v.R - 3) < 1e-9, $"ventana 40 × 20 R3 en (60, 50), no {v}");
+    // Ventana de esquinas vivas.
+    var viva = Planos.Geometria.Recortes.Clasificar(new[] { PU(100, 130, 20), PU(100, 130, 30), PV(20, 30, 100), PV(20, 30, 130) }, Array.Empty<(double, double, double)>(), placa, 0.01);
+    Check(viva is { Tipo: "ventana", R: 0 }, $"ventana de esquinas vivas, no {viva}");
+    // Coliso 30 × 10 horizontal centrado en (150, 70).
+    var col = Planos.Geometria.Recortes.Clasificar(new[] { PU(140, 160, 65), PU(140, 160, 75) }, new[] { (140.0, 70.0, 5.0), (160.0, 70.0, 5.0) }, placa, 0.01);
+    Check(col is { Tipo: "coliso" } && Math.Abs(col.W - 30) < 1e-9 && Math.Abs(col.H - 10) < 1e-9 && Math.Abs(col.R - 5) < 1e-9, $"coliso 30 × 10, no {col}");
+    // Entalla en el canto inferior: 20 de ancho y 12 de fondo, centrada en X = 30, con R2 en los rincones del fondo.
+    var ent = Planos.Geometria.Recortes.Clasificar(new[] { PV(0, 10, 20), PV(0, 10, 40), PU(22, 38, 12) }, new[] { (22.0, 10.0, 2.0), (38.0, 10.0, 2.0) }, placa, 0.01);
+    Check(ent is { Tipo: "entalla", Canto: "inferior" } && Math.Abs(ent.X - 30) < 1e-9 && Math.Abs(ent.Y) < 1e-9 && Math.Abs(ent.W - 20) < 1e-9 && Math.Abs(ent.H - 12) < 1e-9, $"entalla inferior 20 × 12 en X = 30, no {ent}");
+    // Entalla en el canto derecho, sin radios: ancho a lo largo del canto (V), fondo hacia dentro (U).
+    var der = Planos.Geometria.Recortes.Clasificar(new[] { PU(185, 200, 40), PU(185, 200, 56), PV(40, 56, 185) }, Array.Empty<(double, double, double)>(), placa, 0.01);
+    Check(der is { Tipo: "entalla", Canto: "derecho" } && Math.Abs(der.W - 16) < 1e-9 && Math.Abs(der.H - 15) < 1e-9 && Math.Abs(der.Y - 48) < 1e-9, $"entalla derecha 16 × 15 en Y = 48, no {der}");
+    // Esquina recortada (superior izquierda, como en las chapas laterales de la trituradora v2.0): 25,5 × 52,5, sin radio.
+    var esq = Planos.Geometria.Recortes.Clasificar(new[] { PV(47.5, 100, 25.5), PU(0, 25.5, 47.5) }, Array.Empty<(double, double, double)>(), placa, 0.01);
+    Check(esq is { Tipo: "esquina", Canto: "esquina superior izquierda" } && Math.Abs(esq.X) < 1e-9 && Math.Abs(esq.Y - 100) < 1e-9 && Math.Abs(esq.W - 25.5) < 1e-9 && Math.Abs(esq.H - 52.5) < 1e-9,
+        $"esquina superior izquierda 25,5 × 52,5, no {esq}");
+    var esqR = Planos.Geometria.Recortes.Clasificar(new[] { PV(0, 17, 180), PU(183, 200, 20) }, new[] { (183.0, 17.0, 3.0) }, placa, 0.01);
+    Check(esqR is { Tipo: "esquina", Canto: "esquina inferior derecha" } && Math.Abs(esqR.W - 20) < 1e-9 && Math.Abs(esqR.H - 20) < 1e-9 && Math.Abs(esqR.R - 3) < 1e-9, $"esquina inferior derecha 20 × 20 R3, no {esqR}");
+    // Lo que no es rectangular no se reconoce: una L, radios distintos, una pared fuera de los lados.
+    Check(Planos.Geometria.Recortes.Clasificar(new[] { PU(40, 80, 40), PU(40, 60, 60), PV(40, 60, 40), PV(40, 50, 80), PU(60, 80, 50), PV(50, 60, 60) }, Array.Empty<(double, double, double)>(), placa, 0.01) is null, "un hueco en L no es una ventana");
+    Check(Planos.Geometria.Recortes.Clasificar(new[] { PU(43, 77, 40), PU(43, 77, 60), PV(43, 57, 40), PV(43, 57, 80) },
+        new[] { (43.0, 43.0, 3.0), (77.0, 43.0, 2.0), (43.0, 57.0, 3.0), (77.0, 57.0, 3.0) }, placa, 0.01) is null, "radios distintos: no");
+});
+
 Console.WriteLine($"{total - fallos}/{total} casos correctos");
 return fallos == 0 ? 0 : 1;

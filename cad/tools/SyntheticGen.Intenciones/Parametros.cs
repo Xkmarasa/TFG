@@ -63,12 +63,28 @@ public sealed record EscuadraParams(double Lh, double Lv, double T, double B, do
 /// <summary>Taladro pasante de una placa general, por sus coordenadas desde la esquina inferior izquierda (mm).</summary>
 public sealed record TaladroXY(double X, double Y, double D, string? Rosca = null);
 
+/// <summary>Hueco pasante no circular de una chapa (E-121): ventana rectangular o coliso, por su centro desde la esquina
+/// inferior izquierda, su ancho (a lo largo de L), su alto (a lo largo de W) y el radio de sus esquinas (mm). En un coliso
+/// el radio es la mitad del lado menor.</summary>
+public sealed record VentanaPlaca(string Tipo, double X, double Y, double W, double H, double R);
+
+/// <summary>Entalla rectangular en un canto de una chapa (E-121): canto en el que se abre (inferior, superior, izquierdo o
+/// derecho), centro de su boca sobre el canto (X, Y desde la esquina inferior izquierda), ancho a lo largo del canto, fondo
+/// hacia dentro y radio de los rincones del fondo (mm). Una esquina recortada lleva Canto «esquina inferior izquierda»…,
+/// X e Y de la esquina de la placa, Ancho a lo largo de L, Fondo a lo largo de W y el radio de su rincón.</summary>
+public sealed record EntallaPlaca(string Canto, double X, double Y, double Ancho, double Fondo, double R);
+
 /// <param name="Taladros">placa general (E-060): taladros en cualquier posición. Si es null, la rejilla de 2 filas × Nx
 /// columnas simétrica de siempre (Mx, Px, My, DTaladro, Rosca).</param>
+/// <param name="Ventanas">ventanas y colisos pasantes (chapas de corte láser, E-121); van en la tabla de taladros.</param>
+/// <param name="Entallas">entallas rectangulares en los cantos (E-121); van en la tabla de taladros.</param>
 public sealed record PlacaParams(double L, double W, double T, int Nx, double Mx, double Px, double My,
     double DTaladro, double? DCentral, double? CajeraL, double? CajeraW, double? CajeraProf, double? RadioEsquina, double? CajeraRadio = null, string? Rosca = null,
-    IReadOnlyList<TaladroXY>? Taladros = null)
+    IReadOnlyList<TaladroXY>? Taladros = null, IReadOnlyList<VentanaPlaca>? Ventanas = null, IReadOnlyList<EntallaPlaca>? Entallas = null)
 {
+    /// <summary>¿Tiene ventanas, colisos o entallas (E-121)?</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool TieneHuecos => Ventanas is { Count: > 0 } || Entallas is { Count: > 0 };
     public IEnumerable<double> Xs => Enumerable.Range(0, Nx).Select(i => Mx + i * Px);
     public IEnumerable<double> Ys => Nx > 0 ? new[] { My, W - My } : Array.Empty<double>();
 

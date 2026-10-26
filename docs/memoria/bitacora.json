@@ -7082,6 +7082,99 @@
           "pie": "Plano de montaje del soporte de eje con mangón y chaveta: el corte A-A por el eje no corta el eje ni la chaveta y sí el mangón, los casquillos, los montantes y la brida."
         }
       ]
+    },
+    {
+      "id": "E-121",
+      "fecha": "2026-10-25",
+      "titulo": "Ventanas, colisos, entallas y esquinas recortadas de las chapas de corte láser: lectura, generación y tabla de taladros",
+      "fase": "Producto",
+      "contexto": "Desde E-112, el lector de placas informa como no reconocidos los huecos no circulares y las entallas de las chapas, y el plano queda «incompleto». Era el primer punto de V4 y el fallo más repetido en la revisión a ojo de los conjuntos reales (E-111: 12 de los 13 planos con defectos eran chapas de corte láser).",
+      "pasos": [
+        "Clasificador sin Inventor (Planos.Geometria/Recortes.cs): a partir de las paredes planas y los arcos de un hueco y del contorno de la placa, reconoce ventanas (con o sin radio), colisos, entallas abiertas en un canto y esquinas recortadas (abiertas en dos cantos contiguos). Pruebas unitarias con siete casos que se reconocen y dos que no (un hueco en L y una ventana con radios distintos).",
+        "Lector de placas: cada grupo de paredes sueltas se junta con los arcos de sus esquinas o extremos y se clasifica. Las coordenadas van desde la esquina inferior izquierda, como las de los taladros. Si la placa tiene huecos y sus taladros formaban una rejilla, se describe como placa general.",
+        "Parámetros VentanaPlaca y EntallaPlaca en la placa general, y generador que los construye: contorno redondeado en el plano de trabajo XY y corte a través de todo; las entallas y esquinas sobresalen 1 mm del canto.",
+        "Tabla de taladros: una fila por hueco (marcas B1… y C1…), con la posición medida en la vista por sus aristas rectas y la descripción («Ventana 40×40 R5», «Coliso 30×10», «Entalla 25×10 R2», «Esquina 25,5×52,5»). Con huecos, la tabla se titula «TALADROS Y HUECOS»; sin ellos no cambia.",
+        "Chapas de prueba propias (--placas-huecos): placas generales al azar con taladros, ventanas, colisos, entallas y esquinas recortadas, construidas en Inventor, leídas y con su plano como en el producto, y comparadas con lo generado.",
+        "Pruebas con las piezas de los ocho conjuntos reales y A/B de las 280 piezas sintéticas con las mismas semillas."
+      ],
+      "decisiones": [
+        {
+          "decision": "La clasificación es geometría pura en Planos.Geometria, separada del lector.",
+          "justificacion": "Se prueba sin Inventor con casos exactos, como el reparto de los globos y la elección de los cortes, y el lector solo le pasa paredes y arcos."
+        },
+        {
+          "decision": "Los huecos van en la tabla de taladros, con su posición y su tamaño, en lugar de con cotas sueltas.",
+          "justificacion": "En una chapa con muchos huecos las cotas en paralelo dejan de ser legibles (E-060); la tabla ya resolvía los taladros dispersos (E-061) y es la práctica para piezas de corte láser. La posición se mide en la vista para que una fila que no coincide quede sin validar."
+        },
+        {
+          "decision": "Una esquina recortada se describe por la esquina de la placa y sus dos lados, como una entalla en dos cantos.",
+          "justificacion": "Es como se fabrica y se mide: el rectángulo que falta en la esquina. Así el modelo de parámetros no cambia de forma y las entallas y las esquinas comparten marca (C1…)."
+        },
+        {
+          "decision": "Las cotas totales de una placa con entallas o esquinas recortadas se miden desde la esquina teórica.",
+          "justificacion": "UNE-EN ISO 129-1: con la esquina interrumpida, las auxiliares parten de la intersección de los cantos prolongados. Es lo que ya se hacía con las esquinas redondeadas, y evita que la auxiliar del largo arranque en mitad del canto y cruce la del ancho."
+        },
+        {
+          "decision": "Lo que no es un rectángulo con radios iguales se sigue informando como no reconocido.",
+          "justificacion": "Un plano «ok» con un hueco mal descrito es peor que uno «incompleto» que lo señala: el control no puede ver lo que el lector no reconoce."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "El corte de una entalla daba E_FAIL.",
+          "solucion": "El boceto en una cara de la placa no aceptaba el contorno que sobresale del canto: se dibuja en el plano de trabajo XY."
+        },
+        {
+          "problema": "Tras un intento de corte fallido, el siguiente también fallaba.",
+          "solucion": "El intento en sentido negativo invalidaba el perfil: primero el sentido positivo y un perfil nuevo en cada intento."
+        },
+        {
+          "problema": "Un corte bueno se daba por fallido.",
+          "solucion": "Dos operaciones se llamaban «Ventana» y la excepción del nombre se tomaba por un fallo del corte: nombres numerados."
+        },
+        {
+          "problema": "8 de 30 planos con el aviso «la línea de la cota de largo cruza la del ancho» (control 98).",
+          "solucion": "La cota total se enganchaba al tramo más largo del canto, que con una entalla o una esquina recortada puede no llegar a la esquina. Se mide desde la esquina teórica y los 30 pasan a control 100."
+        },
+        {
+          "problema": "El QA de investigación daba «radio visible sin cota» en los radios de ventanas y entallas.",
+          "solucion": "El analizador reutilizado solo reconoce cotas de radio o diámetro, y el radio está en la fila de la tabla. Un registro por radio, como los del diámetro de los taladros, y el filtro de falsos positivos lo da por cubierto."
+        },
+        {
+          "problema": "Las tres chapas laterales de la trituradora v2.0 siguen incompletas.",
+          "solucion": "No son rectángulos con huecos: son chapas de unión por dientes, un cuerpo rectangular con pestañas en sus cantos. Lo que queda sin leer son escalones entre una pestaña y el cuerpo, que el clasificador rechaza con razón. Queda para el contorno con pestañas (siguiente punto de V4)."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Pruebas unitarias (SyntheticGen.Tests).",
+          "resultado": "49 de 49 casos correctos, con el de los huecos de las chapas."
+        },
+        {
+          "prueba": "30 chapas propias con la semilla 7 (output/e121_esquinas30c).",
+          "resultado": "Leídas por completo las 30: ventanas y colisos 65 de 65, entallas y esquinas recortadas 49 de 49 (19 de 19 esquinas, en 13 chapas). 30 planos «ok» con control 100; QA de investigación 100 en las 30 (media 86,7 antes de la esquina teórica y de los registros de radios)."
+        },
+        {
+          "prueba": "Detección en las piezas de los ocho conjuntos reales (NIST y Precious Plastic; solo investigación).",
+          "resultado": "Reconocidas por completo: de 83 a 92 (466 piezas detectadas, frente a la detección de E-118). Las 9 que pasan son chapas que la revisión a ojo de E-111 encontró con huecos sin acotar (tres tapas con ventanas, el frontal de la caja de electrónica de la prensa de láminas, la placa superior de la tolva de la trituradora Pro, otra pieza de la trituradora Pro y tres chapas de la trituradora v2.0); ninguna deja de estarlo. La placa de la tolva (una ventana de 40 × 40 y doce entallas) se comprobó a ojo en su plano. Las tres chapas laterales de la trituradora v2.0 siguen incompletas: uniones por dientes con huecos escalonados (control 100 y QA 100 en sus planos, que lo señalan)."
+        },
+        {
+          "prueba": "A/B de las 280 piezas sintéticas frente a output/ab/e118, con las mismas semillas.",
+          "resultado": "Planos idénticos: el mismo control (99,3 de media), las 280 con todas las cotas en la misma posición y el mismo texto en los 280 PDF, sin contar la fecha del cajetín. Las placas sintéticas no tienen huecos. output/ab/e121 es la nueva referencia (binario en output/ab/bin_e121)."
+        }
+      ],
+      "referencias": [
+        "cad/tools/Planos.Geometria/Recortes.cs",
+        "cad/tools/SyntheticGen/LectorPlaca.cs, Placa.cs, PlacaDrawing.cs, PlacasHuecos.cs",
+        "experiments/lectura/E-121_huecos_de_chapas_de_corte_laser.md",
+        "UNE-EN ISO 129-1 (indicación de cotas y tolerancias)"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-25_e121_chapa_huecos.png",
+          "pie": "Plano de una chapa propia (CHA-S-0008): taladro, ventana con radios, dos entallas y dos esquinas recortadas en la tabla de taladros y huecos, con sus posiciones medidas en la vista; las cotas totales parten de las esquinas teóricas."
+        }
+      ]
     }
   ],
   "pendientes": [
@@ -7093,6 +7186,6 @@
     "Desarrollo, colocación y control (poco valor para la venta): auxiliares sobre la etiqueta de corte en 4 ejes y 6 placas, la interrupción de la línea de cota alrededor de un texto (EJE-S-0048), la directriz de un Ø sobre un símbolo (PLG-S-0021), las notas atravesadas y un margen para los textos junto a las etiquetas de corte.",
     "Desarrollo: preparar la venta (P4 formato de la tienda, P6 probar otra versión o idioma de Inventor, P8 tras la decisión A16, recompilar el paquete con E-106 a E-109, presentación con las cifras nuevas de datos propios); V3, la primera fila «corta» y el lado con vista vecina; V5 y modo chapa tras el tutor; V4 con la familia de un piloto (rebaje de E-103); V9, las ranuras de los ejes.",
     "Desarrollo, con los planos de los evaluadores: medir el revisor con la hoja de validación y el estilo aprendido con planos de un autor (V6); probar los DWG con Inventor visible (E-089).",
-    "Desarrollo, tras E-120: leer y acotar los huecos no circulares y las entallas de las chapas de corte láser; en los planos de montaje, la tornillería dentro de subconjuntos y reconocerla por su forma; recompilar el producto con E-116 y E-117 (Inventor cerrado) y probarlo con el soporte de eje; rehacer el soporte con la licencia comercial para las demostraciones. Normativa: comprobar en AENORmás las ediciones UNE (ediciones_normas.json), la vigencia de la UNE-EN ISO 1302 (su base ISO está anulada) y la nueva ISO 2768 cuando se publique."
+    "Desarrollo, tras E-121: leer y acotar el contorno con pestañas de las chapas (uniones por dientes, como las tres chapas laterales de la trituradora v2.0); en los planos de montaje, la tornillería dentro de subconjuntos y reconocerla por su forma; recompilar el producto con E-121 (Inventor cerrado) y probarlo; rehacer el soporte de eje con la licencia comercial para las demostraciones. Normativa: comprobar en AENORmás las ediciones UNE (ediciones_normas.json), la vigencia de la UNE-EN ISO 1302 (su base ISO está anulada) y la nueva ISO 2768 cuando se publique."
   ]
 }

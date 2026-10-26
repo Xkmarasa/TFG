@@ -94,6 +94,18 @@ switch (mode)
     case "--plano-auto":
         PlanoPieza.PlanoAuto(app, Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Log);
         break;
+    case "--placa-json":
+    {
+        // --placa-json <parametros.json> <pieza.ipt>: construye una placa con esos parámetros (depuración, E-121).
+        var pp = System.Text.Json.JsonSerializer.Deserialize<PlacaParams>(File.ReadAllText(Path.GetFullPath(args[1])))!;
+        Placa.BuildPart(app, pp, Path.GetFullPath(args[2]), Log).Close(true);
+        Log("placa construida: " + args[2]);
+        break;
+    }
+    case "--placas-huecos":
+        // --placas-huecos <carpeta> <n> [semilla]: chapas propias con ventanas, colisos y entallas; lectura y plano (E-121).
+        PlacasHuecos.Run(app, Path.GetFullPath(args[1]), int.Parse(args[2]), args.Length > 3 ? int.Parse(args[3]) : 1, Log);
+        break;
     case "--conjunto-demo":
         // --conjunto-demo <carpeta>: soporte de eje con piezas propias, sus planos de pieza y su plano de montaje (E-117).
         ConjuntoDemo.Run(app, Path.GetFullPath(args[1]), Log);

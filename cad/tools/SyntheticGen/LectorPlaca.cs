@@ -200,7 +200,14 @@ public static class LectorPlaca
         bool Pasante(double z0, double z1) => z0 - mn[k] < Tol && mx[k] - z1 < Tol;
         var sueltas = paredes.Where(w => Pasante(w.Z0, w.Z1) || !cajas.Any(cj =>
             w.U0 > cj.A[a1] - Tol && w.U1 < cj.B[a1] + Tol && w.V0 > cj.A[a2] - Tol && w.V1 < cj.B[a2] + Tol)).ToList();
-        var grupos2 = sueltas.ToList();
+        // Cada grupo junta sus paredes y los arcos de sus esquinas o extremos (cilindros pasantes de un solo bucle), que
+        // separan las paredes de una ventana con radios (E-121: sin ellos, una ventana redondeada salía en cuatro trozos).
+        var grupos2 = sueltas.Select(w => (w.U0, w.U1, w.V0, w.V1, w.Z0, w.Z1, Paredes: new List<int> { sueltas.IndexOf(w) }, Arcos: new List<int>())).ToList();
+        for (var i = 0; i < entallas.Count; i++)
+        {
+            var e = entallas[i];
+            grupos2.Add((e.U - e.R, e.U + e.R, e.V - e.R, e.V + e.R, mn[k], mx[k], new List<int>(), new List<int> { i }));
+        }
         for (var unido = true; unido;)          // une cajas que se tocan hasta que no quede ninguna por unir
         {
             unido = false;
@@ -210,22 +217,53 @@ public static class LectorPlaca
                     var (g, h) = (grupos2[i], grupos2[j]);
                     if (g.U0 <= h.U1 + Tol && h.U0 <= g.U1 + Tol && g.V0 <= h.V1 + Tol && h.V0 <= g.V1 + Tol)
                     {
-                        grupos2[i] = (Math.Min(g.U0, h.U0), Math.Max(g.U1, h.U1), Math.Min(g.V0, h.V0), Math.Max(g.V1, h.V1), Math.Min(g.Z0, h.Z0), Math.Max(g.Z1, h.Z1));
+                        grupos2[i] = (Math.Min(g.U0, h.U0), Math.Max(g.U1, h.U1), Math.Min(g.V0, h.V0), Math.Max(g.V1, h.V1), Math.Min(g.Z0, h.Z0), Math.Max(g.Z1, h.Z1),
+                                      g.Paredes.Concat(h.Paredes).ToList(), g.Arcos.Concat(h.Arcos).ToList());
                         grupos2.RemoveAt(j); unido = true;
                     }
                 }
         }
+        // Ventanas, colisos y entallas rectangulares (E-121): se reconocen y van a la tabla de taladros. Lo demás se informa.
+        var ventanas = new List<VentanaPlaca>(); var entallasCanto = new List<EntallaPlaca>();
+        var placa = (mn[a1], mx[a1], mn[a2], mx[a2]);
         foreach (var g in grupos2)
         {
-            var enCanto = g.U0 - mn[a1] < Tol || mx[a1] - g.U1 < Tol || g.V0 - mn[a2] < Tol || mx[a2] - g.V1 < Tol;
-            no.Add($"{(enCanto ? "entalla o pestaña en el canto" : "hueco no circular")} en ({Mm(g.U0 - mn[a1])}–{Mm(g.U1 - mn[a1])}, "
-                   + $"{Mm(g.V0 - mn[a2])}–{Mm(g.V1 - mn[a2])}) mm" + (Pasante(g.Z0, g.Z1) ? "" : $", de {Mm(g.Z1 - g.Z0)} mm de profundidad"));
+            if (g.Paredes.Count == 0)
+            {
+                // Un arco suelto es una entalla circular en el canto (E-061).
+                foreach (var i in g.Arcos) no.Add($"entalla circular Ø{Mm(2 * entallas[i].R)} en el canto ({Mm(entallas[i].U - mn[a1])}, {Mm(entallas[i].V - mn[a2])}) mm");
+                continue;
+            }
+            var hueco = Pasante(g.Z0, g.Z1)
+                ? Planos.Geometria.Recortes.Clasificar(g.Paredes.Select(i => new Planos.Geometria.Recortes.Pared(sueltas[i].U0, sueltas[i].U1, sueltas[i].V0, sueltas[i].V1)).ToList(),
+                    g.Arcos.Select(i => (entallas[i].U, entallas[i].V, entallas[i].R)).ToList(), placa, Tol)
+                : null;
+            switch (hueco)
+            {
+                case { Tipo: "ventana" or "coliso" } h:
+                    ventanas.Add(new VentanaPlaca(h.Tipo, Mm(h.X - mn[a1]), Mm(h.Y - mn[a2]), Mm(h.W), Mm(h.H), Mm(h.R)));
+                    break;
+                case { Tipo: "entalla" or "esquina" } h:
+                    entallasCanto.Add(new EntallaPlaca(h.Canto!, Mm(h.X - mn[a1]), Mm(h.Y - mn[a2]), Mm(h.W), Mm(h.H), Mm(h.R)));
+                    break;
+                default:
+                    var enCanto = g.U0 - mn[a1] < Tol || mx[a1] - g.U1 < Tol || g.V0 - mn[a2] < Tol || mx[a2] - g.V1 < Tol;
+                    no.Add($"{(enCanto ? "entalla o pestaña en el canto" : "hueco no circular")} en ({Mm(g.U0 - mn[a1])}–{Mm(g.U1 - mn[a1])}, "
+                           + $"{Mm(g.V0 - mn[a2])}–{Mm(g.V1 - mn[a2])}) mm" + (Pasante(g.Z0, g.Z1) ? "" : $", de {Mm(g.Z1 - g.Z0)} mm de profundidad"));
+                    break;
+            }
         }
-        // Un cilindro pasante con un solo bucle es una entalla circular en el canto (E-061) o el rincón redondeado de uno de
-        // esos huecos o entallas, que ya se ha informado con su grupo.
-        foreach (var e in entallas)
-            if (!grupos2.Any(g => e.U > g.U0 - e.R - Tol && e.U < g.U1 + e.R + Tol && e.V > g.V0 - e.R - Tol && e.V < g.V1 + e.R + Tol))
-                no.Add($"entalla circular Ø{Mm(2 * e.R)} en el canto ({Mm(e.U - mn[a1])}, {Mm(e.V - mn[a2])}) mm");
+        // Con huecos, la placa lleva tabla: si sus taladros formaban una rejilla, se describen por coordenadas (placa general).
+        if ((ventanas.Count > 0 || entallasCanto.Count > 0) && general == null)
+        {
+            filasEn = L2 > L1 + Tol ? "XYZ"[a2].ToString() : "XYZ"[a1].ToString();
+            largo = L1; ancho = L2;
+            general = resto.Select(t => roscaCara.TryGetValue(t.F, out var rc)
+                    ? new TaladroXY(Mm(t.U - mn[a1]), Mm(t.V - mn[a2]), rc.Broca ?? Mm(2 * t.R), rc.Rosca)
+                    : new TaladroXY(Mm(t.U - mn[a1]), Mm(t.V - mn[a2]), Mm(2 * t.R)))
+                .OrderBy(h => h.X).ThenBy(h => h.Y).ToList();
+            rosca = null;
+        }
 
         // Radio de esquina: cuatro cilindros convexos iguales, cada uno tangente a dos cantos.
         double? re = null;
@@ -245,7 +283,8 @@ public static class LectorPlaca
             ? new PlacaParams(Mm(largo), Mm(ancho), Mm(T), cols.Count, Mm(mX), Mm(pasos.Count > 0 ? pasos[0] : 0), Mm(mY),
                 broca ?? Mm(2 * rej[0].R), dc, cl, cw, cp, re, cr, rosca)
             : new PlacaParams(Mm(largo), Mm(ancho), Mm(T), 0, 0, 0, 0,
-                general.GroupBy(h => h.D).OrderByDescending(g => g.Count()).Select(g => g.Key).FirstOrDefault(), dc, cl, cw, cp, re, cr, null, general);
+                general.GroupBy(h => h.D).OrderByDescending(g => g.Count()).Select(g => g.Key).FirstOrDefault(), dc, cl, cw, cp, re, cr, null, general,
+                ventanas.Count > 0 ? ventanas : null, entallasCanto.Count > 0 ? entallasCanto : null);
         return new(p, eje, no, av, haciaMenos, filasEn, mn);
     }
 

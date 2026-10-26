@@ -15,13 +15,28 @@ public static class IntencionesPlaca
     /// </summary>
     public const int MaxCoordenadasSerie = 3;
 
-    /// <summary>¿Lleva la placa tabla de taladros (R-P8)?</summary>
-    public static bool ConTabla(PlacaParams p) => p.Taladros is { Count: > 0 } t
-        && Math.Max(t.Select(h => Math.Round(h.X, 2)).Distinct().Count(), t.Select(h => Math.Round(h.Y, 2)).Distinct().Count()) > MaxCoordenadasSerie;
+    /// <summary>¿Lleva la placa tabla de taladros (R-P8)? También si tiene ventanas, colisos o entallas (E-121), que van en
+    /// ella con su posición y su tamaño.</summary>
+    public static bool ConTabla(PlacaParams p) => p.Taladros != null && (p.TieneHuecos || p.Taladros is { Count: > 0 } t
+        && Math.Max(t.Select(h => Math.Round(h.X, 2)).Distinct().Count(), t.Select(h => Math.Round(h.Y, 2)).Distinct().Count()) > MaxCoordenadasSerie);
 
     /// <summary>Taladros de la tabla, en el orden de sus marcas (A1, A2…): por X y, a igual X, por Y.</summary>
     public static IReadOnlyList<(string Marca, TaladroXY T)> Marcas(PlacaParams p) =>
         p.Agujeros.OrderBy(h => Math.Round(h.X, 2)).ThenBy(h => Math.Round(h.Y, 2)).Select((h, i) => ($"A{i + 1}", h)).ToList();
+
+    /// <summary>Ventanas y colisos de la tabla (B1, B2…) y entallas (C1, C2…), por X y, a igual X, por Y (E-121).</summary>
+    public static IReadOnlyList<(string Marca, VentanaPlaca V)> MarcasVentanas(PlacaParams p) =>
+        (p.Ventanas ?? Array.Empty<VentanaPlaca>()).OrderBy(v => Math.Round(v.X, 2)).ThenBy(v => Math.Round(v.Y, 2)).Select((v, i) => ($"B{i + 1}", v)).ToList();
+    public static IReadOnlyList<(string Marca, EntallaPlaca E)> MarcasEntallas(PlacaParams p) =>
+        (p.Entallas ?? Array.Empty<EntallaPlaca>()).OrderBy(e => Math.Round(e.X, 2)).ThenBy(e => Math.Round(e.Y, 2)).Select((e, i) => ($"C{i + 1}", e)).ToList();
+
+    /// <summary>Texto de la tabla para una ventana, un coliso o una entalla (E-121).</summary>
+    public static string Descripcion(VentanaPlaca v) => v.Tipo == "coliso"
+        ? $"Coliso {Math.Max(v.W, v.H):0.#}×{Math.Min(v.W, v.H):0.#}"
+        : $"Ventana {v.W:0.#}×{v.H:0.#}" + (v.R > 0 ? $" R{v.R:0.#}" : "");
+    public static string Descripcion(EntallaPlaca e) => (EsEsquina(e) ? "Esquina" : "Entalla") + $" {e.Ancho:0.#}×{e.Fondo:0.#}" + (e.R > 0 ? $" R{e.R:0.#}" : "");
+    /// <summary>¿Es una esquina recortada (y no una entalla en un canto)?</summary>
+    public static bool EsEsquina(EntallaPlaca e) => e.Canto.StartsWith("esquina");
     public const string Planta = "planta", Corte = "corte A-A", Alzado = "alzado";
 
     /// <param name="alzadoDerecha">Composición con la vista del espesor a la DERECHA de la planta en lugar de debajo:
@@ -244,12 +259,19 @@ public static class IntencionesPlaca
         }
         if (tabla)
         {
-            var n = p.Agujeros.Count;
+            var n = p.Agujeros.Count + (p.Ventanas?.Count ?? 0) + (p.Entallas?.Count ?? 0);
+            // El ancla es el primer taladro; en una chapa con huecos y sin taladros, el centro del primer hueco (E-121).
+            var ancla = p.Agujeros.Count > 0 ? Ancla.Circulo(p.Agujeros[0].X, p.Agujeros[0].Y, p.Agujeros[0].D)
+                : p.Ventanas is { Count: > 0 } vs ? Ancla.Centro(vs[0].X, vs[0].Y, Math.Min(vs[0].W, vs[0].H))
+                : Ancla.Centro(p.Entallas![0].X, p.Entallas[0].Y, p.Entallas[0].Ancho);
             l.Add(new DimensionIntent
             {
-                Id = "TT", Tipo = TipoCota.Tabla, Feature = $"tabla de taladros ({n})", ValorMm = n, Prioridad = "P0", VistasPermitidas = { Planta },
-                Regla = $"R-P8 tabla de taladros (marca, X, Y, Ø) desde la esquina inferior izquierda: más de {MaxCoordenadasSerie} coordenadas por serie",
-                Norma = N129, Anclas = { Ancla.Circulo(p.Agujeros[0].X, p.Agujeros[0].Y, p.Agujeros[0].D) },
+                Id = "TT", Tipo = TipoCota.Tabla, Feature = p.TieneHuecos ? $"tabla de taladros y huecos ({n})" : $"tabla de taladros ({n})", ValorMm = n,
+                Prioridad = "P0", VistasPermitidas = { Planta },
+                Regla = p.TieneHuecos
+                    ? "R-P8 tabla de taladros y huecos (marca, X, Y, elemento) desde la esquina inferior izquierda: ventanas, colisos y entallas de una chapa"
+                    : $"R-P8 tabla de taladros (marca, X, Y, Ø) desde la esquina inferior izquierda: más de {MaxCoordenadasSerie} coordenadas por serie",
+                Norma = N129, Anclas = { ancla },
             });
         }
         Comunes(p, l, alzadoDerecha);

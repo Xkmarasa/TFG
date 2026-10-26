@@ -112,11 +112,12 @@ public static class Investigacion
         //  · una cota LINEAL con símbolo Ø o M en la vista longitudinal o en el corte (práctica ISO en piezas de revolución);
         //  · una cota Ø o R de ese valor en otra vista (p. ej. hombros que el corte muestra detrás del plano de corte);
         //  · la nota de un chaflán c×45° sobre un Ø acotado: la arista del chaflán se ve como circunferencia de Ø ± 2c.
-        //  · la columna «taladro» de una tabla de taladros (R-P8, E-061).
+        //  · la columna «taladro» de una tabla de taladros (R-P8, E-061), y el radio de las filas de ventanas, colisos,
+        //    entallas y esquinas recortadas (E-121).
         static bool EsDiametral(DimRecord r) => r.Tipo is "nota" or "diametro" || (r.Tipo == "tabla" && r.Feature.StartsWith("Ø"))
             || (r.Tipo == "lineal" && (r.Texto.Contains('Ø') || r.Texto.StartsWith("M") || r.Feature.Contains("Ø") || r.Feature.Contains("diámetro") || r.Feature.Contains("agujero")));
         var diametros = records.Where(r => r.Ok && EsDiametral(r)).Select(r => r.ValorEsperadoMm)
-            .Concat(records.Where(r => r.Ok && r.Tipo == "radio").Select(r => 2 * r.ValorEsperadoMm)).ToList();
+            .Concat(records.Where(r => r.Ok && (r.Tipo == "radio" || r.Tipo == "tabla" && r.Feature.StartsWith("R "))).Select(r => 2 * r.ValorEsperadoMm)).ToList();
         var chaflanes = records.Where(r => r.Ok && r.Tipo == "nota" && r.Feature.ToLowerInvariant().Contains("chafl")).Select(r => r.ValorEsperadoMm).Distinct().ToList();
         var falsos = rep.Issues.Where(i => i.Category == "cobertura" && System.Text.RegularExpressions.Regex.Match(i.Message, @"R=(\d+(?:,\d+)?) mm") is { Success: true } m
                                            && double.TryParse(m.Groups[1].Value.Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var rr)

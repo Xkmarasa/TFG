@@ -129,11 +129,12 @@ public static class PlacaDrawing
             a.Tipo == "centro" ? k.Intent(Curva(a, vista), PointIntentEnum.kCenterPointIntent) : k.Intent(Curva(a, vista));
         // Con radio de esquina el canto recto no llega a la esquina: las auxiliares de las dos series arrancarían al final de los
         // tramos rectos y se cruzarían junto a ella. Se mide desde la esquina teórica, la intersección de los cantos prolongados
-        // (ISO 129-1), del lado en que va la cota.
+        // (ISO 129-1), del lado en que va la cota. Lo mismo con entallas o esquinas recortadas (E-121): el canto queda partido
+        // y su tramo más largo puede no llegar a la esquina.
         bool Es(double v, double a) => Math.Abs(v - a) < 1e-9;
         GeometryIntent IntentLineal(Ancla a, string vista, Lado? lado)
         {
-            if (p.RadioEsquina is null || vista != Planta) return Intent(a, vista);
+            if (p.RadioEsquina is null && p.Entallas is not { Count: > 0 } || vista != Planta) return Intent(a, vista);
             if (a.Tipo == "arista_x" && (Es(a.X, 0) || Es(a.X, p.L)) && lado is Lado.Abajo or Lado.Arriba)
                 return sheet.CreateGeometryIntent(VLine(a.X).Curve, HLine(lado == Lado.Abajo ? 0 : p.W).Curve);
             if (a.Tipo == "arista_y" && (Es(a.Y, 0) || Es(a.Y, p.W)) && lado is Lado.Izquierda or Lado.Derecha)
@@ -311,19 +312,94 @@ public static class PlacaDrawing
             k.Records.Add(new DimRecord($"TT-{marca}", "tabla", "planta", h.X, xm, $"{marca}: X {xm:0.#} · Y {ym:0.#} · {desc}",
                 $"posición del taladro {marca}", it.Regla, it.Norma, ok, tx, ty));
         }
+        // Ventanas, colisos y entallas de una chapa (E-121): fila con su posición, medida en la vista por sus aristas
+        // rectas (no copiada de los parámetros), y su tamaño.
+        double SXmm(double mm) => x0 + mm * s / 10; double SYmm(double mm) => y0 + mm * s / 10;
+        Seg? Recta(bool vertical, double pos, double a, double b) => cs.FirstOrDefault(c => c.Kind == "line"
+            && (vertical ? Math.Abs(c.X1 - c.X2) < 1e-4 && Math.Abs(c.X1 - pos) < 0.02 && Math.Min(c.Y1, c.Y2) < b + 0.02 && Math.Max(c.Y1, c.Y2) > a - 0.02
+                         : Math.Abs(c.Y1 - c.Y2) < 1e-4 && Math.Abs(c.Y1 - pos) < 0.02 && Math.Min(c.X1, c.X2) < b + 0.02 && Math.Max(c.X1, c.X2) > a - 0.02));
+        void Fila(string marca, string desc, double xm, double ym, bool ok, double tx, double ty, string feature, double esperado)
+        {
+            todas &= ok;
+            k.Note(tx, ty, marca);
+            filas.Add(new[] { marca, $"{xm:0.#}", $"{ym:0.#}", desc });
+            k.Records.Add(new DimRecord($"TT-{marca}", "tabla", "planta", esperado, xm, $"{marca}: X {xm:0.#} · Y {ym:0.#} · {desc}",
+                feature, it.Regla, it.Norma, ok, tx, ty));
+        }
+        foreach (var (marca, v) in IntencionesPlaca.MarcasVentanas(p))
+        {
+            double xl = SXmm(v.X - v.W / 2), xr = SXmm(v.X + v.W / 2), yb = SYmm(v.Y - v.H / 2), yt = SYmm(v.Y + v.H / 2);
+            // Las aristas rectas que tiene: las cuatro en una ventana (si el radio no las ocupa enteras) y las dos largas en un coliso.
+            var horizontal = v.W >= v.H;
+            Seg? i0 = v.Tipo == "coliso" && horizontal ? null : Recta(true, xl, yb, yt), d0 = v.Tipo == "coliso" && horizontal ? null : Recta(true, xr, yb, yt);
+            Seg? b0 = v.Tipo == "coliso" && !horizontal ? null : Recta(false, yb, xl, xr), a0 = v.Tipo == "coliso" && !horizontal ? null : Recta(false, yt, xl, xr);
+            var ok = v.Tipo == "coliso" ? (horizontal ? b0 != null && a0 != null : i0 != null && d0 != null) : i0 != null && d0 != null && b0 != null && a0 != null;
+            if (!ok) log($"    ✗ {marca}: {IntencionesPlaca.Descripcion(v)} no encontrada en la vista");
+            var xm = i0 != null && d0 != null ? Math.Round(((i0.X1 + d0.X1) / 2 - x0) / s * 10, 3)
+                : b0 != null ? Math.Round(((Math.Min(b0.X1, b0.X2) + Math.Max(b0.X1, b0.X2)) / 2 - x0) / s * 10, 3) : v.X;
+            var ym = b0 != null && a0 != null ? Math.Round(((b0.Y1 + a0.Y1) / 2 - y0) / s * 10, 3)
+                : i0 != null ? Math.Round(((Math.Min(i0.Y1, i0.Y2) + Math.Max(i0.Y1, i0.Y2)) / 2 - y0) / s * 10, 3) : v.Y;
+            ok &= Math.Abs(xm - v.X) < 0.05 && Math.Abs(ym - v.Y) < 0.05;
+            // Marca dentro del hueco si cabe; si no, junto a su esquina superior derecha.
+            var dentro = (xr - xl) > 0.9 && (yt - yb) > 0.55;
+            var (tx, ty) = dentro ? ((xl + xr) / 2 - 0.27, (yb + yt) / 2 + 0.17) : (xr + 0.1, yt + 0.35);
+            Fila(marca, IntencionesPlaca.Descripcion(v), xm, ym, ok, tx, ty, $"posición y tamaño de {(v.Tipo == "coliso" ? "el coliso" : "la ventana")} {marca}", v.X);
+        }
+        foreach (var (marca, e) in IntencionesPlaca.MarcasEntallas(p))
+        {
+            if (IntencionesPlaca.EsEsquina(e))
+            {
+                // Esquina recortada: sus dos paredes interiores; la posición es la de la esquina de la placa.
+                bool izq = e.Canto.EndsWith("izquierda"), inf = e.Canto.Contains("inferior");
+                double xv = SXmm(izq ? e.Ancho : p.L - e.Ancho), yh = SYmm(inf ? e.Fondo : p.W - e.Fondo);
+                double ya = SYmm(inf ? 0 : p.W - e.Fondo), yb2 = SYmm(inf ? e.Fondo : p.W), xa = SXmm(izq ? 0 : p.L - e.Ancho), xb2 = SXmm(izq ? e.Ancho : p.L);
+                var pv = Recta(true, xv, ya, yb2); var ph = Recta(false, yh, xa, xb2);
+                var okE = pv != null && ph != null;
+                if (!okE) log($"    ✗ {marca}: {IntencionesPlaca.Descripcion(e)} no encontrada en la vista");
+                var (txe, tye) = (SXmm(izq ? 0 : p.L) + (izq ? -0.75 : 0.15), SYmm(inf ? 0 : p.W) + (inf ? -0.25 : 0.55));
+                Fila(marca, IntencionesPlaca.Descripcion(e), e.X, e.Y, okE, txe, tye, $"tamaño de la esquina recortada {marca}", e.Ancho);
+                continue;
+            }
+            // Las dos paredes laterales y el fondo; la posición es la del centro de la boca sobre el canto.
+            bool alongX = e.Canto is "inferior" or "superior";
+            double c = alongX ? SXmm(e.X) : SYmm(e.Y), m = e.Ancho / 2 * s / 10;
+            double fondo = e.Canto switch { "inferior" => SYmm(e.Fondo), "superior" => SYmm(p.W - e.Fondo), "izquierdo" => SXmm(e.Fondo), _ => SXmm(p.L - e.Fondo) };
+            double boca = e.Canto switch { "inferior" => SYmm(0), "superior" => SYmm(p.W), "izquierdo" => SXmm(0), _ => SXmm(p.L) };
+            var (lo, hi) = (Math.Min(boca, fondo), Math.Max(boca, fondo));
+            var l1 = Recta(alongX, c - m, lo, hi); var l2 = Recta(alongX, c + m, lo, hi); var f0 = Recta(!alongX, fondo, c - m, c + m);
+            var ok = l1 != null && l2 != null && f0 != null;
+            if (!ok) log($"    ✗ {marca}: {IntencionesPlaca.Descripcion(e)} no encontrada en la vista");
+            var med = l1 != null && l2 != null ? Math.Round(((alongX ? l1.X1 + l2.X1 : l1.Y1 + l2.Y1) / 2 - (alongX ? x0 : y0)) / s * 10, 3) : (alongX ? e.X : e.Y);
+            double xm = alongX ? med : e.X, ym = alongX ? e.Y : med;
+            ok &= Math.Abs(xm - e.X) < 0.05 && Math.Abs(ym - e.Y) < 0.05;
+            var (tx, ty) = e.Canto switch
+            {
+                "inferior" => (SXmm(e.X) - 0.27, SYmm(0) - 0.25),
+                "superior" => (SXmm(e.X) - 0.27, SYmm(p.W) + 0.55),
+                "izquierdo" => (SXmm(0) - 0.75, SYmm(e.Y) + 0.17),
+                _ => (SXmm(p.L) + 0.15, SYmm(e.Y) + 0.17),
+            };
+            Fila(marca, IntencionesPlaca.Descripcion(e), xm, ym, ok, tx, ty, $"posición y tamaño de la entalla {marca}", alongX ? e.X : e.Y);
+        }
         try
         {
-            var titulos = new[] { "MARCA", "X", "Y", "TALADRO" };
+            var titulos = new[] { "MARCA", "X", "Y", p.TieneHuecos ? "ELEMENTO" : "TALADRO" };
             var contenido = filas.SelectMany(f => f).ToArray();
             var ancho = AnchosTabla.Sum();
             var pt = k.P(sheet.Width - MargenTabla - ancho, sheet.Height - MargenTabla);
-            var t = sheet.CustomTables.Add("TALADROS · origen: esquina inf. izq.", pt, 4, filas.Count, ref titulos, contenido, AnchosTabla);
+            var t = sheet.CustomTables.Add(p.TieneHuecos ? "TALADROS Y HUECOS · origen: esquina inf. izq." : "TALADROS · origen: esquina inf. izq.",
+                pt, 4, filas.Count, ref titulos, contenido, AnchosTabla);
             k.Records.Add(new DimRecord(it.Id, "tabla", "planta", filas.Count, filas.Count, t.Title, it.Feature, it.Regla, it.Norma, todas,
                 pt.X, pt.Y));
             // El Ø de cada grupo de taladros queda definido en la tabla (para el QA: no es una circunferencia sin cota).
             foreach (var g in p.Agujeros.GroupBy(h => (h.D, h.Rosca)))
                 k.Records.Add(new DimRecord($"TT-Ø{g.Key.D:0.##}{g.Key.Rosca}", "tabla", "planta", g.Key.D, g.Key.D,
                     $"{g.Count()}× {(g.Key.Rosca != null ? g.Key.Rosca + "-6H" : $"Ø{g.Key.D:0.#}")} (tabla)", "Ø de taladros en la tabla", it.Regla, it.Norma, todas));
+            // Lo mismo con los radios de ventanas, colisos, entallas y esquinas: los define su fila (E-121).
+            var radios = (p.Ventanas ?? Array.Empty<VentanaPlaca>()).Select(v => v.R).Concat((p.Entallas ?? Array.Empty<EntallaPlaca>()).Select(e => e.R)).Where(r => r > 0);
+            foreach (var g in radios.GroupBy(r => Math.Round(r, 3)))
+                k.Records.Add(new DimRecord($"TT-R{g.Key:0.##}", "tabla", "planta", g.Key, g.Key, $"{g.Count()}× R{g.Key:0.#} (tabla)",
+                    "R de huecos en la tabla", it.Regla, it.Norma, todas));
             return true;
         }
         catch (Exception ex)

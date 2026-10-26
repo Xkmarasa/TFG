@@ -249,6 +249,14 @@ La posición de cada fila se mide en la propia vista y se compara con la esperad
 
 Se usan conjuntos convertidos de STEP o de otro CAD, y no los archivos nativos de Inventor de terceros, porque estos pueden llevar reglas iLogic, código que Inventor puede ejecutar al abrirlos.
 
+**Chapas de corte láser (E-121).** En los conjuntos reales, el fallo más repetido eran las chapas cortadas por láser: ventanas, colisos y entallas que el lector de placas informaba como no reconocidos desde E-112. Ahora se leen y se acotan en la tabla de taladros:
+- un clasificador sin Inventor (`Planos.Geometria`) recibe las paredes planas y los arcos de cada hueco y el contorno de la placa. Según los cantos que toca, el hueco es una ventana o un coliso (ninguno), una entalla (uno) o una esquina recortada (dos contiguos). Las paredes tienen que estar en los lados de su caja, y los arcos, todos del mismo radio, en sus esquinas o extremos. Lo demás se sigue informando como no reconocido;
+- el lector junta cada grupo de paredes con los arcos de sus esquinas, que de otro modo partían en cuatro una ventana redondeada;
+- en el plano, cada hueco tiene una fila en la tabla con su marca, su posición desde la esquina inferior izquierda, medida en la vista, y su descripción («Ventana 40×40 R5», «Entalla 25×10 R2», «Esquina 25,5×52,5»);
+- las cotas totales se miden desde la esquina teórica, la intersección de los cantos prolongados (UNE-EN ISO 129-1), como ya se hacía con las esquinas redondeadas: una entalla o una esquina recortada parte el canto, y su tramo más largo puede no llegar a la esquina.
+
+Para probarlo con la verdad exacta, el generador construye chapas propias al azar con esos huecos, las lee y compara lo leído con lo generado.
+
 **Planos de montaje (E-114).** A partir de un conjunto, el sistema hace su plano de montaje:
 - la lista de piezas de primer nivel, creada desde el conjunto y medida antes de colocar nada, sobre el cajetín;
 - la hoja (A3 a A0) y la escala normalizada en las que caben el alzado, el perfil y la planta en el mayor hueco libre, y una isométrica si queda sitio;

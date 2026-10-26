@@ -174,6 +174,61 @@ public static class Placa
                 }
             }
 
+            // Ventanas, colisos, entallas y esquinas recortadas de una chapa (E-121): contornos rectangulares con radio en las
+            // esquinas, cortados de lado a lado. Entallas y esquinas salen 1 mm de los cantos para que el corte los abra.
+            var numeroHueco = 0;
+            void Hueco(double x0, double y0, double x1, double y1, double[] radios, string nombre)
+            {
+                // En el plano XY (cara inferior) y no en la cara superior: un boceto en una cara proyecta sus aristas, y el
+                // contorno de una entalla, que cruza el canto, quedaba partido en regiones (el corte fallaba con E_FAIL).
+                var sh = cd.Sketches.Add(cd.WorkPlanes[3]);
+                Point2d Q(double x, double y) => sh.ModelToSketchSpace(tg.CreatePoint(Cm(x), Cm(y), 0));
+                ContornoRedondeado(sh, Q, x0, y0, x1, y1, radios);
+                // Desde el plano XY, el corte pasante va hacia +Z. Un intento fallido deja el perfil inservible: si hiciera
+                // falta la otra dirección, se crea otro perfil.
+                var v0 = cd.MassProperties.Volume;
+                foreach (var dir in new[] { PartFeatureExtentDirectionEnum.kPositiveExtentDirection, PartFeatureExtentDirectionEnum.kNegativeExtentDirection })
+                {
+                    ExtrudeFeature? ex = null;
+                    try
+                    {
+                        var def = cd.Features.ExtrudeFeatures.CreateExtrudeDefinition(sh.Profiles.AddForSolid(), PartFeatureOperationEnum.kCutOperation);
+                        def.SetThroughAllExtent(dir);
+                        ex = cd.Features.ExtrudeFeatures.Add(def);
+                    }
+                    catch { continue; }
+                    if (cd.MassProperties.Volume < v0 - 1e-6)
+                    {
+                        // Nombre único (Ventana 1, Ventana 2…): Inventor no admite dos operaciones con el mismo nombre, y el
+                        // error de nombrar la segunda se tomaba por un corte fallido.
+                        try { ex.Name = $"{nombre} {++numeroHueco}"; } catch { }
+                        return;
+                    }
+                    try { ex.Delete(); } catch { }
+                }
+                throw new InvalidOperationException($"No se pudo cortar: {nombre} ({x0:0.#}..{x1:0.#} × {y0:0.#}..{y1:0.#} mm, radios {string.Join("/", radios)})");
+            }
+            foreach (var v in p.Ventanas ?? Array.Empty<VentanaPlaca>())
+                Hueco(v.X - v.W / 2, v.Y - v.H / 2, v.X + v.W / 2, v.Y + v.H / 2, new[] { v.R, v.R, v.R, v.R }, v.Tipo == "coliso" ? "Coliso" : "Ventana");
+            foreach (var e in p.Entallas ?? Array.Empty<EntallaPlaca>())
+            {
+                // Radios por esquina en el orden inferior izquierda, inferior derecha, superior derecha, superior izquierda:
+                // solo los dos rincones del fondo.
+                var (a, f, re) = (e.Ancho, e.Fondo, e.R);
+                switch (e.Canto)
+                {
+                    case "inferior": Hueco(e.X - a / 2, -1, e.X + a / 2, f, new[] { 0, 0, re, re }, "Entalla"); break;
+                    case "superior": Hueco(e.X - a / 2, p.W - f, e.X + a / 2, p.W + 1, new[] { re, re, 0, 0 }, "Entalla"); break;
+                    case "izquierdo": Hueco(-1, e.Y - a / 2, f, e.Y + a / 2, new[] { 0, re, re, 0 }, "Entalla"); break;
+                    // Esquinas recortadas: Ancho a lo largo de L y Fondo a lo largo de W; radio solo en el rincón interior.
+                    case "esquina inferior izquierda": Hueco(-1, -1, a, f, new[] { 0, 0, re, 0 }, "Esquina"); break;
+                    case "esquina inferior derecha": Hueco(p.L - a, -1, p.L + 1, f, new[] { 0, 0, 0, re }, "Esquina"); break;
+                    case "esquina superior izquierda": Hueco(-1, p.W - f, a, p.W + 1, new[] { 0, re, 0, 0 }, "Esquina"); break;
+                    case "esquina superior derecha": Hueco(p.L - a, p.W - f, p.L + 1, p.W + 1, new[] { re, 0, 0, 0 }, "Esquina"); break;
+                    default: Hueco(p.L - f, e.Y - a / 2, p.L + 1, e.Y + a / 2, new[] { re, 0, 0, re }, "Entalla"); break;
+                }
+            }
+
             doc.Update();
             doc.SaveAs(path, false);
             return doc;
@@ -181,10 +236,65 @@ public static class Placa
         catch { try { doc.Close(true); } catch { } throw; }
     }
 
+    /// <summary>
+    /// Contorno rectangular cerrado (mm, en el plano de la placa) con un radio por esquina: inferior izquierda, inferior
+    /// derecha, superior derecha y superior izquierda (0 = esquina viva). Si dos radios ocupan todo un lado, ese lado no lleva
+    /// recta (coliso). Los arcos se trazan por tres puntos, que no dependen de la orientación del boceto (E-121).
+    /// </summary>
+    static void ContornoRedondeado(PlanarSketch sk, Func<double, double, Point2d> Q, double x0, double y0, double x1, double y1, double[] r)
+    {
+        // Puntos del contorno en sentido antihorario y, entre ellos, el arco de cada esquina (centro y radio).
+        var tramos = new List<(double X, double Y, (double Cx, double Cy, double R)? Arco)>
+        {
+            (x0 + r[0], y0, null), (x1 - r[1], y0, null),
+            (x1, y0 + r[1], (x1 - r[1], y0 + r[1], r[1])), (x1, y1 - r[2], null),
+            (x1 - r[2], y1, (x1 - r[2], y1 - r[2], r[2])), (x0 + r[3], y1, null),
+            (x0, y1 - r[3], (x0 + r[3], y1 - r[3], r[3])), (x0, y0 + r[0], null),
+        };
+        // Cierre: arco de la esquina inferior izquierda hasta el primer punto.
+        tramos.Add((x0 + r[0], y0, (x0 + r[0], y0 + r[0], r[0])));
+        // Pasos efectivos: sin las rectas de longitud nula (coliso) ni los arcos de las esquinas vivas.
+        var pasos = new List<(double X0, double Y0, double X1, double Y1, (double Cx, double Cy, double R)? Arco)>();
+        double px = tramos[0].X, py = tramos[0].Y;
+        for (var i = 1; i < tramos.Count; i++)
+        {
+            var (x, y, arco) = tramos[i];
+            if (Math.Abs(x - px) < 1e-9 && Math.Abs(y - py) < 1e-9) continue;
+            pasos.Add((px, py, x, y, arco is { R: > 1e-9 } ? arco : null));
+            px = x; py = y;
+        }
+        SketchPoint? primero = null, previo = null;
+        for (var i = 0; i < pasos.Count; i++)
+        {
+            var (xa, ya, xb, yb, arco) = pasos[i];
+            object ini = previo != null ? previo : Q(xa, ya);
+            object fin = i == pasos.Count - 1 && primero != null ? primero : Q(xb, yb);   // el último cierra en el primero
+            SketchPoint a, b;
+            if (arco is { } c)
+            {
+                // Punto medio del arco: en la bisectriz de la esquina, a la distancia del radio desde el centro.
+                double mx = (xa + xb) / 2 - c.Cx, my = (ya + yb) / 2 - c.Cy, n = Math.Sqrt(mx * mx + my * my);
+                var arc = sk.SketchArcs.AddByThreePoints(ini, Q(c.Cx + c.R * mx / n, c.Cy + c.R * my / n), fin);
+                a = arc.StartSketchPoint; b = arc.EndSketchPoint;
+                // El arco por tres puntos puede salir en cualquier sentido: el extremo final es el que está en (xb, yb).
+                var q = Q(xb, yb);
+                if (a.Geometry.DistanceTo(q) < b.Geometry.DistanceTo(q)) (a, b) = (b, a);
+            }
+            else
+            {
+                var l = sk.SketchLines.AddByTwoPoints(ini, fin);
+                a = l.StartSketchPoint; b = l.EndSketchPoint;
+            }
+            primero ??= a;
+            previo = b;
+        }
+    }
+
     /// <summary>Corte (pasante si depth es null) probando las dos direcciones; valida que retire material.</summary>
     static void Cut(PartComponentDefinition cd, Profile prof, string? depth, string name)
     {
         var v0 = cd.MassProperties.Volume;
+        string? error = null;
         foreach (var dir in new[] { PartFeatureExtentDirectionEnum.kNegativeExtentDirection, PartFeatureExtentDirectionEnum.kPositiveExtentDirection })
         {
             try
@@ -194,9 +304,10 @@ public static class Placa
                 var ex = cd.Features.ExtrudeFeatures.Add(def);
                 if (cd.MassProperties.Volume < v0 - 1e-6) { ex.Name = name; return; }
                 ex.Delete();
+                error = "no retira material";
             }
-            catch { }
+            catch (Exception e) { error = e.Message; }
         }
-        throw new InvalidOperationException($"No se pudo cortar: {name}");
+        throw new InvalidOperationException($"No se pudo cortar: {name} ({error})");
     }
 }
