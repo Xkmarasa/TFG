@@ -7175,6 +7175,74 @@
           "pie": "Plano de una chapa propia (CHA-S-0008): taladro, ventana con radios, dos entallas y dos esquinas recortadas en la tabla de taladros y huecos, con sus posiciones medidas en la vista; las cotas totales parten de las esquinas teóricas."
         }
       ]
+    },
+    {
+      "id": "E-122",
+      "fecha": "2026-10-26",
+      "titulo": "Esquinas escalonadas de las chapas de unión por dientes, como esquinas recortadas anidadas",
+      "fase": "Producto",
+      "contexto": "Tras E-121 quedaban incompletas las tres chapas laterales de la trituradora v2.0 de Precious Plastic (01. 04.12 Side 3mm 2x, 01.04.15 y 01.04.17). Son chapas de unión por dientes: un cuerpo rectangular con pestañas que sobresalen de sus cantos para encajar en las ranuras de la chapa vecina. Lo que quedaba sin leer eran los huecos entre una pestaña lateral y el primer diente del canto contiguo: escalones de dos peldaños abiertos en dos cantos, que el clasificador rechazaba porque no son rectángulos.",
+      "pasos": [
+        "Clasificador (Planos.Geometria/Recortes.Escalera): se prueba cuando Clasificar no reconoce el hueco. El hueco tiene que tocar exactamente dos cantos contiguos y no tener arcos. Sus paredes se pasan a coordenadas desde esa esquina, se juntan las caras de un mismo plano y se comprueba que encadenan en escalera; devuelve las k esquinas anidadas.",
+        "Lector de placas (LectorPlaca.cs): si el hueco es una escalera, añade sus esquinas a las entallas de la placa.",
+        "Plano (PlacaDrawing.cs): las marcas de varias esquinas en una misma esquina de la placa van una al lado de otra hacia fuera, separadas por el ancho de cada texto; la marca de una ventana que no cabe dentro va junto a su esquina superior, del lado del centro de la placa.",
+        "Chapas de prueba propias (PlacasHuecos.cs): un tercio de las esquinas recortadas salen escalonadas (dos esquinas anidadas sin radios).",
+        "Regla R-P8: su texto nombra también las esquinas recortadas (catálogo de reglas y criterios)."
+      ],
+      "decisiones": [
+        {
+          "decision": "Un hueco escalonado en una esquina se describe como varias esquinas recortadas anidadas con la misma esquina de la placa, una fila de la tabla cada una.",
+          "justificacion": "No hace falta un tipo nuevo de elemento: el generador las corta una tras otra y el plano las mide igual que una esquina sola."
+        },
+        {
+          "decision": "Solo se aceptan escaleras sin arcos que tocan exactamente dos cantos contiguos.",
+          "justificacion": "Lo demás (un escalón que vuelve a subir, un hueco abierto en un solo canto, escalones con radios) se sigue informando como no reconocido: un plano «ok» con un hueco mal descrito es peor que uno «incompleto» que lo señala (E-121)."
+        },
+        {
+          "decision": "Las marcas que coinciden en un punto se separan por el ancho de su texto.",
+          "justificacion": "Con la separación anterior, 0,65 cm, las marcas de tres caracteres se pisaban («C13C14»)."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "En el plano de 01.04.15, con control 100, las marcas de las dos esquinas de la derecha se pisaban («C13C14») y la marca B2 de la ranura de 3 × 10 caía sobre el canto de la pestaña.",
+          "solucion": "Separación por el ancho del texto y la marca de la ventana del lado del centro de la placa. El control no comprueba si dos marcas se pisan entre sí o con el contorno: lo vio la revisión a ojo y queda como mejora del control."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "Pruebas unitarias (SyntheticGen.Tests).",
+          "resultado": "50 de 50 casos correctos, con el de las esquinas escalonadas: las escaleras de 01.04.15 abajo a la izquierda y arriba a la derecha, la misma con una pared partida en dos caras, y dos casos que no deben reconocerse."
+        },
+        {
+          "prueba": "Chapas laterales de la trituradora v2.0 (output/e122_lateralesc).",
+          "resultado": "Las tres leídas por completo; planos «ok» con control 100 y QA 100."
+        },
+        {
+          "prueba": "30 chapas propias con la semilla 7 (output/e122_chapas30).",
+          "resultado": "Ventanas y colisos 62 de 62; entallas y esquinas recortadas 55 de 55 (35 esquinas, con 8 esquinas escalonadas en 8 chapas); 30 de 30 leídas por completo; 30 planos «ok» con control 100 y QA 100. Revisados a ojo los planos con escaleras."
+        },
+        {
+          "prueba": "Detección en las piezas de los ocho conjuntos reales.",
+          "resultado": "[PENDIENTE: el lote del 2026-10-26 (output/e122_deteccion) se cortó después de los dos primeros conjuntos.]"
+        },
+        {
+          "prueba": "A/B de las 280 piezas sintéticas frente a output/ab/e121.",
+          "resultado": "[PENDIENTE: no se ha hecho; el producto aún no está recompilado con E-122.]"
+        }
+      ],
+      "referencias": [
+        "cad/tools/Planos.Geometria/Recortes.cs",
+        "cad/tools/SyntheticGen/LectorPlaca.cs, PlacaDrawing.cs, PlacasHuecos.cs",
+        "experiments/lectura/E-122_esquinas_escalonadas.md",
+        "UNE-EN ISO 129-1 (indicación de cotas y tolerancias)"
+      ],
+      "imagenes": [
+        {
+          "ruta": "img/2026-10-26_e122_chapa_escalonada.png",
+          "pie": "Plano de una chapa propia con una esquina escalonada arriba a la derecha, descrita como dos esquinas recortadas anidadas (C2, «Esquina 25×15», y C3, «Esquina 30×3», las dos en X 310, Y 220), con sus marcas una al lado de la otra."
+        }
+      ]
     }
   ],
   "pendientes": [

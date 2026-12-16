@@ -17,7 +17,7 @@ public static class PlacasHuecos
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     /// <summary>Chapa aleatoria: placa general con 0–4 taladros, 1–3 ventanas o colisos, 0–2 entallas y, la mitad de las
-    /// veces, una o dos esquinas recortadas.</summary>
+    /// veces, una o dos esquinas recortadas (un tercio de ellas, escalonadas: E-122).</summary>
     public static PlacaParams Sample(Random rnd)
     {
         var L = 10.0 * rnd.Next(15, 41); var W = 10.0 * rnd.Next(10, 26); var T = new[] { 2.0, 3, 4, 5, 6 }[rnd.Next(5)];
@@ -78,10 +78,16 @@ public static class PlacasHuecos
             foreach (var esquina in new[] { "esquina inferior izquierda", "esquina inferior derecha", "esquina superior izquierda", "esquina superior derecha" }.OrderBy(_ => rnd.Next()).Take(1 + rnd.Next(2)).ToList())
             {
                 var a = 5.0 * rnd.Next(2, 7); var f = 5.0 * rnd.Next(2, 7); var r = rnd.NextDouble() < 0.5 ? 3.0 : 0;
+                // Un tercio de las veces, escalonada (E-122): otra esquina más ancha y más baja en la misma esquina, sin radios.
+                double? a2 = null, f2 = null;
+                if (rnd.NextDouble() < 1.0 / 3) { a2 = a + 5.0 * rnd.Next(1, 4); f2 = new[] { 3.0, 5.0 }[rnd.Next(2)]; r = 0; }
                 bool izq = esquina.EndsWith("izquierda"), inf = esquina.Contains("inferior");
-                double x0 = izq ? 0 : L - a, x1 = izq ? a : L, y0 = inf ? 0 : W - f, y1 = inf ? f : W;
+                var ancho = a2 ?? a;
+                double x0 = izq ? 0 : L - ancho, x1 = izq ? ancho : L, y0 = inf ? 0 : W - f, y1 = inf ? f : W;
                 if (!Libre(x0, x1, y0, y1, 6)) continue;
-                entallas.Add(new EntallaPlaca(esquina, izq ? 0 : L, inf ? 0 : W, a, f, r)); ocupado.Add((x0, x1, y0, y1)); re = null;
+                entallas.Add(new EntallaPlaca(esquina, izq ? 0 : L, inf ? 0 : W, a, f, r));
+                if (a2 is double aa) entallas.Add(new EntallaPlaca(esquina, izq ? 0 : L, inf ? 0 : W, aa, f2!.Value, 0));
+                ocupado.Add((x0, x1, y0, y1)); re = null;
             }
         var taladros = new List<TaladroXY>();
         for (var n = rnd.Next(5); taladros.Count < n;)

@@ -340,9 +340,10 @@ public static class PlacaDrawing
             var ym = b0 != null && a0 != null ? Math.Round(((b0.Y1 + a0.Y1) / 2 - y0) / s * 10, 3)
                 : i0 != null ? Math.Round(((Math.Min(i0.Y1, i0.Y2) + Math.Max(i0.Y1, i0.Y2)) / 2 - y0) / s * 10, 3) : v.Y;
             ok &= Math.Abs(xm - v.X) < 0.05 && Math.Abs(ym - v.Y) < 0.05;
-            // Marca dentro del hueco si cabe; si no, junto a su esquina superior derecha.
+            // Marca dentro del hueco si cabe; si no, junto a su esquina superior del lado del centro de la placa, lejos del canto
+            // más cercano (E-122: junto al canto, la marca caía sobre el contorno).
             var dentro = (xr - xl) > 0.9 && (yt - yb) > 0.55;
-            var (tx, ty) = dentro ? ((xl + xr) / 2 - 0.27, (yb + yt) / 2 + 0.17) : (xr + 0.1, yt + 0.35);
+            var (tx, ty) = dentro ? ((xl + xr) / 2 - 0.27, (yb + yt) / 2 + 0.17) : (v.X > p.L / 2 ? xl - 0.1 - 0.27 * marca.Length : xr + 0.1, yt + 0.35);
             Fila(marca, IntencionesPlaca.Descripcion(v), xm, ym, ok, tx, ty, $"posición y tamaño de {(v.Tipo == "coliso" ? "el coliso" : "la ventana")} {marca}", v.X);
         }
         foreach (var (marca, e) in IntencionesPlaca.MarcasEntallas(p))
@@ -356,7 +357,11 @@ public static class PlacaDrawing
                 var pv = Recta(true, xv, ya, yb2); var ph = Recta(false, yh, xa, xb2);
                 var okE = pv != null && ph != null;
                 if (!okE) log($"    ✗ {marca}: {IntencionesPlaca.Descripcion(e)} no encontrada en la vista");
-                var (txe, tye) = (SXmm(izq ? 0 : p.L) + (izq ? -0.75 : 0.15), SYmm(inf ? 0 : p.W) + (inf ? -0.25 : 0.55));
+                // Varias esquinas en la misma esquina de la placa (escalonada, E-122): sus marcas, una al lado de otra hacia
+                // fuera, separadas por el ancho de cada texto (≈0,27 cm por carácter).
+                var antes = IntencionesPlaca.MarcasEntallas(p).Where(m => m.E.Canto == e.Canto).Select(m => m.Marca).TakeWhile(m => m != marca).Sum(m => 0.27 * m.Length + 0.15);
+                var txe = izq ? SXmm(0) - 0.2 - 0.27 * marca.Length - antes : SXmm(p.L) + 0.15 + antes;
+                var tye = SYmm(inf ? 0 : p.W) + (inf ? -0.25 : 0.55);
                 Fila(marca, IntencionesPlaca.Descripcion(e), e.X, e.Y, okE, txe, tye, $"tamaño de la esquina recortada {marca}", e.Ancho);
                 continue;
             }

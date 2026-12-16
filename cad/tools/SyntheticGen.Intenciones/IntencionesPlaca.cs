@@ -269,7 +269,7 @@ public static class IntencionesPlaca
                 Id = "TT", Tipo = TipoCota.Tabla, Feature = p.TieneHuecos ? $"tabla de taladros y huecos ({n})" : $"tabla de taladros ({n})", ValorMm = n,
                 Prioridad = "P0", VistasPermitidas = { Planta },
                 Regla = p.TieneHuecos
-                    ? "R-P8 tabla de taladros y huecos (marca, X, Y, elemento) desde la esquina inferior izquierda: ventanas, colisos y entallas de una chapa"
+                    ? "R-P8 tabla de taladros y huecos (marca, X, Y, elemento) desde la esquina inferior izquierda: ventanas, colisos, entallas y esquinas recortadas de una chapa"
                     : $"R-P8 tabla de taladros (marca, X, Y, Ø) desde la esquina inferior izquierda: más de {MaxCoordenadasSerie} coordenadas por serie",
                 Norma = N129, Anclas = { ancla },
             });

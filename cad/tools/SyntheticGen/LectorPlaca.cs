@@ -234,10 +234,17 @@ public static class LectorPlaca
                 foreach (var i in g.Arcos) no.Add($"entalla circular Ø{Mm(2 * entallas[i].R)} en el canto ({Mm(entallas[i].U - mn[a1])}, {Mm(entallas[i].V - mn[a2])}) mm");
                 continue;
             }
-            var hueco = Pasante(g.Z0, g.Z1)
-                ? Planos.Geometria.Recortes.Clasificar(g.Paredes.Select(i => new Planos.Geometria.Recortes.Pared(sueltas[i].U0, sueltas[i].U1, sueltas[i].V0, sueltas[i].V1)).ToList(),
-                    g.Arcos.Select(i => (entallas[i].U, entallas[i].V, entallas[i].R)).ToList(), placa, Tol)
-                : null;
+            var pg = g.Paredes.Select(i => new Planos.Geometria.Recortes.Pared(sueltas[i].U0, sueltas[i].U1, sueltas[i].V0, sueltas[i].V1)).ToList();
+            var ag = g.Arcos.Select(i => (entallas[i].U, entallas[i].V, entallas[i].R)).ToList();
+            var hueco = Pasante(g.Z0, g.Z1) ? Planos.Geometria.Recortes.Clasificar(pg, ag, placa, Tol) : null;
+            // Esquina escalonada (E-122): el hueco entre una pestaña y el primer diente de una chapa de unión por dientes son
+            // varias esquinas recortadas anidadas en la misma esquina de la placa.
+            if (hueco == null && Pasante(g.Z0, g.Z1) && Planos.Geometria.Recortes.Escalera(pg, ag, placa, Tol) is { } escalera)
+            {
+                foreach (var h in escalera)
+                    entallasCanto.Add(new EntallaPlaca(h.Canto!, Mm(h.X - mn[a1]), Mm(h.Y - mn[a2]), Mm(h.W), Mm(h.H), Mm(h.R)));
+                continue;
+            }
             switch (hueco)
             {
                 case { Tipo: "ventana" or "coliso" } h:

@@ -257,6 +257,8 @@ Se usan conjuntos convertidos de STEP o de otro CAD, y no los archivos nativos d
 
 Para probarlo con la verdad exacta, el generador construye chapas propias al azar con esos huecos, las lee y compara lo leído con lo generado.
 
+**Chapas de unión por dientes (E-122).** Las chapas que encajan unas en otras con dientes y ranuras tienen pestañas que sobresalen de sus cantos. Entre una pestaña lateral y el primer diente del canto contiguo queda un hueco escalonado, que no es un rectángulo. Se describe como varias esquinas recortadas anidadas con la misma esquina de la placa, una fila de la tabla cada una («Esquina 6×57,5» y «Esquina 15,5×3»), así que no hace falta un tipo nuevo de elemento. El clasificador comprueba que las paredes bajan en escalera de un canto al otro: tantas paredes a lo largo de un eje como del otro, encadenadas desde la esquina. Las marcas de varias esquinas en un mismo punto se colocan una al lado de otra, separadas por el ancho de cada texto.
+
 **Planos de montaje (E-114).** A partir de un conjunto, el sistema hace su plano de montaje:
 - la lista de piezas de primer nivel, creada desde el conjunto y medida antes de colocar nada, sobre el cajetín;
 - la hoja (A3 a A0) y la escala normalizada en las que caben el alzado, el perfil y la planta en el mayor hueco libre, y una isométrica si queda sitio;

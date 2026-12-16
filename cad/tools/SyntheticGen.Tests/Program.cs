@@ -609,5 +609,32 @@ Caso("Huecos no circulares de las chapas (E-121): ventanas, colisos, entallas y 
         new[] { (43.0, 43.0, 3.0), (77.0, 43.0, 2.0), (43.0, 57.0, 3.0), (77.0, 57.0, 3.0) }, placa, 0.01) is null, "radios distintos: no");
 });
 
+Caso("Esquinas escalonadas de las chapas de unión por dientes (E-122): esquinas recortadas anidadas", () =>
+{
+    Planos.Geometria.Recortes.Pared PU(double u0, double u1, double v) => new(u0, u1, v, v);
+    Planos.Geometria.Recortes.Pared PV(double v0, double v1, double u) => new(u, u, v0, v1);
+    // Chapa lateral 161 × 135 de la trituradora v2.0, esquina inferior izquierda: cuerpo a 6 mm del canto izquierdo, pestaña
+    // lateral hasta Y = 57,5 y primer diente del canto inferior desde X = 15,5 (cuerpo a 3 mm del canto inferior).
+    var placa = (0.0, 161.0, 0.0, 135.0);
+    var e = Planos.Geometria.Recortes.Escalera(new[] { PV(3, 57.5, 6), PV(0, 3, 15.5), PU(0, 6, 57.5), PU(6, 15.5, 3) }, Array.Empty<(double, double, double)>(), placa, 0.01);
+    Check(e is { Count: 2 } && e.All(r => r.Tipo == "esquina" && r.Canto == "esquina inferior izquierda" && r.X == 0 && r.Y == 0)
+          && Math.Abs(e[0].W - 6) < 1e-9 && Math.Abs(e[0].H - 57.5) < 1e-9 && Math.Abs(e[1].W - 15.5) < 1e-9 && Math.Abs(e[1].H - 3) < 1e-9,
+        $"esquina inferior izquierda 6 × 57,5 y 15,5 × 3, no {(e == null ? "null" : string.Join("; ", e))}");
+    // La misma escalera en la esquina superior derecha (simétrica): las medidas son las mismas, desde esa esquina.
+    var d = Planos.Geometria.Recortes.Escalera(new[] { PV(77.5, 132, 155), PV(132, 135, 145.5), PU(155, 161, 77.5), PU(145.5, 155, 132) }, Array.Empty<(double, double, double)>(), placa, 0.01);
+    Check(d is { Count: 2 } && d[0].Canto == "esquina superior derecha" && d[0].X == 161 && d[0].Y == 135
+          && Math.Abs(d[0].W - 6) < 1e-9 && Math.Abs(d[0].H - 57.5) < 1e-9 && Math.Abs(d[1].W - 15.5) < 1e-9 && Math.Abs(d[1].H - 3) < 1e-9,
+        $"esquina superior derecha 6 × 57,5 y 15,5 × 3, no {(d == null ? "null" : string.Join("; ", d))}");
+    // Una pared partida en dos caras del mismo plano cuenta como una.
+    var p2 = Planos.Geometria.Recortes.Escalera(new[] { PV(3, 30, 6), PV(30, 57.5, 6), PV(0, 3, 15.5), PU(0, 6, 57.5), PU(6, 15.5, 3) }, Array.Empty<(double, double, double)>(), placa, 0.01);
+    Check(p2 is { Count: 2 }, "pared partida en dos caras: la misma escalera");
+    // Lo que no baja en escalera no se reconoce: un diente que vuelve a salir (la pared horizontal no encadena).
+    Check(Planos.Geometria.Recortes.Escalera(new[] { PV(3, 57.5, 6), PV(3, 5, 12), PV(0, 5, 15.5), PU(0, 6, 57.5), PU(6, 12, 3), PU(12, 15.5, 5) }, Array.Empty<(double, double, double)>(), placa, 0.01) is null,
+        "un escalón que vuelve a subir no es una escalera");
+    // Ni un hueco que solo toca un canto.
+    Check(Planos.Geometria.Recortes.Escalera(new[] { PV(3, 57.5, 26), PV(0, 3, 35.5), PU(20, 26, 57.5), PU(26, 35.5, 3), PV(3, 57.5, 20) }, Array.Empty<(double, double, double)>(), placa, 0.01) is null,
+        "un hueco abierto en un solo canto no es una esquina escalonada");
+});
+
 Console.WriteLine($"{total - fallos}/{total} casos correctos");
 return fallos == 0 ? 0 : 1;
