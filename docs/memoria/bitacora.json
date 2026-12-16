@@ -7243,6 +7243,68 @@
           "pie": "Plano de una chapa propia con una esquina escalonada arriba a la derecha, descrita como dos esquinas recortadas anidadas (C2, «Esquina 25×15», y C3, «Esquina 30×3», las dos en X 310, Y 220), con sus marcas una al lado de la otra."
         }
       ]
+    },
+    {
+      "id": "E-123",
+      "fecha": "2026-12-09",
+      "titulo": "Asistente local que explica el informe de justificación en lenguaje natural",
+      "fase": "Producto",
+      "contexto": "El informe de justificación (E-045) da para cada cota su regla, la norma que la respalda y el nivel de cada decisión, pero es una tabla larga: quien revisa un plano necesita antes un resumen en pocas frases de qué se acota, por qué y qué hay que mirar. Los planos de un cliente no pueden salir del ordenador, así que el resumen lo redacta un modelo de lenguaje pequeño que corre en local, servido con Ollama. Es trabajo del producto y no estaba en el plan de evaluación del 2026-11-05; se documentó y se volvió a probar el 2026-12-16.",
+      "pasos": [
+        "Extracto del informe (drawing_ai.asistente.explicar.contexto): pieza, familia y valoración; control de calidad; vistas con su motivo; cotas con su texto, regla, norma, niveles de decisión y estado (hasta 40, o solo la cota pedida); avisos y cotas previstas sin validar.",
+        "Consulta al modelo local (preguntar): API /api/chat de Ollama en localhost, con un mensaje de sistema de siete reglas (solo los datos del informe, la regla de cada cota entre corchetes, «No consta en el informe» para lo que no está, niveles A, B y C, las normas nombradas sin explicar su contenido, 120 palabras como máximo, en español). Temperatura 0,2, contexto de 8.192 tokens y sin razonamiento previo.",
+        "Comprobación de la respuesta (verificar): avisa de las reglas y los números que no están en el extracto y de las frases que atribuyen contenido a una norma.",
+        "Orden de consola: python -m drawing_ai.asistente <pieza.json> [--cota ID] [--pregunta …] [--modelo …] [--json]. Genera el informe con el catálogo de reglas, lo explica y lista debajo los avisos de la comprobación.",
+        "Pruebas con un servidor de Ollama simulado (tests/test_asistente.py), que no necesitan el modelo."
+      ],
+      "decisiones": [
+        {
+          "decision": "Modelo local servido con Ollama, no un servicio en la nube.",
+          "justificacion": "Ni el plano ni el informe salen del ordenador, que es la condición para usarlo con piezas de clientes, y no tiene coste."
+        },
+        {
+          "decision": "Un modelo pequeño (unos 2.000 millones de parámetros): Qwen3.5-2B por defecto y MiniCPM5-2B como alternativa.",
+          "justificacion": "Corre en un portátil sin gráfica. Según la nota del código, en una comparación con seis casos Qwen3.5-2B escribió mejor en español, fue más breve y tardó 74 s de media, frente a 121 s."
+        },
+        {
+          "decision": "El modelo solo redacta; los datos los pone el informe y una comprobación automática revisa la respuesta.",
+          "justificacion": "Un modelo de este tamaño puede inventar cifras, y en un plano una medida inventada es el peor error. La comprobación no juzga si la explicación es buena, solo detecta lo que no puede venir del informe."
+        },
+        {
+          "decision": "Solo la biblioteca estándar de Python (urllib).",
+          "justificacion": "No añade dependencias al paquete del producto."
+        }
+      ],
+      "problemas": [
+        {
+          "problema": "Qwen3.5 y MiniCPM5 razonan antes de contestar; en un procesador sin gráfica el razonamiento consumía todos los tokens y la respuesta quedaba vacía.",
+          "solucion": "Consulta sin razonamiento (think: false) y un error claro si solo llega razonamiento."
+        },
+        {
+          "problema": "Algunos modelos devuelven el razonamiento dentro de la respuesta, entre <think> y </think>.",
+          "solucion": "Se quita antes de mostrar la respuesta."
+        },
+        {
+          "problema": "El contexto por defecto de Ollama (4.096 tokens) no basta para un informe con muchas cotas.",
+          "solucion": "Contexto de 8.192 tokens y como mucho 40 cotas en el extracto."
+        }
+      ],
+      "pruebas": [
+        {
+          "prueba": "tests/test_asistente.py, con un servidor de Ollama simulado.",
+          "resultado": "6 de 6 correctas: el extracto lleva reglas, vistas y avisos; el extracto de una sola cota; la comprobación detecta reglas y números inventados; avisa si se atribuye contenido a una norma; una explicación de punta a punta; un error claro si no hay servidor. Con el resto, 81 de 81 pruebas de Python (2026-12-16)."
+        },
+        {
+          "prueba": "Comparación de Qwen3.5-2B y MiniCPM5-2B con seis casos en un procesador sin gráfica (2026-12-09).",
+          "resultado": "Resultado según la nota del código (decisión 2). Los casos y las respuestas no se guardaron. [PENDIENTE: repetir la comparación con los casos guardados y una forma de puntuar las respuestas.]"
+        }
+      ],
+      "referencias": [
+        "src/drawing_ai/asistente/explicar.py, __main__.py",
+        "tests/test_asistente.py",
+        "experiments/informe_justificacion/E-123_asistente_local.md",
+        "Ollama, servidor local de modelos de lenguaje (API /api/chat)"
+      ]
     }
   ],
   "pendientes": [

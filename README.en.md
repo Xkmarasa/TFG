@@ -166,7 +166,8 @@ cad/
   tools/Instalar-Producto.ps1   [product] installs the product add-in (also shipped inside dist/producto)
   src/Core, src/Inventor        [academic] code reused from 3DDescomposer: thesis research only
 src/drawing_ai/                 Python: reports, style, review, feature recognition (ml) [core];
-                                thesis validation (validation) [academic]
+                                thesis validation (validation) [academic];
+                                local assistant that explains the report (asistente) [product, not packaged yet]
 scripts/                        command-line tools (reports, style, review, families, validation, verification…)
 tests/                          Python tests
 dataset/                        [academic] own synthetic dataset; external references (out of git, research only)

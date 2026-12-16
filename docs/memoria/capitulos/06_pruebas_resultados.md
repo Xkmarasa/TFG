@@ -298,6 +298,8 @@ Se generó el informe de justificación de cada plano del dataset, descrito en e
 
 Cada aviso del control de calidad aparece junto a la cota a la que afecta. Por ejemplo, en EJE-S-0001 las líneas auxiliares largas de la serie de longitudes.
 
+El asistente que explica el informe (E-123) pasa sus 6 pruebas con un servidor simulado, que comprueban sobre todo que se detectan las reglas y las cifras que no vienen del informe. Su calidad como explicación no está medida. [PENDIENTE: comparar los modelos con casos guardados y una forma de puntuar las respuestas; la comparación del 2026-12-09 no guardó sus casos.] (`experiments/informe_justificacion/E-123_asistente_local.md`)
+
 ## Perfil de estilo (E-046)
 
 **A/B del perfil por defecto frente a v1.0.** Se regeneraron los 240 planos con las mismas semillas y se midieron con el mismo control de calidad. Los 240 quedaron iguales: la puntuación y las incidencias de cada categoría coinciden. El cambio se adoptó.

@@ -164,7 +164,8 @@ cad/
   tools/Instalar-Producto.ps1   [producto] instala el complemento del producto (también va dentro de dist/producto)
   src/Core, src/Inventor        [académica] código reutilizado de 3DDescomposer: solo para la investigación del TFG
 src/drawing_ai/                 Python: informes, estilo, revisión, reconocimiento de elementos (ml) [núcleo];
-                                validación del TFG (validation) [académica]
+                                validación del TFG (validation) [académica];
+                                asistente local que explica el informe (asistente) [producto, aún fuera del paquete]
 scripts/                        órdenes de consola (informes, estilo, revisión, familia, validación, verificación…)
 tests/                          pruebas de Python
 dataset/                        [académica] dataset sintético propio; referencias externas (fuera de git, solo investigación)

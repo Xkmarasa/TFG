@@ -23,6 +23,7 @@
 - sugerencia de ajustes, tolerancias y rugosidades según el tipo de elemento, aprendida de lo que usa cada empresa y siempre sujeta a la aprobación de una persona (V10);
 - conjunto de demostración con piezas propias: hecho, con su tornillería (E-117, E-119);
 - planos de montaje: hechos, con cortes para los componentes ocultos (E-114 a E-116). La tornillería ya no se corta a lo largo (E-119). Faltan los componentes que ningún corte horizontal deja ver, la tornillería dentro de subconjuntos o sin un nombre que la identifique, y que el revisor lea también planos de montaje;
+- el asistente que explica el informe de justificación (E-123): evaluarlo con casos guardados y con técnicos, comprobar la licencia del modelo e integrarlo en el complemento;
 - piezas genéricas, empezando por las de revolución, apoyadas en el reconocimiento de elementos;
 - nuevas familias (carcasas, bloques, chapa plegada) solo si las pide un cliente;
 - tolerancias geométricas (UNE-EN ISO 1101). Las piezas del NIST ya dan 221 tolerancias y 78 datums leídos de su PMI con los que contrastarlas (E-042);

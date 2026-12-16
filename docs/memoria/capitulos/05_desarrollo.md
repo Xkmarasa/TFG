@@ -142,6 +142,8 @@ La nota «Revisar» solo la deciden infracciones graves: textos sobre líneas, s
 
 ![Informe de justificación del plano sintético EJE-S-0001: resumen, vistas con su motivo y, por cada cota, regla, norma (apartado pendiente de contraste), niveles A/B/C de sus decisiones y comprobación en el modelo.](img/2026-10-07_informe_justificacion.png)
 
+**Asistente que explica el informe (E-123).** Para quien revisa un plano, el informe es una tabla larga. Un asistente lo resume en pocas frases con un modelo de lenguaje pequeño que corre en el propio ordenador (Qwen3.5-2B, servido con Ollama), así que ni el plano ni el informe salen de la máquina. El modelo solo redacta: recibe un extracto del informe (vistas con su motivo; cotas con su regla, norma, niveles y estado; avisos) y unas reglas fijas: usar solo esos datos, citar la regla de cada cota y responder «No consta en el informe» a lo que no está. Después, una comprobación automática avisa si la respuesta cita una regla o un número que el informe no contiene, o si atribuye contenido a una norma. No juzga si la explicación es buena: eso queda para la revisión de un técnico. Aún no forma parte del paquete del producto.
+
 ## Perfil de estilo de empresa (E-046)
 
 Las decisiones de nivel C (estilo) estaban repartidas como constantes en el código. Se reunieron en un **perfil de estilo**, un archivo JSON que se pasa al generador con `--perfil`:
